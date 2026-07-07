@@ -5,18 +5,20 @@ import Head from 'next/head'
 import { ThemeProvider } from '@primer/react'
 import { useRouter } from 'next/router'
 
-import { initializeEvents } from 'src/events/components/events'
+import { initializeEvents } from '@/events/components/events'
 import {
   initializeExperiments,
   initializeForwardFeatureUrlParam,
-} from 'src/events/components/experiments/experiment'
+} from '@/events/components/experiments/experiment'
 import {
   LanguagesContext,
   LanguagesContextT,
   LanguageItem,
-} from 'src/languages/components/LanguagesContext'
-import { useTheme } from 'src/color-schemes/components/useTheme'
-import { SharedUIContextProvider } from 'src/frame/components/context/SharedUIContext'
+} from '@/languages/components/LanguagesContext'
+import { useTheme } from '@/color-schemes/components/useTheme'
+import { SharedUIContextProvider } from '@/frame/components/context/SharedUIContext'
+import { ClientSideHashFocus } from '@/frame/components/ClientSideHashFocus'
+import type { ExtendedRequest } from '@/types'
 
 type MyAppProps = AppProps & {
   isDotComAuthenticated: boolean
@@ -25,11 +27,13 @@ type MyAppProps = AppProps & {
 }
 
 const stagingNames = new Set([
+  'balsam',
   'boxwood',
   'cedar',
   'cypress',
   'fir',
   'hemlock',
+  'hinoki',
   'holly',
   'juniper',
   'laurel',
@@ -37,6 +41,7 @@ const stagingNames = new Set([
   'redwood',
   'sequoia',
   'spruce',
+  'yew',
 ])
 
 function getFaviconHref(stagingName?: string) {
@@ -81,37 +86,6 @@ const MyApp = ({ Component, pageProps, languagesContext, stagingName }: MyAppPro
     }
   }, [router, router.query, pageProps.mainContext])
 
-  useEffect(() => {
-    // The CSS from primer looks something like this:
-    //
-    //   @media (prefers-color-scheme: dark) [data-color-mode=auto][data-dark-theme=dark] {
-    //       --color-canvas-default: black;
-    //   }
-    //   html {
-    //       background-color: var(--color-canvas-default);
-    //   }
-    //
-    // So if that `[data-color-mode][data-dark-theme=dark]` isn't present
-    // on the html, but on a top-level wrapping `<div>` then the `<html>`
-    // doesn't get the right CSS.
-    // Normally, with Primer you make sure you set these things in the
-    // `<html>` tag and you can use `_document.tsx` for that but that's
-    // only something you can do in server-side rendering. So,
-    // we use a hook to assure that the `<html>` tag has the correct
-    // dataset attribute values.
-    const html = document.querySelector('html')
-    if (html) {
-      // Note, this is the same as setting `<html data-color-mode="...">`
-      // But you can't do `html.dataset['color-mode']` so you use the
-      // camelCase variant and you get the same effect.
-      // Appears Next.js can't modify <html> after server rendering:
-      // https://stackoverflow.com/a/54774431
-      html.dataset.colorMode = theme.css.colorMode
-      html.dataset.darkTheme = theme.css.darkTheme
-      html.dataset.lightTheme = theme.css.lightTheme
-    }
-  }, [theme])
-
   return (
     <>
       <Head>
@@ -136,10 +110,10 @@ const MyApp = ({ Component, pageProps, languagesContext, stagingName }: MyAppPro
         colorMode={theme.component.colorMode}
         dayScheme={theme.component.dayScheme}
         nightScheme={theme.component.nightScheme}
-        preventSSRMismatch
       >
         <LanguagesContext.Provider value={languagesContext}>
           <SharedUIContextProvider>
+            <ClientSideHashFocus />
             <Component {...pageProps} />
           </SharedUIContextProvider>
         </LanguagesContext.Provider>
@@ -152,7 +126,7 @@ MyApp.getInitialProps = async (appContext: AppContext) => {
   const { ctx } = appContext
   // calls page's `getInitialProps` and fills `appProps.pageProps`
   const appProps = await App.getInitialProps(appContext)
-  const req: any = ctx.req
+  const req = ctx.req as unknown as ExtendedRequest
 
   // Have to define the type manually here because `req.context.languages`
   // comes from Node JS and is not type-aware.
@@ -166,9 +140,8 @@ MyApp.getInitialProps = async (appContext: AppContext) => {
   // Note, `req` will be undefined if this is the client-side rendering
   // of a 500 page ("Ooops! It looks like something went wrong.")
   if (req?.context?.languages) {
-    for (const [langCode, langObj] of Object.entries(
-      req.context.languages as Record<string, LanguageItem>,
-    )) {
+    const languageEntries = Object.entries(req.context.languages as Record<string, LanguageItem>)
+    for (const [langCode, langObj] of languageEntries) {
       // Only pick out the keys we actually need
       languagesContext.languages[langCode] = {
         name: langObj.name,
@@ -183,11 +156,14 @@ MyApp.getInitialProps = async (appContext: AppContext) => {
       }
     }
   }
-  const stagingName = req.headers['x-ong-external-url']?.match(/staging-(\w+)\./)?.[1]
+  const headerValue = req.headers['x-ong-external-url']
+  const stagingName = (typeof headerValue === 'string' ? headerValue : headerValue?.[0])?.match(
+    /staging-(\w+)\./,
+  )?.[1]
   return {
     ...appProps,
     languagesContext,
-    stagingName: stagingNames.has(stagingName) ? stagingName : undefined,
+    stagingName: stagingName && stagingNames.has(stagingName) ? stagingName : undefined,
   }
 }
 

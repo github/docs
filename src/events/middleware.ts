@@ -1,3 +1,4 @@
+import { createLogger } from '@/observability/logger'
 import express from 'express'
 import { omit, without, mapValues } from 'lodash-es'
 import QuickLRU from 'quick-lru'
@@ -6,14 +7,18 @@ import { ErrorObject } from 'ajv'
 import type { ExtendedRequest } from '@/types'
 import type { Response } from 'express'
 
-import { schemas, hydroNames } from './lib/schema.js'
-import catchMiddlewareError from 'src/observability/middleware/catch-middleware-error'
-import { noCacheControl } from 'src/frame/middleware/cache-control'
-import { getJsonValidator } from 'src/tests/lib/validate-json-schema'
-import { formatErrors } from './lib/middleware-errors.js'
-import { publish as _publish } from './lib/hydro.js'
-import { analyzeComment, getGuessedLanguage } from './lib/analyze-comment.js'
+import { schemas, hydroNames } from './lib/schema'
+import type { EventT } from './lib/hydro'
+import catchMiddlewareError from '@/observability/middleware/catch-middleware-error'
+import { noCacheControl } from '@/frame/middleware/cache-control'
+import { getJsonValidator } from '@/tests/lib/validate-json-schema'
+import { formatErrors } from './lib/middleware-errors'
+import { publish as _publish } from './lib/hydro'
+import { DOTCOM_USER_COOKIE_NAME, STAFFONLY_COOKIE_NAME } from '@/frame/lib/constants'
+import { analyzeComment, getGuessedLanguage } from './lib/analyze-comment'
 import { EventType, EventProps, EventPropsByType } from './types'
+
+const logger = createLogger(import.meta.url)
 
 const router = express.Router()
 const OMIT_FIELDS = ['type']
@@ -38,23 +43,24 @@ const sentValidationErrors = new QuickLRU({
   maxAge: 1000 * 60,
 })
 
+// We use a LRU cache & a hash of the error message
+// to prevent sending multiple validation errors that can spam requests to Hydro
+const getValidationErrorHash = (validateErrors: ErrorObject[]) => {
+  // limit to 10 second windows
+  const window: number = Math.floor(new Date().getTime() / 10000)
+  return `${window}:${(validateErrors || [])
+    .map((error: ErrorObject) => error.message + error.instancePath + JSON.stringify(error.params))
+    .join(':')}`
+}
+
 router.post(
   '/',
   catchMiddlewareError(async function postEvents(req: ExtendedRequest, res: Response) {
     noCacheControl(res)
 
     const eventsToProcess = Array.isArray(req.body) ? req.body : [req.body]
-    const validEvents: any[] = []
-    const validationErrors: any[] = []
-
-    // We use a LRU cache & a hash of the request IP + error message
-    // to prevent sending multiple validation errors per user that can spam requests to Hydro
-    const getValidationErrorHash = (validateErrors: ErrorObject[]) =>
-      `${req.ip}:${(validateErrors || [])
-        .map(
-          (error: ErrorObject) => error.message + error.instancePath + JSON.stringify(error.params),
-        )
-        .join(':')}`
+    const validEvents: EventT[] = []
+    const validationErrors: EventT[] = []
 
     for (const eventBody of eventsToProcess) {
       try {
@@ -75,8 +81,14 @@ router.post(
         if (body.context) {
           // Add dotcom_user to the context if it's available
           // JSON.stringify removes `undefined` values but not `null`, and we don't want to send `null` to Hydro
-          body.context.dotcom_user = req.cookies?.dotcom_user ? req.cookies.dotcom_user : undefined
-          body.context.is_staff = Boolean(req.cookies?.staffonly)
+          body.context.dotcom_user = req.cookies?.[DOTCOM_USER_COOKIE_NAME]
+            ? req.cookies[DOTCOM_USER_COOKIE_NAME]
+            : undefined
+          body.context.is_staff = Boolean(req.cookies?.[STAFFONLY_COOKIE_NAME])
+          // Add IP address and user agent from request
+          // Moda forwards the client's IP using the `fastly-client-ip` header
+          body.context.ip = req.headers['fastly-client-ip'] as string | undefined
+          body.context.user_agent ??= req.headers['user-agent']
         }
         const validate = validators[type]
         if (!validate(body)) {
@@ -94,7 +106,7 @@ router.post(
           value: omit(body, OMIT_FIELDS),
         })
       } catch (eventError) {
-        console.error('Error validating event:', eventError)
+        logger.error('Error validating event', { error: eventError })
       }
     }
     if (validEvents.length > 0) {

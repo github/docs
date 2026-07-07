@@ -1,6 +1,30 @@
 {
   "actions": [
     {
+      "slug": "get-github-actions-cache-retention-limit-for-an-enterprise",
+      "subcategory": "cache",
+      "verb": "get",
+      "requestPath": "/enterprises/{enterprise}/actions/cache/retention-limit"
+    },
+    {
+      "slug": "set-github-actions-cache-retention-limit-for-an-enterprise",
+      "subcategory": "cache",
+      "verb": "put",
+      "requestPath": "/enterprises/{enterprise}/actions/cache/retention-limit"
+    },
+    {
+      "slug": "get-github-actions-cache-storage-limit-for-an-enterprise",
+      "subcategory": "cache",
+      "verb": "get",
+      "requestPath": "/enterprises/{enterprise}/actions/cache/storage-limit"
+    },
+    {
+      "slug": "set-github-actions-cache-storage-limit-for-an-enterprise",
+      "subcategory": "cache",
+      "verb": "put",
+      "requestPath": "/enterprises/{enterprise}/actions/cache/storage-limit"
+    },
+    {
       "slug": "get-github-actions-cache-usage-for-an-enterprise",
       "subcategory": "cache",
       "verb": "get",
@@ -11,6 +35,48 @@
       "subcategory": "oidc",
       "verb": "put",
       "requestPath": "/enterprises/{enterprise}/actions/oidc/customization/issuer"
+    },
+    {
+      "slug": "list-oidc-custom-property-inclusions-for-an-enterprise",
+      "subcategory": "oidc",
+      "verb": "get",
+      "requestPath": "/enterprises/{enterprise}/actions/oidc/customization/properties/repo"
+    },
+    {
+      "slug": "create-an-oidc-custom-property-inclusion-for-an-enterprise",
+      "subcategory": "oidc",
+      "verb": "post",
+      "requestPath": "/enterprises/{enterprise}/actions/oidc/customization/properties/repo"
+    },
+    {
+      "slug": "delete-an-oidc-custom-property-inclusion-for-an-enterprise",
+      "subcategory": "oidc",
+      "verb": "delete",
+      "requestPath": "/enterprises/{enterprise}/actions/oidc/customization/properties/repo/{custom_property_name}"
+    },
+    {
+      "slug": "get-github-actions-cache-retention-limit-for-an-organization",
+      "subcategory": "cache",
+      "verb": "get",
+      "requestPath": "/organizations/{org}/actions/cache/retention-limit"
+    },
+    {
+      "slug": "set-github-actions-cache-retention-limit-for-an-organization",
+      "subcategory": "cache",
+      "verb": "put",
+      "requestPath": "/organizations/{org}/actions/cache/retention-limit"
+    },
+    {
+      "slug": "get-github-actions-cache-storage-limit-for-an-organization",
+      "subcategory": "cache",
+      "verb": "get",
+      "requestPath": "/organizations/{org}/actions/cache/storage-limit"
+    },
+    {
+      "slug": "set-github-actions-cache-storage-limit-for-an-organization",
+      "subcategory": "cache",
+      "verb": "put",
+      "requestPath": "/organizations/{org}/actions/cache/storage-limit"
     },
     {
       "slug": "get-github-actions-cache-usage-for-an-organization",
@@ -35,6 +101,42 @@
       "subcategory": "hosted-runners",
       "verb": "post",
       "requestPath": "/orgs/{org}/actions/hosted-runners"
+    },
+    {
+      "slug": "list-custom-images-for-an-organization",
+      "subcategory": "hosted-runners",
+      "verb": "get",
+      "requestPath": "/orgs/{org}/actions/hosted-runners/images/custom"
+    },
+    {
+      "slug": "get-a-custom-image-definition-for-github-actions-hosted-runners",
+      "subcategory": "hosted-runners",
+      "verb": "get",
+      "requestPath": "/orgs/{org}/actions/hosted-runners/images/custom/{image_definition_id}"
+    },
+    {
+      "slug": "delete-a-custom-image-from-the-organization",
+      "subcategory": "hosted-runners",
+      "verb": "delete",
+      "requestPath": "/orgs/{org}/actions/hosted-runners/images/custom/{image_definition_id}"
+    },
+    {
+      "slug": "list-image-versions-of-a-custom-image-for-an-organization",
+      "subcategory": "hosted-runners",
+      "verb": "get",
+      "requestPath": "/orgs/{org}/actions/hosted-runners/images/custom/{image_definition_id}/versions"
+    },
+    {
+      "slug": "get-an-image-version-of-a-custom-image-for-github-actions-hosted-runners",
+      "subcategory": "hosted-runners",
+      "verb": "get",
+      "requestPath": "/orgs/{org}/actions/hosted-runners/images/custom/{image_definition_id}/versions/{version}"
+    },
+    {
+      "slug": "delete-an-image-version-of-custom-image-from-the-organization",
+      "subcategory": "hosted-runners",
+      "verb": "delete",
+      "requestPath": "/orgs/{org}/actions/hosted-runners/images/custom/{image_definition_id}/versions/{version}"
     },
     {
       "slug": "get-github-owned-images-for-github-hosted-runners-in-an-organization",
@@ -85,6 +187,24 @@
       "requestPath": "/orgs/{org}/actions/hosted-runners/{hosted_runner_id}"
     },
     {
+      "slug": "list-oidc-custom-property-inclusions-for-an-organization",
+      "subcategory": "oidc",
+      "verb": "get",
+      "requestPath": "/orgs/{org}/actions/oidc/customization/properties/repo"
+    },
+    {
+      "slug": "create-an-oidc-custom-property-inclusion-for-an-organization",
+      "subcategory": "oidc",
+      "verb": "post",
+      "requestPath": "/orgs/{org}/actions/oidc/customization/properties/repo"
+    },
+    {
+      "slug": "delete-an-oidc-custom-property-inclusion-for-an-organization",
+      "subcategory": "oidc",
+      "verb": "delete",
+      "requestPath": "/orgs/{org}/actions/oidc/customization/properties/repo/{custom_property_name}"
+    },
+    {
       "slug": "get-the-customization-template-for-an-oidc-subject-claim-for-an-organization",
       "subcategory": "oidc",
       "verb": "get",
@@ -107,6 +227,42 @@
       "subcategory": "permissions",
       "verb": "put",
       "requestPath": "/orgs/{org}/actions/permissions"
+    },
+    {
+      "slug": "get-artifact-and-log-retention-settings-for-an-organization",
+      "subcategory": "permissions",
+      "verb": "get",
+      "requestPath": "/orgs/{org}/actions/permissions/artifact-and-log-retention"
+    },
+    {
+      "slug": "set-artifact-and-log-retention-settings-for-an-organization",
+      "subcategory": "permissions",
+      "verb": "put",
+      "requestPath": "/orgs/{org}/actions/permissions/artifact-and-log-retention"
+    },
+    {
+      "slug": "get-fork-pr-contributor-approval-permissions-for-an-organization",
+      "subcategory": "permissions",
+      "verb": "get",
+      "requestPath": "/orgs/{org}/actions/permissions/fork-pr-contributor-approval"
+    },
+    {
+      "slug": "set-fork-pr-contributor-approval-permissions-for-an-organization",
+      "subcategory": "permissions",
+      "verb": "put",
+      "requestPath": "/orgs/{org}/actions/permissions/fork-pr-contributor-approval"
+    },
+    {
+      "slug": "get-private-repo-fork-pr-workflow-settings-for-an-organization",
+      "subcategory": "permissions",
+      "verb": "get",
+      "requestPath": "/orgs/{org}/actions/permissions/fork-pr-workflows-private-repos"
+    },
+    {
+      "slug": "set-private-repo-fork-pr-workflow-settings-for-an-organization",
+      "subcategory": "permissions",
+      "verb": "put",
+      "requestPath": "/orgs/{org}/actions/permissions/fork-pr-workflows-private-repos"
     },
     {
       "slug": "list-selected-repositories-enabled-for-github-actions-in-an-organization",
@@ -143,6 +299,42 @@
       "subcategory": "permissions",
       "verb": "put",
       "requestPath": "/orgs/{org}/actions/permissions/selected-actions"
+    },
+    {
+      "slug": "get-self-hosted-runners-settings-for-an-organization",
+      "subcategory": "permissions",
+      "verb": "get",
+      "requestPath": "/orgs/{org}/actions/permissions/self-hosted-runners"
+    },
+    {
+      "slug": "set-self-hosted-runners-settings-for-an-organization",
+      "subcategory": "permissions",
+      "verb": "put",
+      "requestPath": "/orgs/{org}/actions/permissions/self-hosted-runners"
+    },
+    {
+      "slug": "list-repositories-allowed-to-use-self-hosted-runners-in-an-organization",
+      "subcategory": "permissions",
+      "verb": "get",
+      "requestPath": "/orgs/{org}/actions/permissions/self-hosted-runners/repositories"
+    },
+    {
+      "slug": "set-repositories-allowed-to-use-self-hosted-runners-in-an-organization",
+      "subcategory": "permissions",
+      "verb": "put",
+      "requestPath": "/orgs/{org}/actions/permissions/self-hosted-runners/repositories"
+    },
+    {
+      "slug": "add-a-repository-to-the-list-of-repositories-allowed-to-use-self-hosted-runners-in-an-organization",
+      "subcategory": "permissions",
+      "verb": "put",
+      "requestPath": "/orgs/{org}/actions/permissions/self-hosted-runners/repositories/{repository_id}"
+    },
+    {
+      "slug": "remove-a-repository-from-the-list-of-repositories-allowed-to-use-self-hosted-runners-in-an-organization",
+      "subcategory": "permissions",
+      "verb": "delete",
+      "requestPath": "/orgs/{org}/actions/permissions/self-hosted-runners/repositories/{repository_id}"
     },
     {
       "slug": "get-default-workflow-permissions-for-an-organization",
@@ -445,6 +637,30 @@
       "requestPath": "/repos/{owner}/{repo}/actions/artifacts/{artifact_id}/{archive_format}"
     },
     {
+      "slug": "get-github-actions-cache-retention-limit-for-a-repository",
+      "subcategory": "cache",
+      "verb": "get",
+      "requestPath": "/repos/{owner}/{repo}/actions/cache/retention-limit"
+    },
+    {
+      "slug": "set-github-actions-cache-retention-limit-for-a-repository",
+      "subcategory": "cache",
+      "verb": "put",
+      "requestPath": "/repos/{owner}/{repo}/actions/cache/retention-limit"
+    },
+    {
+      "slug": "get-github-actions-cache-storage-limit-for-a-repository",
+      "subcategory": "cache",
+      "verb": "get",
+      "requestPath": "/repos/{owner}/{repo}/actions/cache/storage-limit"
+    },
+    {
+      "slug": "set-github-actions-cache-storage-limit-for-a-repository",
+      "subcategory": "cache",
+      "verb": "put",
+      "requestPath": "/repos/{owner}/{repo}/actions/cache/storage-limit"
+    },
+    {
       "slug": "get-github-actions-cache-usage-for-a-repository",
       "subcategory": "cache",
       "verb": "get",
@@ -467,6 +683,18 @@
       "subcategory": "cache",
       "verb": "delete",
       "requestPath": "/repos/{owner}/{repo}/actions/caches/{cache_id}"
+    },
+    {
+      "slug": "list-concurrency-groups-for-a-repository",
+      "subcategory": "concurrency-groups",
+      "verb": "get",
+      "requestPath": "/repos/{owner}/{repo}/actions/concurrency_groups"
+    },
+    {
+      "slug": "get-a-concurrency-group-for-a-repository",
+      "subcategory": "concurrency-groups",
+      "verb": "get",
+      "requestPath": "/repos/{owner}/{repo}/actions/concurrency_groups/{concurrency_group_name}"
     },
     {
       "slug": "get-a-job-for-a-workflow-run",
@@ -533,6 +761,42 @@
       "subcategory": "permissions",
       "verb": "put",
       "requestPath": "/repos/{owner}/{repo}/actions/permissions/access"
+    },
+    {
+      "slug": "get-artifact-and-log-retention-settings-for-a-repository",
+      "subcategory": "permissions",
+      "verb": "get",
+      "requestPath": "/repos/{owner}/{repo}/actions/permissions/artifact-and-log-retention"
+    },
+    {
+      "slug": "set-artifact-and-log-retention-settings-for-a-repository",
+      "subcategory": "permissions",
+      "verb": "put",
+      "requestPath": "/repos/{owner}/{repo}/actions/permissions/artifact-and-log-retention"
+    },
+    {
+      "slug": "get-fork-pr-contributor-approval-permissions-for-a-repository",
+      "subcategory": "permissions",
+      "verb": "get",
+      "requestPath": "/repos/{owner}/{repo}/actions/permissions/fork-pr-contributor-approval"
+    },
+    {
+      "slug": "set-fork-pr-contributor-approval-permissions-for-a-repository",
+      "subcategory": "permissions",
+      "verb": "put",
+      "requestPath": "/repos/{owner}/{repo}/actions/permissions/fork-pr-contributor-approval"
+    },
+    {
+      "slug": "get-private-repo-fork-pr-workflow-settings-for-a-repository",
+      "subcategory": "permissions",
+      "verb": "get",
+      "requestPath": "/repos/{owner}/{repo}/actions/permissions/fork-pr-workflows-private-repos"
+    },
+    {
+      "slug": "set-private-repo-fork-pr-workflow-settings-for-a-repository",
+      "subcategory": "permissions",
+      "verb": "put",
+      "requestPath": "/repos/{owner}/{repo}/actions/permissions/fork-pr-workflows-private-repos"
     },
     {
       "slug": "get-allowed-actions-and-reusable-workflows-for-a-repository",
@@ -689,6 +953,12 @@
       "subcategory": "workflow-runs",
       "verb": "post",
       "requestPath": "/repos/{owner}/{repo}/actions/runs/{run_id}/cancel"
+    },
+    {
+      "slug": "list-concurrency-groups-for-a-workflow-run",
+      "subcategory": "concurrency-groups",
+      "verb": "get",
+      "requestPath": "/repos/{owner}/{repo}/actions/runs/{run_id}/concurrency_groups"
     },
     {
       "slug": "force-cancel-a-workflow-run",
@@ -1023,6 +1293,188 @@
       "requestPath": "/users/{username}/subscriptions"
     }
   ],
+  "agents": [
+    {
+      "slug": "list-organization-secrets",
+      "subcategory": "secrets",
+      "verb": "get",
+      "requestPath": "/orgs/{org}/agents/secrets"
+    },
+    {
+      "slug": "get-an-organization-public-key",
+      "subcategory": "secrets",
+      "verb": "get",
+      "requestPath": "/orgs/{org}/agents/secrets/public-key"
+    },
+    {
+      "slug": "get-an-organization-secret",
+      "subcategory": "secrets",
+      "verb": "get",
+      "requestPath": "/orgs/{org}/agents/secrets/{secret_name}"
+    },
+    {
+      "slug": "create-or-update-an-organization-secret",
+      "subcategory": "secrets",
+      "verb": "put",
+      "requestPath": "/orgs/{org}/agents/secrets/{secret_name}"
+    },
+    {
+      "slug": "delete-an-organization-secret",
+      "subcategory": "secrets",
+      "verb": "delete",
+      "requestPath": "/orgs/{org}/agents/secrets/{secret_name}"
+    },
+    {
+      "slug": "list-selected-repositories-for-an-organization-secret",
+      "subcategory": "secrets",
+      "verb": "get",
+      "requestPath": "/orgs/{org}/agents/secrets/{secret_name}/repositories"
+    },
+    {
+      "slug": "set-selected-repositories-for-an-organization-secret",
+      "subcategory": "secrets",
+      "verb": "put",
+      "requestPath": "/orgs/{org}/agents/secrets/{secret_name}/repositories"
+    },
+    {
+      "slug": "add-selected-repository-to-an-organization-secret",
+      "subcategory": "secrets",
+      "verb": "put",
+      "requestPath": "/orgs/{org}/agents/secrets/{secret_name}/repositories/{repository_id}"
+    },
+    {
+      "slug": "remove-selected-repository-from-an-organization-secret",
+      "subcategory": "secrets",
+      "verb": "delete",
+      "requestPath": "/orgs/{org}/agents/secrets/{secret_name}/repositories/{repository_id}"
+    },
+    {
+      "slug": "list-organization-variables",
+      "subcategory": "variables",
+      "verb": "get",
+      "requestPath": "/orgs/{org}/agents/variables"
+    },
+    {
+      "slug": "create-an-organization-variable",
+      "subcategory": "variables",
+      "verb": "post",
+      "requestPath": "/orgs/{org}/agents/variables"
+    },
+    {
+      "slug": "get-an-organization-variable",
+      "subcategory": "variables",
+      "verb": "get",
+      "requestPath": "/orgs/{org}/agents/variables/{name}"
+    },
+    {
+      "slug": "update-an-organization-variable",
+      "subcategory": "variables",
+      "verb": "patch",
+      "requestPath": "/orgs/{org}/agents/variables/{name}"
+    },
+    {
+      "slug": "delete-an-organization-variable",
+      "subcategory": "variables",
+      "verb": "delete",
+      "requestPath": "/orgs/{org}/agents/variables/{name}"
+    },
+    {
+      "slug": "list-selected-repositories-for-an-organization-variable",
+      "subcategory": "variables",
+      "verb": "get",
+      "requestPath": "/orgs/{org}/agents/variables/{name}/repositories"
+    },
+    {
+      "slug": "set-selected-repositories-for-an-organization-variable",
+      "subcategory": "variables",
+      "verb": "put",
+      "requestPath": "/orgs/{org}/agents/variables/{name}/repositories"
+    },
+    {
+      "slug": "add-selected-repository-to-an-organization-variable",
+      "subcategory": "variables",
+      "verb": "put",
+      "requestPath": "/orgs/{org}/agents/variables/{name}/repositories/{repository_id}"
+    },
+    {
+      "slug": "remove-selected-repository-from-an-organization-variable",
+      "subcategory": "variables",
+      "verb": "delete",
+      "requestPath": "/orgs/{org}/agents/variables/{name}/repositories/{repository_id}"
+    },
+    {
+      "slug": "list-repository-organization-secrets",
+      "subcategory": "secrets",
+      "verb": "get",
+      "requestPath": "/repos/{owner}/{repo}/agents/organization-secrets"
+    },
+    {
+      "slug": "list-repository-organization-variables",
+      "subcategory": "variables",
+      "verb": "get",
+      "requestPath": "/repos/{owner}/{repo}/agents/organization-variables"
+    },
+    {
+      "slug": "list-repository-secrets",
+      "subcategory": "secrets",
+      "verb": "get",
+      "requestPath": "/repos/{owner}/{repo}/agents/secrets"
+    },
+    {
+      "slug": "get-a-repository-public-key",
+      "subcategory": "secrets",
+      "verb": "get",
+      "requestPath": "/repos/{owner}/{repo}/agents/secrets/public-key"
+    },
+    {
+      "slug": "get-a-repository-secret",
+      "subcategory": "secrets",
+      "verb": "get",
+      "requestPath": "/repos/{owner}/{repo}/agents/secrets/{secret_name}"
+    },
+    {
+      "slug": "create-or-update-a-repository-secret",
+      "subcategory": "secrets",
+      "verb": "put",
+      "requestPath": "/repos/{owner}/{repo}/agents/secrets/{secret_name}"
+    },
+    {
+      "slug": "delete-a-repository-secret",
+      "subcategory": "secrets",
+      "verb": "delete",
+      "requestPath": "/repos/{owner}/{repo}/agents/secrets/{secret_name}"
+    },
+    {
+      "slug": "list-repository-variables",
+      "subcategory": "variables",
+      "verb": "get",
+      "requestPath": "/repos/{owner}/{repo}/agents/variables"
+    },
+    {
+      "slug": "create-a-repository-variable",
+      "subcategory": "variables",
+      "verb": "post",
+      "requestPath": "/repos/{owner}/{repo}/agents/variables"
+    },
+    {
+      "slug": "get-a-repository-variable",
+      "subcategory": "variables",
+      "verb": "get",
+      "requestPath": "/repos/{owner}/{repo}/agents/variables/{name}"
+    },
+    {
+      "slug": "update-a-repository-variable",
+      "subcategory": "variables",
+      "verb": "patch",
+      "requestPath": "/repos/{owner}/{repo}/agents/variables/{name}"
+    },
+    {
+      "slug": "delete-a-repository-variable",
+      "subcategory": "variables",
+      "verb": "delete",
+      "requestPath": "/repos/{owner}/{repo}/agents/variables/{name}"
+    }
+  ],
   "announcement-banners": [
     {
       "slug": "get-announcement-banner-for-organization",
@@ -1077,52 +1529,28 @@
   ],
   "billing": [
     {
-      "slug": "get-billing-usage-report-for-an-organization",
-      "subcategory": "enhanced-billing",
+      "slug": "list-usage-report-exports",
+      "subcategory": "usage-reports",
       "verb": "get",
-      "requestPath": "/organizations/{org}/settings/billing/usage"
+      "requestPath": "/enterprises/{enterprise}/settings/billing/reports"
     },
     {
-      "slug": "get-github-actions-billing-for-an-organization",
-      "subcategory": "billing",
+      "slug": "create-a-usage-report-export",
+      "subcategory": "usage-reports",
+      "verb": "post",
+      "requestPath": "/enterprises/{enterprise}/settings/billing/reports"
+    },
+    {
+      "slug": "get-a-usage-report-export",
+      "subcategory": "usage-reports",
       "verb": "get",
-      "requestPath": "/orgs/{org}/settings/billing/actions"
+      "requestPath": "/enterprises/{enterprise}/settings/billing/reports/{report_id}"
     },
     {
       "slug": "get-github-advanced-security-active-committers-for-an-organization",
       "subcategory": "billing",
       "verb": "get",
       "requestPath": "/orgs/{org}/settings/billing/advanced-security"
-    },
-    {
-      "slug": "get-github-packages-billing-for-an-organization",
-      "subcategory": "billing",
-      "verb": "get",
-      "requestPath": "/orgs/{org}/settings/billing/packages"
-    },
-    {
-      "slug": "get-shared-storage-billing-for-an-organization",
-      "subcategory": "billing",
-      "verb": "get",
-      "requestPath": "/orgs/{org}/settings/billing/shared-storage"
-    },
-    {
-      "slug": "get-github-actions-billing-for-a-user",
-      "subcategory": "billing",
-      "verb": "get",
-      "requestPath": "/users/{username}/settings/billing/actions"
-    },
-    {
-      "slug": "get-github-packages-billing-for-a-user",
-      "subcategory": "billing",
-      "verb": "get",
-      "requestPath": "/users/{username}/settings/billing/packages"
-    },
-    {
-      "slug": "get-shared-storage-billing-for-a-user",
-      "subcategory": "billing",
-      "verb": "get",
-      "requestPath": "/users/{username}/settings/billing/shared-storage"
     }
   ],
   "branches": [
@@ -1507,6 +1935,12 @@
       "requestPath": "/orgs/{org}/code-scanning/alerts"
     },
     {
+      "slug": "list-dismissal-requests-for-code-scanning-alerts-for-an-organization",
+      "subcategory": "alert-dismissal-requests",
+      "verb": "get",
+      "requestPath": "/orgs/{org}/dismissal-requests/code-scanning"
+    },
+    {
       "slug": "list-code-scanning-alerts-for-a-repository",
       "subcategory": "code-scanning",
       "verb": "get",
@@ -1625,6 +2059,24 @@
       "subcategory": "code-scanning",
       "verb": "get",
       "requestPath": "/repos/{owner}/{repo}/code-scanning/sarifs/{sarif_id}"
+    },
+    {
+      "slug": "list-dismissal-requests-for-code-scanning-alerts-for-a-repository",
+      "subcategory": "alert-dismissal-requests",
+      "verb": "get",
+      "requestPath": "/repos/{owner}/{repo}/dismissal-requests/code-scanning"
+    },
+    {
+      "slug": "get-a-dismissal-request-for-a-code-scanning-alert-for-a-repository",
+      "subcategory": "alert-dismissal-requests",
+      "verb": "get",
+      "requestPath": "/repos/{owner}/{repo}/dismissal-requests/code-scanning/{alert_number}"
+    },
+    {
+      "slug": "review-a-dismissal-request-for-a-code-scanning-alert-for-a-repository",
+      "subcategory": "alert-dismissal-requests",
+      "verb": "patch",
+      "requestPath": "/repos/{owner}/{repo}/dismissal-requests/code-scanning/{alert_number}"
     }
   ],
   "code-security": [
@@ -2155,6 +2607,78 @@
   ],
   "copilot": [
     {
+      "slug": "get-copilot-content-exclusion-rules-for-an-enterprise",
+      "subcategory": "copilot-content-exclusion-management",
+      "verb": "get",
+      "requestPath": "/enterprises/{enterprise}/copilot/content_exclusion"
+    },
+    {
+      "slug": "set-copilot-content-exclusion-rules-for-an-enterprise",
+      "subcategory": "copilot-content-exclusion-management",
+      "verb": "put",
+      "requestPath": "/enterprises/{enterprise}/copilot/content_exclusion"
+    },
+    {
+      "slug": "get-custom-agents-for-an-enterprise",
+      "subcategory": "copilot-custom-agents",
+      "verb": "get",
+      "requestPath": "/enterprises/{enterprise}/copilot/custom-agents"
+    },
+    {
+      "slug": "get-the-source-organization-for-custom-agents-in-an-enterprise",
+      "subcategory": "copilot-custom-agents",
+      "verb": "get",
+      "requestPath": "/enterprises/{enterprise}/copilot/custom-agents/source"
+    },
+    {
+      "slug": "set-the-source-organization-for-custom-agents-in-an-enterprise",
+      "subcategory": "copilot-custom-agents",
+      "verb": "put",
+      "requestPath": "/enterprises/{enterprise}/copilot/custom-agents/source"
+    },
+    {
+      "slug": "delete-the-custom-agents-source-for-an-enterprise",
+      "subcategory": "copilot-custom-agents",
+      "verb": "delete",
+      "requestPath": "/enterprises/{enterprise}/copilot/custom-agents/source"
+    },
+    {
+      "slug": "get-copilot-enterprise-usage-metrics-for-a-specific-day",
+      "subcategory": "copilot-usage-metrics",
+      "verb": "get",
+      "requestPath": "/enterprises/{enterprise}/copilot/metrics/reports/enterprise-1-day"
+    },
+    {
+      "slug": "get-copilot-enterprise-usage-metrics",
+      "subcategory": "copilot-usage-metrics",
+      "verb": "get",
+      "requestPath": "/enterprises/{enterprise}/copilot/metrics/reports/enterprise-28-day/latest"
+    },
+    {
+      "slug": "get-copilot-enterprise-user-teams-report-for-a-specific-day",
+      "subcategory": "copilot-usage-metrics",
+      "verb": "get",
+      "requestPath": "/enterprises/{enterprise}/copilot/metrics/reports/user-teams-1-day"
+    },
+    {
+      "slug": "get-copilot-users-usage-metrics-for-a-specific-day",
+      "subcategory": "copilot-usage-metrics",
+      "verb": "get",
+      "requestPath": "/enterprises/{enterprise}/copilot/metrics/reports/users-1-day"
+    },
+    {
+      "slug": "get-copilot-users-usage-metrics",
+      "subcategory": "copilot-usage-metrics",
+      "verb": "get",
+      "requestPath": "/enterprises/{enterprise}/copilot/metrics/reports/users-28-day/latest"
+    },
+    {
+      "slug": "get-copilot-usage-records-for-an-enterprise",
+      "subcategory": "copilot-usage-metrics",
+      "verb": "get",
+      "requestPath": "/enterprises/{enterprise}/copilot/usage-records"
+    },
+    {
       "slug": "get-copilot-seat-information-and-settings-for-an-organization",
       "subcategory": "copilot-user-management",
       "verb": "get",
@@ -2191,10 +2715,82 @@
       "requestPath": "/orgs/{org}/copilot/billing/selected_users"
     },
     {
-      "slug": "get-copilot-metrics-for-an-organization",
-      "subcategory": "copilot-metrics",
+      "slug": "get-copilot-cloud-agent-permissions-for-an-organization",
+      "subcategory": "copilot-coding-agent-management",
       "verb": "get",
-      "requestPath": "/orgs/{org}/copilot/metrics"
+      "requestPath": "/orgs/{org}/copilot/coding-agent/permissions"
+    },
+    {
+      "slug": "set-copilot-cloud-agent-permissions-for-an-organization",
+      "subcategory": "copilot-coding-agent-management",
+      "verb": "put",
+      "requestPath": "/orgs/{org}/copilot/coding-agent/permissions"
+    },
+    {
+      "slug": "list-repositories-enabled-for-copilot-cloud-agent-in-an-organization",
+      "subcategory": "copilot-coding-agent-management",
+      "verb": "get",
+      "requestPath": "/orgs/{org}/copilot/coding-agent/permissions/repositories"
+    },
+    {
+      "slug": "set-selected-repositories-for-copilot-cloud-agent-in-an-organization",
+      "subcategory": "copilot-coding-agent-management",
+      "verb": "put",
+      "requestPath": "/orgs/{org}/copilot/coding-agent/permissions/repositories"
+    },
+    {
+      "slug": "enable-a-repository-for-copilot-cloud-agent-in-an-organization",
+      "subcategory": "copilot-coding-agent-management",
+      "verb": "put",
+      "requestPath": "/orgs/{org}/copilot/coding-agent/permissions/repositories/{repository_id}"
+    },
+    {
+      "slug": "disable-a-repository-for-copilot-cloud-agent-in-an-organization",
+      "subcategory": "copilot-coding-agent-management",
+      "verb": "delete",
+      "requestPath": "/orgs/{org}/copilot/coding-agent/permissions/repositories/{repository_id}"
+    },
+    {
+      "slug": "get-copilot-content-exclusion-rules-for-an-organization",
+      "subcategory": "copilot-content-exclusion-management",
+      "verb": "get",
+      "requestPath": "/orgs/{org}/copilot/content_exclusion"
+    },
+    {
+      "slug": "set-copilot-content-exclusion-rules-for-an-organization",
+      "subcategory": "copilot-content-exclusion-management",
+      "verb": "put",
+      "requestPath": "/orgs/{org}/copilot/content_exclusion"
+    },
+    {
+      "slug": "get-copilot-organization-usage-metrics-for-a-specific-day",
+      "subcategory": "copilot-usage-metrics",
+      "verb": "get",
+      "requestPath": "/orgs/{org}/copilot/metrics/reports/organization-1-day"
+    },
+    {
+      "slug": "get-copilot-organization-usage-metrics",
+      "subcategory": "copilot-usage-metrics",
+      "verb": "get",
+      "requestPath": "/orgs/{org}/copilot/metrics/reports/organization-28-day/latest"
+    },
+    {
+      "slug": "get-copilot-organization-user-teams-report-for-a-specific-day",
+      "subcategory": "copilot-usage-metrics",
+      "verb": "get",
+      "requestPath": "/orgs/{org}/copilot/metrics/reports/user-teams-1-day"
+    },
+    {
+      "slug": "get-copilot-organization-users-usage-metrics-for-a-specific-day",
+      "subcategory": "copilot-usage-metrics",
+      "verb": "get",
+      "requestPath": "/orgs/{org}/copilot/metrics/reports/users-1-day"
+    },
+    {
+      "slug": "get-copilot-organization-users-usage-metrics",
+      "subcategory": "copilot-usage-metrics",
+      "verb": "get",
+      "requestPath": "/orgs/{org}/copilot/metrics/reports/users-28-day/latest"
     },
     {
       "slug": "get-copilot-seat-assignment-details-for-a-user",
@@ -2203,18 +2799,140 @@
       "requestPath": "/orgs/{org}/members/{username}/copilot"
     },
     {
-      "slug": "get-copilot-metrics-for-a-team",
-      "subcategory": "copilot-metrics",
+      "slug": "get-copilot-cloud-agent-configuration-for-a-repository",
+      "subcategory": "copilot-cloud-agent-management",
       "verb": "get",
-      "requestPath": "/orgs/{org}/team/{team_slug}/copilot/metrics"
+      "requestPath": "/repos/{owner}/{repo}/copilot/cloud-agent/configuration"
+    }
+  ],
+  "copilot-spaces": [
+    {
+      "slug": "list-organization-copilot-spaces",
+      "subcategory": "copilot-spaces",
+      "verb": "get",
+      "requestPath": "/orgs/{org}/copilot-spaces"
+    },
+    {
+      "slug": "create-an-organization-copilot-space",
+      "subcategory": "copilot-spaces",
+      "verb": "post",
+      "requestPath": "/orgs/{org}/copilot-spaces"
+    },
+    {
+      "slug": "get-an-organization-copilot-space",
+      "subcategory": "copilot-spaces",
+      "verb": "get",
+      "requestPath": "/orgs/{org}/copilot-spaces/{space_number}"
+    },
+    {
+      "slug": "set-an-organization-copilot-space",
+      "subcategory": "copilot-spaces",
+      "verb": "put",
+      "requestPath": "/orgs/{org}/copilot-spaces/{space_number}"
+    },
+    {
+      "slug": "delete-an-organization-copilot-space",
+      "subcategory": "copilot-spaces",
+      "verb": "delete",
+      "requestPath": "/orgs/{org}/copilot-spaces/{space_number}"
+    },
+    {
+      "slug": "list-collaborators-for-an-organization-copilot-space",
+      "subcategory": "collaborators",
+      "verb": "get",
+      "requestPath": "/orgs/{org}/copilot-spaces/{space_number}/collaborators"
+    },
+    {
+      "slug": "add-a-collaborator-to-an-organization-copilot-space",
+      "subcategory": "collaborators",
+      "verb": "post",
+      "requestPath": "/orgs/{org}/copilot-spaces/{space_number}/collaborators"
+    },
+    {
+      "slug": "set-a-collaborator-role-for-an-organization-copilot-space",
+      "subcategory": "collaborators",
+      "verb": "put",
+      "requestPath": "/orgs/{org}/copilot-spaces/{space_number}/collaborators/{actor_type}/{actor_identifier}"
+    },
+    {
+      "slug": "remove-a-collaborator-from-an-organization-copilot-space",
+      "subcategory": "collaborators",
+      "verb": "delete",
+      "requestPath": "/orgs/{org}/copilot-spaces/{space_number}/collaborators/{actor_type}/{actor_identifier}"
+    },
+    {
+      "slug": "list-resources-for-an-organization-copilot-space",
+      "subcategory": "resources",
+      "verb": "get",
+      "requestPath": "/orgs/{org}/copilot-spaces/{space_number}/resources"
+    },
+    {
+      "slug": "create-a-resource-for-an-organization-copilot-space",
+      "subcategory": "resources",
+      "verb": "post",
+      "requestPath": "/orgs/{org}/copilot-spaces/{space_number}/resources"
+    },
+    {
+      "slug": "get-a-resource-for-an-organization-copilot-space",
+      "subcategory": "resources",
+      "verb": "get",
+      "requestPath": "/orgs/{org}/copilot-spaces/{space_number}/resources/{space_resource_id}"
+    },
+    {
+      "slug": "set-a-resource-for-an-organization-copilot-space",
+      "subcategory": "resources",
+      "verb": "put",
+      "requestPath": "/orgs/{org}/copilot-spaces/{space_number}/resources/{space_resource_id}"
+    },
+    {
+      "slug": "delete-a-resource-from-an-organization-copilot-space",
+      "subcategory": "resources",
+      "verb": "delete",
+      "requestPath": "/orgs/{org}/copilot-spaces/{space_number}/resources/{space_resource_id}"
     }
   ],
   "dependabot": [
+    {
+      "slug": "lists-the-repositories-dependabot-can-access-in-an-enterprise",
+      "subcategory": "repository-access",
+      "verb": "get",
+      "requestPath": "/enterprises/{enterprise}/dependabot/repository-access"
+    },
+    {
+      "slug": "updates-dependabots-repository-access-list-for-an-enterprise",
+      "subcategory": "repository-access",
+      "verb": "patch",
+      "requestPath": "/enterprises/{enterprise}/dependabot/repository-access"
+    },
+    {
+      "slug": "set-the-default-repository-access-level-for-dependabot-in-an-enterprise",
+      "subcategory": "repository-access",
+      "verb": "put",
+      "requestPath": "/enterprises/{enterprise}/dependabot/repository-access/default-level"
+    },
     {
       "slug": "list-dependabot-alerts-for-an-organization",
       "subcategory": "alerts",
       "verb": "get",
       "requestPath": "/orgs/{org}/dependabot/alerts"
+    },
+    {
+      "slug": "lists-the-repositories-dependabot-can-access-in-an-organization",
+      "subcategory": "repository-access",
+      "verb": "get",
+      "requestPath": "/orgs/{org}/dependabot/repository-access"
+    },
+    {
+      "slug": "updates-dependabots-repository-access-list-for-an-organization",
+      "subcategory": "repository-access",
+      "verb": "patch",
+      "requestPath": "/orgs/{org}/dependabot/repository-access"
+    },
+    {
+      "slug": "set-the-default-repository-access-level-for-dependabot",
+      "subcategory": "repository-access",
+      "verb": "put",
+      "requestPath": "/orgs/{org}/dependabot/repository-access/default-level"
     },
     {
       "slug": "list-organization-secrets",
@@ -2271,6 +2989,12 @@
       "requestPath": "/orgs/{org}/dependabot/secrets/{secret_name}/repositories/{repository_id}"
     },
     {
+      "slug": "list-dismissal-requests-for-dependabot-alerts-for-an-organization",
+      "subcategory": "alert-dismissal-requests",
+      "verb": "get",
+      "requestPath": "/orgs/{org}/dismissal-requests/dependabot"
+    },
+    {
       "slug": "list-dependabot-alerts-for-a-repository",
       "subcategory": "alerts",
       "verb": "get",
@@ -2317,6 +3041,36 @@
       "subcategory": "secrets",
       "verb": "delete",
       "requestPath": "/repos/{owner}/{repo}/dependabot/secrets/{secret_name}"
+    },
+    {
+      "slug": "list-dismissal-requests-for-dependabot-alerts-for-a-repository",
+      "subcategory": "alert-dismissal-requests",
+      "verb": "get",
+      "requestPath": "/repos/{owner}/{repo}/dismissal-requests/dependabot"
+    },
+    {
+      "slug": "get-a-dismissal-request-for-a-dependabot-alert-for-a-repository",
+      "subcategory": "alert-dismissal-requests",
+      "verb": "get",
+      "requestPath": "/repos/{owner}/{repo}/dismissal-requests/dependabot/{alert_number}"
+    },
+    {
+      "slug": "create-a-dismissal-request-for-a-dependabot-alert-for-a-repository",
+      "subcategory": "alert-dismissal-requests",
+      "verb": "post",
+      "requestPath": "/repos/{owner}/{repo}/dismissal-requests/dependabot/{alert_number}"
+    },
+    {
+      "slug": "review-a-dismissal-request-for-a-dependabot-alert-for-a-repository",
+      "subcategory": "alert-dismissal-requests",
+      "verb": "patch",
+      "requestPath": "/repos/{owner}/{repo}/dismissal-requests/dependabot/{alert_number}"
+    },
+    {
+      "slug": "cancel-a-dismissal-request-for-a-dependabot-alert-for-a-repository",
+      "subcategory": "alert-dismissal-requests",
+      "verb": "delete",
+      "requestPath": "/repos/{owner}/{repo}/dismissal-requests/dependabot/{alert_number}"
     }
   ],
   "dependency-graph": [
@@ -2331,6 +3085,18 @@
       "subcategory": "sboms",
       "verb": "get",
       "requestPath": "/repos/{owner}/{repo}/dependency-graph/sbom"
+    },
+    {
+      "slug": "fetch-a-software-bill-of-materials-sbom-for-a-repository",
+      "subcategory": "sboms",
+      "verb": "get",
+      "requestPath": "/repos/{owner}/{repo}/dependency-graph/sbom/fetch-report/{sbom_uuid}"
+    },
+    {
+      "slug": "request-generation-of-a-software-bill-of-materials-sbom-for-a-repository",
+      "subcategory": "sboms",
+      "verb": "get",
+      "requestPath": "/repos/{owner}/{repo}/dependency-graph/sbom/generate-report"
     },
     {
       "slug": "create-a-snapshot-of-dependencies-for-a-repository",
@@ -2509,6 +3275,60 @@
       "requestPath": "/enterprise-installation/{enterprise_or_org}/server-statistics"
     },
     {
+      "slug": "get-enterprise-owned-organizations-that-can-have-github-apps-installed",
+      "subcategory": "organization-installations",
+      "verb": "get",
+      "requestPath": "/enterprises/{enterprise}/apps/installable_organizations"
+    },
+    {
+      "slug": "get-repositories-belonging-to-an-enterprise-owned-organization",
+      "subcategory": "organization-installations",
+      "verb": "get",
+      "requestPath": "/enterprises/{enterprise}/apps/installable_organizations/{org}/accessible_repositories"
+    },
+    {
+      "slug": "list-github-apps-installed-on-an-enterprise-owned-organization",
+      "subcategory": "organization-installations",
+      "verb": "get",
+      "requestPath": "/enterprises/{enterprise}/apps/organizations/{org}/installations"
+    },
+    {
+      "slug": "install-a-github-app-on-an-enterprise-owned-organization",
+      "subcategory": "organization-installations",
+      "verb": "post",
+      "requestPath": "/enterprises/{enterprise}/apps/organizations/{org}/installations"
+    },
+    {
+      "slug": "uninstall-a-github-app-from-an-enterprise-owned-organization",
+      "subcategory": "organization-installations",
+      "verb": "delete",
+      "requestPath": "/enterprises/{enterprise}/apps/organizations/{org}/installations/{installation_id}"
+    },
+    {
+      "slug": "get-the-repositories-accessible-to-a-given-github-app-installation",
+      "subcategory": "organization-installations",
+      "verb": "get",
+      "requestPath": "/enterprises/{enterprise}/apps/organizations/{org}/installations/{installation_id}/repositories"
+    },
+    {
+      "slug": "toggle-installation-repository-access-between-selected-and-all-repositories",
+      "subcategory": "organization-installations",
+      "verb": "patch",
+      "requestPath": "/enterprises/{enterprise}/apps/organizations/{org}/installations/{installation_id}/repositories"
+    },
+    {
+      "slug": "grant-repository-access-to-an-organization-installation",
+      "subcategory": "organization-installations",
+      "verb": "patch",
+      "requestPath": "/enterprises/{enterprise}/apps/organizations/{org}/installations/{installation_id}/repositories/add"
+    },
+    {
+      "slug": "remove-repository-access-from-an-organization-installation",
+      "subcategory": "organization-installations",
+      "verb": "patch",
+      "requestPath": "/enterprises/{enterprise}/apps/organizations/{org}/installations/{installation_id}/repositories/remove"
+    },
+    {
       "slug": "get-the-audit-log-for-an-enterprise",
       "subcategory": "audit-log",
       "verb": "get",
@@ -2516,15 +3336,129 @@
     },
     {
       "slug": "list-enterprise-consumed-licenses",
-      "subcategory": "license",
+      "subcategory": "licensing",
       "verb": "get",
       "requestPath": "/enterprises/{enterprise}/consumed-licenses"
     },
     {
+      "slug": "revoke-all-credential-authorizations-for-an-enterprise",
+      "subcategory": "credential-authorizations",
+      "verb": "post",
+      "requestPath": "/enterprises/{enterprise}/credential-authorizations/revoke-all"
+    },
+    {
+      "slug": "revoke-credential-authorizations-for-a-user-in-an-enterprise",
+      "subcategory": "credential-authorizations",
+      "verb": "post",
+      "requestPath": "/enterprises/{enterprise}/credential-authorizations/{username}/revoke"
+    },
+    {
+      "slug": "get-all-enterprise-roles-for-an-enterprise",
+      "subcategory": "enterprise-roles",
+      "verb": "get",
+      "requestPath": "/enterprises/{enterprise}/enterprise-roles"
+    },
+    {
+      "slug": "remove-all-enterprise-roles-from-a-team",
+      "subcategory": "enterprise-roles",
+      "verb": "delete",
+      "requestPath": "/enterprises/{enterprise}/enterprise-roles/teams/{team_slug}"
+    },
+    {
+      "slug": "assign-an-enterprise-role-to-a-team",
+      "subcategory": "enterprise-roles",
+      "verb": "put",
+      "requestPath": "/enterprises/{enterprise}/enterprise-roles/teams/{team_slug}/{role_id}"
+    },
+    {
+      "slug": "remove-an-enterprise-role-from-a-team",
+      "subcategory": "enterprise-roles",
+      "verb": "delete",
+      "requestPath": "/enterprises/{enterprise}/enterprise-roles/teams/{team_slug}/{role_id}"
+    },
+    {
+      "slug": "remove-all-enterprise-roles-from-a-user",
+      "subcategory": "enterprise-roles",
+      "verb": "delete",
+      "requestPath": "/enterprises/{enterprise}/enterprise-roles/users/{username}"
+    },
+    {
+      "slug": "assign-an-enterprise-role-to-an-enterprise-user",
+      "subcategory": "enterprise-roles",
+      "verb": "put",
+      "requestPath": "/enterprises/{enterprise}/enterprise-roles/users/{username}/{role_id}"
+    },
+    {
+      "slug": "remove-enterprise-user-role-assignment",
+      "subcategory": "enterprise-roles",
+      "verb": "delete",
+      "requestPath": "/enterprises/{enterprise}/enterprise-roles/users/{username}/{role_id}"
+    },
+    {
+      "slug": "get-an-enterprise-role",
+      "subcategory": "enterprise-roles",
+      "verb": "get",
+      "requestPath": "/enterprises/{enterprise}/enterprise-roles/{role_id}"
+    },
+    {
+      "slug": "list-teams-that-are-assigned-to-an-enterprise-role",
+      "subcategory": "enterprise-roles",
+      "verb": "get",
+      "requestPath": "/enterprises/{enterprise}/enterprise-roles/{role_id}/teams"
+    },
+    {
+      "slug": "list-users-that-are-assigned-to-an-enterprise-role",
+      "subcategory": "enterprise-roles",
+      "verb": "get",
+      "requestPath": "/enterprises/{enterprise}/enterprise-roles/{role_id}/users"
+    },
+    {
       "slug": "get-a-license-sync-status",
-      "subcategory": "license",
+      "subcategory": "licensing",
       "verb": "get",
       "requestPath": "/enterprises/{enterprise}/license-sync-status"
+    },
+    {
+      "slug": "get-organization-custom-properties-schema-for-an-enterprise",
+      "subcategory": "custom-properties-for-orgs",
+      "verb": "get",
+      "requestPath": "/enterprises/{enterprise}/org-properties/schema"
+    },
+    {
+      "slug": "create-or-update-organization-custom-property-definitions-on-an-enterprise",
+      "subcategory": "custom-properties-for-orgs",
+      "verb": "patch",
+      "requestPath": "/enterprises/{enterprise}/org-properties/schema"
+    },
+    {
+      "slug": "get-an-organization-custom-property-definition-from-an-enterprise",
+      "subcategory": "custom-properties-for-orgs",
+      "verb": "get",
+      "requestPath": "/enterprises/{enterprise}/org-properties/schema/{custom_property_name}"
+    },
+    {
+      "slug": "create-or-update-an-organization-custom-property-definition-on-an-enterprise",
+      "subcategory": "custom-properties-for-orgs",
+      "verb": "put",
+      "requestPath": "/enterprises/{enterprise}/org-properties/schema/{custom_property_name}"
+    },
+    {
+      "slug": "remove-an-organization-custom-property-definition-from-an-enterprise",
+      "subcategory": "custom-properties-for-orgs",
+      "verb": "delete",
+      "requestPath": "/enterprises/{enterprise}/org-properties/schema/{custom_property_name}"
+    },
+    {
+      "slug": "list-custom-property-values-for-organizations-in-an-enterprise",
+      "subcategory": "custom-properties-for-orgs",
+      "verb": "get",
+      "requestPath": "/enterprises/{enterprise}/org-properties/values"
+    },
+    {
+      "slug": "create-or-update-custom-property-values-for-organizations-in-an-enterprise",
+      "subcategory": "custom-properties-for-orgs",
+      "verb": "patch",
+      "requestPath": "/enterprises/{enterprise}/org-properties/values"
     },
     {
       "slug": "get-custom-properties-for-an-enterprise",
@@ -2587,28 +3521,10 @@
       "requestPath": "/enterprises/{enterprise}/rulesets/{ruleset_id}"
     },
     {
-      "slug": "get-github-actions-billing-for-an-enterprise",
-      "subcategory": "billing",
-      "verb": "get",
-      "requestPath": "/enterprises/{enterprise}/settings/billing/actions"
-    },
-    {
       "slug": "get-github-advanced-security-active-committers-for-an-enterprise",
-      "subcategory": "billing",
+      "subcategory": "licensing",
       "verb": "get",
       "requestPath": "/enterprises/{enterprise}/settings/billing/advanced-security"
-    },
-    {
-      "slug": "get-github-packages-billing-for-an-enterprise",
-      "subcategory": "billing",
-      "verb": "get",
-      "requestPath": "/enterprises/{enterprise}/settings/billing/packages"
-    },
-    {
-      "slug": "get-shared-storage-billing-for-an-enterprise",
-      "subcategory": "billing",
-      "verb": "get",
-      "requestPath": "/enterprises/{enterprise}/settings/billing/shared-storage"
     },
     {
       "slug": "list-provisioned-scim-groups-for-an-enterprise",
@@ -2681,6 +3597,110 @@
       "subcategory": "scim",
       "verb": "delete",
       "requestPath": "/scim/v2/enterprises/{enterprise}/Users/{scim_user_id}"
+    }
+  ],
+  "enterprise-teams": [
+    {
+      "slug": "list-enterprise-teams",
+      "subcategory": "enterprise-teams",
+      "verb": "get",
+      "requestPath": "/enterprises/{enterprise}/teams"
+    },
+    {
+      "slug": "create-an-enterprise-team",
+      "subcategory": "enterprise-teams",
+      "verb": "post",
+      "requestPath": "/enterprises/{enterprise}/teams"
+    },
+    {
+      "slug": "list-members-in-an-enterprise-team",
+      "subcategory": "enterprise-team-members",
+      "verb": "get",
+      "requestPath": "/enterprises/{enterprise}/teams/{enterprise-team}/memberships"
+    },
+    {
+      "slug": "bulk-add-team-members",
+      "subcategory": "enterprise-team-members",
+      "verb": "post",
+      "requestPath": "/enterprises/{enterprise}/teams/{enterprise-team}/memberships/add"
+    },
+    {
+      "slug": "bulk-remove-team-members",
+      "subcategory": "enterprise-team-members",
+      "verb": "post",
+      "requestPath": "/enterprises/{enterprise}/teams/{enterprise-team}/memberships/remove"
+    },
+    {
+      "slug": "get-enterprise-team-membership",
+      "subcategory": "enterprise-team-members",
+      "verb": "get",
+      "requestPath": "/enterprises/{enterprise}/teams/{enterprise-team}/memberships/{username}"
+    },
+    {
+      "slug": "add-team-member",
+      "subcategory": "enterprise-team-members",
+      "verb": "put",
+      "requestPath": "/enterprises/{enterprise}/teams/{enterprise-team}/memberships/{username}"
+    },
+    {
+      "slug": "remove-team-membership",
+      "subcategory": "enterprise-team-members",
+      "verb": "delete",
+      "requestPath": "/enterprises/{enterprise}/teams/{enterprise-team}/memberships/{username}"
+    },
+    {
+      "slug": "get-organization-assignments",
+      "subcategory": "enterprise-team-organizations",
+      "verb": "get",
+      "requestPath": "/enterprises/{enterprise}/teams/{enterprise-team}/organizations"
+    },
+    {
+      "slug": "add-organization-assignments",
+      "subcategory": "enterprise-team-organizations",
+      "verb": "post",
+      "requestPath": "/enterprises/{enterprise}/teams/{enterprise-team}/organizations/add"
+    },
+    {
+      "slug": "remove-organization-assignments",
+      "subcategory": "enterprise-team-organizations",
+      "verb": "post",
+      "requestPath": "/enterprises/{enterprise}/teams/{enterprise-team}/organizations/remove"
+    },
+    {
+      "slug": "get-organization-assignment",
+      "subcategory": "enterprise-team-organizations",
+      "verb": "get",
+      "requestPath": "/enterprises/{enterprise}/teams/{enterprise-team}/organizations/{org}"
+    },
+    {
+      "slug": "add-an-organization-assignment",
+      "subcategory": "enterprise-team-organizations",
+      "verb": "put",
+      "requestPath": "/enterprises/{enterprise}/teams/{enterprise-team}/organizations/{org}"
+    },
+    {
+      "slug": "delete-an-organization-assignment",
+      "subcategory": "enterprise-team-organizations",
+      "verb": "delete",
+      "requestPath": "/enterprises/{enterprise}/teams/{enterprise-team}/organizations/{org}"
+    },
+    {
+      "slug": "get-an-enterprise-team",
+      "subcategory": "enterprise-teams",
+      "verb": "get",
+      "requestPath": "/enterprises/{enterprise}/teams/{team_slug}"
+    },
+    {
+      "slug": "update-an-enterprise-team",
+      "subcategory": "enterprise-teams",
+      "verb": "patch",
+      "requestPath": "/enterprises/{enterprise}/teams/{team_slug}"
+    },
+    {
+      "slug": "delete-an-enterprise-team",
+      "subcategory": "enterprise-teams",
+      "verb": "delete",
+      "requestPath": "/enterprises/{enterprise}/teams/{team_slug}"
     }
   ],
   "gists": [
@@ -2937,6 +3957,24 @@
       "requestPath": "/repos/{owner}/{repo}/interaction-limits"
     },
     {
+      "slug": "get-pull-request-creation-cap-bypass-list-for-a-repository",
+      "subcategory": "repos",
+      "verb": "get",
+      "requestPath": "/repos/{owner}/{repo}/interaction-limits/pulls/bypass-list"
+    },
+    {
+      "slug": "add-users-to-the-pull-request-creation-cap-bypass-list-for-a-repository",
+      "subcategory": "repos",
+      "verb": "put",
+      "requestPath": "/repos/{owner}/{repo}/interaction-limits/pulls/bypass-list"
+    },
+    {
+      "slug": "remove-users-from-the-pull-request-creation-cap-bypass-list-for-a-repository",
+      "subcategory": "repos",
+      "verb": "delete",
+      "requestPath": "/repos/{owner}/{repo}/interaction-limits/pulls/bypass-list"
+    },
+    {
       "slug": "get-interaction-restrictions-for-your-public-repositories",
       "subcategory": "user",
       "verb": "get",
@@ -3017,6 +4055,18 @@
       "requestPath": "/repos/{owner}/{repo}/issues/comments/{comment_id}"
     },
     {
+      "slug": "pin-an-issue-comment",
+      "subcategory": "comments",
+      "verb": "put",
+      "requestPath": "/repos/{owner}/{repo}/issues/comments/{comment_id}/pin"
+    },
+    {
+      "slug": "unpin-an-issue-comment",
+      "subcategory": "comments",
+      "verb": "delete",
+      "requestPath": "/repos/{owner}/{repo}/issues/comments/{comment_id}/pin"
+    },
+    {
       "slug": "list-issue-events-for-a-repository",
       "subcategory": "events",
       "verb": "get",
@@ -3071,10 +4121,58 @@
       "requestPath": "/repos/{owner}/{repo}/issues/{issue_number}/comments"
     },
     {
+      "slug": "list-dependencies-an-issue-is-blocked-by",
+      "subcategory": "issue-dependencies",
+      "verb": "get",
+      "requestPath": "/repos/{owner}/{repo}/issues/{issue_number}/dependencies/blocked_by"
+    },
+    {
+      "slug": "add-a-dependency-an-issue-is-blocked-by",
+      "subcategory": "issue-dependencies",
+      "verb": "post",
+      "requestPath": "/repos/{owner}/{repo}/issues/{issue_number}/dependencies/blocked_by"
+    },
+    {
+      "slug": "remove-dependency-an-issue-is-blocked-by",
+      "subcategory": "issue-dependencies",
+      "verb": "delete",
+      "requestPath": "/repos/{owner}/{repo}/issues/{issue_number}/dependencies/blocked_by/{issue_id}"
+    },
+    {
+      "slug": "list-dependencies-an-issue-is-blocking",
+      "subcategory": "issue-dependencies",
+      "verb": "get",
+      "requestPath": "/repos/{owner}/{repo}/issues/{issue_number}/dependencies/blocking"
+    },
+    {
       "slug": "list-issue-events",
       "subcategory": "events",
       "verb": "get",
       "requestPath": "/repos/{owner}/{repo}/issues/{issue_number}/events"
+    },
+    {
+      "slug": "list-issue-field-values-for-an-issue",
+      "subcategory": "issue-field-values",
+      "verb": "get",
+      "requestPath": "/repos/{owner}/{repo}/issues/{issue_number}/issue-field-values"
+    },
+    {
+      "slug": "add-issue-field-values-to-an-issue",
+      "subcategory": "issue-field-values",
+      "verb": "post",
+      "requestPath": "/repos/{owner}/{repo}/issues/{issue_number}/issue-field-values"
+    },
+    {
+      "slug": "set-issue-field-values-for-an-issue",
+      "subcategory": "issue-field-values",
+      "verb": "put",
+      "requestPath": "/repos/{owner}/{repo}/issues/{issue_number}/issue-field-values"
+    },
+    {
+      "slug": "delete-an-issue-field-value-from-an-issue",
+      "subcategory": "issue-field-values",
+      "verb": "delete",
+      "requestPath": "/repos/{owner}/{repo}/issues/{issue_number}/issue-field-values/{issue_field_id}"
     },
     {
       "slug": "list-labels-for-an-issue",
@@ -3117,6 +4215,12 @@
       "subcategory": "issues",
       "verb": "delete",
       "requestPath": "/repos/{owner}/{repo}/issues/{issue_number}/lock"
+    },
+    {
+      "slug": "get-parent-issue",
+      "subcategory": "sub-issues",
+      "verb": "get",
+      "requestPath": "/repos/{owner}/{repo}/issues/{issue_number}/parent"
     },
     {
       "slug": "remove-sub-issue",
@@ -3413,6 +4517,18 @@
       "requestPath": "/organizations/{organization_id}/custom_roles"
     },
     {
+      "slug": "get-all-custom-property-values-for-an-organization",
+      "subcategory": "custom-properties-for-orgs",
+      "verb": "get",
+      "requestPath": "/organizations/{org}/org-properties/values"
+    },
+    {
+      "slug": "create-or-update-custom-property-values-for-an-organization",
+      "subcategory": "custom-properties-for-orgs",
+      "verb": "patch",
+      "requestPath": "/organizations/{org}/org-properties/values"
+    },
+    {
       "slug": "get-an-organization",
       "subcategory": "orgs",
       "verb": "get",
@@ -3431,8 +4547,68 @@
       "requestPath": "/orgs/{org}"
     },
     {
+      "slug": "create-an-artifact-deployment-record",
+      "subcategory": "artifact-metadata",
+      "verb": "post",
+      "requestPath": "/orgs/{org}/artifacts/metadata/deployment-record"
+    },
+    {
+      "slug": "set-cluster-deployment-records",
+      "subcategory": "artifact-metadata",
+      "verb": "post",
+      "requestPath": "/orgs/{org}/artifacts/metadata/deployment-record/cluster/{cluster}"
+    },
+    {
+      "slug": "create-artifact-metadata-storage-record",
+      "subcategory": "artifact-metadata",
+      "verb": "post",
+      "requestPath": "/orgs/{org}/artifacts/metadata/storage-record"
+    },
+    {
+      "slug": "list-artifact-deployment-records",
+      "subcategory": "artifact-metadata",
+      "verb": "get",
+      "requestPath": "/orgs/{org}/artifacts/{subject_digest}/metadata/deployment-records"
+    },
+    {
+      "slug": "list-artifact-storage-records",
+      "subcategory": "artifact-metadata",
+      "verb": "get",
+      "requestPath": "/orgs/{org}/artifacts/{subject_digest}/metadata/storage-records"
+    },
+    {
+      "slug": "list-attestations-by-bulk-subject-digests",
+      "subcategory": "attestations",
+      "verb": "post",
+      "requestPath": "/orgs/{org}/attestations/bulk-list"
+    },
+    {
+      "slug": "delete-attestations-in-bulk",
+      "subcategory": "attestations",
+      "verb": "post",
+      "requestPath": "/orgs/{org}/attestations/delete-request"
+    },
+    {
+      "slug": "delete-attestations-by-subject-digest",
+      "subcategory": "attestations",
+      "verb": "delete",
+      "requestPath": "/orgs/{org}/attestations/digest/{subject_digest}"
+    },
+    {
+      "slug": "list-attestation-repositories",
+      "subcategory": "attestations",
+      "verb": "get",
+      "requestPath": "/orgs/{org}/attestations/repositories"
+    },
+    {
+      "slug": "delete-attestations-by-id",
+      "subcategory": "attestations",
+      "verb": "delete",
+      "requestPath": "/orgs/{org}/attestations/{attestation_id}"
+    },
+    {
       "slug": "list-attestations",
-      "subcategory": "orgs",
+      "subcategory": "attestations",
       "verb": "get",
       "requestPath": "/orgs/{org}/attestations/{subject_digest}"
     },
@@ -3699,6 +4875,30 @@
       "subcategory": "members",
       "verb": "get",
       "requestPath": "/orgs/{org}/invitations/{invitation_id}/teams"
+    },
+    {
+      "slug": "list-issue-fields-for-an-organization",
+      "subcategory": "issue-fields",
+      "verb": "get",
+      "requestPath": "/orgs/{org}/issue-fields"
+    },
+    {
+      "slug": "create-issue-field-for-an-organization",
+      "subcategory": "issue-fields",
+      "verb": "post",
+      "requestPath": "/orgs/{org}/issue-fields"
+    },
+    {
+      "slug": "update-issue-field-for-an-organization",
+      "subcategory": "issue-fields",
+      "verb": "patch",
+      "requestPath": "/orgs/{org}/issue-fields/{issue_field_id}"
+    },
+    {
+      "slug": "delete-issue-field-for-an-organization",
+      "subcategory": "issue-fields",
+      "verb": "delete",
+      "requestPath": "/orgs/{org}/issue-fields/{issue_field_id}"
     },
     {
       "slug": "list-issue-types-for-an-organization",
@@ -4055,6 +5255,42 @@
       "requestPath": "/orgs/{org}/security-managers/teams/{team_slug}"
     },
     {
+      "slug": "get-immutable-releases-settings-for-an-organization",
+      "subcategory": "orgs",
+      "verb": "get",
+      "requestPath": "/orgs/{org}/settings/immutable-releases"
+    },
+    {
+      "slug": "set-immutable-releases-settings-for-an-organization",
+      "subcategory": "orgs",
+      "verb": "put",
+      "requestPath": "/orgs/{org}/settings/immutable-releases"
+    },
+    {
+      "slug": "list-selected-repositories-for-immutable-releases-enforcement",
+      "subcategory": "orgs",
+      "verb": "get",
+      "requestPath": "/orgs/{org}/settings/immutable-releases/repositories"
+    },
+    {
+      "slug": "set-selected-repositories-for-immutable-releases-enforcement",
+      "subcategory": "orgs",
+      "verb": "put",
+      "requestPath": "/orgs/{org}/settings/immutable-releases/repositories"
+    },
+    {
+      "slug": "enable-a-selected-repository-for-immutable-releases-in-an-organization",
+      "subcategory": "orgs",
+      "verb": "put",
+      "requestPath": "/orgs/{org}/settings/immutable-releases/repositories/{repository_id}"
+    },
+    {
+      "slug": "disable-a-selected-repository-for-immutable-releases-in-an-organization",
+      "subcategory": "orgs",
+      "verb": "delete",
+      "requestPath": "/orgs/{org}/settings/immutable-releases/repositories/{repository_id}"
+    },
+    {
       "slug": "list-hosted-compute-network-configurations-for-an-organization",
       "subcategory": "network-configurations",
       "verb": "get",
@@ -4351,142 +5587,82 @@
   ],
   "projects": [
     {
-      "slug": "list-organization-projects",
+      "slug": "list-projects-for-organization",
       "subcategory": "projects",
       "verb": "get",
-      "requestPath": "/orgs/{org}/projects"
+      "requestPath": "/orgs/{org}/projectsV2"
     },
     {
-      "slug": "create-an-organization-project",
+      "slug": "get-project-for-organization",
       "subcategory": "projects",
+      "verb": "get",
+      "requestPath": "/orgs/{org}/projectsV2/{project_number}"
+    },
+    {
+      "slug": "create-draft-item-for-organization-owned-project",
+      "subcategory": "drafts",
       "verb": "post",
-      "requestPath": "/orgs/{org}/projects"
+      "requestPath": "/orgs/{org}/projectsV2/{project_number}/drafts"
     },
     {
-      "slug": "get-a-project-card",
-      "subcategory": "cards",
+      "slug": "list-project-fields-for-organization",
+      "subcategory": "fields",
       "verb": "get",
-      "requestPath": "/projects/columns/cards/{card_id}"
+      "requestPath": "/orgs/{org}/projectsV2/{project_number}/fields"
     },
     {
-      "slug": "update-an-existing-project-card",
-      "subcategory": "cards",
+      "slug": "add-a-field-to-an-organization-owned-project",
+      "subcategory": "fields",
+      "verb": "post",
+      "requestPath": "/orgs/{org}/projectsV2/{project_number}/fields"
+    },
+    {
+      "slug": "get-project-field-for-organization",
+      "subcategory": "fields",
+      "verb": "get",
+      "requestPath": "/orgs/{org}/projectsV2/{project_number}/fields/{field_id}"
+    },
+    {
+      "slug": "list-items-for-an-organization-owned-project",
+      "subcategory": "items",
+      "verb": "get",
+      "requestPath": "/orgs/{org}/projectsV2/{project_number}/items"
+    },
+    {
+      "slug": "add-item-to-organization-owned-project",
+      "subcategory": "items",
+      "verb": "post",
+      "requestPath": "/orgs/{org}/projectsV2/{project_number}/items"
+    },
+    {
+      "slug": "get-an-item-for-an-organization-owned-project",
+      "subcategory": "items",
+      "verb": "get",
+      "requestPath": "/orgs/{org}/projectsV2/{project_number}/items/{item_id}"
+    },
+    {
+      "slug": "update-project-item-for-organization",
+      "subcategory": "items",
       "verb": "patch",
-      "requestPath": "/projects/columns/cards/{card_id}"
+      "requestPath": "/orgs/{org}/projectsV2/{project_number}/items/{item_id}"
     },
     {
-      "slug": "delete-a-project-card",
-      "subcategory": "cards",
+      "slug": "delete-project-item-for-organization",
+      "subcategory": "items",
       "verb": "delete",
-      "requestPath": "/projects/columns/cards/{card_id}"
+      "requestPath": "/orgs/{org}/projectsV2/{project_number}/items/{item_id}"
     },
     {
-      "slug": "move-a-project-card",
-      "subcategory": "cards",
+      "slug": "create-a-view-for-an-organization-owned-project",
+      "subcategory": "views",
       "verb": "post",
-      "requestPath": "/projects/columns/cards/{card_id}/moves"
+      "requestPath": "/orgs/{org}/projectsV2/{project_number}/views"
     },
     {
-      "slug": "get-a-project-column",
-      "subcategory": "columns",
+      "slug": "list-items-for-an-organization-project-view",
+      "subcategory": "items",
       "verb": "get",
-      "requestPath": "/projects/columns/{column_id}"
-    },
-    {
-      "slug": "update-an-existing-project-column",
-      "subcategory": "columns",
-      "verb": "patch",
-      "requestPath": "/projects/columns/{column_id}"
-    },
-    {
-      "slug": "delete-a-project-column",
-      "subcategory": "columns",
-      "verb": "delete",
-      "requestPath": "/projects/columns/{column_id}"
-    },
-    {
-      "slug": "list-project-cards",
-      "subcategory": "cards",
-      "verb": "get",
-      "requestPath": "/projects/columns/{column_id}/cards"
-    },
-    {
-      "slug": "create-a-project-card",
-      "subcategory": "cards",
-      "verb": "post",
-      "requestPath": "/projects/columns/{column_id}/cards"
-    },
-    {
-      "slug": "move-a-project-column",
-      "subcategory": "columns",
-      "verb": "post",
-      "requestPath": "/projects/columns/{column_id}/moves"
-    },
-    {
-      "slug": "get-a-project",
-      "subcategory": "projects",
-      "verb": "get",
-      "requestPath": "/projects/{project_id}"
-    },
-    {
-      "slug": "update-a-project",
-      "subcategory": "projects",
-      "verb": "patch",
-      "requestPath": "/projects/{project_id}"
-    },
-    {
-      "slug": "delete-a-project",
-      "subcategory": "projects",
-      "verb": "delete",
-      "requestPath": "/projects/{project_id}"
-    },
-    {
-      "slug": "list-project-collaborators",
-      "subcategory": "collaborators",
-      "verb": "get",
-      "requestPath": "/projects/{project_id}/collaborators"
-    },
-    {
-      "slug": "add-project-collaborator",
-      "subcategory": "collaborators",
-      "verb": "put",
-      "requestPath": "/projects/{project_id}/collaborators/{username}"
-    },
-    {
-      "slug": "remove-user-as-a-collaborator",
-      "subcategory": "collaborators",
-      "verb": "delete",
-      "requestPath": "/projects/{project_id}/collaborators/{username}"
-    },
-    {
-      "slug": "get-project-permission-for-a-user",
-      "subcategory": "collaborators",
-      "verb": "get",
-      "requestPath": "/projects/{project_id}/collaborators/{username}/permission"
-    },
-    {
-      "slug": "list-project-columns",
-      "subcategory": "columns",
-      "verb": "get",
-      "requestPath": "/projects/{project_id}/columns"
-    },
-    {
-      "slug": "create-a-project-column",
-      "subcategory": "columns",
-      "verb": "post",
-      "requestPath": "/projects/{project_id}/columns"
-    },
-    {
-      "slug": "list-repository-projects",
-      "subcategory": "projects",
-      "verb": "get",
-      "requestPath": "/repos/{owner}/{repo}/projects"
-    },
-    {
-      "slug": "create-a-repository-project",
-      "subcategory": "projects",
-      "verb": "post",
-      "requestPath": "/repos/{owner}/{repo}/projects"
+      "requestPath": "/orgs/{org}/projectsV2/{project_number}/views/{view_number}/items"
     }
   ],
   "pulls": [
@@ -4662,18 +5838,6 @@
     }
   ],
   "reactions": [
-    {
-      "slug": "delete-team-discussion-comment-reaction",
-      "subcategory": "reactions",
-      "verb": "delete",
-      "requestPath": "/orgs/{org}/teams/{team_slug}/discussions/{discussion_number}/comments/{comment_number}/reactions/{reaction_id}"
-    },
-    {
-      "slug": "delete-team-discussion-reaction",
-      "subcategory": "reactions",
-      "verb": "delete",
-      "requestPath": "/orgs/{org}/teams/{team_slug}/discussions/{discussion_number}/reactions/{reaction_id}"
-    },
     {
       "slug": "list-reactions-for-a-commit-comment",
       "subcategory": "reactions",
@@ -4878,13 +6042,13 @@
     },
     {
       "slug": "create-an-attestation",
-      "subcategory": "repos",
+      "subcategory": "attestations",
       "verb": "post",
       "requestPath": "/repos/{owner}/{repo}/attestations"
     },
     {
       "slug": "list-attestations",
-      "subcategory": "repos",
+      "subcategory": "attestations",
       "verb": "get",
       "requestPath": "/repos/{owner}/{repo}/attestations/{subject_digest}"
     },
@@ -4991,6 +6155,12 @@
       "requestPath": "/repos/{owner}/{repo}/forks"
     },
     {
+      "slug": "get-the-hash-algorithm-for-a-repository",
+      "subcategory": "repos",
+      "verb": "get",
+      "requestPath": "/repos/{owner}/{repo}/hash-algorithm"
+    },
+    {
       "slug": "list-repository-webhooks",
       "subcategory": "webhooks",
       "verb": "get",
@@ -5063,6 +6233,30 @@
       "requestPath": "/repos/{owner}/{repo}/hooks/{hook_id}/tests"
     },
     {
+      "slug": "check-if-immutable-releases-are-enabled-for-a-repository",
+      "subcategory": "repos",
+      "verb": "get",
+      "requestPath": "/repos/{owner}/{repo}/immutable-releases"
+    },
+    {
+      "slug": "enable-immutable-releases",
+      "subcategory": "repos",
+      "verb": "put",
+      "requestPath": "/repos/{owner}/{repo}/immutable-releases"
+    },
+    {
+      "slug": "disable-immutable-releases",
+      "subcategory": "repos",
+      "verb": "delete",
+      "requestPath": "/repos/{owner}/{repo}/immutable-releases"
+    },
+    {
+      "slug": "list-issue-types-for-a-repository",
+      "subcategory": "issue-types",
+      "verb": "get",
+      "requestPath": "/repos/{owner}/{repo}/issue-types"
+    },
+    {
       "slug": "list-repository-languages",
       "subcategory": "repos",
       "verb": "get",
@@ -5097,6 +6291,18 @@
       "subcategory": "custom-properties",
       "verb": "patch",
       "requestPath": "/repos/{owner}/{repo}/properties/values"
+    },
+    {
+      "slug": "get-a-repository-readme",
+      "subcategory": "contents",
+      "verb": "get",
+      "requestPath": "/repos/{owner}/{repo}/readme"
+    },
+    {
+      "slug": "get-a-repository-readme-for-a-directory",
+      "subcategory": "contents",
+      "verb": "get",
+      "requestPath": "/repos/{owner}/{repo}/readme/{dir}"
     },
     {
       "slug": "get-rules-for-a-branch",
@@ -5163,24 +6369,6 @@
       "subcategory": "repos",
       "verb": "get",
       "requestPath": "/repos/{owner}/{repo}/tags"
-    },
-    {
-      "slug": "closing-down---list-tag-protection-states-for-a-repository",
-      "subcategory": "tags",
-      "verb": "get",
-      "requestPath": "/repos/{owner}/{repo}/tags/protection"
-    },
-    {
-      "slug": "closing-down---create-a-tag-protection-state-for-a-repository",
-      "subcategory": "tags",
-      "verb": "post",
-      "requestPath": "/repos/{owner}/{repo}/tags/protection"
-    },
-    {
-      "slug": "closing-down---delete-a-tag-protection-state-for-a-repository",
-      "subcategory": "tags",
-      "verb": "delete",
-      "requestPath": "/repos/{owner}/{repo}/tags/protection/{tag_protection_id}"
     },
     {
       "slug": "download-a-repository-archive-tar",
@@ -5369,6 +6557,18 @@
       "requestPath": "/orgs/{org}/secret-scanning/alerts"
     },
     {
+      "slug": "list-organization-pattern-configurations",
+      "subcategory": "push-protection",
+      "verb": "get",
+      "requestPath": "/orgs/{org}/secret-scanning/pattern-configurations"
+    },
+    {
+      "slug": "update-organization-pattern-configurations",
+      "subcategory": "push-protection",
+      "verb": "patch",
+      "requestPath": "/orgs/{org}/secret-scanning/pattern-configurations"
+    },
+    {
       "slug": "list-bypass-requests-for-secret-scanning-for-a-repository",
       "subcategory": "delegated-bypass",
       "verb": "get",
@@ -5517,7 +6717,7 @@
       "requestPath": "/orgs/{org}/external-group/{group_id}"
     },
     {
-      "slug": "list-external-groups-in-an-organization",
+      "slug": "list-external-groups-available-to-an-organization",
       "subcategory": "external-groups",
       "verb": "get",
       "requestPath": "/orgs/{org}/external-groups"
@@ -5541,6 +6741,24 @@
       "requestPath": "/orgs/{org}/teams"
     },
     {
+      "slug": "get-a-team-by-name",
+      "subcategory": "teams",
+      "verb": "get",
+      "requestPath": "/orgs/{org}/teams/{team_slug}"
+    },
+    {
+      "slug": "update-a-team",
+      "subcategory": "teams",
+      "verb": "patch",
+      "requestPath": "/orgs/{org}/teams/{team_slug}"
+    },
+    {
+      "slug": "delete-a-team",
+      "subcategory": "teams",
+      "verb": "delete",
+      "requestPath": "/orgs/{org}/teams/{team_slug}"
+    },
+    {
       "slug": "list-a-connection-between-an-external-group-and-a-team",
       "subcategory": "external-groups",
       "verb": "get",
@@ -5559,28 +6777,106 @@
       "requestPath": "/orgs/{org}/teams/{team_slug}/external-groups"
     },
     {
-      "slug": "list-team-projects",
-      "subcategory": "teams",
+      "slug": "list-pending-team-invitations",
+      "subcategory": "members",
       "verb": "get",
-      "requestPath": "/orgs/{org}/teams/{team_slug}/projects"
+      "requestPath": "/orgs/{org}/teams/{team_slug}/invitations"
     },
     {
-      "slug": "check-team-permissions-for-a-project",
-      "subcategory": "teams",
+      "slug": "list-team-members",
+      "subcategory": "members",
       "verb": "get",
-      "requestPath": "/orgs/{org}/teams/{team_slug}/projects/{project_id}"
+      "requestPath": "/orgs/{org}/teams/{team_slug}/members"
     },
     {
-      "slug": "add-or-update-team-project-permissions",
+      "slug": "get-team-membership-for-a-user",
+      "subcategory": "members",
+      "verb": "get",
+      "requestPath": "/orgs/{org}/teams/{team_slug}/memberships/{username}"
+    },
+    {
+      "slug": "add-or-update-team-membership-for-a-user",
+      "subcategory": "members",
+      "verb": "put",
+      "requestPath": "/orgs/{org}/teams/{team_slug}/memberships/{username}"
+    },
+    {
+      "slug": "remove-team-membership-for-a-user",
+      "subcategory": "members",
+      "verb": "delete",
+      "requestPath": "/orgs/{org}/teams/{team_slug}/memberships/{username}"
+    },
+    {
+      "slug": "list-team-repositories",
+      "subcategory": "teams",
+      "verb": "get",
+      "requestPath": "/orgs/{org}/teams/{team_slug}/repos"
+    },
+    {
+      "slug": "check-team-permissions-for-a-repository",
+      "subcategory": "teams",
+      "verb": "get",
+      "requestPath": "/orgs/{org}/teams/{team_slug}/repos/{owner}/{repo}"
+    },
+    {
+      "slug": "add-or-update-team-repository-permissions",
       "subcategory": "teams",
       "verb": "put",
-      "requestPath": "/orgs/{org}/teams/{team_slug}/projects/{project_id}"
+      "requestPath": "/orgs/{org}/teams/{team_slug}/repos/{owner}/{repo}"
     },
     {
-      "slug": "remove-a-project-from-a-team",
+      "slug": "remove-a-repository-from-a-team",
       "subcategory": "teams",
       "verb": "delete",
-      "requestPath": "/orgs/{org}/teams/{team_slug}/projects/{project_id}"
+      "requestPath": "/orgs/{org}/teams/{team_slug}/repos/{owner}/{repo}"
+    },
+    {
+      "slug": "list-idp-groups-for-a-team",
+      "subcategory": "team-sync",
+      "verb": "get",
+      "requestPath": "/orgs/{org}/teams/{team_slug}/team-sync/group-mappings"
+    },
+    {
+      "slug": "create-or-update-idp-group-connections",
+      "subcategory": "team-sync",
+      "verb": "patch",
+      "requestPath": "/orgs/{org}/teams/{team_slug}/team-sync/group-mappings"
+    },
+    {
+      "slug": "list-child-teams",
+      "subcategory": "teams",
+      "verb": "get",
+      "requestPath": "/orgs/{org}/teams/{team_slug}/teams"
+    },
+    {
+      "slug": "get-a-team-legacy",
+      "subcategory": "teams",
+      "verb": "get",
+      "requestPath": "/teams/{team_id}"
+    },
+    {
+      "slug": "update-a-team-legacy",
+      "subcategory": "teams",
+      "verb": "patch",
+      "requestPath": "/teams/{team_id}"
+    },
+    {
+      "slug": "delete-a-team-legacy",
+      "subcategory": "teams",
+      "verb": "delete",
+      "requestPath": "/teams/{team_id}"
+    },
+    {
+      "slug": "list-pending-team-invitations-legacy",
+      "subcategory": "members",
+      "verb": "get",
+      "requestPath": "/teams/{team_id}/invitations"
+    },
+    {
+      "slug": "list-team-members-legacy",
+      "subcategory": "members",
+      "verb": "get",
+      "requestPath": "/teams/{team_id}/members"
     },
     {
       "slug": "get-team-member-legacy",
@@ -5599,6 +6895,66 @@
       "subcategory": "members",
       "verb": "delete",
       "requestPath": "/teams/{team_id}/members/{username}"
+    },
+    {
+      "slug": "get-team-membership-for-a-user-legacy",
+      "subcategory": "members",
+      "verb": "get",
+      "requestPath": "/teams/{team_id}/memberships/{username}"
+    },
+    {
+      "slug": "add-or-update-team-membership-for-a-user-legacy",
+      "subcategory": "members",
+      "verb": "put",
+      "requestPath": "/teams/{team_id}/memberships/{username}"
+    },
+    {
+      "slug": "remove-team-membership-for-a-user-legacy",
+      "subcategory": "members",
+      "verb": "delete",
+      "requestPath": "/teams/{team_id}/memberships/{username}"
+    },
+    {
+      "slug": "list-team-repositories-legacy",
+      "subcategory": "teams",
+      "verb": "get",
+      "requestPath": "/teams/{team_id}/repos"
+    },
+    {
+      "slug": "check-team-permissions-for-a-repository-legacy",
+      "subcategory": "teams",
+      "verb": "get",
+      "requestPath": "/teams/{team_id}/repos/{owner}/{repo}"
+    },
+    {
+      "slug": "add-or-update-team-repository-permissions-legacy",
+      "subcategory": "teams",
+      "verb": "put",
+      "requestPath": "/teams/{team_id}/repos/{owner}/{repo}"
+    },
+    {
+      "slug": "remove-a-repository-from-a-team-legacy",
+      "subcategory": "teams",
+      "verb": "delete",
+      "requestPath": "/teams/{team_id}/repos/{owner}/{repo}"
+    },
+    {
+      "slug": "list-idp-groups-for-a-team-legacy",
+      "subcategory": "team-sync",
+      "verb": "get",
+      "requestPath": "/teams/{team_id}/team-sync/group-mappings"
+    },
+    {
+      "slug": "create-or-update-idp-group-connections-legacy",
+      "subcategory": "team-sync",
+      "verb": "patch",
+      "requestPath": "/teams/{team_id}/team-sync/group-mappings"
+    },
+    {
+      "slug": "list-child-teams-legacy",
+      "subcategory": "teams",
+      "verb": "get",
+      "requestPath": "/teams/{team_id}/teams"
     },
     {
       "slug": "list-teams-for-the-authenticated-user",
@@ -5795,10 +7151,46 @@
       "requestPath": "/user/ssh_signing_keys/{ssh_signing_key_id}"
     },
     {
+      "slug": "get-a-user-using-their-id",
+      "subcategory": "users",
+      "verb": "get",
+      "requestPath": "/user/{account_id}"
+    },
+    {
       "slug": "list-users",
       "subcategory": "users",
       "verb": "get",
       "requestPath": "/users"
+    },
+    {
+      "slug": "get-a-user",
+      "subcategory": "users",
+      "verb": "get",
+      "requestPath": "/users/{username}"
+    },
+    {
+      "slug": "list-attestations-by-bulk-subject-digests",
+      "subcategory": "attestations",
+      "verb": "post",
+      "requestPath": "/users/{username}/attestations/bulk-list"
+    },
+    {
+      "slug": "delete-attestations-in-bulk",
+      "subcategory": "attestations",
+      "verb": "post",
+      "requestPath": "/users/{username}/attestations/delete-request"
+    },
+    {
+      "slug": "delete-attestations-by-subject-digest",
+      "subcategory": "attestations",
+      "verb": "delete",
+      "requestPath": "/users/{username}/attestations/digest/{subject_digest}"
+    },
+    {
+      "slug": "delete-attestations-by-id",
+      "subcategory": "attestations",
+      "verb": "delete",
+      "requestPath": "/users/{username}/attestations/{attestation_id}"
     },
     {
       "slug": "list-attestations",

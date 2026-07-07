@@ -1,22 +1,23 @@
 import { useEffect } from 'react'
 
-import { DefaultLayout } from 'src/frame/components/DefaultLayout'
-import { MarkdownContent } from 'src/frame/components/ui/MarkdownContent'
-import { Lead } from 'src/frame/components/ui/Lead'
-import { PermissionsStatement } from 'src/frame/components/ui/PermissionsStatement'
+import { DefaultLayout } from '@/frame/components/DefaultLayout'
+import { MarkdownContent } from '@/frame/components/ui/MarkdownContent'
+import { Lead } from '@/frame/components/ui/Lead'
+import { PermissionsStatement } from '@/frame/components/ui/PermissionsStatement'
 import { RestOperation } from './RestOperation'
-import { useAutomatedPageContext } from 'src/automated-pipelines/components/AutomatedPageContext'
+import { useAutomatedPageContext } from '@/automated-pipelines/components/AutomatedPageContext'
 import { Operation } from './types'
-import { ClientSideRedirects } from 'src/rest/components/ClientSideRedirects'
-import { RestRedirect } from 'src/rest/components/RestRedirect'
-import { Breadcrumbs } from 'src/frame/components/page-header/Breadcrumbs'
+import { ClientSideRedirects } from '@/rest/components/ClientSideRedirects'
+import { RestRedirect } from '@/rest/components/RestRedirect'
+import { Breadcrumbs } from '@/frame/components/page-header/Breadcrumbs'
 
 export type StructuredContentT = {
   restOperations: Operation[]
 }
 
 export const RestReferencePage = ({ restOperations }: StructuredContentT) => {
-  const { title, intro, renderedPage, permissions, product } = useAutomatedPageContext()
+  const { title, intro, renderedPage, renderedPageHast, permissions, product } =
+    useAutomatedPageContext()
 
   // Scrollable code blocks in our REST API docs and elsewhere aren't accessible
   // via keyboard navigation without setting tabindex="0".  But we don't want to set
@@ -25,14 +26,14 @@ export const RestReferencePage = ({ restOperations }: StructuredContentT) => {
   useEffect(() => {
     const codeBlocks = document.querySelectorAll<HTMLPreElement>('pre')
 
-    codeBlocks.forEach((codeBlock) => {
+    for (const codeBlock of codeBlocks) {
       if (
         codeBlock.scrollWidth > codeBlock.clientWidth ||
         codeBlock.scrollHeight > codeBlock.clientHeight
       ) {
         codeBlock.setAttribute('tabindex', '0')
       }
-    })
+    }
   }, [])
 
   return (
@@ -56,7 +57,11 @@ export const RestReferencePage = ({ restOperations }: StructuredContentT) => {
 
         <PermissionsStatement permissions={permissions} product={product} />
 
-        {renderedPage && <MarkdownContent className="pt-3 pb-4">{renderedPage}</MarkdownContent>}
+        {(renderedPage || renderedPageHast) && (
+          <MarkdownContent className="pt-3 pb-4" hast={renderedPageHast ?? undefined}>
+            {renderedPage}
+          </MarkdownContent>
+        )}
         {restOperations.length > 0 && (
           <MarkdownContent className="pt-3 pb-4">
             {restOperations.map((operation) => (

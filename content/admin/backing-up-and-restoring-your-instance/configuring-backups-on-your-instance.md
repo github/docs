@@ -1,6 +1,7 @@
 ---
-title: Configuring backups on your instance
-shortTitle: Configuring backups
+title: Configuring backups on your instance with Backup Utilities
+allowTitleToDifferFromFilename: true
+shortTitle: Backup Utilities (legacy)
 redirect_from:
   - /enterprise/admin/categories/backups-and-restores
   - /enterprise/admin/articles/backup-and-recovery
@@ -16,16 +17,16 @@ redirect_from:
   - /admin/configuration/configuring-backups-on-your-appliance
   - /admin/configuration/configuring-your-enterprise/configuring-backups-on-your-appliance
   - /admin/configuration/configuring-your-enterprise/configuring-backups-on-your-instance
-intro: 'As part of a disaster recovery plan, you can protect production data on {% data variables.location.product_location %} by configuring automated backups.'
+intro: As part of a disaster recovery plan, you can protect production data on {% data variables.location.product_location %} by configuring automated backups.
 versions:
-  ghes: '*'
-type: how_to
-topics:
-  - Backups
-  - Enterprise
-  - Fundamentals
-  - Infrastructure
+  ghes: '< 3.22'
+contentType: how-tos
+category:
+  - Back up and upgrade your instance
 ---
+
+>[!IMPORTANT] [{% data variables.product.prodname_enterprise_backup_service %}](/admin/backing-up-and-restoring-your-instance/about-the-backup-service-for-github-enterprise-server) is now the preferred solution for backing up a {% data variables.product.prodname_ghe_server %} appliance. {% data variables.product.prodname_enterprise_backup_utilities %} is scheduled for removal in {% data variables.product.prodname_ghe_server %} version 3.22
+
 ## About {% data variables.product.prodname_enterprise_backup_utilities %}
 
 {% data variables.product.prodname_enterprise_backup_utilities %} is a backup system you install on a separate host, which takes backup snapshots of {% data variables.location.product_location %} at regular intervals over a secure SSH network connection. You can use a snapshot to restore an existing {% data variables.product.prodname_ghe_server %} instance to a previous state from the backup host.
@@ -48,7 +49,7 @@ Physical storage requirements will vary based on Git repository disk usage and e
 
 | Hardware | Recommendation |
 | -------- | --------- |
-| **vCPUs**  | 4 |
+| **vCPUs** | 4 |
 | **Memory** | 8 GB |
 | **Storage** | Five times the primary instance's allocated storage |
 

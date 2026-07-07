@@ -6,6 +6,12 @@ name: Reviewers - Content Systems
 
 on:
   pull_request:
+    types:
+      - edited
+      - opened
+      - ready_for_review
+      - reopened
+      - synchronize
     paths:
       - 'contributing/content-*.md'
       - 'content/contributing/**.md'
@@ -26,10 +32,21 @@ jobs:
     runs-on: ubuntu-latest
     env:
       PR: ${{ github.event.pull_request.html_url }}
-      GH_TOKEN: ${{ secrets.DOCS_BOT_PAT_WRITEORG_PROJECT }}
 
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6.0.1
+
+      - name: Generate GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        with:
+          app-id: ${{ secrets.DOCS_BOT_APP_ID }}
+          private-key: ${{ secrets.DOCS_BOT_APP_PRIVATE_KEY }}
+
       - name: Add content systems as a reviewer
-        run: |
-          gh pr edit $PR --add-reviewer github/docs-content-systems
-          gh pr edit $PR --add-label reviewers-content-systems
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        uses: ./.github/actions/retry-command
+        with:
+          command: gh pr edit $PR --add-reviewer github/docs-content-systems --add-label reviewers-content-systems
