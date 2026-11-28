@@ -35,7 +35,8 @@ export default function StaffLayout() {
         <Tabs.Screen name="index" options={{ title: t("tabDesk"), tabBarIcon: icon("cash", "cash-outline") }} />
         <Tabs.Screen name="kitchen" options={{ title: t("tabKitchen"), tabBarIcon: icon("restaurant", "restaurant-outline") }} />
         <Tabs.Screen name="customers" options={{ title: t("tabCustomers"), tabBarIcon: icon("people", "people-outline") }} />
-        <Tabs.Screen name="admin" options={{ title: t("tabAdmin"), href: isAdmin ? undefined : null, tabBarIcon: icon("stats-chart", "stats-chart-outline") }} />
+        <Tabs.Screen name="reports" options={{ title: t("tabReports"), href: isAdmin ? undefined : null, tabBarIcon: icon("analytics", "analytics-outline") }} />
+        <Tabs.Screen name="admin" options={{ title: t("tabAdmin"), href: isAdmin ? undefined : null, tabBarIcon: icon("shield-checkmark", "shield-checkmark-outline") }} />
       </Tabs>
     </StaffGate>
   );

@@ -3,10 +3,11 @@ import { isWorkspaceError } from "../../shared/workspace/errors";
 import { commonCopy } from "./copy/common";
 import { customerCopy } from "./copy/customer";
 import { errorCopy } from "./copy/errors";
+import { insightsCopy } from "./copy/insights";
 import { staffCopy } from "./copy/staff";
 import type { Language } from "./data";
 
-export const copy = { ...commonCopy, ...customerCopy, ...staffCopy } as const;
+export const copy = { ...commonCopy, ...customerCopy, ...staffCopy, ...insightsCopy } as const;
 export type CopyKey = keyof typeof copy;
 
 /** t("seatsLeft", "ar", { n: 3 }) → "3 مكان فاضي". */

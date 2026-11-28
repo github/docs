@@ -38,7 +38,7 @@ everything below as real, working files. Every embedded file was executed and te
 From the Expo project root (the folder with `app.config.ts`), with this file saved there as `DSKE_MASTER.md`:
 
 ```bash
-# 1) Write the 15 embedded files. Existing files are skipped (add --force to overwrite after reviewing a diff).
+# 1) Write the 16 embedded files. Existing files are skipped (add --force to overwrite after reviewing a diff).
 node -e '
 const fs=require("fs"),path=require("path");
 const src=process.argv[1], force=process.argv.includes("--force");
@@ -192,7 +192,8 @@ stop, show the conflict and the lock, offer the closest compliant option, and wa
 ## How a slice is done
 1. Pick the next slice from `DSKE_MASTER.md` §10 / `TODO.md`. State the intended diff in 3-5 bullets.
 2. Implement in small files (target ≤150 lines; split before 300). No abstraction without 3 real uses.
-3. Run `pnpm check`, `pnpm test`, and `dske_audit`. Add or update a test for every rule you touched.
+3. Run `pnpm gate` (types, lint, tests, MCP self-test, `dske_audit`; set `TEST_DATABASE_URL` for the integration
+   suites). Add or update a test for every rule you touched.
 4. For money, session, or permission diffs, have an independent reviewer subagent read the diff before you commit.
 5. Update the slice's line in `TODO.md` (what was done, what is still open and why). Commit with a clear message.
 
@@ -272,6 +273,7 @@ server read this file.
 - integrations.telegram = off until the owner sets secrets, a route, and a verification path
 - integrations.email = off until the owner sets secrets, a route, and a verification path
 - integrations.wifi_radius = off until real hardware validation
+- integrations.owner_push = off by default; the owner turns it on in Admin; uses only the template's built-in owner notification (BUILT_IN_FORGE_*); sends aggregates, alert kinds and staff ids — never customer names, phones, references or free text
 
 ## release
 - release.claims = never say APK/AAB/iOS/TestFlight is ready before a real build succeeds
@@ -670,7 +672,8 @@ description: >-
 decisions from what you report, so every claim must point at something that ran.
 
 ## After every slice
-1. `pnpm check` (TypeScript), `pnpm test` (Vitest), `pnpm lint`.
+1. `pnpm gate` — one command for `pnpm check`, `pnpm lint`, `pnpm test`, the MCP self-test and `dske_audit` (exit 1 on any
+   failure or P0). With `TEST_DATABASE_URL=mysql://…/xxx_test` it also runs the integration suites.
 2. `dske_audit` — compare with the previous run; a new P0 blocks the slice, a new P1 needs a TODO line.
 3. Run the flow you changed:
    - API: `PORT=3000 NODE_ENV=development tsx watch server/_core/index.ts` as its own managed process.
@@ -1158,6 +1161,34 @@ console.log(failed ? `\n${failed} check(s) FAILED` : "\nAll checks passed.");
 process.exit(failed ? 1 : 0);
 ~~~~
 
+**File: `.claude/mcp/dske-ops/audit-cli.mjs`**
+
+<!-- FILE: .claude/mcp/dske-ops/audit-cli.mjs -->
+~~~~js
+#!/usr/bin/env node
+// Runs the dske_audit MCP tool on a project root as a real MCP client, prints the findings, and exits 1 on any P0.
+// Run: node .claude/mcp/dske-ops/audit-cli.mjs [root]   (default root: the project that holds .claude/)
+import { Client } from "@modelcontextprotocol/sdk/client/index.js";
+import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const root = path.resolve(process.argv[2] ?? path.join(here, "..", "..", ".."));
+const client = new Client({ name: "dske-audit-cli", version: "1.0.0" });
+await client.connect(new StdioClientTransport({ command: process.execPath, args: [path.join(here, "server.mjs")], stderr: "inherit" }));
+try {
+  const r = await client.callTool({ name: "dske_audit", arguments: { root } });
+  if (r.isError) throw new Error(r.content[0].text);
+  const report = JSON.parse(r.content[0].text);
+  for (const f of report.findings) console.log(`${f.severity} ${f.rule} ${f.file}:${f.line}  ${f.message}`);
+  console.log(`dske_audit: scanned ${report.scannedFiles} files · P0=${report.summary.P0} P1=${report.summary.P1} P2=${report.summary.P2}`);
+  process.exitCode = report.summary.P0 > 0 ? 1 : 0;
+} finally {
+  await client.close();
+}
+~~~~
+
 ---
 
 ## 7. Connectors
@@ -1443,7 +1474,7 @@ Each slice ends with the §5 `dske-verify-release` report. Order matters: money 
 | `guard-bash.mjs` — 17 commands | 12 blocked (rm -rf, rm -r -f, force push, reset --hard, sudo, curl\|bash, cat .env, cat .env.production, printenv, eas submit, drizzle-kit drop, rm in reference/), 5 allowed (git push -u, pnpm test, pnpm check, pnpm db:push → asks via settings, git status) |
 | Skill frontmatter (skill-creator `quick_validate`) | 6/6 valid |
 | `.mcp.json`, `package.json` | valid JSON |
-| Extraction round-trip: the §1 command run on this file in an empty folder | **15/15 files byte-identical** to the tested files; a second run skips all 15; `selftest.mjs` from the extracted copy → All checks passed |
+| Extraction round-trip: the §1 command run on this file in an empty folder | **16/16 files byte-identical** to the tested files; a second run skips all 16; `selftest.mjs` from the extracted copy → All checks passed; `audit-cli.mjs` from the extracted copy → P0 0 · P1 0 · P2 0 on this project |
 | `settings.json` against the official schema (json.schemastore.org `claude-code-settings`, validated with ajv) | **valid** |
 | **Not run** | The app's own `pnpm check` / `pnpm test` (the Expo dependencies were not installed here); a live Claude Code session loading these hooks; any build |
 
@@ -1465,9 +1496,10 @@ The A→Z plan was executed on the `code.zip` line, which now lives in this fold
 | S7 Hardening | 36 colour pairs ≥ 4.5:1 in light and dark, React-Compiler lint clean, i18n for every server error | `pnpm lint` exit 0 |
 | S8 Release prep | R4 mark redrawn, 6 icons regenerated (`pnpm icons`), navy splash/adaptive icon, explicit `pnpm db:seed` | icon contact sheet reviewed |
 | S9 Resilience & live ops | offline bar, bilingual crash screen and sign-in screen, live banners (order ready / paid / transfer rejected), desk arrival chime, per-user mutation rate limit, 100 KB body cap, CI workflow (MySQL 8.4 + MariaDB 10.11) | live browser runs: banner 13 s, desk alert 7.9 s, offline bar 0.5 s; 71/71 tests on MariaDB 10.11 **and** MySQL 8.0 |
+| S10 Owner intelligence & automation | 7/30-day reports (revenue by day and method, growth vs previous period, peak hours, best sellers, new vs returning, by space), live reception floor with running amounts, name/mobile search, automatic day summary after closing, opt-in owner push (no PII, retry-safe), translation-coverage test, one-command `pnpm gate` | 79/79 tests on MariaDB 10.11 **and** MySQL 8.0; live server raised its first day summary; 9 phone screenshots, no console errors |
 
 Found and fixed during execution (not in §9): InnoDB snapshot reads let two customers take the last seat (fixed with
 locking reads), and second-precision DB timestamps billed an exact hour as 75 minutes (fixed + regression test).
 DEF-12 resolved by evidence: the pinned pnpm 9 reads the `package.json` field, so `PNPM-IGNORED-FIELD` now fires only
-for pnpm ≥ 10. Final gate: `pnpm check` ✅ · `pnpm lint` ✅ · 71/71 tests ✅ (MariaDB 10.11 and MySQL 8.0) · `dske_audit` P0 0 · P1 0 · P2 0.
+for pnpm ≥ 10. Final gate (`pnpm gate`): `pnpm check` ✅ · `pnpm lint` ✅ · 79/79 tests ✅ (MariaDB 10.11 and MySQL 8.0) · MCP self-test ✅ · `dske_audit` P0 0 · P1 0 · P2 0.
 Not done (needs owner input): real-device camera test, EAS build, external alert channels, classroom pricing.

@@ -13,6 +13,7 @@
     "lint": "expo lint",
     "format": "prettier --write .",
     "test": "vitest run",
+    "gate": "node scripts/gate.mjs",
     "db:push": "drizzle-kit generate && drizzle-kit migrate",
     "db:seed": "tsx scripts/seed.ts",
     "android": "expo start --android",

@@ -45,6 +45,7 @@ export const errorCopy: Record<WorkspaceErrorCode | "unauthenticated" | "forbidd
   user_not_found: { ar: "المستخدم مش موجود.", en: "User not found." },
   invalid_price: { ar: "السعر لازم يكون أكبر من صفر.", en: "The price must be above zero." },
   rate_limited: { ar: "طلبات كتير ورا بعض — استنى دقيقة وجرّب تاني.", en: "Too many requests in a row — wait a minute and try again." },
+  owner_push_unavailable: { ar: "خدمة إشعارات المالك مش متفعلة على السيرفر.", en: "The owner notification service isn't configured on the server." },
   unauthenticated: { ar: "سجّل دخولك الأول.", en: "Please sign in first." },
   forbidden: { ar: "مش مسموح لحسابك بالعملية دي.", en: "Your account can't do that." },
   unknown: { ar: "حصلت مشكلة ومفيش حاجة اتغيرت. جرّب تاني.", en: "Something went wrong and nothing changed. Try again." },

@@ -13,7 +13,8 @@ description: >-
 decisions from what you report, so every claim must point at something that ran.
 
 ## After every slice
-1. `pnpm check` (TypeScript), `pnpm test` (Vitest), `pnpm lint`.
+1. `pnpm gate` — one command for `pnpm check`, `pnpm lint`, `pnpm test`, the MCP self-test and `dske_audit` (exit 1 on any
+   failure or P0). With `TEST_DATABASE_URL=mysql://…/xxx_test` it also runs the integration suites.
 2. `dske_audit` — compare with the previous run; a new P0 blocks the slice, a new P1 needs a TODO line.
 3. Run the flow you changed:
    - API: `PORT=3000 NODE_ENV=development tsx watch server/_core/index.ts` as its own managed process.

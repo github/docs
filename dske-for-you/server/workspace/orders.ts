@@ -2,7 +2,7 @@ import { and, asc, desc, eq, inArray } from "drizzle-orm";
 
 import { users, workspaceMenuItems, workspaceOrders, workspacePayments, workspaceSessions } from "../../drizzle/schema";
 import { round2 } from "../../shared/workspace/checkout";
-import { affected, clock, ensureCustomer, fail, lockActiveCustomer, money, num, requireDb, type Exec } from "./core";
+import { affected, clock, ensureCustomer, fail, lockActiveCustomer, money, num, requireDb, toSecond, type Exec } from "./core";
 
 export type OrderLine = { code: string; nameAr: string; nameEn: string; quantity: number; unitPrice: number };
 const NEXT: Record<string, "preparing" | "ready" | "delivered" | undefined> = { new: "preparing", preparing: "ready", ready: "delivered" };
@@ -39,7 +39,7 @@ export async function createOrder(userId: number, items: { code: string; quantit
     const lines: OrderLine[] = menu.map((m) => ({ code: m.code, nameAr: m.nameAr, nameEn: m.nameEn, quantity: merged.get(m.code)!, unitPrice: num(m.price) }));
     const total = round2(lines.reduce((s, l) => s + l.unitPrice * l.quantity, 0));
     const itemCount = lines.reduce((s, l) => s + l.quantity, 0);
-    const [order] = await tx.insert(workspaceOrders).values({ userId, sessionId: session.id, itemCount, total: money(total), itemsJson: JSON.stringify(lines), status: "new" }).$returningId();
+    const [order] = await tx.insert(workspaceOrders).values({ userId, sessionId: session.id, itemCount, total: money(total), itemsJson: JSON.stringify(lines), status: "new", createdAt: toSecond(clock.now()) }).$returningId();
     await tx.insert(workspacePayments).values({ userId, orderId: order.id, kind: "order", method: "unassigned", status: "pending", amount: money(total) });
     return { orderId: order.id, total, itemCount, lines };
   });

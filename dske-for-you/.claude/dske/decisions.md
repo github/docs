@@ -61,6 +61,7 @@
 - integrations.telegram = off until the owner sets secrets, a route, and a verification path
 - integrations.email = off until the owner sets secrets, a route, and a verification path
 - integrations.wifi_radius = off until real hardware validation
+- integrations.owner_push = off by default; the owner turns it on in Admin; uses only the template's built-in owner notification (BUILT_IN_FORGE_*); sends aggregates, alert kinds and staff ids — never customer names, phones, references or free text
 
 ## release
 - release.claims = never say APK/AAB/iOS/TestFlight is ready before a real build succeeds

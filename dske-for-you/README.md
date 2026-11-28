@@ -29,6 +29,7 @@ pnpm dev:metro                    # app on :8081 (web) — run as a separate pro
 pnpm check        # TypeScript
 pnpm lint
 pnpm test         # unit tests; add TEST_DATABASE_URL=mysql://…/<name>_test for the integration suites
+pnpm gate         # all of the above + MCP self-test + dske_audit, with a PASS/FAIL table
 ```
 
 Integration tests run against a real MySQL/MariaDB and refuse any database whose name does not end in `_test`.

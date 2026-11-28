@@ -110,3 +110,33 @@ export function MenuPricesSection({ onError }: { onError: (e: unknown) => void }
     </Card>
   );
 }
+
+/** Day summaries run on their own; forwarding important alerts to the owner is opt-in and needs the server's notification service. */
+export function AutomationSection({ onError, onSaved }: { onError: (e: unknown) => void; onSaved: () => void }) {
+  const c = useColors();
+  const { t, align } = useT();
+  const utils = trpc.useUtils();
+  const status = trpc.workspace.admin.automation.useQuery();
+  const toggle = trpc.workspace.admin.setOwnerPush.useMutation({ onSuccess: () => { onSaved(); void utils.workspace.admin.invalidate(); }, onError });
+  const push = status.data?.ownerPush;
+  return (
+    <Card>
+      <SectionTitle title={t("automationTitle")} icon="flash-outline" />
+      <Row gap={8} style={{ alignItems: "flex-start" }}>
+        <Badge label={t("ownerPushOn")} tone="success" icon="checkmark-circle" />
+        <Text style={{ flex: 1, fontSize: 13.5, color: c.foreground, textAlign: align }}>{t("autoSummary")}</Text>
+      </Row>
+      <View style={{ gap: 8, paddingTop: 10, borderTopWidth: 1, borderColor: c.border }}>
+        <Row style={{ justifyContent: "space-between" }}>
+          <Text style={{ flex: 1, fontSize: 15, fontWeight: "800", color: c.foreground, textAlign: align }}>{t("ownerPush")}</Text>
+          {push ? <Badge label={push.enabled ? t("ownerPushOn") : t("ownerPushOff")} tone={push.enabled ? "success" : "neutral"} /> : null}
+        </Row>
+        <Text style={{ fontSize: 12.5, color: c.muted, textAlign: align }}>{push && !push.configured ? t("ownerPushNotConfigured") : t("ownerPushHint")}</Text>
+        {push ? (
+          <Button label={push.enabled ? t("turnOff") : t("turnOn")} size="md" variant={push.enabled ? "secondary" : "primary"} icon={push.enabled ? "notifications-off-outline" : "notifications-outline"}
+            disabled={!push.enabled && !push.configured} loading={toggle.isPending} onPress={() => toggle.mutate({ on: !push.enabled })} />
+        ) : null}
+      </View>
+    </Card>
+  );
+}

@@ -1,8 +1,9 @@
+import { forwardAlerts, summarizeClosedDays } from "./automation";
 import { expireCheckouts } from "./checkout";
 import { clock, requireDb } from "./core";
 import { sweepSessions } from "./sessions";
 
-/** Closes overdue sessions and expires stale QR checkouts every minute. Reads also self-heal, so a missed tick is harmless. */
+/** Every minute: closes overdue sessions, expires stale QR checkouts, writes day summaries, forwards owner alerts (opt-in). Reads also self-heal, so a missed tick is harmless. */
 export function startWorkspaceSweeper(intervalMs = 60_000) {
   if (!process.env.DATABASE_URL) return () => undefined;
   let running = false;
@@ -14,6 +15,9 @@ export function startWorkspaceSweeper(intervalMs = 60_000) {
       const closed = await sweepSessions(await requireDb(), now);
       const expired = await expireCheckouts(now);
       if (closed || expired) console.log(`[sweeper] closed ${closed} session(s), expired ${expired} checkout(s)`);
+      const summaries = await summarizeClosedDays(now);
+      const forwarded = await forwardAlerts();
+      if (summaries || forwarded) console.log(`[sweeper] ${summaries} day summary(ies), ${forwarded} alert(s) forwarded`);
     } catch (error) {
       console.error("[sweeper] tick failed:", error instanceof Error ? error.message : "unknown error");
     } finally {

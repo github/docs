@@ -2,13 +2,14 @@ import { useState } from "react";
 import { Text, View } from "react-native";
 
 import { Badge, Button, Card, Chip, EmptyState, Header, HeroCard, Notice, Row, Screen, SectionTitle, useFlash, useT } from "@/components/dske";
+import { CustomerSearch, LiveFloor } from "@/components/staff/floor";
 import { Scanner } from "@/components/staff/scanner";
 import { useColors } from "@/hooks/use-colors";
 import { trpc } from "@/lib/trpc";
 import { cairoDate } from "@/lib/workspace/time";
 import { useAccount, useCatalog } from "@/lib/workspace/use-account";
 
-/** Reception looks a customer up by their WS1 check-in QR: verify student ID, start or end their session. */
+/** Reception finds a customer (QR, name or mobile), verifies student ID, starts/ends sessions, and sees the live floor. */
 export default function CustomersScreen() {
   const c = useColors();
   const { t, money, err, lang, align } = useT();
@@ -21,7 +22,7 @@ export default function CustomersScreen() {
   const spaces = (useCatalog().data?.spaces ?? []).filter((s) => s.kind !== "classroom");
   const profile = trpc.workspace.staff.customer.useQuery({ code: code ?? "" }, { enabled: !!code, retry: false });
   const today = trpc.workspace.staff.bookingsDay.useQuery({ date: cairoDate(new Date()) });
-  const after = (text: string) => { show(text); void utils.workspace.staff.customer.invalidate(); void utils.workspace.catalog.invalidate(); };
+  const after = (text: string) => { show(text); void utils.workspace.staff.customer.invalidate(); void utils.workspace.staff.floor.invalidate(); void utils.workspace.catalog.invalidate(); };
   const onError = (e: unknown) => show(err(e), "error");
   const setStudent = trpc.workspace.staff.setStudent.useMutation({ onSuccess: () => after(t("saved")), onError });
   const openFor = trpc.workspace.staff.openSessionFor.useMutation({ onSuccess: () => after(t("sessionStarted")), onError });
@@ -31,10 +32,11 @@ export default function CustomersScreen() {
   const fmt = (d: Date | string) => new Date(d).toLocaleTimeString(lang === "ar" ? "ar-EG-u-nu-latn" : "en-GB", { hour: "numeric", minute: "2-digit", timeZone: "Africa/Cairo" });
 
   return (
-    <Screen onRefresh={() => void Promise.all([profile.refetch(), today.refetch()])} refreshing={profile.isRefetching}>
+    <Screen onRefresh={() => void Promise.all([profile.refetch(), today.refetch(), utils.workspace.staff.floor.invalidate()])} refreshing={profile.isRefetching}>
       <Header title={t("tabCustomers")} caption={t("opsTitle")} />
       {flash ? <Notice text={flash.text} tone={flash.tone} /> : null}
       <Scanner title={t("lookupCustomer")} hint={t("quickCodeHint")} placeholder="WS1.…" onCode={setCode} busy={profile.isFetching} />
+      <CustomerSearch onPick={setCode} />
       {profile.error ? <Notice text={err(profile.error)} tone="error" /> : null}
 
       {p ? (
@@ -67,6 +69,8 @@ export default function CustomersScreen() {
           )}
         </HeroCard>
       ) : null}
+
+      <LiveFloor onOpen={setCode} onEnd={(checkinId) => closeFor.mutate({ checkinId })} ending={closeFor.isPending ? closeFor.variables?.checkinId ?? null : null} />
 
       <SectionTitle title={t("todayClassroom")} icon="school-outline" />
       {today.data?.bookings.length ? today.data.bookings.map((b) => (

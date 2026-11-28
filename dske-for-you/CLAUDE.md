@@ -50,7 +50,8 @@ stop, show the conflict and the lock, offer the closest compliant option, and wa
 ## How a slice is done
 1. Pick the next slice from `DSKE_MASTER.md` §10 / `TODO.md`. State the intended diff in 3-5 bullets.
 2. Implement in small files (target ≤150 lines; split before 300). No abstraction without 3 real uses.
-3. Run `pnpm check`, `pnpm test`, and `dske_audit`. Add or update a test for every rule you touched.
+3. Run `pnpm gate` (types, lint, tests, MCP self-test, `dske_audit`; set `TEST_DATABASE_URL` for the integration
+   suites). Add or update a test for every rule you touched.
 4. For money, session, or permission diffs, have an independent reviewer subagent read the diff before you commit.
 5. Update the slice's line in `TODO.md` (what was done, what is still open and why). Commit with a clear message.
 

@@ -43,6 +43,7 @@ export const WORKSPACE_ERRORS = [
   "user_not_found",
   "invalid_price",
   "rate_limited",
+  "owner_push_unavailable",
 ] as const;
 
 export type WorkspaceErrorCode = (typeof WORKSPACE_ERRORS)[number];

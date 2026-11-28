@@ -17,13 +17,14 @@ const MATRIX: Record<string, Level> = {
   "workspace.bookings.mine": "customer", "workspace.bookings.create": "customer", "workspace.bookings.cancel": "customer", "workspace.bookings.day": "customer",
   "workspace.staff.queue": "staff", "workspace.staff.inspectQr": "staff", "workspace.staff.settleCash": "staff",
   "workspace.staff.settleCashManual": "staff", "workspace.staff.approveTransfer": "staff", "workspace.staff.rejectTransfer": "staff",
-  "workspace.staff.kitchen": "staff", "workspace.staff.advanceOrder": "staff", "workspace.staff.customer": "staff",
+  "workspace.staff.kitchen": "staff", "workspace.staff.advanceOrder": "staff", "workspace.staff.customer": "staff", "workspace.staff.floor": "staff", "workspace.staff.search": "staff",
   "workspace.staff.setStudent": "staff", "workspace.staff.openSessionFor": "staff", "workspace.staff.closeSessionFor": "staff",
   "workspace.staff.bookingsDay": "staff", "workspace.staff.cancelBooking": "staff",
   "workspace.admin.overview": "admin", "workspace.admin.closeDay": "admin", "workspace.admin.ackAlert": "admin",
   "workspace.admin.setCapacity": "admin", "workspace.admin.menu": "admin", "workspace.admin.setMenuItem": "admin",
   "workspace.admin.users": "admin", "workspace.admin.setRole": "admin", "workspace.admin.setWalletReceiver": "admin",
   "workspace.admin.deleteCustomer": "admin", "workspace.admin.exportPayments": "admin",
+  "workspace.admin.reports": "admin", "workspace.admin.automation": "admin", "workspace.admin.setOwnerPush": "admin",
 };
 const LEVEL_RANK: Record<Level, number> = { public: 0, customer: 1, staff: 2, admin: 3 };
 const ROLE_RANK = { anonymous: 0, user: 1, reception: 2, admin: 3, owner: 3 } as const;

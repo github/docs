@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Platform, Share, Text, View } from "react-native";
 
 import { Button, Card, Chip, Field, Header, Loading, Notice, Row, Screen, SectionTitle, useFlash, useT } from "@/components/dske";
-import { AlertsSection, MenuPricesSection, OccupancySection, RevenueHero } from "@/components/staff/admin-sections";
+import { AlertsSection, AutomationSection, MenuPricesSection, OccupancySection, RevenueHero } from "@/components/staff/admin-sections";
 import { StaffGate } from "@/components/staff/gate";
 import { useColors } from "@/hooks/use-colors";
 import { trpc } from "@/lib/trpc";
@@ -59,6 +59,7 @@ function AdminConsole() {
           <OccupancySection spaces={data.occupancy.filter((s) => s.kind !== "classroom")} saving={capacity.isPending} onSave={(spaceCode, cap) => capacity.mutate({ spaceCode, capacity: cap })} />
         </>
       )}
+      <AutomationSection onError={onError} onSaved={() => show(t("saved"))} />
       <MenuPricesSection onError={onError} />
       <Card>
         <SectionTitle title={t("walletNumber")} icon="phone-portrait-outline" />
