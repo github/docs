@@ -1,12 +1,11 @@
-import { useAudioPlayer } from "expo-audio";
-import { useEffect, useRef } from "react";
-import { Platform, ScrollView, Text, Vibration, View } from "react-native";
+import { ScrollView, Text, View } from "react-native";
 
 import { Badge, Button, Card, EmptyState, Header, IconButton, Notice, Row, Screen, useFlash, useT } from "@/components/dske";
 import { useColors } from "@/hooks/use-colors";
 import { trpc } from "@/lib/trpc";
 import { useWorkspace } from "@/lib/workspace/store";
 import { useCatalog } from "@/lib/workspace/use-account";
+import { useAlertSound, useArrivals } from "@/components/staff/use-arrivals";
 
 const LATE_MINUTES = 15;
 const COLUMNS = [
@@ -24,22 +23,14 @@ export default function KitchenScreen() {
   const board = trpc.workspace.staff.kitchen.useQuery(undefined, { refetchInterval: 10_000 });
   const utils = trpc.useUtils();
   const advance = trpc.workspace.staff.advanceOrder.useMutation({ onSuccess: () => void utils.workspace.staff.kitchen.invalidate(), onError: (e) => show(err(e), "error") });
-  const player = useAudioPlayer(require("@/assets/sounds/chime.wav"));
-  const seen = useRef<Set<number> | null>(null);
   const spaces = useCatalog().data?.spaces ?? [];
   const spaceName = (code: string) => { const s = spaces.find((x) => x.code === code); return s ? (lang === "ar" ? s.nameAr : s.nameEn) : code; };
 
-  useEffect(() => {
-    if (!board.data) return;
-    const ids = new Set(board.data.filter((o) => o.status === "new").map((o) => o.id));
-    const fresh = seen.current ? [...ids].filter((id) => !seen.current!.has(id)) : [];
-    seen.current = new Set([...(seen.current ?? []), ...ids]);
-    if (!fresh.length) return;
+  const sound = useAlertSound(kitchenMuted);
+  useArrivals(board.data?.filter((o) => o.status === "new"), (o) => String(o.id), (fresh) => {
     show(`${t("newOrder")} (${fresh.length})`, "info");
-    if (kitchenMuted) return;
-    if (Platform.OS !== "web") Vibration.vibrate([0, 180, 90, 180]);
-    void player.seekTo(0).then(() => player.play()).catch(() => undefined); // browsers block audio until the first tap
-  }, [board.data, kitchenMuted, player, show, t]);
+    sound();
+  });
 
   const orders = board.data ?? [];
   return (

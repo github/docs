@@ -1,5 +1,5 @@
 import { useLocalSearchParams } from "expo-router";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import { Platform, Text, View } from "react-native";
 
 import { Badge, Button, Card, Chip, ConfirmSheet, EmptyState, Field, Header, Loading, Notice, QrCode, Row, Screen, Segmented, SectionTitle, useFlash, useT } from "@/components/dske";
@@ -39,12 +39,6 @@ export default function PayScreen() {
 
   const me = dash.data;
   const active = (me?.checkouts.find((ch) => OPEN.includes(ch.status)) ?? null) as Invoice | null;
-  const lastStatus = useRef<string | null>(null);
-  useEffect(() => {
-    const latest = me?.checkouts[0];
-    if (latest && lastStatus.current && OPEN.includes(lastStatus.current) && latest.status === "paid") show(t("paidSuccess"));
-    lastStatus.current = latest?.status ?? null;
-  }, [me?.checkouts, show, t]);
 
   const create = trpc.workspace.createCheckout.useMutation({
     onSuccess: (r) => { if (r.qrPayload) setQr({ checkoutId: r.checkoutId, payload: r.qrPayload, expiresAt: new Date(r.expiresAt) }); setPass(null); void refresh(); },

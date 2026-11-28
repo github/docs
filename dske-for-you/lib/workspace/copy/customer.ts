@@ -84,6 +84,8 @@ export const customerCopy = {
   transferSent: { ar: "استلمنا بيانات التحويل — الاستقبال بيراجعها.", en: "Got it — reception is reviewing your transfer." },
   cancelInvoice: { ar: "إلغاء الفاتورة", en: "Cancel invoice" },
   paidSuccess: { ar: "تم الدفع — شكرًا!", en: "Paid — thank you!" },
+  orderReady: { ar: "طلبك جاهز — هيوصلك دلوقتي", en: "Your order is ready — on its way" },
+  transferRejected: { ar: "الاستقبال ما لقاش التحويل — راجع البيانات وابعته تاني من تبويب الدفع.", en: "Reception couldn't find your transfer — check the details and resubmit from Pay." },
   recentInvoices: { ar: "آخر الفواتير", en: "Recent invoices" },
   copy: { ar: "نسخ", en: "Copy" },
   copied: { ar: "اتنسخ", en: "Copied" },

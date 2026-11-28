@@ -8,6 +8,8 @@ import { Scanner } from "@/components/staff/scanner";
 import { useColors } from "@/hooks/use-colors";
 import { trpc } from "@/lib/trpc";
 import { sameAmount } from "@/shared/workspace/checkout";
+import { useAlertSound, useArrivals } from "@/components/staff/use-arrivals";
+import { useWorkspace } from "@/lib/workspace/store";
 
 type QueueItem = Invoice & { customer: { name: string; phone: string | null }; ageMinutes: number };
 
@@ -21,6 +23,9 @@ export default function DeskScreen() {
   const [amount, setAmount] = useState("");
   const [reason, setReason] = useState("");
   const queue = trpc.workspace.staff.queue.useQuery(undefined, { refetchInterval: typing ? false : 10_000 });
+  const { kitchenMuted, setKitchenMuted } = useWorkspace();
+  const sound = useAlertSound(kitchenMuted);
+  useArrivals(queue.data, (q) => `${q.checkoutId}:${q.status}`, (fresh) => { show(`${t("newPayment")} (${fresh.length})`, "info"); sound(); });
 
   const done = (text: string) => { show(text); setSelected(null); setAmount(""); setReason(""); void utils.workspace.staff.queue.invalidate(); };
   const onError = (e: unknown) => show(err(e), "error");
@@ -51,7 +56,7 @@ export default function DeskScreen() {
 
   return (
     <Screen onRefresh={() => void queue.refetch()} refreshing={queue.isRefetching}>
-      <Header title={t("tabDesk")} caption={t("opsTitle")} action={<IconButton label={t("backToApp")} icon="arrow-undo-outline" onPress={() => router.replace("/(tabs)/profile")} />} />
+      <Header title={t("tabDesk")} caption={t("opsTitle")} action={<Row gap={8}><IconButton label={kitchenMuted ? t("unmute") : t("mute")} icon={kitchenMuted ? "volume-mute-outline" : "volume-high-outline"} active={kitchenMuted} onPress={() => setKitchenMuted(!kitchenMuted)} /><IconButton label={t("backToApp")} icon="arrow-undo-outline" onPress={() => router.replace("/(tabs)/profile")} /></Row>} />
       {flash ? <Notice text={flash.text} tone={flash.tone} /> : null}
       <Scanner title={t("scan")} hint={t("scanHint")} placeholder="DSKE-CASH/1:…" onCode={(code) => void onScan(code)} busy={inspecting} />
 

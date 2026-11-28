@@ -7,6 +7,7 @@ import { appRouter } from "../../server/routers";
 import { users, type User } from "../../drizzle/schema";
 import { seedWorkspace } from "../../server/workspace/catalog";
 import { clock, requireDb } from "../../server/workspace/core";
+import { customerLimiter, staffLimiter } from "../../server/workspace/rate-limit";
 
 export const hasDb = Boolean(process.env.TEST_DATABASE_URL);
 export const describeDb = hasDb ? describe : describe.skip;
@@ -22,6 +23,8 @@ export async function resetDb() {
   }
   for (const table of TABLES) await db.execute(sql.raw(`DELETE FROM \`${table}\``));
   await seedWorkspace(db);
+  customerLimiter.reset();
+  staffLimiter.reset();
   setNow("2026-11-26T10:00:00Z"); // Thursday 12:00 Cairo — open
 }
 

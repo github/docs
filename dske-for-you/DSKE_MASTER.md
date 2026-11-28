@@ -1464,9 +1464,10 @@ The A→Z plan was executed on the `code.zip` line, which now lives in this fold
 | S6 Bookings | alignment, 30–480 min, 60-day horizon, opening hours, race-safe overlap, deletion guards | `tests/integration/admin-bookings.test.ts` |
 | S7 Hardening | 36 colour pairs ≥ 4.5:1 in light and dark, React-Compiler lint clean, i18n for every server error | `pnpm lint` exit 0 |
 | S8 Release prep | R4 mark redrawn, 6 icons regenerated (`pnpm icons`), navy splash/adaptive icon, explicit `pnpm db:seed` | icon contact sheet reviewed |
+| S9 Resilience & live ops | offline bar, bilingual crash screen and sign-in screen, live banners (order ready / paid / transfer rejected), desk arrival chime, per-user mutation rate limit, 100 KB body cap, CI workflow (MySQL 8.4 + MariaDB 10.11) | live browser runs: banner 13 s, desk alert 7.9 s, offline bar 0.5 s; 71/71 tests on MariaDB 10.11 **and** MySQL 8.0 |
 
 Found and fixed during execution (not in §9): InnoDB snapshot reads let two customers take the last seat (fixed with
 locking reads), and second-precision DB timestamps billed an exact hour as 75 minutes (fixed + regression test).
 DEF-12 resolved by evidence: the pinned pnpm 9 reads the `package.json` field, so `PNPM-IGNORED-FIELD` now fires only
-for pnpm ≥ 10. Final gate: `pnpm check` ✅ · `pnpm lint` ✅ · 67/67 tests ✅ · `dske_audit` P0 0 · P1 0 · P2 0.
+for pnpm ≥ 10. Final gate: `pnpm check` ✅ · `pnpm lint` ✅ · 71/71 tests ✅ (MariaDB 10.11 and MySQL 8.0) · `dske_audit` P0 0 · P1 0 · P2 0.
 Not done (needs owner input): real-device camera test, EAS build, external alert channels, classroom pricing.

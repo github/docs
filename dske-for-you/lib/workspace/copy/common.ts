@@ -34,6 +34,11 @@ export const commonCopy = {
   roleOwner: { ar: "المالك", en: "Owner" },
   student: { ar: "طالب", en: "Student" },
   nonStudent: { ar: "غير طالب", en: "Non-student" },
+  signingIn: { ar: "بنسجّل دخولك…", en: "Signing you in…" },
+  signedIn: { ar: "تم تسجيل الدخول — أهلاً بيك", en: "You're signed in — welcome" },
+  signInFailed: { ar: "ما قدرناش نسجّل دخولك", en: "We couldn't sign you in" },
+  signInFailedBody: { ar: "جرّب تاني بعد شوية. لو المشكلة استمرت كلّم الاستقبال.", en: "Try again in a moment. If it keeps happening, talk to reception." },
+  backHome: { ar: "رجوع للرئيسية", en: "Back to home" },
   open: { ar: "مفتوح", en: "Open" },
   closed: { ar: "مقفول", en: "Closed" },
 } as const;

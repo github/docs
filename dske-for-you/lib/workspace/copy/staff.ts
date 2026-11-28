@@ -43,6 +43,7 @@ export const staffCopy = {
   mute: { ar: "كتم الصوت", en: "Mute" },
   unmute: { ar: "تشغيل الصوت", en: "Sound on" },
   newOrder: { ar: "طلب جديد!", en: "New order!" },
+  newPayment: { ar: "دفع جديد مستني التأكيد", en: "New payment waiting" },
   kitchenEmpty: { ar: "مفيش طلبات دلوقتي.", en: "No open orders." },
   // Customers
   lookupCustomer: { ar: "امسح أو الصق كود دخول العميل", en: "Scan or paste the customer's check-in code" },

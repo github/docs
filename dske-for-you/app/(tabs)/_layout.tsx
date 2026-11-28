@@ -1,9 +1,10 @@
 import { Ionicons } from "@expo/vector-icons";
 import { Tabs } from "expo-router";
-import { Platform, type ColorValue } from "react-native";
+import { Platform, View, type ColorValue } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { useT } from "@/components/dske";
+import { LiveBanner, useT } from "@/components/dske";
+import { useCustomerAlerts } from "@/lib/workspace/use-live-alerts";
 import { HapticTab } from "@/components/haptic-tab";
 import { useColors } from "@/hooks/use-colors";
 
@@ -17,8 +18,10 @@ export default function TabLayout() {
   const { t, dir } = useT();
   const insets = useSafeAreaInsets();
   const bottom = Platform.OS === "web" ? 10 : Math.max(insets.bottom, 8);
+  const { flash, clear } = useCustomerAlerts();
 
   return (
+    <View style={{ flex: 1 }}>
     <Tabs
       screenOptions={{
         headerShown: false,
@@ -35,5 +38,7 @@ export default function TabLayout() {
       <Tabs.Screen name="bookings" options={{ title: t("tabBook"), tabBarIcon: icon("calendar", "calendar-outline") }} />
       <Tabs.Screen name="profile" options={{ title: t("tabAccount"), tabBarIcon: icon("person-circle", "person-circle-outline") }} />
     </Tabs>
+    {flash ? <LiveBanner text={flash.text} tone={flash.tone} onDismiss={clear} /> : null}
+    </View>
   );
 }

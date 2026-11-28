@@ -64,3 +64,15 @@ describe("WS1 check-in codes", () => {
     expect(parseCheckinCode(code.replace(/.$/, (c) => (c === "0" ? "1" : "0")))).toBeNull();
   });
 });
+
+describe("customer live alerts", () => {
+  it("announces order ready, payment confirmed and a rejected transfer — nothing else", async () => {
+    const { alertForTransition } = await import("@/lib/workspace/alert-rules");
+    expect(alertForTransition("order:1", "preparing", "ready")?.copy).toBe("orderReady");
+    expect(alertForTransition("checkout:x", "awaiting_cash", "paid")?.copy).toBe("paidSuccess");
+    expect(alertForTransition("checkout:x", "transfer_submitted", "paid")?.copy).toBe("paidSuccess");
+    expect(alertForTransition("checkout:x", "transfer_submitted", "awaiting_transfer")).toMatchObject({ copy: "transferRejected", tone: "error" });
+    expect(alertForTransition("order:1", "new", "preparing")).toBeNull();
+    expect(alertForTransition("checkout:x", "awaiting_cash", "expired")).toBeNull();
+  });
+});

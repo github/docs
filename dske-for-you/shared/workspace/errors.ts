@@ -42,6 +42,7 @@ export const WORKSPACE_ERRORS = [
   "role_change_forbidden",
   "user_not_found",
   "invalid_price",
+  "rate_limited",
 ] as const;
 
 export type WorkspaceErrorCode = (typeof WORKSPACE_ERRORS)[number];

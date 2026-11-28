@@ -1,14 +1,16 @@
-import { ThemedView } from "@/components/themed-view";
+import { Badge, BrandMark, Button, Screen, useT } from "@/components/dske";
+import { useColors } from "@/hooks/use-colors";
 import * as Api from "@/lib/_core/api";
 import * as Auth from "@/lib/_core/auth";
 import * as Linking from "expo-linking";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useState } from "react";
-import { ActivityIndicator, Text } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { ActivityIndicator, Text, View } from "react-native";
 
 export default function OAuthCallback() {
   const router = useRouter();
+  const c = useColors();
+  const { t } = useT();
   const params = useLocalSearchParams<{
     code?: string;
     state?: string;
@@ -207,37 +209,25 @@ export default function OAuthCallback() {
   }, [params.code, params.state, params.error, params.sessionToken, params.user, router]);
 
   return (
-    <SafeAreaView className="flex-1" edges={["top", "bottom", "left", "right"]}>
-      <ThemedView className="flex-1 items-center justify-center gap-4 p-5">
-        {status === "processing" && (
+    <Screen scroll={false}>
+      <View style={{ flex: 1, alignItems: "center", justifyContent: "center", gap: 16, padding: 8 }}>
+        <BrandMark size={72} />
+        {status === "processing" ? (
           <>
-            <ActivityIndicator size="large" />
-            <Text className="mt-4 text-base leading-6 text-center text-foreground">
-              Completing authentication...
-            </Text>
+            <ActivityIndicator size="large" color={c.primary} />
+            <Text accessibilityLiveRegion="polite" style={{ fontSize: 17, fontWeight: "800", color: c.foreground, textAlign: "center" }}>{t("signingIn")}</Text>
+          </>
+        ) : status === "success" ? (
+          <Badge label={t("signedIn")} tone="success" icon="checkmark-circle" />
+        ) : (
+          <>
+            <Text accessibilityRole="header" style={{ fontSize: 22, fontWeight: "900", color: c.foreground, textAlign: "center" }}>{t("signInFailed")}</Text>
+            <Text style={{ fontSize: 15, lineHeight: 22, color: c.muted, textAlign: "center" }}>{t("signInFailedBody")}</Text>
+            {__DEV__ && errorMessage ? <Text selectable style={{ fontSize: 12, color: c.muted, textAlign: "center", fontFamily: "monospace" }}>{errorMessage}</Text> : null}
+            <Button label={t("backHome")} icon="home-outline" onPress={() => router.replace("/(tabs)")} style={{ alignSelf: "stretch" }} />
           </>
         )}
-        {status === "success" && (
-          <>
-            <Text className="text-base leading-6 text-center text-foreground">
-              Authentication successful!
-            </Text>
-            <Text className="text-base leading-6 text-center text-foreground">
-              Redirecting...
-            </Text>
-          </>
-        )}
-        {status === "error" && (
-          <>
-            <Text className="mb-2 text-xl font-bold leading-7 text-error">
-              Authentication failed
-            </Text>
-            <Text className="text-base leading-6 text-center text-foreground">
-              {errorMessage}
-            </Text>
-          </>
-        )}
-      </ThemedView>
-    </SafeAreaView>
+      </View>
+    </Screen>
   );
 }
