@@ -1,0 +1,9 @@
+authorize {
+    # MAC-auth: the device MAC arrives as User-Name / Calling-Station-Id
+    update request { Calling-Station-Id := "%{tolower:%{Calling-Station-Id}}" }
+    rest
+    if (ok || updated) { update control { Auth-Type := Accept } }
+}
+accounting {
+    rest
+}

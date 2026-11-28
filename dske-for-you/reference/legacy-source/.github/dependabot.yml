@@ -1,0 +1,15 @@
+# Weekly, grouped update PRs so dependencies never rot and the CI above vets every bump.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly }
+    open-pull-requests-limit: 5
+    groups:
+      dev-dependencies: { patterns: ['*'], update-types: [minor, patch] }
+  - package-ecosystem: npm
+    directory: /packaging/windows
+    schedule: { interval: weekly }
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }

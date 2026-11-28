@@ -1,0 +1,1 @@
+ALTER TABLE `users` MODIFY COLUMN `role` enum('user','reception','admin','owner') NOT NULL DEFAULT 'user';

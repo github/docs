@@ -1,0 +1,15 @@
+node_modules
+apps/customer-pwa/dist
+apps/customer-pwa/dist-mock
+.env
+apps/staff-app/dist
+apps/staff-app/dist-mock
+out/
+.claude/audit/
+.claude/settings.local.json
+packaging/*/android/.gradle
+packaging/*/android/build
+packaging/*/android/*/build
+packaging/*/android/app/build
+packaging/windows/app
+*.map

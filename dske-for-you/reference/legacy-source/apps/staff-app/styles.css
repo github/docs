@@ -1,0 +1,37 @@
+html, body { margin: 0; background: var(--bg); color: var(--text); }
+main { max-width: 980px; margin: 0 auto; padding: 16px 16px 96px; display: grid; gap: var(--gap); }
+/* staff app additions */
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 16px; max-width: 980px; margin: 0 auto; }
+.tabs button { flex: 1 1 auto; }
+.top { max-width: 980px; margin: 0 auto; padding: 12px 16px 0; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: start; padding: 10px 8px; border-top: 1px solid var(--line); vertical-align: middle; }
+th { color: var(--muted); font-weight: 600; font-size: .85rem; }
+td small { display: block; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+form.inline { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+form.inline input, form.inline select { flex: 1 1 140px; width: auto; }
+.found { padding: 8px 0; border-top: 1px solid var(--line); }
+.found > span { flex: 1 1 100%; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding-bottom: 8px; }
+.order { border-top: 1px solid var(--line); padding-top: 8px; }
+.cat { display: grid; gap: 2px; }
+.kv { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; margin: 0; }
+.kv dd { margin: 0; text-align: end; }
+.badge.ok { background: var(--ok-bg); color: var(--brand); }
+.bad { color: var(--danger); font-weight: 700; }
+.ok { color: var(--brand); }
+.warnrow { background: var(--err-bg); }
+.alert.seen { opacity: .55; }
+.rule .qty label { min-width: 90px; }
+@media (min-width: 720px) { .row { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); align-items: end; } }
+.top { padding-bottom: 10px; }
+/* live badges + kitchen board */
+.tabs .dot { background: #dc2626; color: #fff; border-radius: 999px; font-style: normal; font-size: .7rem; padding: 0 .4rem; margin-inline-start: .3rem; }
+.kgrid { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.order.kitchen { border: 2px solid #cbd5e1; border-radius: .75rem; padding: .6rem; margin-bottom: .6rem; }
+.order.kitchen.late { border-color: #dc2626; background: #fef2f2; }
+button.big { width: 100%; font-size: 1.25rem; padding: .9rem; margin-top: .4rem; }
+[hidden] { display: none !important; }
+.bar { padding: .6rem .8rem; margin: .4rem .6rem; border-radius: .5rem; font-weight: 600; }
+.bar.err { background: #fee2e2; color: #991b1b; }

@@ -1,0 +1,45 @@
+# Quality gates. `npm run preflight` locally == `static` + `tests` here.
+# Conventions: least-privilege token, one run per ref (newer push cancels older), hard timeouts.
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '17 3 * * 1'   # weekly: catches newly published advisories even with no commits
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  static:           # fast feedback (no browser): types, SQL bundle, Deno check of edge functions
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run bundle:sql
+      - run: npm run check:edge
+  tests:            # full suite: SQL rules, RLS matrix, pricing parity, simulations, browser UI
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm ci --prefix packaging/windows
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:full
+  audit:            # known-vulnerable dependencies; fails on high/critical only
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm audit --audit-level=high
