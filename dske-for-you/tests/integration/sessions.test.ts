@@ -120,9 +120,10 @@ describeDb("session engine (real MariaDB)", () => {
     expect((await db.select().from(workspaceAlerts)).map((a) => a.kind)).toContain("stale_session_closed");
   });
 
-  it("refuses the classroom and unknown spaces", async () => {
+  it("refuses the retired generic classroom and unknown spaces", async () => {
     const api = callerFor(await makeUser());
-    expect(await outcome(api.workspace.openSession({ spaceCode: "classroom" }))).toBe("classroom_requires_offer");
+    // Owner decision 2026-11-28: the classrooms are the three bookable rooms; the generic "classroom" space is retired.
+    expect(await outcome(api.workspace.openSession({ spaceCode: "classroom" }))).toBe("space_not_found");
     expect(await outcome(api.workspace.openSession({ spaceCode: "rooftop" }))).toBe("space_not_found");
   });
 });

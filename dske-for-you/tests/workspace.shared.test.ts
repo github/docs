@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { buildCashQr, normalizeEgyptPhone, normalizeReference, parseCashQr, sameAmount, totalOf, transferRefKey } from "@/shared/workspace/checkout";
+import { buildCashQr, normalizeEgyptPhone, normalizeReference, parseCashQr, roundCashUp, sameAmount, totalOf, transferRefKey } from "@/shared/workspace/checkout";
 import { cairoDate, cairoInstant, closingInstant, openWindow } from "@/lib/workspace/time";
 import { autoCloseAt } from "@/server/workspace/sessions";
 import { makeCheckinCode, parseCheckinCode } from "@/server/workspace/core";
@@ -22,6 +22,10 @@ describe("money and validation", () => {
     expect(sameAmount(31.25, 31.24)).toBe(false);
     expect(sameAmount(Number.NaN, 0)).toBe(false);
     expect(totalOf([{ amount: 0.1 }, { amount: 0.2 }])).toBe(0.3);
+  });
+  it("rounds cash bills up to the next 5 EGP (43 → 45) without float drift", () => {
+    expect([43, 40, 40.01, 31.25, 111.25, 44.99, 0.01, 0].map((n) => roundCashUp(n))).toEqual([45, 40, 45, 35, 115, 45, 5, 0]);
+    expect(roundCashUp(0.1 + 0.2 + 39.7)).toBe(40);
   });
   it("normalises Egyptian mobile numbers", () => {
     expect(normalizeEgyptPhone("+20 115 839 5709")).toBe("01158395709");

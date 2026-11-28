@@ -51,6 +51,17 @@
 - payments.staff_amount = staff type the received amount; it must equal the invoice exactly
 - payments.reference_once = a wallet transfer reference can be used once
 - payments.owner_alert = every approval raises an owner-visible alert
+- payments.cash_rounding = cash invoices round UP to the next multiple of 5 EGP (43 → 45) as a recorded "rounding" line paid with the invoice; wallet transfers stay exact (owner, 2026-11-28)
+
+## customers
+- students.verification = human judgement by reception/admin on site (the verify button); no document workflow; closed topic — do not raise it again (owner, 2026-11-28)
+
+## rooms
+- rooms.classrooms = the classrooms are room_small (100/h), room_medium (120/h), room_large (180/h) in Business, floor 2; customers book a specific one; they pay the real time through the normal room session; a walk-in is refused while another customer's booking covers now (room_booked) (owner, 2026-11-28)
+- rooms.generic_classroom = retired (inactive); old bookings stay visible to staff
+
+## tables
+- tables.numbering = pending owner input: number of tables per floor (tables only, chairs are not tracked), used for table numbering
 
 ## roles
 - roles.set = customer (user), reception, admin, owner

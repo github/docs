@@ -86,11 +86,13 @@ export interface Booking {
 export const WORKSPACE_SPACES: Space[] = [
   { code: "floor1", nameAr: "الدور الأول — منطقة عامة", nameEn: "Floor 1 — Open area", kind: "floor" },
   { code: "floor2", nameAr: "الدور الثاني — بزنس", nameEn: "Floor 2 — Business", kind: "floor" },
-  { code: "room_small", nameAr: "غرفة خاصة صغيرة", nameEn: "Small private room", kind: "room" },
-  { code: "room_medium", nameAr: "غرفة خاصة متوسطة", nameEn: "Medium private room", kind: "room" },
-  { code: "room_large", nameAr: "غرفة خاصة كبيرة", nameEn: "Large private room", kind: "room" },
-  { code: "classroom", nameAr: "كلاس روم — الدور الثاني", nameEn: "Classroom — Floor 2", kind: "classroom" },
+  // The three classrooms are bookable rooms in Business (floor 2), billed per hour (owner decision, 2026-11-28).
+  { code: "room_small", nameAr: "كلاس روم صغيرة — الدور الثاني", nameEn: "Small classroom — Floor 2", kind: "room" },
+  { code: "room_medium", nameAr: "كلاس روم متوسطة — الدور الثاني", nameEn: "Medium classroom — Floor 2", kind: "room" },
+  { code: "room_large", nameAr: "كلاس روم كبيرة — الدور الثاني", nameEn: "Large classroom — Floor 2", kind: "room" },
 ];
+export const BOOKABLE_ROOMS = ["room_small", "room_medium", "room_large"] as const;
+export type BookableRoom = (typeof BOOKABLE_ROOMS)[number];
 
 export const PRICING_RULES: PricingRule[] = [
   { spaceCode: "floor1", customerType: "student", hourlyRate: 15, dayCap: 60 },

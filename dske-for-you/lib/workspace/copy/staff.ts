@@ -53,7 +53,7 @@ export const staffCopy = {
   startFor: { ar: "ابدأ سيشن للعميل", en: "Start a session" },
   endFor: { ar: "إنهاء سيشن العميل", en: "End the session" },
   overrideHours: { ar: "فتح خارج المواعيد (مدير/مالك)", en: "Open outside hours (admin/owner)" },
-  todayClassroom: { ar: "حجوزات الكلاس روم النهارده", en: "Today's classroom bookings" },
+  todayClassroom: { ar: "حجوزات الكلاسات النهارده", en: "Today's classroom bookings" },
   noneToday: { ar: "مفيش حجوزات النهارده.", en: "No bookings today." },
   dues: { ar: "مستحق {amount}", en: "Owes {amount}" },
   // Admin

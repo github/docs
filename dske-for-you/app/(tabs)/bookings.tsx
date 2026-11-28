@@ -1,10 +1,11 @@
 import { useMemo, useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 
+import { RoomPicker, useRoomName, useRoomRate } from "@/components/bookings/room-picker";
 import { Badge, Button, Card, Chip, ConfirmSheet, EmptyState, Header, Loading, Notice, Row, Screen, SectionTitle, useFlash, useNow, useT } from "@/components/dske";
 import { useColors } from "@/hooks/use-colors";
 import { trpc } from "@/lib/trpc";
-import { durationLabel } from "@/lib/workspace/data";
+import { durationLabel, type BookableRoom } from "@/lib/workspace/data";
 import { cairoDate } from "@/lib/workspace/time";
 import { useAccount } from "@/lib/workspace/use-account";
 
@@ -13,7 +14,7 @@ const STEP_MIN = 30;
 
 export default function BookingsScreen() {
   const c = useColors();
-  const { t, err, lang, align } = useT();
+  const { t, err, money, lang, align } = useT();
   const account = useAccount();
   const utils = trpc.useUtils();
   const { flash, show } = useFlash();
@@ -22,11 +23,14 @@ export default function BookingsScreen() {
   const today = cairoDate(new Date(now));
   const days = useMemo(() => Array.from({ length: 14 }, (_, i) => cairoDate(new Date(new Date(`${today}T12:00:00Z`).getTime() + i * 86400_000))), [today]);
   const [date, setDate] = useState(days[0]!);
+  const [room, setRoom] = useState<BookableRoom>("room_small");
   const [minutes, setMinutes] = useState(90);
+  const rate = useRoomRate();
+  const roomName = useRoomName();
   const [start, setStart] = useState<Date | null>(null);
   const [cancelId, setCancelId] = useState<number | null>(null);
 
-  const day = trpc.workspace.bookings.day.useQuery({ date }, { enabled: !!account.user });
+  const day = trpc.workspace.bookings.day.useQuery({ date, spaceCode: room }, { enabled: !!account.user });
   const mine = trpc.workspace.bookings.mine.useQuery(undefined, { enabled: !!account.user });
   const create = trpc.workspace.bookings.create.useMutation({
     onSuccess: () => { show(t("booked")); setStart(null); void utils.workspace.bookings.invalidate(); },
@@ -66,6 +70,9 @@ export default function BookingsScreen() {
       <Header title={t("bookTitle")} subtitle={t("bookSubtitle")} />
       {flash ? <Notice text={flash.text} tone={flash.tone} /> : null}
 
+      <SectionTitle title={t("bookRoom")} icon="easel-outline" />
+      <RoomPicker value={room} onChange={(r) => { setRoom(r); setStart(null); }} />
+
       <SectionTitle title={t("bookDay")} icon="calendar-outline" />
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
         {days.map((d, i) => {
@@ -101,7 +108,8 @@ export default function BookingsScreen() {
         </View>
       )}
       <Button label={start ? t("bookNow", { time: fmtTime(start) }) : t("bookPick")} icon="checkmark-circle-outline" disabled={!start} loading={create.isPending}
-        onPress={() => start && create.mutate({ startsAt: start.toISOString(), minutes })} />
+        onPress={() => start && create.mutate({ spaceCode: room, startsAt: start.toISOString(), minutes })} />
+      {rate(room) != null ? <Text style={{ fontSize: 14, fontWeight: "800", color: c.foreground, textAlign: "center" }}>{t("bookEstimate", { amount: money(((rate(room) ?? 0) * minutes) / 60) })}</Text> : null}
       <Text style={{ fontSize: 12.5, color: c.muted, textAlign: "center" }}>{t("classroomPriceNote")}</Text>
 
       <SectionTitle title={t("myBookings")} icon="bookmark-outline" />
@@ -109,6 +117,7 @@ export default function BookingsScreen() {
         <Card key={b.id}>
           <Row style={{ justifyContent: "space-between" }}>
             <View style={{ gap: 3, flexShrink: 1 }}>
+              <Text style={{ fontSize: 13, fontWeight: "800", color: c.primaryText, textAlign: align }}>{roomName(b.spaceCode)}{b.estimate != null ? ` · ${t("bookEstimate", { amount: money(b.estimate) })}` : ""}</Text>
               <Text style={{ fontSize: 15.5, fontWeight: "800", color: c.foreground, textAlign: align }}>{new Date(b.startsAt).toLocaleDateString(locale, { weekday: "long", day: "numeric", month: "long", timeZone: "Africa/Cairo" })}</Text>
               <Text style={{ fontSize: 14, color: c.muted, textAlign: align }}>{fmtTime(new Date(b.startsAt))} – {fmtTime(new Date(b.endsAt))}</Text>
             </View>

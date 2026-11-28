@@ -5,6 +5,7 @@ import { PRICING_RULES } from "../../lib/workspace/data";
 import { liveEstimate } from "../../lib/workspace/pricing";
 import { cairoDate, closingInstant } from "../../lib/workspace/time";
 import { DEFAULT_HOURS, isOpen } from "../../lib/workspace/utils";
+import { roomBookedByOther } from "./bookings";
 import { spaceForUpdate } from "./catalog";
 import { affected, clock, ensureCustomer, fail, isDuplicateKey, lockActiveCustomer, money, num, priceType, raiseAlert, requireDb, toSecond, type Exec } from "./core";
 
@@ -50,6 +51,8 @@ export async function openSession(userId: number, spaceCode: string, opts: { ope
     const space = await spaceForUpdate(tx, spaceCode);
     if (!space) fail("space_not_found", "NOT_FOUND");
     if (space.kind === "classroom") fail("classroom_requires_offer");
+    // A booked classroom belongs to its booker for the booked time; walk-ins are refused.
+    if (space.kind === "room" && (await roomBookedByOther(tx, spaceCode, userId, now))) fail("room_booked", "CONFLICT");
     if (space.capacity != null) {
       // Locking read: counts the latest committed sessions, never a stale snapshot.
       const [row] = await tx.select({ n: count() }).from(workspaceSessions).where(and(eq(workspaceSessions.spaceCode, spaceCode), eq(workspaceSessions.status, "active"))).for("update");

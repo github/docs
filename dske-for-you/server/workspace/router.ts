@@ -3,7 +3,7 @@ import { z } from "zod";
 import { adminProcedure, protectedProcedure, publicProcedure, router, staffProcedure } from "../_core/trpc";
 import { acknowledgeAlert, allMenuItems, closeDay, exportPayments, listUsers, ownerOverview, setCapacity, setMenuItem, setRole, setWalletReceiver } from "./admin";
 import { automationStatus, setOwnerPush } from "./automation";
-import { cancelBooking, classroomDay, createBooking, myBookings } from "./bookings";
+import { cancelBooking, createBooking, myBookings, roomsDay } from "./bookings";
 import { publicCatalog } from "./catalog";
 import { cancelMyCheckout, createCheckout, rotateCashQr } from "./checkout";
 import { fail, requireDb } from "./core";
@@ -29,14 +29,15 @@ const checkinId = z.string().uuid();
 const amount = z.number().nonnegative().max(1_000_000);
 const spaceCode = z.string().min(1).max(64);
 const reason = z.string().max(200);
+const room = z.enum(["room_small", "room_medium", "room_large"]);
 
 const bookingsRouter = router({
   mine: customerProcedure.query(async ({ ctx }) => myBookings(await requireDb(), ctx.user.id)),
-  create: customerProcedure.input(z.object({ startsAt: z.string().datetime({ offset: true }), minutes: z.number().int(), note: z.string().max(300).optional() })).mutation(({ ctx, input }) => createBooking(ctx.user.id, input)),
+  create: customerProcedure.input(z.object({ spaceCode: room, startsAt: z.string().datetime({ offset: true }), minutes: z.number().int(), note: z.string().max(300).optional() })).mutation(({ ctx, input }) => createBooking(ctx.user.id, input)),
   cancel: customerProcedure.input(z.object({ id: z.number().int().positive() })).mutation(({ ctx, input }) => cancelBooking({ id: ctx.user.id, staff: false }, input.id)),
   /** Busy ranges only — customers never see who booked. */
-  day: customerProcedure.input(z.object({ date })).query(async ({ input }) => {
-    const day = await classroomDay(input.date);
+  day: customerProcedure.input(z.object({ date, spaceCode: room })).query(async ({ input }) => {
+    const day = await roomsDay(input.date, input.spaceCode);
     return { date: day.date, window: day.window, busy: day.rows.map((r) => ({ startsAt: r.startsAt, endsAt: r.endsAt })) };
   }),
 });
@@ -61,8 +62,8 @@ const staffRouter = router({
   }),
   closeSessionFor: deskProcedure.input(z.object({ checkinId })).mutation(async ({ input }) => closeSession(await userIdForCheckin(input.checkinId), "staff")),
   bookingsDay: deskProcedure.input(z.object({ date })).query(async ({ input }) => {
-    const day = await classroomDay(input.date);
-    return { date: day.date, window: day.window, bookings: day.rows.map((r) => ({ id: r.id, startsAt: r.startsAt, endsAt: r.endsAt, name: r.name ?? "—", note: r.note })) };
+    const day = await roomsDay(input.date);
+    return { date: day.date, window: day.window, bookings: day.rows.map((r) => ({ id: r.id, spaceCode: r.spaceCode, startsAt: r.startsAt, endsAt: r.endsAt, name: r.name ?? "—", note: r.note })) };
   }),
   cancelBooking: deskProcedure.input(z.object({ id: z.number().int().positive() })).mutation(({ ctx, input }) => cancelBooking({ id: ctx.user.id, staff: true }, input.id)),
 });

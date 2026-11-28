@@ -129,7 +129,7 @@ export const workspacePayments = mysqlTable("workspace_payments", {
   sessionId: int("sessionId").references(() => workspaceSessions.id),
   orderId: int("orderId").references(() => workspaceOrders.id),
   checkoutId: int("checkoutId").references(() => workspaceCheckouts.id),
-  kind: mysqlEnum("kind", ["session", "order", "day_pass", "offer"]).notNull(),
+  kind: mysqlEnum("kind", ["session", "order", "day_pass", "offer", "rounding"]).notNull(),
   /** "unassigned" until the customer pays through a cash or wallet checkout. */
   method: mysqlEnum("method", ["cash", "wallet", "gateway", "unassigned"]).notNull().default("unassigned"),
   status: mysqlEnum("status", ["pending", "paid", "failed", "refunded"]).notNull().default("pending"),

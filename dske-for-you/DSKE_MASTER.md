@@ -263,6 +263,17 @@ server read this file.
 - payments.staff_amount = staff type the received amount; it must equal the invoice exactly
 - payments.reference_once = a wallet transfer reference can be used once
 - payments.owner_alert = every approval raises an owner-visible alert
+- payments.cash_rounding = cash invoices round UP to the next multiple of 5 EGP (43 → 45) as a recorded "rounding" line paid with the invoice; wallet transfers stay exact (owner, 2026-11-28)
+
+## customers
+- students.verification = human judgement by reception/admin on site (the verify button); no document workflow; closed topic — do not raise it again (owner, 2026-11-28)
+
+## rooms
+- rooms.classrooms = the classrooms are room_small (100/h), room_medium (120/h), room_large (180/h) in Business, floor 2; customers book a specific one; they pay the real time through the normal room session; a walk-in is refused while another customer's booking covers now (room_booked) (owner, 2026-11-28)
+- rooms.generic_classroom = retired (inactive); old bookings stay visible to staff
+
+## tables
+- tables.numbering = pending owner input: number of tables per floor (tables only, chairs are not tracked), used for table numbering
 
 ## roles
 - roles.set = customer (user), reception, admin, owner
@@ -1497,9 +1508,10 @@ The A→Z plan was executed on the `code.zip` line, which now lives in this fold
 | S8 Release prep | R4 mark redrawn, 6 icons regenerated (`pnpm icons`), navy splash/adaptive icon, explicit `pnpm db:seed` | icon contact sheet reviewed |
 | S9 Resilience & live ops | offline bar, bilingual crash screen and sign-in screen, live banners (order ready / paid / transfer rejected), desk arrival chime, per-user mutation rate limit, 100 KB body cap, CI workflow (MySQL 8.4 + MariaDB 10.11) | live browser runs: banner 13 s, desk alert 7.9 s, offline bar 0.5 s; 71/71 tests on MariaDB 10.11 **and** MySQL 8.0 |
 | S10 Owner intelligence & automation | 7/30-day reports (revenue by day and method, growth vs previous period, peak hours, best sellers, new vs returning, by space), live reception floor with running amounts, name/mobile search, automatic day summary after closing, opt-in owner push (no PII, retry-safe), translation-coverage test, one-command `pnpm gate` | 79/79 tests on MariaDB 10.11 **and** MySQL 8.0; live server raised its first day summary; 9 phone screenshots, no console errors |
+| S11 Owner decisions (2026-11-28) | student check stays human judgement (locked, closed topic); classrooms = the three Business rooms (100/120/180 per hour), booked per room with an estimate, walk-ins refused while booked (`room_booked`), generic classroom retired; cash invoices round up to the next 5 EGP as a recorded `rounding` line (wallet exact); migration 0005 expand-only | 82/82 tests on MariaDB 10.11 **and** MySQL 8.0; live invoice 43 + 2 rounding = 45; booking screens in ar/en |
 
 Found and fixed during execution (not in §9): InnoDB snapshot reads let two customers take the last seat (fixed with
 locking reads), and second-precision DB timestamps billed an exact hour as 75 minutes (fixed + regression test).
 DEF-12 resolved by evidence: the pinned pnpm 9 reads the `package.json` field, so `PNPM-IGNORED-FIELD` now fires only
-for pnpm ≥ 10. Final gate (`pnpm gate`): `pnpm check` ✅ · `pnpm lint` ✅ · 79/79 tests ✅ (MariaDB 10.11 and MySQL 8.0) · MCP self-test ✅ · `dske_audit` P0 0 · P1 0 · P2 0.
-Not done (needs owner input): real-device camera test, EAS build, external alert channels, classroom pricing.
+for pnpm ≥ 10. Final gate (`pnpm gate`): `pnpm check` ✅ · `pnpm lint` ✅ · 82/82 tests ✅ (MariaDB 10.11 and MySQL 8.0) · MCP self-test ✅ · `dske_audit` P0 0 · P1 0 · P2 0.
+Not done (needs owner input): table counts for table numbering, real-device camera test, EAS build, Telegram/email alert details, the dedicated GitHub repository.

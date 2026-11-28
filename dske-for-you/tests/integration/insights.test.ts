@@ -35,24 +35,24 @@ describeDb("owner reports, live floor, automation (real DB)", () => {
     await desk.workspace.staff.approveTransfer({ checkoutId: wallet.checkoutId, receivedAmount: 20 });
     setNow("2026-11-26T10:00:00Z");
     const newcomer = callerFor(await makeUser());
-    await visit(newcomer, "floor2", 61, { code: "cold-2", quantity: 2 }); // 31.25 + 130
-    expect(await payCash(newcomer, desk)).toBe(161.25);
+    await visit(newcomer, "floor2", 61, { code: "cold-2", quantity: 2 }); // 31.25 + 130 = 161.25
+    expect(await payCash(newcomer, desk)).toBe(165); // cash rounds up to the next 5 EGP
 
     const owner = callerFor(await makeUser("owner"));
     const week = await owner.workspace.admin.reports({ days: 7 });
     expect(week.from).toBe("2026-11-20");
     expect(week.series).toHaveLength(7);
     expect(week.series.find((d) => d.date === "2026-11-25")).toMatchObject({ revenue: 20, wallet: 20, cash: 0, sessions: 1, orders: 0 });
-    expect(week.series.find((d) => d.date === "2026-11-26")).toMatchObject({ revenue: 161.25, cash: 161.25, sessions: 1, orders: 1 });
-    expect(week.totals).toMatchObject({ revenue: 181.25, previousRevenue: 20, growth: 806.3, sessions: 2, paidTickets: 2, avgTicket: 90.63, customers: 2, newCustomers: 1, returningCustomers: 1, orders: 1 });
+    expect(week.series.find((d) => d.date === "2026-11-26")).toMatchObject({ revenue: 165, cash: 165, sessions: 1, orders: 1 });
+    expect(week.totals).toMatchObject({ revenue: 185, previousRevenue: 20, growth: 825, sessions: 2, paidTickets: 2, avgTicket: 92.5, customers: 2, newCustomers: 1, returningCustomers: 1, orders: 1 });
     expect(week.peakHours[12]).toBe(0.29); // two hour-long visits at 12:00 Cairo over 7 days
     expect(week.topItems[0]).toMatchObject({ code: "cold-2", quantity: 2, revenue: 130 });
     expect(week.bySpace.map((s) => s.spaceCode).sort()).toEqual(["floor1", "floor2"]);
     // Same revenue rule as close-day.
-    expect((await owner.workspace.admin.closeDay({ date: "2026-11-26" })).revenue).toBe(161.25);
+    expect((await owner.workspace.admin.closeDay({ date: "2026-11-26" })).revenue).toBe(165);
 
     const month = await owner.workspace.admin.reports({ days: 30 });
-    expect(month.totals).toMatchObject({ revenue: 201.25, sessions: 3, customers: 2, newCustomers: 2, growth: null });
+    expect(month.totals).toMatchObject({ revenue: 205, sessions: 3, customers: 2, newCustomers: 2, growth: null });
     expect(await outcome(owner.workspace.admin.reports({ days: 14 } as never))).not.toBe("ok");
   });
 

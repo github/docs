@@ -44,6 +44,7 @@ export const WORKSPACE_ERRORS = [
   "invalid_price",
   "rate_limited",
   "owner_push_unavailable",
+  "room_booked",
 ] as const;
 
 export type WorkspaceErrorCode = (typeof WORKSPACE_ERRORS)[number];

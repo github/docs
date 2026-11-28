@@ -5,6 +5,7 @@ import { Platform, Text, View } from "react-native";
 import { Badge, Button, Card, Chip, ConfirmSheet, EmptyState, Field, Header, Loading, Notice, QrCode, Row, Screen, Segmented, SectionTitle, useFlash, useT } from "@/components/dske";
 import { InvoiceCard, STATUS_TONE, useCountdown, type Invoice } from "@/components/pay/invoice-card";
 import { useColors } from "@/hooks/use-colors";
+import { roundCashUp } from "@/shared/workspace/checkout";
 import { trpc } from "@/lib/trpc";
 import { DAY_PASS_SPACES, PRICING_RULES, type DayPassSpace } from "@/lib/workspace/data";
 import { dayPassPrice } from "@/lib/workspace/pricing";
@@ -135,8 +136,9 @@ export default function PayScreen() {
           <Segmented value={method} onChange={setMethod} options={[{ value: "cash", label: t("methodCash"), icon: "cash-outline" }, { value: "wallet", label: t("methodWallet"), icon: "phone-portrait-outline" }]} />
           <Row style={{ justifyContent: "space-between", paddingHorizontal: 4 }}>
             <Text style={{ fontSize: 15, fontWeight: "700", color: c.muted }}>{t("total")}</Text>
-            <Text style={{ fontSize: 24, fontWeight: "900", color: c.foreground }}>{money(preview)}</Text>
+            <Text style={{ fontSize: 24, fontWeight: "900", color: c.foreground }}>{money(method === "cash" ? roundCashUp(preview) : preview)}</Text>
           </Row>
+          {method === "cash" && roundCashUp(preview) !== preview ? <Text style={{ fontSize: 12.5, color: c.muted, textAlign: align }}>{t("cashRoundingNote")}</Text> : null}
           <Button label={t("prepareInvoice")} icon="receipt-outline" disabled={preview <= 0} loading={create.isPending}
             onPress={() => create.mutate({ method, includeDues: true, ...(pass ? { dayPass: pass } : {}) })} />
         </>

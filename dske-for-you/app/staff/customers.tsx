@@ -19,7 +19,8 @@ export default function CustomersScreen() {
   const [space, setSpace] = useState("floor1");
   const [override, setOverride] = useState(false);
   const utils = trpc.useUtils();
-  const spaces = (useCatalog().data?.spaces ?? []).filter((s) => s.kind !== "classroom");
+  const allSpaces = useCatalog().data?.spaces ?? [];
+  const spaces = allSpaces.filter((s) => s.kind !== "classroom");
   const profile = trpc.workspace.staff.customer.useQuery({ code: code ?? "" }, { enabled: !!code, retry: false });
   const today = trpc.workspace.staff.bookingsDay.useQuery({ date: cairoDate(new Date()) });
   const after = (text: string) => { show(text); void utils.workspace.staff.customer.invalidate(); void utils.workspace.staff.floor.invalidate(); void utils.workspace.catalog.invalidate(); };
@@ -78,6 +79,7 @@ export default function CustomersScreen() {
           <Row style={{ justifyContent: "space-between" }}>
             <View style={{ gap: 2, flexShrink: 1 }}>
               <Text style={{ fontSize: 15, fontWeight: "800", color: c.foreground, textAlign: align }}>{b.name}</Text>
+              <Text style={{ fontSize: 12.5, fontWeight: "800", color: c.primaryText, textAlign: align }}>{allSpaces.find((x) => x.code === b.spaceCode)?.[lang === "ar" ? "nameAr" : "nameEn"] ?? b.spaceCode}</Text>
               <Text style={{ fontSize: 13.5, color: c.muted, textAlign: align }}>{fmt(b.startsAt)} – {fmt(b.endsAt)}{b.note ? ` · ${b.note}` : ""}</Text>
             </View>
             <Button label={t("cancelBooking")} size="sm" variant="secondary" onPress={() => cancelBooking.mutate({ id: b.id })} />

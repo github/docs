@@ -4,7 +4,7 @@ export const CASH_QR_PREFIX = "DSKE-CASH/1";
 export const CASH_QR_TTL_MS = 10 * 60 * 1000;
 export const WALLET_SUBMIT_TTL_MS = 60 * 60 * 1000;
 
-export type CheckoutLineKind = "session" | "order" | "day_pass";
+export type CheckoutLineKind = "session" | "order" | "day_pass" | "rounding";
 export interface CheckoutLine {
   kind: CheckoutLineKind;
   paymentId: number;
@@ -17,6 +17,15 @@ export const round2 = (n: number) => Math.round((n + Number.EPSILON) * 100) / 10
 
 /** Exact to the piaster: amounts are stored with 2 decimals. */
 export const sameAmount = (a: number, b: number) => Number.isFinite(a) && Number.isFinite(b) && Math.abs(round2(a) - round2(b)) < 0.005;
+
+/** Cash invoices round UP to the next multiple of 5 EGP (owner decision: 43 → 45). Integer piasters avoid float drift. */
+export const CASH_ROUND_STEP = 5;
+export function roundCashUp(total: number, step = CASH_ROUND_STEP): number {
+  const piasters = Math.round(total * 100);
+  if (piasters <= 0) return 0;
+  const stepP = step * 100;
+  return (Math.ceil(piasters / stepP) * stepP) / 100;
+}
 
 export const totalOf = (lines: Pick<CheckoutLine, "amount">[]) => round2(lines.reduce((sum, line) => sum + line.amount, 0));
 

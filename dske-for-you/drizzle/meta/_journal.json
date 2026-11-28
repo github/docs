@@ -36,6 +36,13 @@
       "when": 1795844267061,
       "tag": "0004_expand_payments_sessions",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "5",
+      "when": 1795869314208,
+      "tag": "0005_expand_cash_rounding_rooms",
+      "breakpoints": true
     }
   ]
 }

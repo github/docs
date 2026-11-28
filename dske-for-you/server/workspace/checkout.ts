@@ -5,7 +5,7 @@ import { workspaceCheckouts, workspaceDayPasses, workspaceOrders, workspacePayme
 import { DAY_PASS_SPACES, PRICING_RULES, WORKSPACE_SPACES, type DayPassSpace } from "../../lib/workspace/data";
 import { dayPassPrice } from "../../lib/workspace/pricing";
 import { cairoDate } from "../../lib/workspace/time";
-import { buildCashQr, CASH_QR_TTL_MS, totalOf, WALLET_SUBMIT_TTL_MS, type CheckoutLine } from "../../shared/workspace/checkout";
+import { buildCashQr, CASH_QR_TTL_MS, CASH_ROUND_STEP, round2, roundCashUp, totalOf, WALLET_SUBMIT_TTL_MS, type CheckoutLine } from "../../shared/workspace/checkout";
 import { affected, clock, ensureCustomer, fail, lockActiveCustomer, money, num, priceType, requireDb, walletReceiver, type Exec, type Tx } from "./core";
 
 export const sha256 = (value: string) => createHash("sha256").update(value, "utf8").digest("hex");
@@ -27,10 +27,10 @@ export function parseLines(json: string): CheckoutLine[] {
   }
 }
 
-/** Returns reserved dues to the customer's balance and voids an unpaid day pass. Never deletes anything. */
+/** Returns reserved dues to the customer's balance and voids an unpaid day pass and cash rounding. Never deletes anything. */
 async function release(tx: Tx, checkoutId: number) {
   await tx.update(workspacePayments).set({ checkoutId: null }).where(and(eq(workspacePayments.checkoutId, checkoutId), eq(workspacePayments.status, "pending"), inArray(workspacePayments.kind, ["session", "order"])));
-  await tx.update(workspacePayments).set({ status: "failed" }).where(and(eq(workspacePayments.checkoutId, checkoutId), eq(workspacePayments.status, "pending"), eq(workspacePayments.kind, "day_pass")));
+  await tx.update(workspacePayments).set({ status: "failed" }).where(and(eq(workspacePayments.checkoutId, checkoutId), eq(workspacePayments.status, "pending"), inArray(workspacePayments.kind, ["day_pass", "rounding"])));
   await tx.update(workspaceDayPasses).set({ status: "cancelled" }).where(and(eq(workspaceDayPasses.checkoutId, checkoutId), eq(workspaceDayPasses.status, "awaiting_cash")));
 }
 
@@ -111,6 +111,14 @@ export async function createCheckout(userId: number, input: { method: "cash" | "
       await tx.insert(workspaceDayPasses).values({ userId, checkoutId: checkout.id, spaceCode: passPlan.space, customerType: priceType(customer), serviceDate: passPlan.serviceDate, amount: money(passPlan.amount), status: "awaiting_cash" });
       const [payment] = await tx.insert(workspacePayments).values({ userId, checkoutId: checkout.id, kind: "day_pass", method: "unassigned", status: "pending", amount: money(passPlan.amount) }).$returningId();
       lines.push({ kind: "day_pass", paymentId: payment.id, labelAr: `باقة يوم — ${space.nameAr}`, labelEn: `Day pass — ${space.nameEn}`, amount: passPlan.amount });
+    }
+    if (input.method === "cash") {
+      const exact = totalOf(lines);
+      const extra = round2(roundCashUp(exact) - exact);
+      if (extra > 0) {
+        const [payment] = await tx.insert(workspacePayments).values({ userId, checkoutId: checkout.id, kind: "rounding", method: "unassigned", status: "pending", amount: money(extra) }).$returningId();
+        lines.push({ kind: "rounding", paymentId: payment.id, labelAr: `تقريب الكاش لأقرب ${CASH_ROUND_STEP} ج`, labelEn: `Cash rounding to the next ${CASH_ROUND_STEP} EGP`, amount: extra });
+      }
     }
     const total = totalOf(lines);
     await tx.update(workspaceCheckouts).set({ total: money(total), itemsJson: JSON.stringify(lines) }).where(eq(workspaceCheckouts.id, checkout.id));

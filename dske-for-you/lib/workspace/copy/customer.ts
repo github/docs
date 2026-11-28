@@ -90,7 +90,7 @@ export const customerCopy = {
   copy: { ar: "نسخ", en: "Copy" },
   copied: { ar: "اتنسخ", en: "Copied" },
   // Bookings
-  bookTitle: { ar: "حجز الكلاس روم", en: "Book the classroom" },
+  bookTitle: { ar: "حجز كلاس روم", en: "Book a classroom" },
   bookSubtitle: { ar: "من نص ساعة لحد 8 ساعات، ولحد 60 يوم قدّام.", en: "30 minutes to 8 hours, up to 60 days ahead." },
   bookDay: { ar: "اليوم", en: "Day" },
   bookStart: { ar: "البداية", en: "Start" },
@@ -102,7 +102,12 @@ export const customerCopy = {
   noBookings: { ar: "مفيش حجوزات جاية.", en: "No upcoming bookings." },
   cancelBooking: { ar: "إلغاء الحجز", en: "Cancel booking" },
   cancelBookingConfirm: { ar: "تلغي الحجز ده؟", en: "Cancel this booking?" },
-  classroomPriceNote: { ar: "سعر الكلاس روم بيتحدد مع الاستقبال.", en: "Classroom pricing is arranged with reception." },
+  classroomPriceNote: { ar: "بتدفع الوقت الفعلي في الكلاس روم بالساعة، والاستقبال بيفتحهالك وقت الحجز.", en: "You pay the actual time in the classroom by the hour; reception opens it for you at your booking time." },
+  bookRoom: { ar: "اختار الكلاس روم", en: "Choose the classroom" },
+  legacyClassroom: { ar: "كلاس روم", en: "Classroom" },
+  ratePerHour: { ar: "{amount} / ساعة", en: "{amount} / hour" },
+  bookEstimate: { ar: "التكلفة المتوقعة: {amount}", en: "Estimated cost: {amount}" },
+  cashRoundingNote: { ar: "فواتير الكاش بتتقرّب لأقرب 5 ج لفوق (مثلًا 43 ← 45). التحويل بالمحفظة بالمبلغ بالظبط.", en: "Cash bills round up to the next 5 EGP (e.g. 43 → 45). Wallet transfers are exact." },
   dayClosed: { ar: "مقفول اليوم ده", en: "Closed that day" },
   today: { ar: "النهارده", en: "Today" },
   // Account
