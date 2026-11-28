@@ -543,7 +543,9 @@ Customers are Egyptian students and freelancers holding a phone in one hand at a
 register: «ابدأ سيشن», «وري الكود ده للموظف») is the product's voice; English is a full, equal translation.
 
 ## Strings
-- Every visible string lives in `lib/workspace/i18n.ts` as `{ ar, en }`. Arabic is written first and is the source.
+- Every visible string lives in the `{ ar, en }` dictionaries under `lib/workspace/copy/` (merged and exposed by
+  `lib/workspace/i18n.ts` → `t(key, lang, vars)`; server error codes in `copy/errors.ts` → `errorText()`).
+  Arabic is written first and is the source. In components use `useT()` from `components/dske`.
 - Translate everything the user can see or hear: text, `placeholder`, `accessibilityLabel`, `accessibilityHint`,
   `title`, toasts, empty states, and server error codes. Map each tRPC error code (`outside_hours`, `space_full`,
   `cash_amount_mismatch`, …) to a `{ ar, en }` message; never show the raw code or an English stack message.
@@ -560,15 +562,22 @@ register: «ابدأ سيشن», «وري الكود ده للموظف») is the
 - Test both languages for every new screen: no leftover Arabic in English mode, no clipped text, no overlap of the
   header with the floating language/theme buttons.
 
+## Component kit (`components/dske`)
+Build screens from the kit instead of raw styles: `Screen` (direction, safe area, pull-to-refresh, sticky footer),
+`Header`, `HeroCard` (navy gradient + copper glow), `Card`, `SectionTitle`, `Button` (copper with navy text),
+`IconButton`, `Chip`, `Segmented`, `Stepper`, `Field`, `Badge`, `Notice`, `ConfirmSheet`, `QrCode`, `EmptyState`,
+`useFlash`, `useNow`, `alpha()`. On web an `<input>` keeps an intrinsic width — `Field` sets `minWidth: 0`; keep it.
+
 ## Layout and touch
 - Portrait, one hand: the main action sits low and large (≥ 44 pt tall, full width); secondary actions are smaller.
 - Each screen leads to one decision. Home leads with «ابدأ سيشن»; the quick check-in QR is one tap away.
 - Status uses colour + text, never colour alone: success green, warning amber, error red for alerts only.
 
 ## Brand tokens (`theme.config.js`)
-navy `#101820` (text/dark background), ivory `#F7F4EF` (background), copper `#B9794A` (primary action),
-surface `#FFFCF8`, border `#E2DAD0`, success `#2F7D61`, warning `#C18A3A`, error `#B84C4C` — each has a dark-mode
-pair in the same file. Use the tokens; do not introduce new hex values. (`plan.md` mentions an orange `#F26B38`;
+navy `brand`/`foreground`, ivory `background`, copper `primary` (fills) with `primaryText` (copper text) and
+`onPrimary` (text on copper), `surface`, `surfaceAlt`, `border`, `onBrand`/`onBrandMuted` (text on navy), and
+`success`/`warning`/`error` with `*Soft` tints — each with a dark-mode pair. Every text pair is ≥ 4.5:1 in both modes.
+Use the tokens (and `alpha(token, a)` for overlays); do not introduce new hex values. (`plan.md` mentions an orange `#F26B38`;
 that is superseded by the copper brand in TODO §9 and the theme file.)
 
 ## Confirmations and feedback
@@ -932,7 +941,10 @@ const FILE_RULES = [
     check(file, text) {
       if (!/(^|\/)package\.json$/.test(file) || /node_modules/.test(file)) return [];
       const i = text.search(/"pnpm"\s*:\s*\{[^}]*onlyBuiltDependencies/);
-      return i < 0 ? [] : [{ line: lineOf(text, i), snippet: '"pnpm": { "onlyBuiltDependencies": … }', msg: "Current pnpm ignores the package.json \"pnpm\" field, so build scripts for these packages may not run.", fix: "Move onlyBuiltDependencies to pnpm-workspace.yaml." }];
+      // pnpm 9 reads the package.json "pnpm" field; pnpm >= 10 ignores it. Only flag when the pinned pnpm is >= 10 (or unpinned).
+      const pinned = /"packageManager"\s*:\s*"pnpm@(\d+)\./.exec(text);
+      if (i < 0 || (pinned && Number(pinned[1]) < 10)) return [];
+      return [{ line: lineOf(text, i), snippet: '"pnpm": { "onlyBuiltDependencies": … }', msg: "pnpm >= 10 ignores the package.json \"pnpm\" field, so build scripts for these packages may not run.", fix: "Move onlyBuiltDependencies to pnpm-workspace.yaml (pnpm >= 10), or pin pnpm 9 in packageManager." }];
     },
   },
   {
@@ -1434,3 +1446,27 @@ Each slice ends with the §5 `dske-verify-release` report. Order matters: money 
 | Extraction round-trip: the §1 command run on this file in an empty folder | **15/15 files byte-identical** to the tested files; a second run skips all 15; `selftest.mjs` from the extracted copy → All checks passed |
 | `settings.json` against the official schema (json.schemastore.org `claude-code-settings`, validated with ajv) | **valid** |
 | **Not run** | The app's own `pnpm check` / `pnpm test` (the Expo dependencies were not installed here); a live Claude Code session loading these hooks; any build |
+
+---
+
+## 13. Execution status (2026-11-28)
+
+The A→Z plan was executed on the `code.zip` line, which now lives in this folder. Detail per area: `TODO.md`.
+
+| Slice | Result | Evidence |
+|---|---|---|
+| S0 Consolidate | Done — project + kit in one repo; the hardened checkout design from line (b) ported in | baseline `pnpm check`/`pnpm test` green before changes |
+| S1 Payments | DEF-01…05 and DEF-13 fixed: server-priced invoices, sha256-hashed single-use QR (10 min, rotatable), wallet references unique, exact typed amounts, owner alerts, transactions | `tests/integration/payments.test.ts` (10), incl. two simultaneous settlements → exactly one succeeds |
+| S2 Session engine | DEF-06…08 fixed: hours + admin override, row-locked capacity, DB-enforced single session, day cap, day pass, auto-close at closing / 12 h | `tests/integration/sessions.test.ts` (11), incl. last-seat and triple-open races |
+| S3 Menu & kitchen | DB-priced orders, 3-column board, chime + vibration + per-device mute | payments suite + 15 phone screenshots |
+| S4 QR & profile | WS1 codes on a UUID (no internal ids), staff lookup, student verification | unit + integration tests |
+| S5 Roles & admin | owner-only elevation, no self role change, alerts-first owner view, CSV export (formula-safe) | `tests/integration/permissions.test.ts`: every procedure × 5 roles; fails on any unclassified procedure |
+| S6 Bookings | alignment, 30–480 min, 60-day horizon, opening hours, race-safe overlap, deletion guards | `tests/integration/admin-bookings.test.ts` |
+| S7 Hardening | 36 colour pairs ≥ 4.5:1 in light and dark, React-Compiler lint clean, i18n for every server error | `pnpm lint` exit 0 |
+| S8 Release prep | R4 mark redrawn, 6 icons regenerated (`pnpm icons`), navy splash/adaptive icon, explicit `pnpm db:seed` | icon contact sheet reviewed |
+
+Found and fixed during execution (not in §9): InnoDB snapshot reads let two customers take the last seat (fixed with
+locking reads), and second-precision DB timestamps billed an exact hour as 75 minutes (fixed + regression test).
+DEF-12 resolved by evidence: the pinned pnpm 9 reads the `package.json` field, so `PNPM-IGNORED-FIELD` now fires only
+for pnpm ≥ 10. Final gate: `pnpm check` ✅ · `pnpm lint` ✅ · 67/67 tests ✅ · `dske_audit` P0 0 · P1 0 · P2 0.
+Not done (needs owner input): real-device camera test, EAS build, external alert channels, classroom pricing.

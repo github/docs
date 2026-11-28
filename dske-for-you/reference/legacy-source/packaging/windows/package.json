@@ -1,0 +1,4 @@
+{ "name": "workspace-windows", "version": "1.0.0", "private": true, "main": "main.js", "description": "Workspace desktop (Windows) shell",
+  "scripts": { "start": "electron .", "dist": "electron-builder --win nsis --x64" },
+  "devDependencies": { "electron": "^33.0.0", "electron-builder": "^25.0.0" },
+  "build": { "appId": "com.orca4y.workspace.desktop", "productName": "Workspace", "files": ["main.js", "preload.js", "app/**"], "win": { "target": "nsis" } } }

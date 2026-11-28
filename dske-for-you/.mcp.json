@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "dske-ops": {
+      "type": "stdio",
+      "command": "node",
+      "args": [".claude/mcp/dske-ops/server.mjs"]
+    }
+  }
+}

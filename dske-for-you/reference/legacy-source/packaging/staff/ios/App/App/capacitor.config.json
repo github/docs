@@ -1,0 +1,15 @@
+{
+	"appId": "com.orca4y.workspace.staff",
+	"appName": "Workspace Staff",
+	"webDir": "../../apps/staff-app/dist",
+	"server": {
+		"androidScheme": "https"
+	},
+	"android": {
+		"allowMixedContent": false
+	},
+	"ios": {
+		"contentInset": "always"
+	},
+	"packageClassList": []
+}

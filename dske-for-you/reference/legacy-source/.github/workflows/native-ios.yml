@@ -1,0 +1,30 @@
+# Builds the iOS apps on a cloud Mac (no Mac of your own needed). Run: GitHub -> Actions -> native-ios -> Run workflow.
+# Secrets: SUPABASE_URL, SUPABASE_ANON_KEY (required).
+# Unsigned build: proves the project compiles (artifact: <app>-ios-unsigned.xcarchive.zip).
+# A signed .ipa for TestFlight/App Store needs an Apple Developer account (paid): add APPLE_TEAM_ID, IOS_CERT_P12_B64, IOS_CERT_PASSWORD,
+# IOS_PROFILE_B64 and extend the "signed" step below (kept off until those secrets exist).
+name: native-ios
+on: workflow_dispatch
+jobs:
+  ios:
+    runs-on: macos-latest
+    strategy: { matrix: { app: [customer, staff] } }
+    env: { SUPABASE_URL: '${{ secrets.SUPABASE_URL }}', SUPABASE_ANON_KEY: '${{ secrets.SUPABASE_ANON_KEY }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - name: require real Supabase secrets
+        run: |
+          [ -n "$SUPABASE_URL" ] && [ -n "$SUPABASE_ANON_KEY" ] || { echo "::error::Add SUPABASE_URL and SUPABASE_ANON_KEY as repository secrets (Settings > Secrets and variables > Actions)"; exit 1; }
+      - run: npm ci
+      - run: npm ci --prefix packaging/${{ matrix.app }}
+      - run: node scripts/sync-native.mjs --app=${{ matrix.app }}
+      - name: unsigned archive
+        working-directory: packaging/${{ matrix.app }}/ios/App
+        run: |
+          xcodebuild -workspace App.xcworkspace -scheme App -configuration Release -sdk iphoneos \
+            -archivePath "$RUNNER_TEMP/App.xcarchive" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO archive
+          cd "$RUNNER_TEMP" && zip -qr "${{ matrix.app }}-ios-unsigned.xcarchive.zip" App.xcarchive
+      - uses: actions/upload-artifact@v4
+        with: { name: '${{ matrix.app }}-ios-unsigned', path: '${{ runner.temp }}/${{ matrix.app }}-ios-unsigned.xcarchive.zip' }

@@ -1,0 +1,19 @@
+/* Landing page layout (colours / fonts come from the shared theme tokens) */
+* { box-sizing: border-box; }
+body { margin: 0; }
+main.land { max-width: 760px; margin: 0 auto; padding: 24px 16px 56px; display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
+.land header.hero { padding-block: 36px 12px; }
+.land .hero h1 { font-size: clamp(1.9rem, 7vw, 2.8rem); margin: 0 0 12px; }
+.land .hero p { font-size: 1.1rem; max-width: 34em; margin: 0 0 22px; }
+.cta { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border-radius: 14px; font-weight: 700; text-decoration: none;
+  background: linear-gradient(180deg, var(--brand-hi), var(--brand)); color: var(--brand-ink); box-shadow: 0 8px 22px color-mix(in srgb, var(--brand) 30%, transparent); }
+.cta:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
+.cta.ghost { background: transparent; color: var(--accent); border: 1px solid var(--brand); box-shadow: none; margin-inline-start: 10px; }
+.land table { width: 100%; display: table; }
+.land th, .land td { text-align: start; padding: 10px 6px; border-bottom: 1px solid var(--line); } .land th { text-transform: none; letter-spacing: 0; }
+.land .steps { display: grid; gap: 12px; counter-reset: s; padding: 0; margin: 0; list-style: none; }
+.land .steps li { counter-increment: s; display: flex; gap: 14px; align-items: flex-start; }
+.land .steps li::before { content: counter(s); flex: none; width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; font-weight: 700; color: var(--brand-ink); background: linear-gradient(145deg, var(--brand-hi), var(--brand)); }
+.land .closed { color: var(--muted); }
+.land footer { color: var(--muted); font-size: .9rem; text-align: center; padding-top: 8px; }
+@media (prefers-reduced-motion: no-preference) { .land > * { animation: rise .45s cubic-bezier(.2,.7,.2,1) both; } .land > *:nth-child(2) { animation-delay: .06s; } .land > *:nth-child(3) { animation-delay: .12s; } .land > *:nth-child(4) { animation-delay: .18s; } }

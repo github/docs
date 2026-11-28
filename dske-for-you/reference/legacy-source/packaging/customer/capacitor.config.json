@@ -1,0 +1,2 @@
+{ "appId": "com.orca4y.workspace.customer", "appName": "Workspace", "webDir": "../../apps/customer-pwa/dist", "server": { "androidScheme": "https" },
+  "android": { "allowMixedContent": false }, "ios": { "contentInset": "always" } }

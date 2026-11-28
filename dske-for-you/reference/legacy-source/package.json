@@ -1,0 +1,46 @@
+{
+  "name": "workspace-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Coworking space platform: Supabase backend, pricing engine, customer PWA",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "tsx --test tests/design.test.ts tests/edge.test.ts tests/hours-parity.test.ts tests/packaging.test.ts tests/pwa-assets.test.ts tests/router-config.test.ts tests/shared-assets.test.ts tests/staff-admin.test.ts",
+    "test:sql": "tsx --test tests/pricing.test.ts tests/security.test.ts tests/functions.test.ts tests/parity.test.ts",
+    "test:ui": "tsx --test tests/ui.test.ts",
+    "build:pwa": "node scripts/build-pwa.mjs",
+    "build:landing": "tsx scripts/build-landing.ts",
+    "demo:customers": "tsx scripts/demo-customers.ts",
+    "build:pwa:mock": "node scripts/build-pwa.mjs --mock",
+    "sync:native": "node scripts/sync-native.mjs",
+    "finish:native": "node scripts/finish-native.mjs",
+    "package:desktop": "node scripts/package-desktop.mjs",
+    "bundle:sql": "node scripts/bundle-migrations.mjs",
+    "check:edge": "node scripts/check-edge.mjs",
+    "verify": "node scripts/verify-all.mjs",
+    "preflight": "npm run typecheck && node scripts/bundle-migrations.mjs && node scripts/check-edge.mjs && npm run test:full",
+    "test:full": "tsx --test tests/*.test.ts",
+    "menu:seed": "tsx scripts/menu-seed.ts"
+  },
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@capacitor/android": "^7.6.10",
+    "@capacitor/cli": "^7.6.10",
+    "@capacitor/core": "^7.6.10",
+    "@capacitor/ios": "^7.6.10",
+    "@electric-sql/pglite": "^0.5.15",
+    "@fontsource/ibm-plex-sans-arabic": "^5.3.0",
+    "@types/node": "^26.6.6",
+    "@types/qrcode": "^1.5.6",
+    "deno": "^2.9.6",
+    "jsqr": "^1.4.0",
+    "playwright": "^1.63.0",
+    "qrcode": "^1.5.4",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.118.0"
+  }
+}

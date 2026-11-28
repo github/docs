@@ -1,0 +1,44 @@
+# Builds the Android apps in the cloud (no Android Studio needed). Run: GitHub -> Actions -> native-android -> Run workflow.
+# Repository secrets (Settings -> Secrets and variables -> Actions):
+#   SUPABASE_URL, SUPABASE_ANON_KEY                       (required, public values)
+#   ANDROID_KEYSTORE_B64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD   (optional: signed release .aab for Google Play)
+# Output (Artifacts): <app>-debug.apk  (install directly on a phone)  and, when the keystore secrets exist, <app>-release.aab
+name: native-android
+on: workflow_dispatch
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    strategy: { matrix: { app: [customer, staff] } }
+    env: { SUPABASE_URL: '${{ secrets.SUPABASE_URL }}', SUPABASE_ANON_KEY: '${{ secrets.SUPABASE_ANON_KEY }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - name: require real Supabase secrets
+        run: |
+          [ -n "$SUPABASE_URL" ] && [ -n "$SUPABASE_ANON_KEY" ] || { echo "::error::Add SUPABASE_URL and SUPABASE_ANON_KEY as repository secrets (Settings > Secrets and variables > Actions)"; exit 1; }
+      - run: npm ci
+      - run: npm ci --prefix packaging/${{ matrix.app }}
+      - run: node scripts/sync-native.mjs --app=${{ matrix.app }}
+      - name: debug APK
+        working-directory: packaging/${{ matrix.app }}/android
+        run: chmod +x gradlew && ./gradlew assembleDebug
+      - uses: actions/upload-artifact@v4
+        with: { name: '${{ matrix.app }}-debug-apk', path: 'packaging/${{ matrix.app }}/android/app/build/outputs/apk/debug/*.apk' }
+      - name: signed release AAB
+        if: env.KS != ''
+        env: { KS: '${{ secrets.ANDROID_KEYSTORE_B64 }}' }
+        working-directory: packaging/${{ matrix.app }}/android
+        run: |
+          echo "$KS" | base64 -d > "$RUNNER_TEMP/release.jks"
+          ./gradlew bundleRelease \
+            -Pandroid.injected.signing.store.file="$RUNNER_TEMP/release.jks" \
+            -Pandroid.injected.signing.store.password='${{ secrets.ANDROID_KEYSTORE_PASSWORD }}' \
+            -Pandroid.injected.signing.key.alias='${{ secrets.ANDROID_KEY_ALIAS }}' \
+            -Pandroid.injected.signing.key.password='${{ secrets.ANDROID_KEY_PASSWORD }}'
+      - uses: actions/upload-artifact@v4
+        if: env.KS != ''
+        env: { KS: '${{ secrets.ANDROID_KEYSTORE_B64 }}' }
+        with: { name: '${{ matrix.app }}-release-aab', path: 'packaging/${{ matrix.app }}/android/app/build/outputs/bundle/release/*.aab' }
