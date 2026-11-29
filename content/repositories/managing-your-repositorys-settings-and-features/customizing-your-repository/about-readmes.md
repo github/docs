@@ -56,8 +56,6 @@ A README should only contain information necessary for developers to get started
 
 ## Further reading
 
-* [AUTOTITLE](/repositories/working-with-files/managing-files/adding-a-file-to-a-repository)
+* [AUTOTITLE](/repositories/working-wit<img width="735" height="841" alt="feb1e3c4fa852814c1a276421cde2a86" src="https://github.com/user-attachments/assets/cd22002d-e8ea-4d91-80ad-9e67693c4276" />
+h-files/managing-files/adding-a-file-to-a-repository)
 * [5 tips for making your {% data variables.product.company_short %} profile page accessible](https://github.blog/2023-10-26-5-tips-for-making-your-github-profile-page-accessible/) in the {% data variables.product.company_short %} blog
-{%- ifversion fpt or ghec %}
-* [AUTOTITLE](/codespaces/setting-up-your-project-for-codespaces/setting-up-your-repository/facilitating-quick-creation-and-resumption-of-codespaces)
-{%- endif %}
