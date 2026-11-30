@@ -1,0 +1,4 @@
+# actionlint configuration. Declares the self-hosted runner label used by the production deploy job.
+self-hosted-runner:
+  labels:
+    - docker

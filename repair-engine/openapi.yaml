@@ -1,0 +1,350 @@
+openapi: 3.1.0
+info:
+  title: Cumulative Repair Engine API
+  version: 3.0.0
+  summary: Edit-only, externally verified repair of Python artifacts.
+  description: |
+    Repairs a Python artifact through a diagnosis-first loop. Every candidate is verified by external
+    gates (Ruff, Mypy, Bandit, Semgrep, optionally CrossHair). The LLM proposes edits only and never
+    certifies them. A response with `status: SUCCESS` is the only verified outcome. Any other status
+    returns an unverified `final_artifact`.
+
+    Security: API keys are required for `/v1/repair` and `/metrics`. Health probes are public.
+    Requests are rate limited per client, bodies are size limited, and unknown fields are rejected.
+  license:
+    name: Proprietary - internal use
+servers:
+  - url: http://127.0.0.1:8080
+    description: Local development (default bind address)
+security:
+  - ApiKeyHeader: []
+  - BearerAuth: []
+tags:
+  - name: repair
+  - name: operations
+paths:
+  /v1/repair:
+    post:
+      tags: [repair]
+      operationId: repairArtifact
+      summary: Repair a Python artifact until the gates pass or the run stops.
+      parameters:
+        - $ref: "#/components/parameters/RequestId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RepairRequest"
+            examples:
+              verifiedFix:
+                summary: Trailing whitespace and missing final newline
+                value:
+                  artifact: "def add(a: int, b: int) -> int:   \n    return a + b"
+      responses:
+        "200":
+          description: Repair finished. Check `status`. Only SUCCESS is verified.
+          headers:
+            X-Request-ID:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RepairResult"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "411":
+          $ref: "#/components/responses/LengthRequired"
+        "413":
+          $ref: "#/components/responses/PayloadTooLarge"
+        "415":
+          $ref: "#/components/responses/UnsupportedMediaType"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+        "500":
+          $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/Overloaded"
+  /healthz:
+    get:
+      tags: [operations]
+      operationId: liveness
+      summary: Liveness probe. The process is alive.
+      security: []
+      responses:
+        "200":
+          description: Process is alive.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Liveness"
+  /readyz:
+    get:
+      tags: [operations]
+      operationId: readiness
+      summary: Readiness probe. Fails closed when the service must not receive traffic.
+      security: []
+      responses:
+        "200":
+          description: Ready to serve.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Readiness"
+        "503":
+          description: Not ready. `reasons` says why (draining, missing gate, storage, auth).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Readiness"
+  /metrics:
+    get:
+      tags: [operations]
+      operationId: metrics
+      summary: Prometheus text exposition (format 0.0.4). Requires an API key.
+      responses:
+        "200":
+          description: Metrics in Prometheus text format.
+          content:
+            text/plain:
+              schema:
+                type: string
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+        "503":
+          $ref: "#/components/responses/AuthNotConfigured"
+components:
+  securitySchemes:
+    ApiKeyHeader:
+      type: apiKey
+      in: header
+      name: X-API-Key
+    BearerAuth:
+      type: http
+      scheme: bearer
+  parameters:
+    RequestId:
+      name: X-Request-ID
+      in: header
+      required: false
+      description: Optional trace identifier (1-64 characters from [A-Za-z0-9._-]). Generated when absent or invalid.
+      schema:
+        type: string
+        pattern: "^[A-Za-z0-9._-]{1,64}$"
+  headers:
+    XRequestId:
+      description: Request identifier, echoed for tracing.
+      schema:
+        type: string
+  schemas:
+    RepairRequest:
+      type: object
+      additionalProperties: false
+      required: [artifact]
+      properties:
+        artifact:
+          type: string
+          minLength: 1
+          maxLength: 524288
+          description: Python source, UTF-8, at most 512 KiB, without NUL bytes.
+        tool_definition:
+          type: object
+          description: Optional MCP tool definition. Its inputSchema and secret hygiene are verified.
+          additionalProperties: true
+    RepairResult:
+      type: object
+      required: [status, run_id, iterations, changed, final_artifact, request_id]
+      properties:
+        status:
+          type: string
+          enum: [SUCCESS, EXHAUSTED, STALLED, BUDGET_EXCEEDED, INTERNAL_ERROR]
+          description: Only SUCCESS means every required gate passed.
+        note:
+          type: string
+        run_id:
+          type: string
+        request_id:
+          type: string
+        iterations:
+          type: integer
+          minimum: 0
+        changed:
+          type: boolean
+        final_artifact:
+          type: string
+          description: Candidate source. Verified only when status is SUCCESS.
+        remaining_failures:
+          type: array
+          items:
+            $ref: "#/components/schemas/Finding"
+        history:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+        repair_manifest:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+        checkpoints:
+          type: array
+          items:
+            type: string
+        policy_violations:
+          type: array
+          items:
+            type: string
+        llm_usage:
+          $ref: "#/components/schemas/LlmUsage"
+        memory:
+          type: object
+          additionalProperties: true
+        knowledge_cards:
+          type: integer
+          minimum: 0
+    Finding:
+      type: object
+      properties:
+        layer:
+          type: string
+          examples: [RUFF, MYPY, BANDIT, SEMGREP]
+        kind:
+          type: string
+          enum: [finding, infra_unavailable, infra_timeout, mcp_schema, mcp_secret]
+        reason:
+          type: string
+    LlmUsage:
+      type: object
+      properties:
+        requests:
+          type: integer
+        failures:
+          type: integer
+        cache_hits:
+          type: integer
+        input_tokens:
+          type: integer
+        output_tokens:
+          type: integer
+        latency_ms:
+          type: number
+        cost_usd:
+          type: number
+          nullable: true
+          description: Null unless REPAIR_PRICE_INPUT_PER_MTOK and REPAIR_PRICE_OUTPUT_PER_MTOK are set.
+    Liveness:
+      type: object
+      required: [status, version]
+      properties:
+        status:
+          type: string
+          enum: [ok]
+        version:
+          type: string
+    Readiness:
+      type: object
+      required: [status, reasons]
+      properties:
+        status:
+          type: string
+          enum: [ready, not_ready]
+        reasons:
+          type: array
+          items:
+            type: string
+            examples: [draining, "missing_required_gates:semgrep", memory_storage_not_writable, auth_not_configured]
+    ErrorResponse:
+      type: object
+      required: [error, message, request_id]
+      properties:
+        error:
+          type: string
+          examples: [unauthorized, rate_limited, validation_error, overloaded]
+        message:
+          type: string
+          maxLength: 400
+        request_id:
+          type: string
+  responses:
+    BadRequest:
+      description: Malformed request (invalid JSON, invalid UTF-8, bad Content-Length, truncated body).
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    Unauthorized:
+      description: API key missing or invalid.
+      headers:
+        WWW-Authenticate:
+          schema:
+            type: string
+            examples: ['Bearer realm="repair-engine"']
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    AuthNotConfigured:
+      description: No API key digests are configured, so the endpoint refuses to serve (fails closed).
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    LengthRequired:
+      description: Content-Length is required. Chunked bodies are not accepted.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    PayloadTooLarge:
+      description: Body exceeds REPAIR_MAX_BODY_BYTES. Rejected before the body is read.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    UnsupportedMediaType:
+      description: Content-Type must be application/json.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    ValidationError:
+      description: Schema violation. Unknown fields, wrong types, NUL bytes or oversize values are rejected.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    RateLimited:
+      description: Per-client rate limit exceeded. Honour Retry-After.
+      headers:
+        Retry-After:
+          schema:
+            type: integer
+            minimum: 1
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    Overloaded:
+      description: Too many concurrent repairs (REPAIR_MAX_CONCURRENT_RUNS). Retry shortly.
+      headers:
+        Retry-After:
+          schema:
+            type: integer
+            minimum: 1
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    InternalError:
+      description: Unexpected internal error. No internal detail is returned. The request_id correlates logs.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"

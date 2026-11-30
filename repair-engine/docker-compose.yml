@@ -1,0 +1,127 @@
+# Compose v2 (2.24 or newer). Blue/green: repair-blue and repair-green run side by side behind the
+# router. deploy/blue-green.sh decides which colour is active and rolls back automatically on failure.
+name: repair-engine
+
+x-repair-service: &repair-service
+  build:
+    context: .
+    dockerfile: Dockerfile
+  image: ${REPAIR_IMAGE:-repair-engine:local}
+  env_file:
+    - path: .env
+      required: false
+  environment:
+    REDIS_URL: ${REDIS_URL:-}
+    REPAIR_TRUST_PROXY: "1"
+  read_only: true
+  tmpfs:
+    - /tmp:size=256m,mode=1777
+  security_opt:
+    - no-new-privileges:true
+  cap_drop:
+    - ALL
+  pids_limit: 256
+  mem_limit: 1g
+  cpus: 1.0
+  init: true
+  stop_grace_period: 40s
+  restart: unless-stopped
+  volumes:
+    - repair-data:/data
+  networks:
+    - edge
+  healthcheck:
+    test:
+      - CMD
+      - python
+      - -c
+      - "import sys, urllib.request; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8080/readyz', timeout=2).status == 200 else 1)"
+    interval: 15s
+    timeout: 3s
+    retries: 3
+    start_period: 20s
+  logging:
+    driver: json-file
+    options:
+      max-size: "10m"
+      max-file: "5"
+
+services:
+  repair-blue:
+    <<: *repair-service
+    container_name: repair-blue
+    profiles: ["blue"]
+
+  repair-green:
+    <<: *repair-service
+    container_name: repair-green
+    profiles: ["green"]
+
+  router:
+    image: nginx:1.27.5-alpine
+    container_name: repair-router
+    ports:
+      - "${REPAIR_PUBLIC_PORT:-8080}:8080"
+    volumes:
+      - ./deploy/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./deploy/nginx/active-upstream.conf:/etc/nginx/conf.d/active-upstream.conf:ro
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+      - /var/cache/nginx:size=64m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - SETUID
+      - SETGID
+    networks:
+      - edge
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "-", "http://127.0.0.1:8080/nginx-health"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+    restart: unless-stopped
+
+  redis:
+    image: redis:7.4.2-alpine
+    container_name: repair-redis
+    profiles: ["cache"]
+    command:
+      - redis-server
+      - --appendonly
+      - "yes"
+      - --maxmemory
+      - 128mb
+      - --maxmemory-policy
+      - allkeys-lru
+      - --protected-mode
+      - "yes"
+    volumes:
+      - redis-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    networks:
+      - edge
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+networks:
+  edge:
+    driver: bridge
+
+volumes:
+  repair-data:
+  redis-data:

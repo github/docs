@@ -1,0 +1,6 @@
+rules:
+  - id: repair-engine-no-eval
+    pattern: eval(...)
+    message: eval() is forbidden in repaired artifacts.
+    languages: [python]
+    severity: ERROR

@@ -1,0 +1,13 @@
+# Development, test, load and security tooling. Lock with:
+#   pip-compile --generate-hashes --strip-extras --output-file requirements-dev.txt requirements-dev.in
+-r requirements.in
+pytest>=8,<10
+pytest-cov>=5,<8
+fakeredis>=2.23,<3
+locust>=2.31,<3
+openapi-spec-validator>=0.7,<1
+pip-audit>=2.7,<3
+pyyaml>=6,<7
+shellcheck-py>=0.10,<1
+actionlint-py>=1.7,<2
+python-hcl2>=4,<9

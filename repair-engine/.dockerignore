@@ -1,0 +1,4 @@
+# Build context allow-list: only what the image needs.
+**
+!mcp_cumulative_repair_engine.py
+!requirements.txt

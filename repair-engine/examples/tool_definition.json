@@ -1,0 +1,12 @@
+{
+  "name": "add_numbers",
+  "description": "Adds two integers and returns their sum.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "a": {"type": "integer"},
+      "b": {"type": "integer"}
+    },
+    "required": ["a", "b"]
+  }
+}

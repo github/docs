@@ -1,0 +1,15 @@
+# Runtime dependencies. The locked file requirements.txt is generated from this list:
+#   pip-compile --generate-hashes --strip-extras --output-file requirements.txt requirements.in
+# semgrep 1.187 pins mcp==1.29.0, so the locked MCP line is 1.x. The engine supports mcp 1.x
+# (FastMCP) and mcp 2.x (MCPServer); the lock picks the 1.x line that semgrep accepts.
+mcp>=1.29,<2
+httpx>=0.28,<1
+beautifulsoup4>=4.12,<5
+qdrant-client>=1.10,<2
+redis>=5,<9
+# sentry-sdk 3.x removed the init() options used by the engine; pin the 2.x line.
+sentry-sdk>=2.19,<3
+ruff>=0.6,<1
+mypy>=1.11,<3
+bandit>=1.7,<2
+semgrep>=1.90,<2
