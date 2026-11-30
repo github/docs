@@ -931,7 +931,7 @@ describe('correctTranslatedContentStrings', () => {
 
     test('fixes октикона → octicon', () => {
       expect(fix('{% октикона "плюс" aria-label="plus" %}', 'ru')).toBe(
-        '{% octicon "плюс" aria-label="plus" %}',
+        '{% octicon "plus" aria-label="plus" %}',
       )
       expect(fix('{%- октикона "plus" %}', 'ru')).toBe('{%- octicon "plus" %}')
       expect(fix('{% octicon "plus" %}', 'ru')).toBe('{% octicon "plus" %}')
@@ -3937,6 +3937,28 @@ Para más información, consulta "[AUTOTITLE](/path)".
     test.each(cases)('[%s] %s', (code, bad, good) => {
       expect(fix(bad, code)).toBe(good)
       expect(fix(good, code)).toBe(good)
+    })
+  })
+
+  describe('translated octicon names', () => {
+    test('translates icon names back to English', () => {
+      expect(fix('{% octicon "проверить" aria-label="Included" %}', 'ru')).toBe(
+        '{% octicon "check" aria-label="Included" %}',
+      )
+      expect(fix('{%- octicon "треугольник вниз" %}', 'ru')).toBe('{%- octicon "triangle-down" %}')
+      expect(fix('{% octicon "cartão de crédito" %}', 'pt')).toBe('{% octicon "credit-card" %}')
+      expect(fix('{% octicon "歯車" %}', 'ja')).toBe('{% octicon "gear" %}')
+      expect(fix('{% octicon "экран" aria-label="shield" %}', 'ru')).toBe(
+        '{% octicon "shield" aria-label="shield" %}',
+      )
+      expect(fix('{% octicon "проверено" aria-hidden="true" %}', 'ru')).toBe(
+        '{% octicon "verified" aria-hidden="true" %}',
+      )
+    })
+
+    test('leaves English octicon names unchanged', () => {
+      const good = '{% octicon "check" aria-label="Included" %}'
+      expect(fix(good, 'ru')).toBe(good)
     })
   })
 })
