@@ -98,6 +98,9 @@ jobs:
           issue_url: ${{ steps.create-failure-issue.outputs.issue_url }}
 
   updateElasticsearchIndexes:
+    permissions:
+      contents: read
+      id-token: write
     needs: figureOutMatrix
     name: Update indexes
     if: ${{ github.repository == 'github/docs-internal' && needs.figureOutMatrix.outputs.matrix != '[]' }}
@@ -127,7 +130,11 @@ jobs:
         with:
           token: ${{ secrets.DOCS_BOT_PAT_BASE }}
 
-      - uses: ./.github/actions/node-npm-setup
+      - uses: ./.github/actions/node-npm-setup-cfs
+        with:
+          registry: ${{ vars.CFS_NPM_REGISTRY }}
+          tenant-id: ${{ vars.CFS_GITHUBAZURE_TENANT_ID }}
+          reader-client-id: ${{ vars.CFS_GITHUBAZURE_READER_CLIENT_ID }}
 
       - uses: ./.github/actions/cache-nextjs
 
@@ -224,6 +231,9 @@ jobs:
           issue_url: ${{ steps.create-failure-issue.outputs.issue_url }}
 
   notifyScrapingFailures:
+    permissions:
+      contents: read
+      id-token: write
     name: Notify scraping failures
     needs: updateElasticsearchIndexes
     if: ${{ always() && github.repository == 'github/docs-internal' && github.event_name != 'workflow_dispatch' && needs.updateElasticsearchIndexes.result != 'cancelled' }}
@@ -247,8 +257,12 @@ jobs:
             echo "has_artifacts=false" >> $GITHUB_OUTPUT
           fi
 
-      - uses: ./.github/actions/node-npm-setup
+      - uses: ./.github/actions/node-npm-setup-cfs
         if: ${{ steps.check-artifacts.outputs.has_artifacts == 'true' }}
+        with:
+          registry: ${{ vars.CFS_NPM_REGISTRY }}
+          tenant-id: ${{ vars.CFS_GITHUBAZURE_TENANT_ID }}
+          reader-client-id: ${{ vars.CFS_GITHUBAZURE_READER_CLIENT_ID }}
 
       - name: Aggregate failures and format message
         if: ${{ steps.check-artifacts.outputs.has_artifacts == 'true' }}

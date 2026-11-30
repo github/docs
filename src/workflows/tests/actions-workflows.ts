@@ -1,11 +1,13 @@
 import { fileURLToPath } from 'url'
 import path from 'path'
 import fs from 'fs'
+import os from 'os'
 
 import { describe, expect, test, vi } from 'vitest'
 import { load } from 'js-yaml'
 import { flatten } from 'flat'
 import { chain, get } from 'lodash-es'
+import walkSync from 'walk-sync'
 
 const githubOwnedActionsRegex =
   /^(actions\/(cache|checkout|download-artifact|upload-artifact)@v\d+(\.\d+)*)$/
@@ -33,11 +35,13 @@ type WorkflowMeta = {
 
 interface WorkflowJob {
   if?: string
+  permissions?: Record<string, string>
   steps: WorkflowStep[]
 }
 
 interface WorkflowStep {
   uses?: string
+  run?: string
   with?: Record<string, unknown>
   [key: string]: unknown
 }
@@ -187,6 +191,125 @@ const allUsedActions = chain(workflows)
   .sort()
   .value()
 
+const cfsWorkflowInputs = {
+  registry: '${{ vars.CFS_NPM_REGISTRY }}',
+  'tenant-id': '${{ vars.CFS_GITHUBAZURE_TENANT_ID }}',
+  'reader-client-id': '${{ vars.CFS_GITHUBAZURE_READER_CLIENT_ID }}',
+}
+
+const exactDocsInternalRepoEqualityRegex =
+  /^(?:github\.repository\s*==\s*['"]github\/docs-internal['"]|['"]github\/docs-internal['"]\s*==\s*github\.repository)$/
+
+function unwrapOuterParens(expression: string): string {
+  let expr = expression.trim()
+  while (expr.startsWith('(') && expr.endsWith(')')) {
+    let depth = 0
+    let quote: string | null = null
+    let wrapsEntireExpr = true
+    for (let i = 0; i < expr.length; i++) {
+      const ch = expr[i]
+      if (quote) {
+        if (ch === quote) {
+          if (expr[i + 1] === quote) {
+            i++
+          } else {
+            quote = null
+          }
+        }
+        continue
+      }
+      if (ch === "'" || ch === '"') {
+        quote = ch
+      } else if (ch === '(') {
+        depth++
+      } else if (ch === ')') {
+        depth--
+        if (depth === 0 && i < expr.length - 1) {
+          wrapsEntireExpr = false
+          break
+        }
+      }
+    }
+    if (!wrapsEntireExpr || depth !== 0 || quote !== null) break
+    expr = expr.slice(1, -1).trim()
+  }
+  return expr
+}
+
+function splitTopLevelOperator(expression: string, operator: '||' | '&&'): string[] {
+  const parts: string[] = []
+  let depth = 0
+  let quote: string | null = null
+  let start = 0
+  for (let i = 0; i < expression.length; i++) {
+    const ch = expression[i]
+    if (quote) {
+      if (ch === quote) {
+        if (expression[i + 1] === quote) {
+          i++
+        } else {
+          quote = null
+        }
+      }
+      continue
+    }
+    if (ch === "'" || ch === '"') {
+      quote = ch
+    } else if (ch === '(') {
+      depth++
+    } else if (ch === ')') {
+      depth--
+      if (depth < 0) return []
+    } else if (depth === 0 && expression.slice(i, i + 2) === operator) {
+      parts.push(expression.slice(start, i).trim())
+      start = i + 2
+      i++
+    }
+  }
+  if (depth !== 0 || quote !== null) return []
+  parts.push(expression.slice(start).trim())
+  if (parts.some((part) => !part)) return []
+  return parts
+}
+
+function hasDocsInternalOnlyRepositoryGuard(condition?: string): boolean {
+  if (typeof condition !== 'string') return false
+  const expr = unwrapOuterParens(
+    condition
+      .trim()
+      .replace(/^\$\{\{\s*([\s\S]*?)\s*\}\}$/, '$1')
+      .trim(),
+  )
+  if (!expr) return false
+
+  const orBranches = splitTopLevelOperator(expr, '||')
+  if (orBranches.length === 0) return false
+  if (orBranches.length > 1) {
+    return orBranches.every((branch) => hasDocsInternalOnlyRepositoryGuard(branch))
+  }
+
+  const andConjuncts = splitTopLevelOperator(expr, '&&')
+  if (andConjuncts.length === 0) return false
+  if (andConjuncts.length > 1) {
+    return andConjuncts.some((conjunct) => hasDocsInternalOnlyRepositoryGuard(conjunct))
+  }
+
+  return exactDocsInternalRepoEqualityRegex.test(expr)
+}
+
+function isDirectCfsActionStep(step: WorkflowStep): boolean {
+  return (step.uses || '').startsWith('github/cfs-at-github/npm@')
+}
+
+function isCfsSetupStep(step: WorkflowStep): boolean {
+  const action = (step.uses || '').replace(/\/+$/, '')
+  return action.endsWith('/node-npm-setup-cfs') || isDirectCfsActionStep(step)
+}
+
+const cfsSetupWorkflows = workflows.filter(({ data }) =>
+  Object.values(data.jobs).some((job) => job.steps?.some(isCfsSetupStep)),
+)
+
 const scheduledWorkflows = workflows.filter(({ data }) => data.on.schedule)
 
 // Unattended triggers need explicit Slack and issue alerts because no human watches the run.
@@ -236,6 +359,197 @@ const weeklyWorkflows = dailyWorkflows.filter(({ data }) =>
 )
 
 describe('GitHub Actions workflows', () => {
+  test.each(cfsSetupWorkflows)('passes CFS variables at workflow scope $filename', ({ data }) => {
+    for (const job of Object.values(data.jobs)) {
+      for (const step of job.steps || []) {
+        if (isCfsSetupStep(step)) {
+          expect(step.with).toEqual(cfsWorkflowInputs)
+        }
+      }
+    }
+  })
+
+  test.each(cfsSetupWorkflows)('requires CFS job permissions and scope $filename', ({ data }) => {
+    for (const job of Object.values(data.jobs)) {
+      if (!job.steps?.some(isCfsSetupStep)) continue
+      const permissions = job.permissions ?? data.permissions
+      expect(permissions?.['id-token']).toBe('write')
+      expect(['read', 'write']).toContain(permissions?.contents)
+      expect(hasDocsInternalOnlyRepositoryGuard(job.if)).toBe(true)
+
+      const directIndex = job.steps.findIndex(isDirectCfsActionStep)
+      if (directIndex > -1) {
+        const setupNodeIndex = job.steps.findIndex((step) =>
+          (step.uses || '').startsWith('actions/setup-node@'),
+        )
+        expect(setupNodeIndex).toBeGreaterThan(-1)
+        expect(setupNodeIndex).toBeLessThan(directIndex)
+        expect(job.steps[setupNodeIndex].with?.['package-manager-cache']).toBe(false)
+        expect(job.steps[setupNodeIndex].with?.cache).toBeUndefined()
+      }
+    }
+  })
+
+  test.each(cfsSetupWorkflows)(
+    'removes CFS credentials before AI steps run $filename',
+    ({ data }) => {
+      const isAiStep = (step: WorkflowStep) =>
+        (step.uses || '').startsWith('actions/ai-inference@') ||
+        /(^|\s)copilot\s+-/m.test(step.run || '')
+      const isCfsCleanupStep = (step: WorkflowStep) =>
+        (step.run || '').includes('rm -rf "$(dirname "$NPM_CONFIG_USERCONFIG")"')
+      for (const job of Object.values(data.jobs)) {
+        const steps = job.steps || []
+        const setupIndex = steps.findIndex(isCfsSetupStep)
+        if (setupIndex === -1) continue
+        for (const [aiIndex, step] of steps.entries()) {
+          if (aiIndex <= setupIndex || !isAiStep(step)) continue
+          const cleanupIndex = steps.findIndex(isCfsCleanupStep)
+          expect(cleanupIndex).toBeGreaterThan(setupIndex)
+          expect(cleanupIndex).toBeLessThan(aiIndex)
+        }
+      }
+    },
+  )
+
+  test('CFS regression guards cover direct calls and reject weak repository guards', () => {
+    expect(cfsSetupWorkflows.some(({ filename }) => filename === 'changelog-agent.yml')).toBe(true)
+    expect(
+      cfsSetupWorkflows.some(({ data }) =>
+        Object.values(data.jobs).some((job) => job.steps?.some(isDirectCfsActionStep)),
+      ),
+    ).toBe(true)
+
+    expect(hasDocsInternalOnlyRepositoryGuard("github.repository == 'github/docs-internal'")).toBe(
+      true,
+    )
+    expect(
+      hasDocsInternalOnlyRepositoryGuard(
+        "${{ always() && github.repository == 'github/docs-internal' && (a || b) }}",
+      ),
+    ).toBe(true)
+    expect(hasDocsInternalOnlyRepositoryGuard(undefined)).toBe(false)
+    expect(hasDocsInternalOnlyRepositoryGuard("github.repository == 'github/docs'")).toBe(false)
+    expect(
+      hasDocsInternalOnlyRepositoryGuard(
+        "github.repository == 'github/docs-internal' || github.repository == 'github/docs'",
+      ),
+    ).toBe(false)
+    expect(
+      hasDocsInternalOnlyRepositoryGuard(
+        "github.repository == 'github/docs-internal' || github.event_name == 'workflow_dispatch'",
+      ),
+    ).toBe(false)
+    expect(
+      hasDocsInternalOnlyRepositoryGuard("!(github.repository == 'github/docs-internal')"),
+    ).toBe(false)
+    expect(
+      hasDocsInternalOnlyRepositoryGuard(
+        "${{ !(always() && github.repository == 'github/docs-internal') }}",
+      ),
+    ).toBe(false)
+    expect(
+      hasDocsInternalOnlyRepositoryGuard(
+        "always() && !(always() && github.repository == 'github/docs-internal')",
+      ),
+    ).toBe(false)
+    expect(
+      hasDocsInternalOnlyRepositoryGuard(
+        "always() && (github.repository == 'github/docs-internal' || github.event_name == 'workflow_dispatch')",
+      ),
+    ).toBe(false)
+    expect(
+      hasDocsInternalOnlyRepositoryGuard(
+        "always() && (a || (b && github.repository == 'github/docs-internal'))",
+      ),
+    ).toBe(false)
+    expect(
+      hasDocsInternalOnlyRepositoryGuard(
+        "((github.repository == 'github/docs-internal' && a) || (b && github.repository == 'github/docs-internal'))",
+      ),
+    ).toBe(true)
+  })
+
+  test('CFS composite forwards required inputs instead of reading workflow variables', () => {
+    const action = load(
+      fs.readFileSync(path.join(workflowsDir, '../actions/node-npm-setup-cfs/action.yml'), 'utf8'),
+    ) as {
+      inputs: Record<string, { required: boolean }>
+      runs: { steps: WorkflowStep[] }
+    }
+    const setupNodeIndex = action.runs.steps.findIndex((step) =>
+      (step.uses || '').startsWith('actions/setup-node@'),
+    )
+    const configureIndex = action.runs.steps.findIndex(isDirectCfsActionStep)
+    const installIndex = action.runs.steps.findIndex(
+      (step) => typeof step.run === 'string' && /\bnpm\s+ci\b/.test(step.run),
+    )
+    const configure = action.runs.steps[configureIndex]
+    expect(setupNodeIndex).toBeGreaterThan(-1)
+    expect(configureIndex).toBeGreaterThan(setupNodeIndex)
+    expect(installIndex).toBeGreaterThan(configureIndex)
+    expect(action.runs.steps[setupNodeIndex].with?.['package-manager-cache']).toBe(false)
+    expect(action.runs.steps[setupNodeIndex].with?.cache).toBeUndefined()
+    expect(configure?.uses).toMatch(actionHashRegexp)
+    for (const input of Object.keys(cfsWorkflowInputs)) {
+      expect(action.inputs[input].required).toBe(true)
+      expect(configure?.with?.[input]).toBe(`\${{ inputs.${input} }}`)
+    }
+    expect(JSON.stringify(action.runs)).not.toMatch(/\$\{\{\s*vars\./)
+  })
+
+  test('CFS cache fingerprints setup actions in either checkout location', () => {
+    const action = load(
+      fs.readFileSync(path.join(workflowsDir, '../actions/node-npm-setup-cfs/action.yml'), 'utf8'),
+    ) as { runs: { steps: WorkflowStep[] } }
+    const key = action.runs.steps.find((step) => step.id === 'cache-node_modules')?.with?.key
+    expect(typeof key).toBe('string')
+    const patterns = [...String(key).matchAll(/hashFiles\(([^)]+)\)/g)]
+      .flatMap(([, args]) => [...args.matchAll(/'([^']+)'/g)].map(([, pattern]) => pattern))
+      .filter((pattern) => pattern.endsWith('/action.yml'))
+    const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'cfs-action-cache-'))
+    const actionPaths = [
+      '.github/actions/node-npm-setup-cfs/action.yml',
+      '.workflow-actions/.github/actions/node-npm-setup-cfs/action.yml',
+    ]
+    try {
+      for (const actionPath of actionPaths) {
+        const fullpath = path.join(directory, actionPath)
+        fs.mkdirSync(path.dirname(fullpath), { recursive: true })
+        fs.writeFileSync(fullpath, 'name: Test setup action\n')
+      }
+      expect(walkSync(directory, { globs: patterns, directories: false }).sort()).toEqual(
+        actionPaths.sort(),
+      )
+    } finally {
+      fs.rmSync(directory, { recursive: true })
+    }
+  })
+
+  test('release PM setup uses the workflow revision while keeping the release PR checkout', () => {
+    const workflow = workflows.find(({ filename }) => filename === 'notify-release-pms.yml')!
+    const steps = workflow.data.jobs.notify.steps
+    const releaseCheckout = steps.find(
+      (step) => checkoutRegexp.test(step.uses || '') && !step.with?.path,
+    )
+    expect(releaseCheckout?.with?.ref).toBe('${{ steps.pr-ref.outputs.ref }}')
+
+    const setupIndex = steps.findIndex(
+      (step) => step.uses === './.workflow-actions/.github/actions/node-npm-setup-cfs',
+    )
+    expect(setupIndex).toBeGreaterThan(-1)
+    const actionCheckout = steps
+      .slice(0, setupIndex)
+      .find(
+        (step) => checkoutRegexp.test(step.uses || '') && step.with?.path === '.workflow-actions',
+      )
+    expect(actionCheckout?.with).toMatchObject({
+      ref: '${{ github.workflow_sha }}',
+      'sparse-checkout': '.github/actions/node-npm-setup-cfs',
+      'persist-credentials': false,
+    })
+  })
+
   test.each(allUsedActions)('requires specific hash: %p', (actionName) => {
     const matchesGitHubOwnedActions = githubOwnedActionsRegex.test(actionName)
     const matchesActionHash = actionHashRegexp.test(actionName)

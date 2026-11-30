@@ -40,6 +40,8 @@ updates:
         update-types:
           ['version-update:semver-patch', 'version-update:semver-minor']
       - dependency-name: 'github/internal-actions'
+      # Internal repo; Dependabot can't reach it when this file syncs to github/docs.
+      - dependency-name: 'github/cfs-at-github'
 
   - package-ecosystem: 'docker'
     registries:

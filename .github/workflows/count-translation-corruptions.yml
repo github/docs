@@ -9,7 +9,7 @@ on:
       - src/languages/scripts/count-translation-corruptions.ts
       - src/languages/lib/correct-translation-content.ts
       - .github/workflows/count-translation-corruptions.yml
-      - .github/actions/node-npm-setup/action.yml
+      - .github/actions/node-npm-setup-cfs/action.yml
       - .github/actions/clone-translations/action.yml
       - 'package**.json'
 
@@ -18,6 +18,9 @@ permissions:
 
 jobs:
   count-translation-corruptions:
+    permissions:
+      contents: read
+      id-token: write
     if: github.repository == 'github/docs-internal'
     runs-on: ubuntu-latest
     steps:
@@ -32,7 +35,11 @@ jobs:
         with:
           token: ${{ secrets.DOCS_BOT_PAT_BASE }}
 
-      - uses: ./.github/actions/node-npm-setup
+      - uses: ./.github/actions/node-npm-setup-cfs
+        with:
+          registry: ${{ vars.CFS_NPM_REGISTRY }}
+          tenant-id: ${{ vars.CFS_GITHUBAZURE_TENANT_ID }}
+          reader-client-id: ${{ vars.CFS_GITHUBAZURE_READER_CLIENT_ID }}
 
       - name: Run count
         run: npm run count-translation-corruptions
