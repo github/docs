@@ -6,6 +6,45 @@ interface CorrectionContext {
   [key: string]: unknown
 }
 
+// Translated octicon names mapped to the English identifier of the icon.
+const TRANSLATED_OCTICON_NAMES: Record<string, string> = {
+  проверить: 'check',
+  проверка: 'check',
+  проверено: 'verified',
+  карандаш: 'pencil',
+  плюс: 'plus',
+  'треугольник вниз': 'triangle-down',
+  'кредит-карта': 'credit-card',
+  'кредитная карта': 'credit-card',
+  'cartão de crédito': 'credit-card',
+  '신용 카드': 'credit-card',
+  корзина: 'trash',
+  шестеренка: 'gear',
+  歯車: 'gear',
+  'стрелка-переключатель': 'arrow-switch',
+  'стрелка-коммутатор': 'arrow-switch',
+  ракета: 'rocket',
+  экран: 'shield',
+  'три полосы': 'three-bars',
+  'три-бар': 'three-bars',
+  'три баров': 'three-bars',
+  глаз: 'eye',
+  'глаз закрыто': 'eye-closed',
+  'треугольник-правый': 'triangle-right',
+  'стрелка-справа': 'arrow-right',
+  'стрелка вправо': 'arrow-right',
+  'стрелка влево': 'arrow-left',
+  'стрелка вверх': 'arrow-up',
+  'специальные возможности': 'accessibility',
+  развернуть: 'unfold',
+  ползунки: 'sliders',
+  ответ: 'reply',
+  оповещение: 'alert',
+  'контрольный список': 'checklist',
+  'комментарий-обсуждение': 'comment-discussion',
+  дубликаты: 'duplicate',
+}
+
 export function correctTranslatedContentStrings(
   content: string,
   englishContent: string,
@@ -1710,6 +1749,13 @@ export function correctTranslatedContentStrings(
 
   content = content.replace(/\{%-?[^%]*?-?%\}/g, (match) => {
     return match.replace(/[«»“”„]/g, '"').replace(/[‘’‚]/g, "'")
+  })
+
+  // Translators sometimes translate the octicon name itself, but it is an icon
+  // identifier that must stay in English or the octicon tag throws.
+  content = content.replace(/(\{%-?\s*octicon\s+")([^"]+)(")/g, (match, open, name, close) => {
+    const english = TRANSLATED_OCTICON_NAMES[name.trim().toLowerCase()]
+    return english ? `${open}${english}${close}` : match
   })
 
   // The translator dropped the space between octicon and its quoted name.
