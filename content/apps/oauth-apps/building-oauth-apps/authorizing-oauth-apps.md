@@ -372,6 +372,13 @@ The `redirect_uri` parameter is optional. If left out, {% data variables.product
 redirect users to the {% ifversion fpt or ghec or ghes > 3.23 %}first {% endif %}callback URL configured in the {% data variables.product.prodname_oauth_app %}
 settings.
 
+{% ifversion fpt or ghec %}
+
+> [!NOTE]
+> {% data reusables.apps.redirect-uri-fragment-deprecation %}
+
+{% endif %}
+
 {% ifversion fpt or ghec or ghes > 3.23 %}
 
 {% data reusables.apps.redirect-uri-wildcard-matching %}
