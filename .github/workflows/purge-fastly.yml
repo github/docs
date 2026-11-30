@@ -37,6 +37,10 @@ env:
 
 jobs:
   send-purges:
+    permissions:
+      contents: read
+      deployments: read
+      id-token: write
     # This workflow sees every deployment_status event, but only production successes purge.
     # Non-production deployments skip this job.
     if: >-
@@ -50,7 +54,11 @@ jobs:
       - name: Check out repo
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
 
-      - uses: ./.github/actions/node-npm-setup
+      - uses: ./.github/actions/node-npm-setup-cfs
+        with:
+          registry: ${{ vars.CFS_NPM_REGISTRY }}
+          tenant-id: ${{ vars.CFS_GITHUBAZURE_TENANT_ID }}
+          reader-client-id: ${{ vars.CFS_GITHUBAZURE_READER_CLIENT_ID }}
 
       - name: Validate confirmation input
         # A full-cache purge requires the exact string "purge everything"; typos must fail
