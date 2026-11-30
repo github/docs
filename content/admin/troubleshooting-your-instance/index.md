@@ -11,5 +11,6 @@ children:
   - /troubleshooting-github-actions-configuration-and-services
   - /troubleshooting-github-actions-data-and-database-health
   - /troubleshooting-search-webhooks-and-background-jobs
+  - /troubleshooting-high-availability-and-replication
 shortTitle: Troubleshoot your instance
 ---
