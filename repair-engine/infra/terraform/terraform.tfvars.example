@@ -1,7 +1,0 @@
-# Copy to terraform.tfvars (git-ignored) and adjust. Never put secrets in this file.
-docker_host          = "unix:///var/run/docker.sock"
-project              = "repair-engine"
-environment          = "dev"
-create_redis         = false
-redis_image          = "redis:7.4.2-alpine"
-backup_retention_days = 7
