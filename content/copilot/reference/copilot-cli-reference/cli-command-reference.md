@@ -429,14 +429,14 @@ This restore behavior is temporarily opt-in while its startup dialog is reworked
 
 ## Session picker shortcuts
 
-When the session picker is open (opened via `/resume` or `--continue`):
+When the session picker is open (opened via `/resume` or `--resume`):
 
 | Shortcut | Purpose |
 |----------|---------|
 | <kbd>↑</kbd>/<kbd>↓</kbd> | Move selection up or down. |
 | <kbd>Enter</kbd> | Open the selected session. |
-| `s` | Cycle the sort order: relevance → created → name → last used. |
-| <kbd>Tab</kbd> | Switch between the local and remote tabs. |
+| `s` | Cycle the sort order: relevance → last used → created → name. |
+| <kbd>←</kbd>/<kbd>→</kbd> | Change which sessions are listed, for example **All**, **Local**, or **Remote**. |
 | `x` | Delete the selected session. |
 | <kbd>Esc</kbd> | Close the picker. |
 
@@ -710,7 +710,7 @@ Use `/collect-debug-logs [file|gist|share] [PATH]` to gather debug logs for trou
 | `--connect[=SESSION-ID]`           | Connect directly to a remote session (optionally specify a session ID or task ID). Conflicts with `--resume` and `--continue`. |
 | `--context TIER`.                  | Set the context window tier for tiered-pricing models (overrides the persisted setting and is honored in fresh interactive sessions). Choices: "default", "long_context". |
 | `--config-dir=DIRECTORY`           | This option for setting the configuration directory is deprecated. Use the `COPILOT_HOME` environment variable instead. | <!-- markdownlint-disable-line GHD046 -->
-| `--continue`                       | Resume the most recent session in the current working directory, falling back to the globally most recent session. Conflicts with `--resume`. |
+| `--continue`                       | Resume the most recent session for the current repository and branch, falling back to the current repository, then the current working directory, then the globally most recent session. Conflicts with `--resume`. |
 | `--deny-tool=TOOL ...`             | Tools the CLI does not have permission to use. Will not prompt for permission. For multiple tools, use a quoted, comma-separated list. |
 | `--deny-url=URL ...`               | Deny access to specific URLs or domains, takes precedence over `--allow-url`. For multiple URLs, use a quoted, comma-separated list. |
 | `--disable-builtin-mcps`           | Disable the built-in server set for this run. This does not disable every plugin-provided server. See [Built-in MCP servers](#built-in-mcp-servers) for the affected servers and how to disable computer use. |

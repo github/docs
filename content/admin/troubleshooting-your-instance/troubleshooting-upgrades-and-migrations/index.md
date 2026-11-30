@@ -5,5 +5,6 @@ versions:
   ghes: '*'
 children:
   - /pending-reboot-after-a-hotpatch
+  - /upgrade-package-fails-signing-key-verification
 shortTitle: Upgrades and migrations
 ---
