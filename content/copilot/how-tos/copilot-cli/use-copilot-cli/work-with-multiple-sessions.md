@@ -135,7 +135,7 @@ Sessions are saved, so you can come back to work you started earlier—to contin
 
 * **From the sidebar**: recent sessions for your current directory appear as resumable rows (marked ○). Highlight one and press <kbd>Enter</kbd> to open it and start working there again.
 * **From the Sessions tab**: search or browse your complete history, including cloud sessions, and open any of them.
-* **With the session picker**: within a local session, enter `/resume` (or `/continue`) to display a picker listing your saved sessions. Use the arrow keys to navigate to a session, then press <kbd>Enter</kbd> to open it, or `d` to delete it. Press `s` to cycle through different sort orders for the list: **relevance** (how well it matches your current working directory), **last used**, **created**, and **name**.
+* **With the session picker**: within a local session, enter `/resume` (or `/continue`) to display a picker listing your saved sessions. Use the arrow keys to navigate to a session, then press <kbd>Enter</kbd> to open it, or `x` to delete it. Press `s` to cycle through different sort orders for the list: **relevance** (how well it matches your current working directory), **last used**, **created**, and **name**.
 
 You can also pick a session when you start {% data variables.copilot.copilot_cli_short %} from the command line:
 
