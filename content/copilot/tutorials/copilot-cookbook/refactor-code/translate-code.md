@@ -85,7 +85,7 @@ Tell me how I can convert this Perl script to Typescript. The functionality and 
 
 ## Example response
 
-{% data variables.product.prodname_copilot_short %} generates the following Typescript code.
+{% data variables.product.prodname_copilot_short %} generates the following TypeScript code.
 
 > [!NOTE] {% data variables.copilot.copilot_chat_short %} responses are non-deterministic, so you may get a different response from the one shown here.
 
