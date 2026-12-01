@@ -94,6 +94,10 @@ Merging a pull request using the "Rebase and merge" option is limited to **100**
 
 Organizations and accounts may not exceed **100,000** repositories. When an account surpasses **50,000** repositories, a banner will appear, noting the approaching limit. Additionally, administrators will receive email notifications, and the audit log will update every additional 5,000 repositories created. See [AUTOTITLE](/repositories/creating-and-managing-repositories/about-repositories#about-repository-ownership).
 
+{% ifversion fpt or ghec %}
+Separate safeguard limits apply to users and teams in organizations, and to users and organizations in enterprise accounts. See [AUTOTITLE](/organizations/managing-organization-settings/organization-and-enterprise-account-limits).
+{% endif %}
+
 ## Integrations and {% data variables.product.prodname_github_apps %}
 
 When building an integration on {% data variables.product.github %}, store user-generated data in their own {% data variables.product.github %} accounts rather than centralizing it in your account. This ensures users retain full control over their work and helps you avoid exceeding repository limits.

@@ -44,6 +44,11 @@ An organization also contains the places where non-admins typically do their wor
 
 Generally, you can govern organizations consistently from your enterprise account. To allow for more tailored and granular administration, you can also delegate some decisions, such as policy settings, to organization administrators.
 
+{% ifversion ghec %}
+> [!TIP]
+> Limits apply to the number of users and organizations in an enterprise account. See [AUTOTITLE](/organizations/managing-organization-settings/organization-and-enterprise-account-limits).
+{% endif %}
+
 {% ifversion enterprise-teams %}
 
 ## Teams
