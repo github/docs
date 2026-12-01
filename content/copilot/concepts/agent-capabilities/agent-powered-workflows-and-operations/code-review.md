@@ -118,6 +118,8 @@ For pull requests authored by {% data variables.copilot.copilot_cloud_agent %}, 
 
 For pull requests authored by other bots, or when a bot requests the review, usage is billed directly to the organization. These pull requests are eligible for agentic review.
 
+Dependency vulnerability and license compliance scans add to the {% data variables.product.prodname_ai_credits_short %} a review uses.
+
 Enterprise or organization owners can choose the billing source for requests associated with organization members who have paid {% data variables.product.prodname_copilot_short %} licenses. They can bill the member's entitlement or the organization that owns the repository. Billing the organization requires {% data variables.product.prodname_ai_credits_short %} paid usage, but a budget is optional. This choice applies to both manually requested and automatic code reviews, and changes billing only. On its own, it does not grant access to {% data variables.copilot.copilot_code-review_short %}.
 
 ### Default billing for licensed members
@@ -252,11 +254,22 @@ You can configure MCP servers in your repository settings. Repository MCP config
 
 {% data reusables.copilot.code-review.mcp-tools-setting %}
 
+## Dependency scans
+
+On {% data variables.product.prodname_dotcom_the_website %}, repository administrators and organization owners can enable scans for dependencies added or changed in pull requests. The scans are in preview and are off by default.
+
+* **Dependency vulnerabilities** checks for {% data variables.product.company_short %}-reviewed advisories in the {% data variables.product.prodname_advisory_database %}. Low-severity advisories are not reported.
+* **License compliance** checks licenses against a built-in set of commonly allowed open source licenses, not your enterprise's license policy. If a ruleset with the **Require license compliance results before merging** condition applies to the pull request's base branch, this scan does not run.
+
+The scans check supported package manager manifests, such as `package.json`, `pyproject.toml`, and `go.mod`. They can also check transitive dependencies, but only those that the pull request adds or changes in a lockfile. They do not run on lockfile-only changes. Both scans support npm, pip, Maven, NuGet, Composer, Go modules, Rust, RubyGems, and pub. The vulnerability scan also supports Erlang and Swift.
+
+{% data variables.product.prodname_copilot_short %} reports findings as review comments on added manifest lines. If license information is unavailable, the scan does not report it as a license finding. If a scan cannot check a package, {% data variables.product.prodname_copilot_short %} might not approve the pull request.
+
 ## Excluded files
 
 Some file types are excluded from {% data variables.copilot.copilot_code-review_short %}:
 
-* Dependency management files, such as package.json and Gemfile.lock
+* Some dependency management files, such as Gemfile.lock
 * Log files
 * SVG files
 
