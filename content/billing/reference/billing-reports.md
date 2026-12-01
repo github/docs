@@ -37,9 +37,9 @@ This report sums the `quantity`, `gross_amount`, `discount_amount`, and `net_amo
 
 ### Detailed usage report
 
-The detailed usage report includes the same fields as the summarized report and adds `username` and `workflow_path`.
+The detailed usage report includes the same fields as the summarized report and adds `username`{% ifversion fpt or ghec %}, `user_id`,{% endif %} and `workflow_path`.
 
-This report sums the `quantity`, `gross_amount`, `discount_amount`, and `net_amount` fields based on the combination of the following values:  `date`, `sku`, `organization`, `repository`, `cost_center_name`, `username`, `workflow_path`.
+This report sums the `quantity`, `gross_amount`, `discount_amount`, and `net_amount` fields based on the combination of the following values:  `date`, `sku`, `organization`, `repository`, `cost_center_name`, `username`,{% ifversion fpt or ghec %} `user_id`,{% endif %} `workflow_path`.
 
 {% data reusables.billing.usage-reports-api-limitation %}
 
@@ -47,7 +47,7 @@ This report sums the `quantity`, `gross_amount`, `discount_amount`, and `net_amo
 
 ### AI usage report
 
-This report includes additional detail about {% data variables.product.prodname_ai_credits_short %} consumption. The report sums the `quantity`, `gross_amount`, `discount_amount`, and `net_amount` fields based on the combination of the following values: `date`, `model`, `username`. For each model, the report also breaks down token usage into the `input`, `output`, `cache_read`, and `cache_write` fields, so you can see the token detail behind each model's {% data variables.product.prodname_ai_credits_short %} consumption.
+This report includes additional detail about {% data variables.product.prodname_ai_credits_short %} consumption. The report sums the `quantity`, `gross_amount`, `discount_amount`, and `net_amount` fields based on the combination of the following values: `date`, `model`, `username`, `user_id`. For each model, the report also breaks down token usage into the `input`, `output`, `cache_read`, and `cache_write` fields, so you can see the token detail behind each model's {% data variables.product.prodname_ai_credits_short %} consumption.
 
 {% endif %}
 
@@ -67,6 +67,9 @@ The usage reports contain the following fields.
 | `discount_amount`        | The amount of usage that was discounted. Usage that is discounted as part of your account’s included usage is reflected in this field. Also includes discounts for {% data variables.product.prodname_actions %} usage for standard {% data variables.product.github %}-hosted runners in public repositories and for self-hosted runners. |
 | `net_amount`             | The billable amount of usage after applying the `discount_amount`. This is the amount that your account will be billed. `gross_amount - discount_amount = net_amount` |
 | `username`               | The user associated with the usage, if applicable. <br><br> Not included in the `Summarized usage report`. |
+| {% ifversion fpt or ghec %} |
+| `user_id`                | The numeric ID of the user or bot account associated with the usage, if applicable. It stays the same when the user changes their username, and it's included for deleted accounts, which have an empty `username`. To find related audit log events, match this field to the event's `actor_id` or `user_id` field. <br><br> Not included in the `Summarized usage report`. |
+| {% endif %} |
 | `organization`           | The organization associated with the usage, if applicable. |
 | {% ifversion copilot %} |
 | `app_client_id` | The client ID of the {% data variables.product.prodname_github_app %} associated with usage billed directly to an organization. Use this field with `organization` to identify an app installation. The field is empty for usage attributed to a user, {% data variables.product.prodname_actions %}, other {% data variables.product.company_short %}-owned apps, and usage from before app attribution was available. <br><br>Only available in the `AI usage report` |

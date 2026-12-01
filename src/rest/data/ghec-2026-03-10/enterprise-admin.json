@@ -28575,6 +28575,7 @@
                 "effective_access_state": "effective",
                 "state_reason": null,
                 "created_at": "2023-11-01T10:00:00Z",
+                "first_created_at": "2022-06-01T10:00:00Z",
                 "last_used_at": "2024-05-20T16:45:00Z",
                 "expires_at": null,
                 "next_expires_at": null,
@@ -28795,6 +28796,14 @@
                     ],
                     "format": "date-time"
                   },
+                  "first_created_at": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "date-time",
+                    "description": "When the SSH key was first observed by GitHub. Unlike `created_at`, this value doesn't change when the same key is removed and added again. Only present when `credential_type` is `ssh_key`; null if the first creation time isn't known."
+                  },
                   "last_used_at": {
                     "type": [
                       "string",
@@ -28992,7 +29001,7 @@
           "description": "<p>Filter to credentials for this application, given as a GitHub App slug or an OAuth App client id.</p>"
         }
       ],
-      "descriptionHTML": "<p>Starts an asynchronous CSV export of the enterprise token inventory and returns an opaque export id to poll. Limited to a small number of exports per enterprise per day.</p>\n<p>The generated file is UTF-8 CSV with a header row, using RFC 4180 field quoting and escaping and LF (<code>\\n</code>) line endings. Timestamps are ISO-8601 in UTC (for example, <code>2026-09-15T12:00:00Z</code>). An empty cell means the value is null or unknown, never <code>false</code>. Multi-value cells join their entries with <code>; </code> — this includes <code>scopes</code> and <code>permissions</code>, where each permission is encoded as a <code>resource:action</code> pair (for example, <code>contents:write; issues:read</code>). The file has one row per (credential, authorizing organization); the credential columns repeat while <code>organization_id</code> and <code>organization</code> vary, and a credential with no organization grant appears once with empty organization columns. <code>authorization_count</code> is the credential's total number of organization authorizations across the enterprise, plus one when <code>enterprise_authorized</code> is true, independent of any filters applied to the export. <code>credential_id</code> is a raw source-table id that can collide across credential types, so it is unique only together with <code>credential_type</code>, and only for the types that populate it (classic and fine-grained PATs, OAuth and GitHub App user tokens); SSH keys are keyed by <code>fingerprint</code>, while GitHub App installations and federated JTIs have no unique per-row column. <code>owner_type</code> (<code>user</code>, <code>oauth_application</code>, or <code>github_app</code>) disambiguates the id space of <code>owner_id</code>. <code>expiry_status</code> is <code>expires</code>, <code>never</code>, or <code>unknown</code> — <code>unknown</code> marks a credential whose expiration could not be determined, so a blank <code>expires_at</code> is never mistaken for one that never expires.</p>\n<p>You must be an enterprise owner (or hold a role with the \"View enterprise credentials\" permission) to use this endpoint.</p>\n<p>OAuth app tokens and personal access tokens (classic) require the <code>read:enterprise</code> scope to access this endpoint.</p>",
+      "descriptionHTML": "<p>Starts an asynchronous CSV export of the enterprise token inventory and returns an opaque export id to poll. Limited to a small number of exports per enterprise per day.</p>\n<p>The generated file is UTF-8 CSV with a header row, using RFC 4180 field quoting and escaping and LF (<code>\\n</code>) line endings. Timestamps are ISO-8601 in UTC (for example, <code>2026-09-15T12:00:00Z</code>). An empty cell means the value is null or unknown, never <code>false</code>. Multi-value cells join their entries with <code>; </code> — this includes <code>scopes</code> and <code>permissions</code>, where each permission is encoded as a <code>resource:action</code> pair (for example, <code>contents:write; issues:read</code>). The file has one row per (credential, authorizing organization); the credential columns repeat while <code>organization_id</code> and <code>organization</code> vary, and a credential with no organization grant appears once with empty organization columns. <code>authorization_count</code> is the credential's total number of organization authorizations across the enterprise, plus one when <code>enterprise_authorized</code> is true, independent of any filters applied to the export. <code>credential_id</code> is a raw source-table id that can collide across credential types, so it is unique only together with <code>credential_type</code>, and only for the types that populate it (classic and fine-grained PATs, OAuth and GitHub App user tokens); SSH keys are keyed by <code>fingerprint</code>, while GitHub App installations and federated JTIs have no unique per-row column. <code>owner_type</code> (<code>user</code>, <code>oauth_application</code>, or <code>github_app</code>) disambiguates the id space of <code>owner_id</code>. <code>expiry_status</code> is <code>expires</code>, <code>never</code>, or <code>unknown</code> — <code>unknown</code> marks a credential whose expiration could not be determined, so a blank <code>expires_at</code> is never mistaken for one that never expires. <code>first_created_at</code> is when an SSH key was first observed by github, and the date is preserved when the same key is removed and added again (unlike <code>created_at</code>); it is empty for other credential types.</p>\n<p>You must be an enterprise owner (or hold a role with the \"View enterprise credentials\" permission) to use this endpoint.</p>\n<p>OAuth app tokens and personal access tokens (classic) require the <code>read:enterprise</code> scope to access this endpoint.</p>",
       "codeExamples": [
         {
           "request": {
@@ -29113,7 +29122,7 @@
         }
       ],
       "bodyParameters": [],
-      "descriptionHTML": "<p>Returns the status of an enterprise token inventory export. Once the export is ready this redirects to a short-lived URL to download the CSV.</p>\n<p>You must be an enterprise owner (or hold a role with the \"View enterprise credentials\" permission) to use this endpoint.</p>\n<p>OAuth app tokens and personal access tokens (classic) require the <code>read:enterprise</code> scope to access this endpoint.</p>",
+      "descriptionHTML": "<p>Returns the status of an enterprise token inventory export. Once the export is ready this redirects to a short-lived URL to download the CSV.</p>\n<p>A completed export can be downloaded for 5 days. After that this endpoint returns <code>404</code>, and you need to request a new export.</p>\n<p>You must be an enterprise owner (or hold a role with the \"View enterprise credentials\" permission) to use this endpoint.</p>\n<p>OAuth app tokens and personal access tokens (classic) require the <code>read:enterprise</code> scope to access this endpoint.</p>",
       "codeExamples": [
         {
           "request": {
@@ -29433,6 +29442,14 @@
                     "null"
                   ],
                   "format": "date-time"
+                },
+                "first_created_at": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date-time",
+                  "description": "When the SSH key was first observed by GitHub. Unlike `created_at`, this value doesn't change when the same key is removed and added again. Only present when `credential_type` is `ssh_key`; null if the first creation time isn't known."
                 },
                 "last_used_at": {
                   "type": [
