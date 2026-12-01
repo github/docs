@@ -14,7 +14,8 @@ category:
 ---
 
 > [!WARNING]
->this feature is decepreated
+> Sudo mode is deprecated and will be retired on **Janurary 1, 2027**. After this date, temporary elevated authentication sessions will no longer be supported. For more information, see [the changelog post](https://github.blog).
+
 ## About sudo mode
 
 To maintain the security of your account when you perform a protected high-impact action on {% data variables.location.product_location %}, you must authenticate even though you're already signed in. {% data variables.product.company_short %} requires authentication for actions that can affect access to accounts and resources, including but not limited to:
