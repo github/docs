@@ -96,9 +96,20 @@ To upgrade a multi-node {% data variables.product.prodname_ghe_server %} environ
 {% data reusables.enterprise_installation.multiple-node-repeat-upgrade-process %}
 {% data reusables.enterprise_installation.disable-maintenance-mode-after-replica-upgrade %}
 
+<!-- markdownlint-disable-next-line GHD022 -->
+{% ifversion ghes-phased-upgrade %}
+
 ## Upgrading an instance using phased upgrade execution
 
-Phased upgrade execution allows {% data variables.product.prodname_ghe_server %} operators running versions 3.21 or greater better control over downtime-inducing actions by isolating those actions to their own phase. To use phased execution perform the following after downloading the upgrade package:
+{% ifversion ghes = 3.19 %}
+Phased upgrade execution is available on {% data variables.product.prodname_ghe_server %} 3.19.6 and later. If your instance runs an earlier 3.19 patch release, upgrade to 3.19.6 or later first.
+
+{% elsif ghes = 3.20 %}
+Phased upgrade execution is available on {% data variables.product.prodname_ghe_server %} 3.20.2 and later. If your instance runs an earlier 3.20 patch release, upgrade to 3.20.2 or later first.
+
+{% endif %}
+
+Phased upgrade execution allows {% data variables.product.prodname_ghe_server %} operators{% ifversion ghes < 3.21 %} upgrading to version 3.21 or later{% endif %} better control over downtime-inducing actions by isolating those actions to their own phase. To use phased execution perform the following after downloading the upgrade package:
 1. Run the package's pre-upgrade phase
 
    ```shell
@@ -118,3 +129,6 @@ Phased upgrade execution allows {% data variables.product.prodname_ghe_server %}
 1. For single node upgrades, perform any post-upgrade tasks including disabling maintenance mode so users can use {% data variables.location.product_location %}.
 
     > [!NOTE] After you upgrade an instance in a high availability configuration, you should remain in maintenance mode until you have upgraded all of the replica nodes and replication is current. See [Upgrading additional nodes with an upgrade package](#upgrading-additional-nodes-with-an-upgrade-package).
+
+<!-- markdownlint-disable-next-line GHD022 -->
+{% endif %}
