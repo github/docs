@@ -13,6 +13,41 @@ import prettierPlugin from 'eslint-plugin-prettier'
 import prettier from 'eslint-config-prettier'
 import globals from 'globals'
 import customRules from 'eslint-plugin-custom-rules'
+import type { Linter } from 'eslint'
+
+// Primer React components that have a house replacement, so new code can't reintroduce them.
+const primerHouseComponents = [
+  { name: 'IconButton', replacement: '@/frame/components/ui/IconButton' },
+  { name: 'Banner', replacement: '@/frame/components/ui/Banner' },
+  { name: 'Flash', replacement: '@/frame/components/ui/Banner' },
+  { name: 'SegmentedControl', replacement: '@/frame/components/ui/SegmentedControl' },
+  { name: 'UnderlineNav', replacement: '@/frame/components/ui/UnderlineNav' },
+  { name: 'Link', replacement: '@/frame/components/Link' },
+]
+
+// Flat config replaces rule options per block instead of merging them,
+// so file overrides call this with an allow list to keep every other ban.
+function primerRestrictedImports(allow: string[] = []): Linter.RuleEntry {
+  return [
+    'error',
+    {
+      paths: [
+        ...primerHouseComponents
+          .filter(({ name }) => !allow.includes(name))
+          .map(({ name, replacement }) => ({
+            name: '@primer/react',
+            importNames: [name],
+            message: `Use ${replacement} instead. Docs replaces Primer React with house and Primer Brand components.`,
+          })),
+        {
+          name: '@primer/react/experimental',
+          message:
+            'Do not use Primer React experimental components. Build a local component with Primer Brand tokens instead.',
+        },
+      ],
+    },
+  ]
+}
 
 export default [
   {
@@ -122,6 +157,8 @@ export default [
           message: 'Use res.safeRedirect() instead of res.redirect() to prevent open redirects.',
         },
       ],
+
+      'no-restricted-imports': primerRestrictedImports(),
     },
   },
 
@@ -260,6 +297,22 @@ export default [
         'error',
         { nav: ['navigation'], ul: ['list'], ol: ['list'], li: ['listitem'] },
       ],
+    },
+  },
+
+  // The search modal still uses Primer React IconButton and Banner until it moves to house components.
+  // Each file allows only the names it imports, and new search files get the full rule.
+  // Delete these blocks when the search modal stops importing them.
+  {
+    files: ['src/search/components/input/SearchOverlay.tsx'],
+    rules: {
+      'no-restricted-imports': primerRestrictedImports(['IconButton', 'Banner']),
+    },
+  },
+  {
+    files: ['src/search/components/input/AskAIResults.tsx'],
+    rules: {
+      'no-restricted-imports': primerRestrictedImports(['IconButton']),
     },
   },
 

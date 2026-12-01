@@ -1,0 +1,147 @@
+// House segmented control, painted with Primer Brand tokens. It replaces
+// @primer/react's SegmentedControl for the REST code sample selectors.
+//
+// The root selector includes [aria-label], which the component always renders,
+// so these rules outrank the .markdown-body list padding, margins, and bullets
+// without !important. Callers set outer spacing with utility classes.
+.segmentedControl[aria-label] {
+  display: inline-flex;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--brand-text-size-100);
+  background-color: var(--brand-color-canvas-subtle);
+  border: 1px solid transparent;
+  border-radius: var(--brand-borderRadius-medium);
+
+  > .item {
+    position: relative;
+    display: block;
+    flex-grow: 1;
+    margin: -1px 0;
+
+    &:first-child {
+      margin-left: -1px;
+    }
+
+    &:last-child {
+      margin-right: -1px;
+    }
+
+    &:not(:last-child) {
+      margin-right: 1px;
+
+      &::after {
+        content: "";
+        position: absolute;
+        top: 8px;
+        right: -2px;
+        bottom: 8px;
+        width: 1px;
+        background-color: var(--brand-color-border-default);
+      }
+    }
+
+    // Hide the separators on both sides of the selected knob.
+    &[data-selected]::after,
+    &:has(+ [data-selected])::after {
+      background-color: transparent;
+    }
+  }
+}
+
+.button {
+  width: 100%;
+  height: 100%;
+  padding: 4px;
+  font: inherit;
+  font-weight: var(--brand-text-weight-normal);
+  color: var(--brand-color-text-default);
+  background-color: transparent;
+  border: 0;
+  border-radius: var(--brand-borderRadius-medium);
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--brand-color-focus);
+    outline-offset: -1px;
+  }
+
+  &[aria-current="true"] {
+    padding: 0;
+    font-weight: var(--brand-text-weight-semibold);
+  }
+
+  &:not([aria-current="true"]):hover .content {
+    background-color: var(--brand-button-subtle-bgColor-hover);
+  }
+
+  &:not([aria-current="true"]):active .content {
+    background-color: var(--brand-button-subtle-bgColor-active);
+  }
+
+  // Keep a 44px touch target inside the 32px control.
+  @media (pointer: coarse) {
+    &::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: 0;
+      left: 0;
+      min-height: 44px;
+      transform: translateY(-50%);
+    }
+  }
+}
+
+.content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding-inline: 8px;
+  border: 1px solid transparent;
+  border-radius: calc(var(--brand-borderRadius-medium) - 2px);
+}
+
+.button[aria-current="true"] .content {
+  padding-inline: 12px;
+  background-color: var(--brand-color-canvas-default);
+  border-color: var(--brand-color-border-default);
+  border-radius: var(--brand-borderRadius-medium);
+}
+
+// Reserve the semibold width, so the control doesn't shift when the selection changes.
+.text::after {
+  content: attr(data-text);
+  display: block;
+  height: 0;
+  overflow: hidden;
+  font-weight: var(--brand-text-weight-semibold);
+  visibility: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+// Forced colours would draw every transparent knob border, so the knobs opt out
+// and only the selected one keeps a border, in system colours.
+@media (forced-colors: active) {
+  .button .content {
+    forced-color-adjust: none;
+    color: ButtonText;
+    background-color: ButtonFace;
+    border-color: ButtonFace;
+  }
+
+  .button:not([aria-current="true"]):is(:hover, :active) .content {
+    background-color: ButtonFace;
+    border-color: ButtonText;
+  }
+
+  .button[aria-current="true"] .content {
+    color: HighlightText;
+    background-color: Highlight;
+    border-color: ButtonText;
+  }
+}
