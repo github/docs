@@ -47,7 +47,7 @@ The notifications inbox includes triaging options designed specifically for your
 * Save a notification to review later. Saved notifications are flagged in your inbox and kept indefinitely. To view all of your saved notifications, use the `is:saved` query.
 * Unsubscribe and remove a notification from your inbox.
 * Preview the issue or pull request where the notification originates on {% data variables.product.prodname_dotcom %} from within the notifications inbox.
-* See one of the latest reasons you're receiving a notification from your inbox with a `reasons` label.
+* {% ifversion fpt or ghec %}See why you're receiving a notification with a `reason` label. When multiple reasons apply, the label is selected using a consistent priority order.{% else %}See one of the latest reasons you're receiving a notification from your inbox with a `reasons` label.{% endif %}
 * Create custom filters to focus on different notifications when you want.
 * Group notifications in your inbox by repository or date to get a quick overview with less context switching.
 
@@ -82,7 +82,18 @@ You can customize notifications for a repository. For example, you can choose to
 
 ### Participating in conversations
 
-Anytime you comment in a conversation or when someone @mentions your username, you are participating in a conversation. By default, you are automatically subscribed to a conversation when you participate in it. You can unsubscribe from a conversation you've participated in manually by clicking **Unsubscribe** on the issue or pull request or through the **Unsubscribe** option in the notifications inbox.
+You can become a participant in a conversation in several ways, including:
+* Creating or commenting on a thread.
+* Being assigned to an issue or pull request.
+* Being requested to review a pull request.
+* Having your username or a team you're a member of @mentioned.
+
+{% ifversion fpt or ghec %}By default, you receive notifications for conversations you participate in.{% else %}By default, you are automatically subscribed to a conversation when you participate in it.{% endif %} You can unsubscribe from a conversation by clicking **Unsubscribe** on the thread or through the **Unsubscribe** option in the notifications inbox.
+
+{% ifversion fpt or ghec %}
+Team mention notifications reflect current team membership and the mentions that remain in a conversation. If you join a team that is already @mentioned, you can receive notifications for future activity in that conversation. If you leave the team or the team mention is removed, you stop receiving notifications for that reason. You can still receive notifications if another reason applies, such as a manual subscription or your own participation.
+
+{% endif %}
 
 {% ifversion update-notification-settings-22 %}For conversations you're watching or participating in, you can choose whether you want to receive notifications on {% data variables.product.company_short %} or by email in your notification settings. For more information, see [Choosing your notification settings](/subscriptions-and-notifications/get-started/configuring-notifications#choosing-your-notification-settings).
 
@@ -161,7 +172,11 @@ You can choose whether to watch or unwatch an individual repository. You can als
 
    If you want to further customize notifications, click **Custom**, then select specific events that you want to be notified of, such as Issues or Pull Requests, in addition to participating and @mentions.
 
+   {% ifversion fpt or ghec %}
+   For example, if you select "Issues", you will receive notifications for updates on every issue in the repository, including existing issues. If you're @mentioned in a pull request in the same repository, you can receive notifications for that conversation and any updates on that specific pull request.
+   {% else %}
    For example, if you select "Issues", you will be notified about, and subscribed to, updates on every issue (including those that existed prior to you selecting this option) in the repository. If you're @mentioned in a pull request in this repository, you'll receive notifications for that too, and you'll be subscribed to updates on that specific pull request, in addition to being notified about issues.
+   {% endif %}
 
 ## Managing your notification settings with {% data variables.product.prodname_mobile %}
 
