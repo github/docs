@@ -14,7 +14,7 @@ category:
 ---
 
 > [!WARNING]
-> Sudo mode is deprecated and will be retired on **Janurary 1, 2027**. After this date, temporary elevated authentication sessions will no longer be supported. For more information, see [the changelog post](https://github.blog).
+> Sudo mode is deprecated and will be removed on **July 1, 2027**. High-impact actions now require [REPLACEMENT_FEATURE](/path/to/replacement-doc). For more information, see [the changelog post](https://github.blog).
 
 ## About sudo mode
 
