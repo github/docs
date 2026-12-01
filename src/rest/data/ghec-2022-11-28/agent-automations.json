@@ -1309,6 +1309,856 @@
     {
       "serverUrl": "https://api.github.com",
       "verb": "get",
+      "requestPath": "/agents/repos/{owner}/{repo}/automation-tags",
+      "title": "List automation tags in a repository",
+      "category": "agent-automations",
+      "subcategory": "agent-automations",
+      "parameters": [
+        {
+          "name": "owner",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "description": "<p>The account owner of the repository. The name is not case sensitive.</p>"
+        },
+        {
+          "name": "repo",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "description": "<p>The name of the repository. The name is not case sensitive.</p>"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "default": 1
+          },
+          "description": "<p>The page number of the results to fetch.</p>"
+        },
+        {
+          "name": "per_page",
+          "in": "query",
+          "schema": {
+            "type": "integer",
+            "default": 30
+          },
+          "description": "<p>The number of results per page (max 100).</p>"
+        }
+      ],
+      "bodyParameters": [],
+      "descriptionHTML": "<div class=\"ghd-alert ghd-alert-accent\" data-container=\"alert\"><p class=\"ghd-alert-title\"><svg version=\"1.1\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" class=\"octicon mr-2\" aria-hidden><path d=\"M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z\"></path></svg>Note</p>\n<p>\nThis endpoint is in public preview and is subject to change.</p>\n</div>\n<p>Lists active automation tags the authenticated caller can see in a repository.\nVisibility filtering happens before <code>total_count</code> and pagination, so neither\nincludes hidden tags. Tags are ordered by stable ID. An empty catalog returns\n<code>tags: []</code> and <code>total_count: 0</code>.</p>\n<p>Follow the <code>Link</code> header to retrieve subsequent pages. Offset pages are not\nsnapshots across concurrent writes. This operation does not change automation\nmembership or the flat automation list; untagged automations remain valid.</p>\n<p><strong>Fine-grained access tokens for \"List automation tags in a repository\"</strong></p>\n<p>This endpoint works with the following fine-grained token types:</p>\n<ul>\n<li><a href=\"https://docs.github.com/enterprise-cloud@latest/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app\">GitHub App user access tokens</a></li>\n<li><a href=\"https://docs.github.com/enterprise-cloud@latest/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token\">Fine-grained personal access tokens</a></li>\n</ul>\n<p>The fine-grained token must have the following permission set:</p>\n<ul>\n<li>\"Agent tasks\" repository permissions (read)</li>\n</ul>\n<p>GitHub App installation access tokens are not supported for this endpoint.</p>",
+      "codeExamples": [
+        {
+          "request": {
+            "description": "Example 1: Status Code 200",
+            "acceptHeader": "application/vnd.github.v3+json",
+            "parameters": {
+              "owner": "OWNER",
+              "repo": "REPO"
+            }
+          },
+          "response": {
+            "statusCode": "200",
+            "contentType": "application/json",
+            "description": "<p>Caller-visible active tags retrieved.</p>",
+            "example": {
+              "tags": [
+                {
+                  "id": "tag-1",
+                  "name": "Release",
+                  "description": "Release automations",
+                  "version": "1",
+                  "created_at": "2026-05-01T12:00:00Z",
+                  "updated_at": "2026-05-03T14:30:00Z"
+                }
+              ],
+              "total_count": 1
+            },
+            "schema": {
+              "type": "object",
+              "description": "Caller-visible active tags, filtered before counting and pagination.",
+              "required": [
+                "tags",
+                "total_count"
+              ],
+              "properties": {
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "description": "An automation tag in a repository. Identity is stable; display names are not durable references.",
+                    "required": [
+                      "id",
+                      "name",
+                      "description",
+                      "version",
+                      "created_at",
+                      "updated_at"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "description": "Stable opaque identity, unchanged by rename or deletion."
+                      },
+                      "name": {
+                        "type": "string",
+                        "description": "Mutable display name, not a lookup key."
+                      },
+                      "description": {
+                        "type": "string",
+                        "description": "Description of the tag."
+                      },
+                      "version": {
+                        "type": "string",
+                        "description": "Opaque catalog version for a subsequent update or deletion."
+                      },
+                      "created_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "description": "Time the tag was created."
+                      },
+                      "updated_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "description": "Time the tag was last changed."
+                      }
+                    }
+                  },
+                  "description": "Tags on this page, ordered by stable ID."
+                },
+                "total_count": {
+                  "type": "integer",
+                  "format": "int32",
+                  "description": "Total caller-visible tags before pagination, not the raw catalog count."
+                }
+              }
+            }
+          }
+        },
+        {
+          "request": {
+            "description": "Example 2: Status Code 200",
+            "acceptHeader": "application/vnd.github.v3+json",
+            "parameters": {
+              "owner": "OWNER",
+              "repo": "REPO"
+            }
+          },
+          "response": {
+            "statusCode": "200",
+            "contentType": "application/json",
+            "description": "<p>Caller-visible active tags retrieved.</p>",
+            "example": {
+              "tags": [],
+              "total_count": 0
+            },
+            "schema": {
+              "type": "object",
+              "description": "Caller-visible active tags, filtered before counting and pagination.",
+              "required": [
+                "tags",
+                "total_count"
+              ],
+              "properties": {
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "description": "An automation tag in a repository. Identity is stable; display names are not durable references.",
+                    "required": [
+                      "id",
+                      "name",
+                      "description",
+                      "version",
+                      "created_at",
+                      "updated_at"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "description": "Stable opaque identity, unchanged by rename or deletion."
+                      },
+                      "name": {
+                        "type": "string",
+                        "description": "Mutable display name, not a lookup key."
+                      },
+                      "description": {
+                        "type": "string",
+                        "description": "Description of the tag."
+                      },
+                      "version": {
+                        "type": "string",
+                        "description": "Opaque catalog version for a subsequent update or deletion."
+                      },
+                      "created_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "description": "Time the tag was created."
+                      },
+                      "updated_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "description": "Time the tag was last changed."
+                      }
+                    }
+                  },
+                  "description": "Tags on this page, ordered by stable ID."
+                },
+                "total_count": {
+                  "type": "integer",
+                  "format": "int32",
+                  "description": "Total caller-visible tags before pagination, not the raw catalog count."
+                }
+              }
+            }
+          }
+        }
+      ],
+      "statusCodes": [
+        {
+          "httpStatusCode": "200",
+          "description": "<p>Caller-visible active tags retrieved.</p>"
+        },
+        {
+          "httpStatusCode": "400",
+          "description": "<p>The request contains invalid pagination parameters or a body that could not be decoded.</p>"
+        },
+        {
+          "httpStatusCode": "401",
+          "description": "<p>Authentication required.</p>"
+        },
+        {
+          "httpStatusCode": "403",
+          "description": "<p>The caller cannot perform this operation in the repository.</p>"
+        },
+        {
+          "httpStatusCode": "404",
+          "description": "<p>The resource is missing, deleted, outside this scope, inaccessible, or feature-disabled. Public endpoint and rollout gates return no response body. Other cases return the documented JSON error.</p>"
+        },
+        {
+          "httpStatusCode": "408",
+          "description": "<p>The read request timed out.</p>"
+        },
+        {
+          "httpStatusCode": "422",
+          "description": "<p>A request parameter or field is invalid.</p>"
+        },
+        {
+          "httpStatusCode": "429",
+          "description": "<p>The read request was rate limited.</p>"
+        },
+        {
+          "httpStatusCode": "503",
+          "description": "<p>Automation tag storage or policy is unavailable.</p>"
+        }
+      ],
+      "previews": []
+    },
+    {
+      "serverUrl": "https://api.github.com",
+      "verb": "post",
+      "requestPath": "/agents/repos/{owner}/{repo}/automation-tags",
+      "title": "Create an automation tag in a repository",
+      "category": "agent-automations",
+      "subcategory": "agent-automations",
+      "parameters": [
+        {
+          "name": "owner",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "description": "<p>The account owner of the repository. The name is not case sensitive.</p>"
+        },
+        {
+          "name": "repo",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "description": "<p>The name of the repository. The name is not case sensitive.</p>"
+        }
+      ],
+      "bodyParameters": [
+        {
+          "type": "string",
+          "name": "name",
+          "description": "<p>Display name for the new tag.</p>",
+          "isRequired": true
+        },
+        {
+          "type": "string",
+          "name": "description",
+          "description": "<p>Description of the new tag. Omit for an empty description.</p>"
+        },
+        {
+          "type": "string",
+          "name": "idempotency_key",
+          "description": "<p>Caller-generated key, 1-256 bytes of UTF-8, that names one logical create, such as a random UUID. When a create's outcome is unknown, retry with the same key: the retry returns the stored tag with its current display fields, even if the retry supplies a different name or description. It does not update the tag. Keys are scoped to the caller and repository. A new key creates a new tag, even when the name matches an existing one. Reusing a key after its tag was deleted returns 409.</p>",
+          "isRequired": true
+        }
+      ],
+      "descriptionHTML": "<div class=\"ghd-alert ghd-alert-accent\" data-container=\"alert\"><p class=\"ghd-alert-title\"><svg version=\"1.1\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" class=\"octicon mr-2\" aria-hidden><path d=\"M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z\"></path></svg>Note</p>\n<p>\nThis endpoint is in public preview and is subject to change.</p>\n</div>\n<p>Creates an automation tag in a repository without assigning an automation or\nchanging automation permissions.</p>\n<p>Supply an <code>idempotency_key</code> for each logical create. A retry by the same caller\nwith the same key returns the stored tag with status <code>201</code> and its current\ndisplay fields. Different display fields in a retry do not update the tag.\nCompleted creates can be replayed subject to the same authentication,\nauthorization, and discovery checks.</p>\n<p>Display names are not unique. A new key creates a new tag even when the name\nmatches. Reusing a key after its tag was deleted returns <code>409</code>.</p>\n<p><strong>Fine-grained access tokens for \"Create an automation tag in a repository\"</strong></p>\n<p>This endpoint works with the following fine-grained token types:</p>\n<ul>\n<li><a href=\"https://docs.github.com/enterprise-cloud@latest/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app\">GitHub App user access tokens</a></li>\n<li><a href=\"https://docs.github.com/enterprise-cloud@latest/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token\">Fine-grained personal access tokens</a></li>\n</ul>\n<p>The fine-grained token must have the following permission set:</p>\n<ul>\n<li>\"Agent tasks\" repository permissions (write)</li>\n</ul>\n<p>GitHub App installation access tokens are not supported for this endpoint.</p>",
+      "codeExamples": [
+        {
+          "request": {
+            "contentType": "application/json",
+            "description": "Example",
+            "acceptHeader": "application/vnd.github.v3+json",
+            "bodyParameters": {
+              "name": "Maintenance",
+              "description": "Repository maintenance automations.",
+              "idempotency_key": "3f0c9b52-4d1e-4b8a-9c57-0d6f2a1e8b90"
+            },
+            "parameters": {
+              "owner": "OWNER",
+              "repo": "REPO"
+            }
+          },
+          "response": {
+            "statusCode": "201",
+            "contentType": "application/json",
+            "description": "<p>Tag created, or the tag an earlier request with the same idempotency_key created; no automation has been assigned.</p>",
+            "example": {
+              "id": "tag-maintenance",
+              "name": "Maintenance",
+              "description": "Repository maintenance automations.",
+              "version": "catalog-version-1",
+              "created_at": "2026-09-17T12:00:00Z",
+              "updated_at": "2026-09-17T12:00:00Z"
+            },
+            "schema": {
+              "type": "object",
+              "description": "An automation tag in a repository. Identity is stable; display names are not durable references.",
+              "required": [
+                "id",
+                "name",
+                "description",
+                "version",
+                "created_at",
+                "updated_at"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Stable opaque identity, unchanged by rename or deletion."
+                },
+                "name": {
+                  "type": "string",
+                  "description": "Mutable display name, not a lookup key."
+                },
+                "description": {
+                  "type": "string",
+                  "description": "Description of the tag."
+                },
+                "version": {
+                  "type": "string",
+                  "description": "Opaque catalog version for a subsequent update or deletion."
+                },
+                "created_at": {
+                  "type": "string",
+                  "format": "date-time",
+                  "description": "Time the tag was created."
+                },
+                "updated_at": {
+                  "type": "string",
+                  "format": "date-time",
+                  "description": "Time the tag was last changed."
+                }
+              }
+            }
+          }
+        }
+      ],
+      "statusCodes": [
+        {
+          "httpStatusCode": "201",
+          "description": "<p>Tag created, or the tag an earlier request with the same idempotency_key created; no automation has been assigned.</p>"
+        },
+        {
+          "httpStatusCode": "400",
+          "description": "<p>The request body could not be decoded. Field values that fail validation return <code>422</code>.</p>"
+        },
+        {
+          "httpStatusCode": "401",
+          "description": "<p>Authentication required.</p>"
+        },
+        {
+          "httpStatusCode": "403",
+          "description": "<p>The caller cannot perform this operation in the repository.</p>"
+        },
+        {
+          "httpStatusCode": "404",
+          "description": "<p>The resource is missing, outside this scope, inaccessible, or feature-disabled. Public endpoint and rollout gates return no response body. Other cases return the documented JSON error.</p>"
+        },
+        {
+          "httpStatusCode": "408",
+          "description": "<p>The create may have completed. Retry with the same idempotency_key to retrieve the tag created by the original request.</p>"
+        },
+        {
+          "httpStatusCode": "409",
+          "description": "<p>No write was made. The code <code>automation_tag_deleted</code> means the tag this <code>idempotency_key</code> created has since been deleted; use a new <code>idempotency_key</code>. Other conflict codes mean the request conflicts with stored state; read the current state before retrying.</p>"
+        },
+        {
+          "httpStatusCode": "422",
+          "description": "<p>A request parameter or field is invalid.</p>"
+        },
+        {
+          "httpStatusCode": "429",
+          "description": "<p>The request was rate limited. Retry with the same idempotency_key to avoid creating a duplicate.</p>"
+        },
+        {
+          "httpStatusCode": "500",
+          "description": "<p>An unexpected failure occurred.</p>"
+        },
+        {
+          "httpStatusCode": "503",
+          "description": "<p>Automation tagging is temporarily unavailable.</p>"
+        }
+      ],
+      "previews": []
+    },
+    {
+      "serverUrl": "https://api.github.com",
+      "verb": "get",
+      "requestPath": "/agents/repos/{owner}/{repo}/automation-tags/{tag_id}",
+      "title": "Get an automation tag in a repository",
+      "category": "agent-automations",
+      "subcategory": "agent-automations",
+      "parameters": [
+        {
+          "name": "owner",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "description": "<p>The account owner of the repository. The name is not case sensitive.</p>"
+        },
+        {
+          "name": "repo",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "description": "<p>The name of the repository. The name is not case sensitive.</p>"
+        },
+        {
+          "name": "tag_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "description": "<p>Stable opaque tag ID in the repository authoring scope, not a display name.</p>"
+        }
+      ],
+      "bodyParameters": [],
+      "descriptionHTML": "<div class=\"ghd-alert ghd-alert-accent\" data-container=\"alert\"><p class=\"ghd-alert-title\"><svg version=\"1.1\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" class=\"octicon mr-2\" aria-hidden><path d=\"M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z\"></path></svg>Note</p>\n<p>\nThis endpoint is in public preview and is subject to change.</p>\n</div>\n<p>Returns one active automation tag the authenticated caller can see in a repository.\nMissing, deleted, hidden, out-of-scope, and feature-disabled tags all return <code>404</code>,\nso the response does not reveal whether a hidden tag exists.</p>\n<p><strong>Fine-grained access tokens for \"Get an automation tag in a repository\"</strong></p>\n<p>This endpoint works with the following fine-grained token types:</p>\n<ul>\n<li><a href=\"https://docs.github.com/enterprise-cloud@latest/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app\">GitHub App user access tokens</a></li>\n<li><a href=\"https://docs.github.com/enterprise-cloud@latest/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token\">Fine-grained personal access tokens</a></li>\n</ul>\n<p>The fine-grained token must have the following permission set:</p>\n<ul>\n<li>\"Agent tasks\" repository permissions (read)</li>\n</ul>\n<p>GitHub App installation access tokens are not supported for this endpoint.</p>",
+      "codeExamples": [
+        {
+          "request": {
+            "description": "Example",
+            "acceptHeader": "application/vnd.github.v3+json",
+            "parameters": {
+              "owner": "OWNER",
+              "repo": "REPO",
+              "tag_id": "TAG_ID"
+            }
+          },
+          "response": {
+            "statusCode": "200",
+            "contentType": "application/json",
+            "description": "<p>Active tag retrieved.</p>",
+            "example": {
+              "id": "tag-1",
+              "name": "Release",
+              "description": "Release automations",
+              "version": "1",
+              "created_at": "2026-05-01T12:00:00Z",
+              "updated_at": "2026-05-03T14:30:00Z"
+            },
+            "schema": {
+              "type": "object",
+              "description": "An automation tag in a repository. Identity is stable; display names are not durable references.",
+              "required": [
+                "id",
+                "name",
+                "description",
+                "version",
+                "created_at",
+                "updated_at"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Stable opaque identity, unchanged by rename or deletion."
+                },
+                "name": {
+                  "type": "string",
+                  "description": "Mutable display name, not a lookup key."
+                },
+                "description": {
+                  "type": "string",
+                  "description": "Description of the tag."
+                },
+                "version": {
+                  "type": "string",
+                  "description": "Opaque catalog version for a subsequent update or deletion."
+                },
+                "created_at": {
+                  "type": "string",
+                  "format": "date-time",
+                  "description": "Time the tag was created."
+                },
+                "updated_at": {
+                  "type": "string",
+                  "format": "date-time",
+                  "description": "Time the tag was last changed."
+                }
+              }
+            }
+          }
+        }
+      ],
+      "statusCodes": [
+        {
+          "httpStatusCode": "200",
+          "description": "<p>Active tag retrieved.</p>"
+        },
+        {
+          "httpStatusCode": "400",
+          "description": "<p>The request contains invalid pagination parameters or a body that could not be decoded.</p>"
+        },
+        {
+          "httpStatusCode": "401",
+          "description": "<p>Authentication required.</p>"
+        },
+        {
+          "httpStatusCode": "403",
+          "description": "<p>The caller cannot perform this operation in the repository.</p>"
+        },
+        {
+          "httpStatusCode": "404",
+          "description": "<p>The resource is missing, deleted, outside this scope, inaccessible, or feature-disabled. Public endpoint and rollout gates return no response body. Other cases return the documented JSON error.</p>"
+        },
+        {
+          "httpStatusCode": "408",
+          "description": "<p>The read request timed out.</p>"
+        },
+        {
+          "httpStatusCode": "422",
+          "description": "<p>A request parameter or field is invalid.</p>"
+        },
+        {
+          "httpStatusCode": "429",
+          "description": "<p>The read request was rate limited.</p>"
+        },
+        {
+          "httpStatusCode": "503",
+          "description": "<p>Automation tag storage or policy is unavailable.</p>"
+        }
+      ],
+      "previews": []
+    },
+    {
+      "serverUrl": "https://api.github.com",
+      "verb": "patch",
+      "requestPath": "/agents/repos/{owner}/{repo}/automation-tags/{tag_id}",
+      "title": "Update an automation tag in a repository",
+      "category": "agent-automations",
+      "subcategory": "agent-automations",
+      "parameters": [
+        {
+          "name": "owner",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "description": "<p>The account owner of the repository. The name is not case sensitive.</p>"
+        },
+        {
+          "name": "repo",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "description": "<p>The name of the repository. The name is not case sensitive.</p>"
+        },
+        {
+          "name": "tag_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "description": "<p>Stable opaque tag ID in the repository authoring scope, not a display name.</p>"
+        }
+      ],
+      "bodyParameters": [
+        {
+          "type": "string",
+          "name": "name",
+          "description": "<p>Replacement display name.</p>"
+        },
+        {
+          "type": "string",
+          "name": "description",
+          "description": "<p>Replacement description. An empty string clears the description.</p>"
+        },
+        {
+          "type": "string",
+          "name": "expected_tag_version",
+          "description": "<p>The version from the caller's tag read, copied unchanged. Missing versions return 422; empty or stale versions return 409 without a write.</p>",
+          "isRequired": true
+        }
+      ],
+      "descriptionHTML": "<div class=\"ghd-alert ghd-alert-accent\" data-container=\"alert\"><p class=\"ghd-alert-title\"><svg version=\"1.1\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" class=\"octicon mr-2\" aria-hidden><path d=\"M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z\"></path></svg>Note</p>\n<p>\nThis endpoint is in public preview and is subject to change.</p>\n</div>\n<p>Updates display fields without changing the stable ID or authoring scope. Supply\nthe catalog version returned by a tag read as expected_tag_version in the JSON\nbody.</p>\n<p><strong>Fine-grained access tokens for \"Update an automation tag in a repository\"</strong></p>\n<p>This endpoint works with the following fine-grained token types:</p>\n<ul>\n<li><a href=\"https://docs.github.com/enterprise-cloud@latest/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app\">GitHub App user access tokens</a></li>\n<li><a href=\"https://docs.github.com/enterprise-cloud@latest/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token\">Fine-grained personal access tokens</a></li>\n</ul>\n<p>The fine-grained token must have the following permission set:</p>\n<ul>\n<li>\"Agent tasks\" repository permissions (write)</li>\n</ul>\n<p>GitHub App installation access tokens are not supported for this endpoint.</p>",
+      "codeExamples": [
+        {
+          "request": {
+            "contentType": "application/json",
+            "description": "Example",
+            "acceptHeader": "application/vnd.github.v3+json",
+            "bodyParameters": {
+              "name": "Repository maintenance",
+              "expected_tag_version": "catalog-version-1"
+            },
+            "parameters": {
+              "owner": "OWNER",
+              "repo": "REPO",
+              "tag_id": "TAG_ID"
+            }
+          },
+          "response": {
+            "statusCode": "200",
+            "contentType": "application/json",
+            "description": "<p>Tag updated.</p>",
+            "example": {
+              "id": "tag-maintenance",
+              "name": "Repository maintenance",
+              "description": "Repository maintenance automations.",
+              "version": "catalog-version-2",
+              "created_at": "2026-09-17T12:00:00Z",
+              "updated_at": "2026-09-17T13:00:00Z"
+            },
+            "schema": {
+              "type": "object",
+              "description": "An automation tag in a repository. Identity is stable; display names are not durable references.",
+              "required": [
+                "id",
+                "name",
+                "description",
+                "version",
+                "created_at",
+                "updated_at"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Stable opaque identity, unchanged by rename or deletion."
+                },
+                "name": {
+                  "type": "string",
+                  "description": "Mutable display name, not a lookup key."
+                },
+                "description": {
+                  "type": "string",
+                  "description": "Description of the tag."
+                },
+                "version": {
+                  "type": "string",
+                  "description": "Opaque catalog version for a subsequent update or deletion."
+                },
+                "created_at": {
+                  "type": "string",
+                  "format": "date-time",
+                  "description": "Time the tag was created."
+                },
+                "updated_at": {
+                  "type": "string",
+                  "format": "date-time",
+                  "description": "Time the tag was last changed."
+                }
+              }
+            }
+          }
+        }
+      ],
+      "statusCodes": [
+        {
+          "httpStatusCode": "200",
+          "description": "<p>Tag updated.</p>"
+        },
+        {
+          "httpStatusCode": "400",
+          "description": "<p>The request body could not be decoded. Field values that fail validation return <code>422</code>.</p>"
+        },
+        {
+          "httpStatusCode": "401",
+          "description": "<p>Authentication required.</p>"
+        },
+        {
+          "httpStatusCode": "403",
+          "description": "<p>The caller cannot perform this operation in the repository.</p>"
+        },
+        {
+          "httpStatusCode": "404",
+          "description": "<p>The resource is missing, deleted, outside this scope, inaccessible, feature-disabled, or being deleted when called through the public API. Public endpoint and rollout gates return no response body. Other cases return the documented JSON error.</p>"
+        },
+        {
+          "httpStatusCode": "408",
+          "description": "<p>The update may have committed; read the tag before deciding whether to retry.</p>"
+        },
+        {
+          "httpStatusCode": "409",
+          "description": "<p>No write was made. The code <code>automation_tag_version_conflict</code> means the expected version is empty or stale; read the tag before retrying. The code <code>automation_tag_deletion_pending</code> means the tag is being deleted and can't be updated; public requests mask this state as <code>404</code>. The tag creator or the caller who started the deletion can retry DELETE to finish it.</p>"
+        },
+        {
+          "httpStatusCode": "422",
+          "description": "<p>A request parameter or field is invalid.</p>"
+        },
+        {
+          "httpStatusCode": "429",
+          "description": "<p>The request was rate limited; read the tag before deciding whether to retry.</p>"
+        },
+        {
+          "httpStatusCode": "500",
+          "description": "<p>An unexpected failure occurred. The update may have committed; read the tag before deciding whether to retry.</p>"
+        },
+        {
+          "httpStatusCode": "503",
+          "description": "<p>Automation tagging is temporarily unavailable.</p>"
+        }
+      ],
+      "previews": []
+    },
+    {
+      "serverUrl": "https://api.github.com",
+      "verb": "delete",
+      "requestPath": "/agents/repos/{owner}/{repo}/automation-tags/{tag_id}",
+      "title": "Delete an automation tag in a repository",
+      "category": "agent-automations",
+      "subcategory": "agent-automations",
+      "parameters": [
+        {
+          "name": "owner",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "description": "<p>The account owner of the repository. The name is not case sensitive.</p>"
+        },
+        {
+          "name": "repo",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "description": "<p>The name of the repository. The name is not case sensitive.</p>"
+        },
+        {
+          "name": "tag_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "description": "<p>Stable opaque tag ID in the repository authoring scope, not a display name.</p>"
+        },
+        {
+          "name": "expected_tag_version",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "description": "<p>The version from the caller's tag read, copied unchanged. Empty or stale versions return 409 without a write.</p>"
+        }
+      ],
+      "bodyParameters": [],
+      "descriptionHTML": "<div class=\"ghd-alert ghd-alert-accent\" data-container=\"alert\"><p class=\"ghd-alert-title\"><svg version=\"1.1\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" class=\"octicon mr-2\" aria-hidden><path d=\"M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z\"></path></svg>Note</p>\n<p>\nThis endpoint is in public preview and is subject to change.</p>\n</div>\n<p>Deletes an automation tag after removing its stored memberships and associated\ndata. Automations and their history are preserved. Associated data may remain\nrecoverable for a limited period according to the configured retention policy.\nSupply the catalog version returned by a tag read as the <code>expected_tag_version</code>\nquery parameter.</p>\n<p>A <code>503</code> response can mean cleanup is incomplete; it does not confirm deletion.\nThe initiating caller or tag creator can retry with the original request\nversion or the current version returned by a tag read. A completed deletion\ncan also be retried by these callers, subject to authorization.\nSuccess is reported only after membership and associated data cleanup.</p>\n<p><strong>Fine-grained access tokens for \"Delete an automation tag in a repository\"</strong></p>\n<p>This endpoint works with the following fine-grained token types:</p>\n<ul>\n<li><a href=\"https://docs.github.com/enterprise-cloud@latest/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app\">GitHub App user access tokens</a></li>\n<li><a href=\"https://docs.github.com/enterprise-cloud@latest/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token\">Fine-grained personal access tokens</a></li>\n</ul>\n<p>The fine-grained token must have the following permission set:</p>\n<ul>\n<li>\"Agent tasks\" repository permissions (write)</li>\n</ul>\n<p>GitHub App installation access tokens are not supported for this endpoint.</p>",
+      "codeExamples": [
+        {
+          "request": {
+            "description": "Example",
+            "acceptHeader": "application/vnd.github.v3+json",
+            "parameters": {
+              "owner": "OWNER",
+              "repo": "REPO",
+              "tag_id": "TAG_ID"
+            }
+          },
+          "response": {
+            "statusCode": "204",
+            "description": "<p>Group deletion and cleanup of memberships and associated data completed. Automations and their history are preserved.</p>"
+          }
+        }
+      ],
+      "statusCodes": [
+        {
+          "httpStatusCode": "204",
+          "description": "<p>Group deletion and cleanup of memberships and associated data completed. Automations and their history are preserved.</p>"
+        },
+        {
+          "httpStatusCode": "400",
+          "description": "<p>The request parameters could not be decoded.</p>"
+        },
+        {
+          "httpStatusCode": "401",
+          "description": "<p>Authentication required.</p>"
+        },
+        {
+          "httpStatusCode": "403",
+          "description": "<p>The caller cannot perform this operation in the repository.</p>"
+        },
+        {
+          "httpStatusCode": "404",
+          "description": "<p>The resource is missing, outside this scope, inaccessible, or feature-disabled. Public endpoint and rollout gates return no response body. Other cases return the documented JSON error.</p>"
+        },
+        {
+          "httpStatusCode": "408",
+          "description": "<p>Deletion may have started or completed. The initiating caller or tag creator can retry with the original request version.</p>"
+        },
+        {
+          "httpStatusCode": "409",
+          "description": "<p>No write was made by this request. The code <code>automation_tag_version_conflict</code> means the expected version is empty or stale. Read the tag before retrying.</p>"
+        },
+        {
+          "httpStatusCode": "422",
+          "description": "<p>A request parameter or field is invalid.</p>"
+        },
+        {
+          "httpStatusCode": "429",
+          "description": "<p>The request was rate limited. Read the tag before retrying with the original request version.</p>"
+        },
+        {
+          "httpStatusCode": "500",
+          "description": "<p>An unexpected failure occurred. Deletion may have started or completed. The initiating caller or tag creator can retry with the original request version.</p>"
+        },
+        {
+          "httpStatusCode": "503",
+          "description": "<p>Automation tagging is temporarily unavailable, or deletion cleanup is incomplete. The initiating caller or tag creator can retry with the original request version.</p>"
+        }
+      ],
+      "previews": []
+    },
+    {
+      "serverUrl": "https://api.github.com",
+      "verb": "get",
       "requestPath": "/agents/repos/{owner}/{repo}/automations",
       "title": "List automations for a repository",
       "category": "agent-automations",
@@ -1361,6 +2211,23 @@
             ]
           },
           "description": "<p>Filter automations by type. <code>personal</code> returns automations owned by their creator, <code>shared</code> returns automations owned by the repository. Omit to return both.</p>"
+        },
+        {
+          "name": "tag_id",
+          "in": "query",
+          "schema": {
+            "type": "string"
+          },
+          "description": "<p>Filter automations by one active tag ID. Tag membership fields are included. Authorization and tag filtering precede totals and pagination. Omit to include both tagged and untagged automations. Names and special Untagged values are not supported.</p>"
+        },
+        {
+          "name": "is_tag_membership_included",
+          "in": "query",
+          "schema": {
+            "type": "boolean",
+            "default": false
+          },
+          "description": "<p>Opt into tag membership fields: tag_ids, unavailable_tag_ids and tag_membership_version. Unavailable tag storage or policy returns an error, not an empty membership. Omit to preserve the legacy response.</p>"
         }
       ],
       "bodyParameters": [],
@@ -1457,6 +2324,26 @@
                       "id": {
                         "type": "string",
                         "description": "The unique identifier of the automation."
+                      },
+                      "tag_ids": {
+                        "type": "array",
+                        "uniqueItems": true,
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Active tag IDs when tag membership fields are included. Empty means no active tags, not necessarily no stored references; unavailable_tag_ids lists the others. Absent means membership was not requested or is unavailable in a legacy response."
+                      },
+                      "unavailable_tag_ids": {
+                        "type": "array",
+                        "uniqueItems": true,
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Stored IDs with no active same-scope catalog entry, returned alongside tag_ids. They count toward the one-group limit and can be explicitly detached. No names or other catalog metadata are returned. Absent means membership was not requested or is unavailable in a legacy response."
+                      },
+                      "tag_membership_version": {
+                        "type": "string",
+                        "description": "Opaque membership version accompanying tag_ids. Catalog changes can change active IDs without changing this token."
                       },
                       "name": {
                         "type": "string",
@@ -2641,8 +3528,28 @@
           "description": "<p>Authentication required</p>"
         },
         {
+          "httpStatusCode": "403",
+          "description": "<p>The caller is not permitted to use this endpoint.</p>"
+        },
+        {
           "httpStatusCode": "404",
           "description": "<p>Resource not found</p>"
+        },
+        {
+          "httpStatusCode": "408",
+          "description": "<p>The request timed out.</p>"
+        },
+        {
+          "httpStatusCode": "422",
+          "description": "<p>Query parameters failed validation. Binding errors return the \"Validation Failed\" response.</p>"
+        },
+        {
+          "httpStatusCode": "429",
+          "description": "<p>The request was rate limited.</p>"
+        },
+        {
+          "httpStatusCode": "503",
+          "description": "<p>Automation tagging is temporarily unavailable.</p>"
         }
       ],
       "previews": []
@@ -3834,6 +4741,26 @@
                 "id": {
                   "type": "string",
                   "description": "The unique identifier of the automation."
+                },
+                "tag_ids": {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Active tag IDs on a repository read that includes tag membership fields. Empty does not exclude unavailable stored references; unavailable_tag_ids lists those references. Absent is not evidence that the automation is untagged."
+                },
+                "unavailable_tag_ids": {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Stored IDs with no active same-scope catalog entry, returned alongside tag_ids on a repository read that includes tag membership fields. These references count toward the one-group limit and can be explicitly detached. No names or other catalog metadata are returned. Absent means membership was not requested or is unavailable in a legacy response."
+                },
+                "tag_membership_version": {
+                  "type": "string",
+                  "description": "Opaque membership version, separate from catalog and automation revision versions."
                 },
                 "name": {
                   "type": "string",
@@ -5554,6 +6481,15 @@
             "type": "string"
           },
           "description": "<p>The unique identifier of the automation.</p>"
+        },
+        {
+          "name": "is_tag_membership_included",
+          "in": "query",
+          "schema": {
+            "type": "boolean",
+            "default": false
+          },
+          "description": "<p>Opt into tag membership fields: tag_ids, unavailable_tag_ids and tag_membership_version. Unavailable tag storage or policy returns an error, not an empty membership. Omit to preserve the legacy response.</p>"
         }
       ],
       "bodyParameters": [],
@@ -5608,6 +6544,26 @@
                 "id": {
                   "type": "string",
                   "description": "The unique identifier of the automation."
+                },
+                "tag_ids": {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Active tag IDs on a repository read that includes tag membership fields. Empty does not exclude unavailable stored references; unavailable_tag_ids lists those references. Absent is not evidence that the automation is untagged."
+                },
+                "unavailable_tag_ids": {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Stored IDs with no active same-scope catalog entry, returned alongside tag_ids on a repository read that includes tag membership fields. These references count toward the one-group limit and can be explicitly detached. No names or other catalog metadata are returned. Absent means membership was not requested or is unavailable in a legacy response."
+                },
+                "tag_membership_version": {
+                  "type": "string",
+                  "description": "Opaque membership version, separate from catalog and automation revision versions."
                 },
                 "name": {
                   "type": "string",
@@ -6799,8 +7755,28 @@
           "description": "<p>Authentication required</p>"
         },
         {
+          "httpStatusCode": "403",
+          "description": "<p>The caller is not permitted to use this endpoint.</p>"
+        },
+        {
           "httpStatusCode": "404",
           "description": "<p>Resource not found</p>"
+        },
+        {
+          "httpStatusCode": "408",
+          "description": "<p>The request timed out.</p>"
+        },
+        {
+          "httpStatusCode": "422",
+          "description": "<p>Query parameters failed validation. Binding errors return the \"Validation Failed\" response.</p>"
+        },
+        {
+          "httpStatusCode": "429",
+          "description": "<p>The request was rate limited.</p>"
+        },
+        {
+          "httpStatusCode": "503",
+          "description": "<p>Automation tagging is temporarily unavailable.</p>"
         }
       ],
       "previews": []
@@ -7980,6 +8956,26 @@
                 "id": {
                   "type": "string",
                   "description": "The unique identifier of the automation."
+                },
+                "tag_ids": {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Active tag IDs on a repository read that includes tag membership fields. Empty does not exclude unavailable stored references; unavailable_tag_ids lists those references. Absent is not evidence that the automation is untagged."
+                },
+                "unavailable_tag_ids": {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Stored IDs with no active same-scope catalog entry, returned alongside tag_ids on a repository read that includes tag membership fields. These references count toward the one-group limit and can be explicitly detached. No names or other catalog metadata are returned. Absent means membership was not requested or is unavailable in a legacy response."
+                },
+                "tag_membership_version": {
+                  "type": "string",
+                  "description": "Opaque membership version, separate from catalog and automation revision versions."
                 },
                 "name": {
                   "type": "string",
@@ -12070,6 +13066,332 @@
         {
           "httpStatusCode": "404",
           "description": "<p>Resource not found</p>"
+        }
+      ],
+      "previews": []
+    },
+    {
+      "serverUrl": "https://api.github.com",
+      "verb": "put",
+      "requestPath": "/agents/repos/{owner}/{repo}/automations/{automation_id}/tags/{tag_id}",
+      "title": "Attach an automation tag",
+      "category": "agent-automations",
+      "subcategory": "agent-automations",
+      "parameters": [
+        {
+          "name": "owner",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "description": "<p>The account owner of the repository. The name is not case sensitive.</p>"
+        },
+        {
+          "name": "repo",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "description": "<p>The name of the repository. The name is not case sensitive.</p>"
+        },
+        {
+          "name": "automation_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "description": "<p>The unique identifier of the automation.</p>"
+        },
+        {
+          "name": "tag_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "description": "<p>Stable opaque tag ID in the repository authoring scope, not a display name.</p>"
+        }
+      ],
+      "bodyParameters": [
+        {
+          "type": "string",
+          "name": "expected_tag_membership_version",
+          "description": "<p>The tag_membership_version from the caller's automation read, or version from its membership read, copied unchanged. Empty or stale versions return 409 without a write.</p>",
+          "isRequired": true
+        }
+      ],
+      "descriptionHTML": "<div class=\"ghd-alert ghd-alert-accent\" data-container=\"alert\"><p class=\"ghd-alert-title\"><svg version=\"1.1\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" class=\"octicon mr-2\" aria-hidden><path d=\"M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z\"></path></svg>Note</p>\n<p>\nThis endpoint is in public preview and is subject to change.</p>\n</div>\n<p>Adds an automation to an automation tag. Supply the automation's membership\nversion as <code>expected_tag_membership_version</code> in the JSON body. This is not the\ntag's catalog version.</p>\n<p>The tag must be active and visible to the authenticated caller in this\nrepository. Repeating the request for a tag the automation already references,\nwith the current version, makes no change. If that tag has been deleted, the\nrequest returns <code>404</code> and the stored reference remains.</p>\n<p>Attach does not add a tag to an automation that already references a different\ntag, including a deleted one. That request returns <code>409</code> without a write; detach\nthe existing reference first. Attach does not remove existing references.</p>\n<p>The automation must have the same ownership scope as every active automation in\nthe tag. Shared automations may have different creators; Personal automations\nmust belong to the same user. A tag cannot mix Shared and Personal automations.\nAn incompatible request returns <code>409</code> with code <code>automation_tag_scope_mismatch</code>\nwithout revealing the tag's other automations. A new, unbound tag accepts either\nscope; its first attachment binds the ownership scope. Removing every automation\ndoes not reset that binding. A tag that already mixes scopes remains readable\nand its automations can be detached, but it cannot accept new automations until\nits members are compatible.</p>\n<p><strong>Fine-grained access tokens for \"Attach an automation tag\"</strong></p>\n<p>This endpoint works with the following fine-grained token types:</p>\n<ul>\n<li><a href=\"https://docs.github.com/enterprise-cloud@latest/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app\">GitHub App user access tokens</a></li>\n<li><a href=\"https://docs.github.com/enterprise-cloud@latest/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token\">Fine-grained personal access tokens</a></li>\n</ul>\n<p>The fine-grained token must have the following permission set:</p>\n<ul>\n<li>\"Agent tasks\" repository permissions (write)</li>\n</ul>\n<p>GitHub App installation access tokens are not supported for this endpoint.</p>",
+      "codeExamples": [
+        {
+          "request": {
+            "contentType": "application/json",
+            "description": "Example",
+            "acceptHeader": "application/vnd.github.v3+json",
+            "bodyParameters": {
+              "expected_tag_membership_version": "0"
+            },
+            "parameters": {
+              "owner": "OWNER",
+              "repo": "REPO",
+              "automation_id": "AUTOMATION_ID",
+              "tag_id": "TAG_ID"
+            }
+          },
+          "response": {
+            "statusCode": "200",
+            "contentType": "application/json",
+            "description": "<p>Active and unavailable stored references after attachment.</p>",
+            "example": {
+              "automation_id": "automation-1",
+              "tag_ids": [
+                "tag-1"
+              ],
+              "unavailable_tag_ids": [],
+              "version": "1"
+            },
+            "schema": {
+              "type": "object",
+              "description": "Stored membership for an accessible automation, split into active and unavailable IDs. Missing stored membership makes both arrays empty. The version covers membership writes only: catalog changes can move IDs between the arrays without changing this version. Reads are not cross-record snapshots. Unavailable IDs disclose only references already stored on this accessible automation, not names or catalog existence.",
+              "required": [
+                "automation_id",
+                "tag_ids",
+                "unavailable_tag_ids",
+                "version"
+              ],
+              "properties": {
+                "automation_id": {
+                  "type": "string",
+                  "description": "Stable automation ID."
+                },
+                "tag_ids": {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Active stable tag IDs. An empty array does not exclude unavailable stored references."
+                },
+                "unavailable_tag_ids": {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Stored IDs with no active same-scope catalog entry. These references still count toward the one-group limit and can be explicitly detached. No names or other catalog metadata are returned."
+                },
+                "version": {
+                  "type": "string",
+                  "description": "Opaque membership version for the next attach or detach."
+                }
+              }
+            }
+          }
+        }
+      ],
+      "statusCodes": [
+        {
+          "httpStatusCode": "200",
+          "description": "<p>Active and unavailable stored references after attachment.</p>"
+        },
+        {
+          "httpStatusCode": "400",
+          "description": "<p>The request body could not be decoded. A missing or mismatched version returns <code>422</code>.</p>"
+        },
+        {
+          "httpStatusCode": "401",
+          "description": "<p>Authentication required.</p>"
+        },
+        {
+          "httpStatusCode": "403",
+          "description": "<p>The caller cannot perform this operation in the repository.</p>"
+        },
+        {
+          "httpStatusCode": "404",
+          "description": "<p>The resource is missing, deleted, outside this scope, inaccessible, or feature-disabled.</p>"
+        },
+        {
+          "httpStatusCode": "408",
+          "description": "<p>The attachment may have committed; read the current membership before retrying with its current version.</p>"
+        },
+        {
+          "httpStatusCode": "409",
+          "description": "<p>No write was made. The code <code>automation_tag_version_conflict</code> means the expected membership version is empty or stale, or the tag is being deleted. The code <code>automation_tag_already_assigned</code> means the automation already references a different tag, including a deleted one; detach that reference first. The code <code>automation_tag_scope_mismatch</code> means the automation's ownership scope doesn't match the tag's active automations. The code <code>automation_tag_scope_unresolved</code> means the tag's storage scope cannot be established; delete and recreate the tag to recover.</p>"
+        },
+        {
+          "httpStatusCode": "422",
+          "description": "<p>A request parameter or field is invalid.</p>"
+        },
+        {
+          "httpStatusCode": "429",
+          "description": "<p>The request was rate limited; read the current membership before retrying with its current version.</p>"
+        },
+        {
+          "httpStatusCode": "500",
+          "description": "<p>An unexpected failure occurred. The attachment may have committed; a retry with the same version returns <code>409</code> if it did.</p>"
+        }
+      ],
+      "previews": []
+    },
+    {
+      "serverUrl": "https://api.github.com",
+      "verb": "delete",
+      "requestPath": "/agents/repos/{owner}/{repo}/automations/{automation_id}/tags/{tag_id}",
+      "title": "Detach an automation tag",
+      "category": "agent-automations",
+      "subcategory": "agent-automations",
+      "parameters": [
+        {
+          "name": "owner",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "description": "<p>The account owner of the repository. The name is not case sensitive.</p>"
+        },
+        {
+          "name": "repo",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "description": "<p>The name of the repository. The name is not case sensitive.</p>"
+        },
+        {
+          "name": "automation_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "description": "<p>The unique identifier of the automation.</p>"
+        },
+        {
+          "name": "tag_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "description": "<p>Stable opaque tag ID in the repository authoring scope, not a display name.</p>"
+        },
+        {
+          "name": "expected_tag_membership_version",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "description": "<p>The tag_membership_version from the caller's automation read, or version from its membership read, copied unchanged. Empty or stale versions return 409 without a write.</p>"
+        }
+      ],
+      "bodyParameters": [],
+      "descriptionHTML": "<div class=\"ghd-alert ghd-alert-accent\" data-container=\"alert\"><p class=\"ghd-alert-title\"><svg version=\"1.1\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" class=\"octicon mr-2\" aria-hidden><path d=\"M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z\"></path></svg>Note</p>\n<p>\nThis endpoint is in public preview and is subject to change.</p>\n</div>\n<p>Removes an automation from an automation tag. Supply the automation's\nmembership version as the <code>expected_tag_membership_version</code> query parameter.\nThis is not the tag's catalog version.</p>\n<p>Detaching a tag the automation does not reference, with the current version,\nmakes no change. A reference to a deleted tag can also be removed. The\nautomation is never deleted, and an automation without a tag remains valid.</p>\n<p><strong>Fine-grained access tokens for \"Detach an automation tag\"</strong></p>\n<p>This endpoint works with the following fine-grained token types:</p>\n<ul>\n<li><a href=\"https://docs.github.com/enterprise-cloud@latest/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app\">GitHub App user access tokens</a></li>\n<li><a href=\"https://docs.github.com/enterprise-cloud@latest/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token\">Fine-grained personal access tokens</a></li>\n</ul>\n<p>The fine-grained token must have the following permission set:</p>\n<ul>\n<li>\"Agent tasks\" repository permissions (write)</li>\n</ul>\n<p>GitHub App installation access tokens are not supported for this endpoint.</p>",
+      "codeExamples": [
+        {
+          "request": {
+            "description": "Example",
+            "acceptHeader": "application/vnd.github.v3+json",
+            "parameters": {
+              "owner": "OWNER",
+              "repo": "REPO",
+              "automation_id": "AUTOMATION_ID",
+              "tag_id": "TAG_ID"
+            }
+          },
+          "response": {
+            "statusCode": "200",
+            "contentType": "application/json",
+            "description": "<p>Active and unavailable stored references after detachment.</p>",
+            "example": {
+              "automation_id": "automation-1",
+              "tag_ids": [],
+              "unavailable_tag_ids": [],
+              "version": "1"
+            },
+            "schema": {
+              "type": "object",
+              "description": "Stored membership for an accessible automation, split into active and unavailable IDs. Missing stored membership makes both arrays empty. The version covers membership writes only: catalog changes can move IDs between the arrays without changing this version. Reads are not cross-record snapshots. Unavailable IDs disclose only references already stored on this accessible automation, not names or catalog existence.",
+              "required": [
+                "automation_id",
+                "tag_ids",
+                "unavailable_tag_ids",
+                "version"
+              ],
+              "properties": {
+                "automation_id": {
+                  "type": "string",
+                  "description": "Stable automation ID."
+                },
+                "tag_ids": {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Active stable tag IDs. An empty array does not exclude unavailable stored references."
+                },
+                "unavailable_tag_ids": {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Stored IDs with no active same-scope catalog entry. These references still count toward the one-group limit and can be explicitly detached. No names or other catalog metadata are returned."
+                },
+                "version": {
+                  "type": "string",
+                  "description": "Opaque membership version for the next attach or detach."
+                }
+              }
+            }
+          }
+        }
+      ],
+      "statusCodes": [
+        {
+          "httpStatusCode": "200",
+          "description": "<p>Active and unavailable stored references after detachment.</p>"
+        },
+        {
+          "httpStatusCode": "400",
+          "description": "<p>The request parameters could not be decoded.</p>"
+        },
+        {
+          "httpStatusCode": "401",
+          "description": "<p>Authentication required.</p>"
+        },
+        {
+          "httpStatusCode": "403",
+          "description": "<p>The caller cannot perform this operation in the repository.</p>"
+        },
+        {
+          "httpStatusCode": "404",
+          "description": "<p>The automation is missing, deleted, outside this scope, inaccessible, or feature-disabled.</p>"
+        },
+        {
+          "httpStatusCode": "408",
+          "description": "<p>The detachment may have committed; read the current membership before retrying with its current version.</p>"
+        },
+        {
+          "httpStatusCode": "409",
+          "description": "<p>No write was made. The code <code>automation_tag_version_conflict</code> means the expected membership version is empty or stale.</p>"
+        },
+        {
+          "httpStatusCode": "422",
+          "description": "<p>A request parameter or field is invalid.</p>"
+        },
+        {
+          "httpStatusCode": "429",
+          "description": "<p>The request was rate limited; read the current membership before retrying with its current version.</p>"
+        },
+        {
+          "httpStatusCode": "500",
+          "description": "<p>An unexpected failure occurred. The detachment may have committed; a retry with the same version returns <code>409</code> if it did.</p>"
         }
       ],
       "previews": []
