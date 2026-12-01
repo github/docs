@@ -70,7 +70,7 @@ jobs:
       run: |
         curl -Lo $RUNNER_TEMP/sbom-tool https://github.com/microsoft/sbom-tool/releases/latest/download/sbom-tool-linux-x64
         chmod +x $RUNNER_TEMP/sbom-tool
-        $RUNNER_TEMP/sbom-tool generate -b . -bc . -pn ${{ github.repository }} -pv 1.0.0 -ps OwnerName -nsb https://sbom.mycompany.com -V Verbose
+        $RUNNER_TEMP/sbom-tool generate -b . -bc . -pn {% raw %}${{ github.repository }}{% endraw %} -pv 1.0.0 -ps OwnerName -nsb https://sbom.mycompany.com -V Verbose
     - uses: {% data reusables.actions.action-upload-artifact %}
       with:
         name: sbom
