@@ -923,7 +923,7 @@ on:
 > ```yaml
 > jobs:
 >     job_name:
->         if: ${{ github.event.registry_package.package_version.container_metadata.tag.name != '' }}
+>         if: {% raw %}${{ github.event.registry_package.package_version.container_metadata.tag.name != '' }}{% endraw %}
 > ```
 
 Runs your workflow when activity related to {% data variables.product.prodname_registry %} occurs in your repository. For more information, see [{% data variables.product.prodname_registry %} Documentation](/packages).
