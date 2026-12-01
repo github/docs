@@ -327,15 +327,6 @@
   output: $10.00
   cache_write: $2.50
 
-- model: Claude Opus 4.8 (fast mode) (preview)
-  provider: anthropic
-  release_status: GA
-  category: Powerful
-  input: $10.00
-  cached_input: $1.00
-  output: $50.00
-  cache_write: $12.50
-
 - model: Claude Fable 5
   provider: anthropic
   release_status: GA
