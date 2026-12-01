@@ -33,13 +33,6 @@
   business: false
   enterprise: false
 
-- name: Claude Opus 4.8 (fast mode) (preview)
-  pro: false
-  pro_plus: true
-  max: true
-  business: true
-  enterprise: true
-
 - name: Claude Opus 5.5
   pro: false
   pro_plus: true
