@@ -14,7 +14,7 @@ category:
 ---
 
 > [!WARNING]
-> Sudo mode is deprecated and will be removed on **July 1, 2027**. High-impact actions now require [2FA](/path/to/replacement-doc). For more information, see [the changelog post](https://github.blog).
+> Sudo mode is deprecated and will be removed on **July 1, 2027**. High-impact actions now require [2FA](/content/authentication/securing-your-account-with-two-factor-authentication-2fa). For more information, see [the changelog post](https://github.blog).
 
 ## About sudo mode
 
