@@ -2659,6 +2659,39 @@ test.describe('rest API reference pages', () => {
       'false',
     )
   })
+
+  test('code sample selectors switch with Enter, Space, and click', async ({ page, context }) => {
+    await page.goto('/rest/actions/artifacts')
+    const languageSelector = page
+      .getByRole('list', { name: /^Example language selector for/ })
+      .first()
+    const ghcli = languageSelector.getByRole('button', { name: 'GitHub CLI' })
+    const curl = languageSelector.getByRole('button', { name: 'cURL' })
+
+    await ghcli.focus()
+    await page.keyboard.press('Enter')
+    await expect(ghcli).toHaveAttribute('aria-current', 'true')
+    await expect(curl).toHaveAttribute('aria-current', 'false')
+
+    await curl.focus()
+    await page.keyboard.press(' ')
+    await expect(curl).toHaveAttribute('aria-current', 'true')
+    await expect(ghcli).toHaveAttribute('aria-current', 'false')
+
+    const responseSelector = page
+      .getByRole('list', { name: /^Example response format selector for/ })
+      .first()
+    await responseSelector.getByRole('button', { name: 'Response schema' }).click()
+    await expect(responseSelector.getByRole('button', { name: 'Response schema' })).toHaveAttribute(
+      'aria-current',
+      'true',
+    )
+    await expect(
+      responseSelector.getByRole('button', { name: 'Example response' }),
+    ).toHaveAttribute('aria-current', 'false')
+
+    await context.clearCookies()
+  })
 })
 
 test.describe('translations', () => {
