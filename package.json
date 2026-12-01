@@ -225,7 +225,7 @@
     "next": "^16.4.6",
     "parse5": "8.0.1",
     "pele": "1.3.0",
-    "quick-lru": "7.0.1",
+    "quick-lru": "8.0.0",
     "react": "^19.2.5",
     "react-dom": "^19.2.5",
     "react-markdown": "^10.1.0",
