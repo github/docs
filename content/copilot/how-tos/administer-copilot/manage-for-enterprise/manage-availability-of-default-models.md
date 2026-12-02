@@ -14,7 +14,7 @@ As an enterprise owner, you can manage which {% data variables.product.prodname_
 
 You can enable or disable models for everyone in the enterprise. On top of this baseline, there are two different modes for controlling additional granular access to models: through organizations, or through enterprise teams.
 
-* In the default experience, enterprise owners can delegate decisions for each model to organizations. Organization owners can then set the model to enabled or disabled. Enterprise owners can also create targeted model rules to enable or disable models in organizations directly, but targeted model rules are closing down on January 12, 2027. Enterprises are recommended to evaluate the enterprise teams preview for granular model access policies.
+* In the default experience, enterprise owners can delegate decisions for each model to organizations. Organization owners can then set the model to enabled or disabled. Enterprise owners can also create model rules to enable or disable models in organizations directly.
 * As an opt-in preview, enterprises can switch to controlling granular model access exclusively through enterprise teams. This gives you more control over model access based on business needs, roles, or levels of training.
 
 ## Setting a baseline for model access
@@ -63,10 +63,7 @@ To allow each organization to make its own decision about a model, select **Dele
 
 As an alternative to delegating control to organizations, targeted model rules let you control exactly which models are available to specific organizations, giving you more granular control than the enterprise-wide availability settings.
 
-> [!WARNING]
-> Targeted model rules are closing down and will be removed on January 12, 2027. Enterprises are recommended to evaluate the enterprise teams preview for granular model access policies.
-
-### Creating a model policy (closing down)
+### Creating a model policy
 
 1. In the "Targeted model rules" section, click **Create access rule**.
 1. Next to "Target organizations", click **Add organizations**, then select the organizations you want the rule to apply to.

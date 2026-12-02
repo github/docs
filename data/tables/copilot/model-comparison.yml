@@ -89,6 +89,11 @@
   excels_at: Complex problem-solving challenges, sophisticated reasoning
   further_reading: '[Claude Opus 4.8 model card](https://www-cdn.anthropic.com/0b4915911bb0d19eca5b5ee635c80fef830a37ea.pdf)'
 
+- name: Claude Opus 4.8 (fast mode) (preview)
+  task_area: Deep reasoning and debugging
+  excels_at: Complex problem-solving challenges, sophisticated reasoning
+  further_reading: '[Claude Opus 4.8 model card](https://www-cdn.anthropic.com/0b4915911bb0d19eca5b5ee635c80fef830a37ea.pdf)'
+
 - name: Claude Opus 5.5
   task_area: Long-running agentic coding and knowledge work
   excels_at: Efficient multistep tasks, error recovery, and collaboration

@@ -7,13 +7,13 @@ versions:
   ghec: '*'
 children:
   - /what-is-github
+  - /git-and-github-learning-resources
   - /creating-a-repository-for-your-project-on-github
   - /planning-your-work
   - /connecting-to-your-code-locally
   - /writing-and-storing-your-code
   - /reviewing-your-proposed-changes
   - /deploying-your-website-automatically
-  - /git-and-github-learning-resources
 redirect_from:
   - /github/getting-started-with-github/quickstart
   - /get-started/quickstart

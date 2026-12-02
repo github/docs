@@ -44,7 +44,7 @@ Create a starred repositories page for my software project. Add:
 - script.js to fetch events.json and render the list
 - an update to index.html that links style.css and script.js
 
-Use the code written in https://docs.github.com/get-started/start-your-journey/writing-and-storing-your-code.
+Use the code written in https://docs.github.com/get-started/start-your-journey/creating-and-changing-your-code.
 ```
 <!-- markdownlint-enable search-replace -->
 

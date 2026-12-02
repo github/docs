@@ -11,10 +11,6 @@
 # - retirement_date: The official retirement date for the model (YYYY-MM-DD).
 # - suggested_alternative: The model recommended for migration.
 
-- name: 'Claude Opus 4.8 (fast mode) (preview)'
-  retirement_date: '2026-11-30'
-  suggested_alternative: 'Latest Claude Opus model'
-
 - name: 'Claude Opus 4.8'
   retirement_date: '2026-11-16'
   suggested_alternative: 'Latest Claude Opus model'

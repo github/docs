@@ -41,6 +41,15 @@
   xcode: true
   jetbrains: true
 
+- name: Claude Opus 4.8 (fast mode) (preview)
+  dotcom: false
+  cli: true
+  vscode: true
+  vs: true
+  eclipse: true
+  xcode: true
+  jetbrains: true
+
 - name: Claude Opus 5.5
   dotcom: true
   cli: true

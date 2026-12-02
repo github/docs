@@ -17,13 +17,13 @@ contentType: get-started
 
 In this tutorial, you'll create the repository you'll use throughout this series. You'll build a small software project called `stargazers-log`. By the end of the journey, you'll plan work, write code, review changes, and deploy your code to a live website.
 
-`stargazers-log` is a simple website that tracks and displays repositories you have starred. It helps you build a personal catalog of tools and code examples you care about. Starring repositories also helps you bookmark projects for later and show appreciation to maintainers. To find projects worth starring, see [AUTOTITLE](/get-started/exploring-projects-on-github/discovering-projects-on-github).
+`stargazers-log` is a simple website that tracks and displays repositories you have starred. It helps you build a personal catalog of tools and code examples you care about. Starring repositories also helps you bookmark projects for later and show appreciation to maintainers.
 
 {% data reusables.enterprise.url-substitute-note %}
 
 ## Prerequisites
 
-* An account on {% data variables.product.github %}. To sign up, go to [https://github.com/signup](https://github.com/signup?ref_product=github&ref_type=engagement&ref_style=text). For step-by-step help, see [AUTOTITLE](/account-and-profile/how-tos/account-management/creating-an-account-on-github).
+* An account on {% data variables.product.github %}. To sign up, go to [https://github.com/signup](https://github.com/signup?ref_product=github&ref_type=engagement&ref_style=text).
 
 If you use {% data variables.product.prodname_emus %} or {% data variables.product.prodname_ghe_server %}, contact your enterprise or site administrator for information about your account on {% data variables.product.prodname_enterprise %}.
 
@@ -55,25 +55,11 @@ Follow these steps to create the repository for this series.
 1. You do not need to add a `.gitignore` or license file for this software project, so leave those options unchanged.
 1. Click **Create repository**.
 
-## Finding your way around your repository
-
-After you create your repository, {% data variables.product.github %} opens its main page. This page lists your repository's files and displays your README below them.
-
-The tabs under your repository name take you to the areas you'll use later in this series:
-
-* **Code**: View and edit your files. This is the main page of your repository.
-* **Issues**: Plan and track your work.
-* **Pull requests**: Propose and review changes.
-* **Actions**: Run automated workflows, such as deploying your website.
-* **Settings**: Configure your repository and features such as {% data variables.product.prodname_pages %}.
-
-To return to your repository later, click your profile picture in the upper-right corner of any page, click **{% octicon "repo" aria-hidden="true" aria-label="repo" %} Repositories**, then click **stargazers-log**.
-
 ## Adding a starter web page
 
 Your software project will grow into a small web page, so add an `index.html` file to hold its content.
 
-1. On the main page of your `stargazers-log` repository, above the list of files, select **Add file**, then click **Create new file**.
+1. On the main page of your `stargazers-log` repository above the list of files, click **{% octicon "plus" aria-hidden="true" aria-label="plus" %}**, then click **{% octicon "plus" aria-hidden="true" aria-label="plus" %} Create new file**.
 1. In the file name field, type `index.html`.
 1. In the file editor, add the following starter content.
 

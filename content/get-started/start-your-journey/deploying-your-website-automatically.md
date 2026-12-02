@@ -28,18 +28,18 @@ Your feature is merged, so now you can share it. In this tutorial, you'll set up
 Set up {% data variables.product.prodname_pages %} to host your site, and use {% data variables.product.prodname_actions %} to build and publish it.
 
 1. On {% data variables.product.github %}, navigate to your `stargazers-log` repository.
-{% data reusables.repositories.sidebar-settings %}
-{% data reusables.pages.sidebar-pages %}
-1. Under "Build and deployment", under "Source", select **{% data variables.product.prodname_actions %}**.
+1. Under your repository name, click **Settings**.
+1. In the sidebar, in the "Code and automation" section, click **Pages**.
+1. Under "Build and deployment", from the **Source** dropdown, select **{% data variables.product.prodname_actions %}**.
 
-Leave the other settings at their defaults. You don't need to use any of the suggested workflows that {% data variables.product.github %} shows. Next, you'll create your own workflow to build and deploy your site automatically.
+Leave the other settings at their defaults. Next, you'll create **your own workflow** to build and deploy your site automatically.
 
 ## Creating a deployment workflow
 
 A workflow is a set of automated steps that {% data variables.product.prodname_actions %} runs for you. Add one that builds and deploys your site whenever you push to `main`.
 
 1. In your repository, create a file named `.github/workflows/deploy.yml`.
-    1. On the main page of your `stargazers-log` repository, above the list of files, select **Add file**, then click **Create new file**.
+    1. On the main page of your `stargazers-log` repository above the list of files, click **{% octicon "plus" aria-hidden="true" aria-label="plus" %}**, then click **{% octicon "plus" aria-hidden="true" aria-label="plus" %} Create new file**.
     1. In the file name field, type `.github/workflows/deploy.yml`.
 1. Add the following workflow content.
 
@@ -85,8 +85,7 @@ A workflow is a set of automated steps that {% data variables.product.prodname_a
    {%- endif %}
    ```
 
-1. Click **Commit changes**.
-1. In the dialog that opens, keep the default option to commit directly to the `main` branch, then click **Commit changes**.
+1. Commit the file directly to the `main` branch.
 
 ## Understanding the workflow
 
