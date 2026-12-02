@@ -118,6 +118,10 @@ You can use the same approach to retrieve usage summaries for an organization or
 
 If you need to report specifically on {% data variables.product.prodname_copilot_short %} consumption, use the AI usage endpoint for the same account level. This endpoint provides additional details such as included pool usage, billed additional usage, and consumption by model.
 
+Each usage item also includes the model's token counts in the `tokenInput`, `tokenOutput`, `tokenImageInput`, `tokenImageOutput`, `tokenCacheRead`, and `tokenCacheWrite` fields, so you can see the token detail behind {% data variables.product.prodname_ai_credits_short %} consumption.
+
+Token counts are available for usage on or after December 1, 2026. Usage before that date might not include token counts, so for time periods that start earlier, the token fields can return `0` or partial totals. To see token detail for earlier usage, download the AI usage report. See [AUTOTITLE](/billing/how-tos/products/view-productlicense-use#downloading-usage-reports).
+
 ## Step 3: Filter usage data by time period or cost center
 
 By default, usage summary endpoints return data for the **current year**. To generate more targeted reports or analyze trends over time, you can filter usage data using query parameters.
