@@ -50,7 +50,7 @@ Removing sensitive data from a repository involves four high-level steps:
 If you only rewrite your history and force push it, the commits with sensitive data may still be accessible elsewhere:
 
 * In any clones or forks of your repository
-* Directly via their SHA hashes in cached views on {% data variables.product.github %}
+* Directly via their commit hashes in cached views on {% data variables.product.github %}
 * Through any pull requests that reference them
 
 You cannot remove sensitive data from other users' clones of your repository; you will have to send them the instructions from [Make sure other copies are cleaned up: clones of colleagues](https://htmlpreview.github.io/?https://github.com/newren/git-filter-repo/blob/docs/html/git-filter-repo.html#_make_sure_other_copies_are_cleaned_up_clones_of_colleagues) in the `git-filter-repo` manual to have them do so themselves. 

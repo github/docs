@@ -474,7 +474,7 @@ This event is available for the following issue types.
 
 ## merged
 
-The pull request was merged. The `commit_id` attribute is the SHA1 of the `HEAD` commit that was merged. The `commit_repository` is always the same as the main repository.
+The pull request was merged. The `commit_id` attribute is the object ID of the `HEAD` commit that was merged. The `commit_repository` is always the same as the main repository.
 
 This event is available for the following issue types.
 
@@ -549,7 +549,7 @@ This event is available for the following issue types.
 
 ## referenced
 
-The issue was referenced from a commit message. The `commit_id` attribute is the commit SHA1 of where that happened and the commit_repository is where that commit was pushed.
+The issue was referenced from a commit message. The `commit_id` attribute is the object ID of the commit where that happened and the commit_repository is where that commit was pushed.
 
 This event is available for the following issue types.
 
