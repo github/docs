@@ -209,6 +209,16 @@ Utility models power background features across surfaces, and cannot be disabled
 
 {% data reusables.copilot.model-autoenablement-excluded-models %}
 
+## Text watermarking
+
+To support transparency about AI-generated content, {% data variables.product.prodname_copilot_short %} uses text watermarking from model providers for text that models generate. A text watermark is an imperceptible signal embedded in the generated text. People can't see it, but detection tools can use it to identify the text as AI-generated.
+
+Each model provider applies its own watermarking technique, so the tools that can detect a watermark vary by provider. Because the watermark is part of the text itself, substantially editing, paraphrasing, or translating the text can weaken or remove it.
+
+Not all {% data variables.product.prodname_copilot_short %} output is watermarked. For example, output from some models and utility models, and {% data variables.copilot.next_edit_suggestions %}, might not include a watermark.
+
+For information about provenance signals on images that {% data variables.product.prodname_copilot_short %} generates, see [AUTOTITLE](/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/image-generation#content-provenance-and-safety).
+
 ## Model support
 
 If a particular model seems unavailable, refer to the model vendor's support page for the latest information about its availability. If more than one model from different vendors is unavailable, contact {% data variables.contact.contact_support_page %} or refer to the [GitHub status page](https://www.githubstatus.com/) for additional information.
