@@ -3,6 +3,7 @@ import type { Response, NextFunction } from 'express'
 
 import patterns from '@/frame/lib/patterns'
 import { isArchivedVersion } from '@/archives/lib/is-archived-version'
+import { getArchivedProxyUrl } from '@/archives/lib/archived-proxy-url'
 import { setFastlySurrogateKey, SURROGATE_ENUMS } from '@/frame/middleware/set-fastly-surrogate-key'
 import { archivedCacheControl, defaultCacheControl } from '@/frame/middleware/cache-control'
 import type { ExtendedRequest } from '@/types'
@@ -14,29 +15,15 @@ const logger = createLogger(import.meta.url)
 // Proxies archived CSS and JS assets from docs-ghes-<release number> repositories.
 // archived-enterprise-versions.ts handles non-asset paths.
 
-// req.path keeps percent-encoding, and fetch resolves encoded dot segments such as
-// %2e%2e, so the parsed URL must stay inside the docs-ghes repository for the version.
 export function getArchivedAssetProxyUrl(assetPath: string, version: string): string | null {
   if (
     assetPath.includes('../') ||
     assetPath.includes('://') ||
-    (assetPath.includes(':') && assetPath.includes('@')) ||
-    /%2f|%5c|\\/i.test(assetPath)
+    (assetPath.includes(':') && assetPath.includes('@'))
   ) {
     return null
   }
-
-  const repoPrefix = `/docs-ghes-${version}/`
-  let url: URL
-  try {
-    url = new URL(`https://github.github.com/docs-ghes-${version}${assetPath}`)
-  } catch {
-    return null
-  }
-  if (url.origin !== 'https://github.github.com' || !url.pathname.startsWith(repoPrefix)) {
-    return null
-  }
-  return url.href
+  return getArchivedProxyUrl(assetPath, version)
 }
 
 export default async function archivedEnterpriseVersionsAssets(
