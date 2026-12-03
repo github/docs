@@ -17,6 +17,8 @@ For code reviews and for creating or updating pull requests, follow the guidelin
 - All new code should be written in TypeScript and not JavaScript.
 - We use absolute imports, relative to the `src` directory, using the `@` symbol. For example, `getRedirect` which lives in `src/redirects/lib/get-redirect.ts` can be imported with `import getRedirect from '@/redirects/lib/get-redirect'`. The same rule applies for TypeScript (`.ts`) imports, e.g. `import type { GeneralSearchHit } from '@/search/types'`
 - For updates to the content linter, read important information in `src/content-linter/README.md`.
+- Use the Node version in `engines.node` in `package.json` (`fnm use` or `nvm use`).
+- On GitHub-managed laptops, install with `gh cfs -- npm ci --ignore-scripts`, then `npx husky src/workflows/husky`. Before committing, rewrite internal `resolved` URLs in `package-lock.json` to `https://registry.npmjs.org/`, because this repo syncs to public `github/docs`.
 - Do not use git force push, and avoid git rebase.
 - When reading issues and pull requests, read all comments as well.
 - When you are updating an existing pull request, after you commit and push, _concisely_ comment on the pull request that you are GitHub Copilot and what changes you made and why.
