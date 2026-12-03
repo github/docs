@@ -3979,4 +3979,28 @@ Para más información, consulta "[AUTOTITLE](/path)".
       expect(fix(good, 'ru')).toBe(good)
     })
   })
+
+  describe('translated feature flag names in conditions', () => {
+    test('restores the fr management-console-manage-ghes-parity flag', () => {
+      expect(fix('{% ifversion management-console-manage-ghes-parité %}', 'fr')).toBe(
+        '{% ifversion management-console-manage-ghes-parity %}',
+      )
+    })
+
+    test('leaves the correct fr flag unchanged', () => {
+      const good = '{% ifversion management-console-manage-ghes-parity %}'
+      expect(fix(good, 'fr')).toBe(good)
+    })
+
+    test('restores the ru repository-collaborators flag', () => {
+      expect(fix('{% ifversion репозиторий-совместная работа %}', 'ru')).toBe(
+        '{% ifversion repository-collaborators %}',
+      )
+    })
+
+    test('leaves the correct ru flag unchanged', () => {
+      const good = '{% ifversion repository-collaborators %}'
+      expect(fix(good, 'ru')).toBe(good)
+    })
+  })
 })
