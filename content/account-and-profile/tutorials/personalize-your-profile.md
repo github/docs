@@ -24,6 +24,8 @@ category:
   - Customize your profile
 ---
 
+This tutorial explains each part of your profile that you can personalize, and links to the settings where you make each change. Most changes are made on the "Public profile" page in your account settings.
+
 > [!NOTE]
 > Your profile name for your {% data variables.product.github %} account is **required**. All other profile information described in this article is **optional**.
 

@@ -1198,6 +1198,11 @@ export function correctTranslatedContentStrings(
       '{%. Назначение roleColumns = "read,triage,write,maintain", admin" | split: "," -%}',
       '{%- assign roleColumns = "read,triage,write,maintain,admin" | split: "," -%}',
     )
+
+    content = content.replace(
+      /\{%[—–-]\s*назначение roleColumns = "([a-z,]+)",\s*admin"(\s*\|\s*split:\s*","\s*-?%\})/g,
+      '{%- assign roleColumns = "$1,admin"$2',
+    )
   }
 
   if (context.code === 'fr') {

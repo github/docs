@@ -19,7 +19,7 @@
         },
         {
           "name": "type",
-          "description": "<p>Specifies the types of repositories you want returned. <code>internal</code> is not yet supported when a GitHub App calls this endpoint with an installation access token.</p>",
+          "description": "<p>Specifies the types of repositories you want returned.</p>\n<ul>\n<li><code>all</code>: All repositories the caller can access in the organization.</li>\n<li><code>public</code>: Public repositories.</li>\n<li><code>private</code>: Private repositories.</li>\n<li><code>forks</code>: Repositories that are forks of another repository.</li>\n<li><code>sources</code>: Repositories that are not forks.</li>\n<li><code>member</code>: Repositories that the authenticated user has access to through direct collaboration or organization permissions, such as team membership or organization ownership.</li>\n<li><code>internal</code>: Internal repositories.</li>\n</ul>\n<p>These filters can overlap. For example, a fork can be public or private, and either a fork or a source repository can be returned by <code>member</code>. Only one <code>type</code> value can be specified per request. All results are subject to the caller's access permissions.</p>\n<p>For more information, see \"<a href=\"https://docs.github.com/enterprise-server@3.19/repositories/creating-and-managing-repositories/about-repositories#repository-terminology\">Repository terminology</a>.\"</p>\n<p><code>internal</code> is not yet supported when a GitHub App calls this endpoint with an installation access token.</p>",
           "in": "query",
           "required": false,
           "schema": {

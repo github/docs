@@ -61,11 +61,29 @@ Some of the most common reasons people use {% data variables.product.github %} a
 
 ## Where do I start?
 
-If you're new to {% data variables.product.github %} and unfamiliar with Git, we recommend working through the articles in the [AUTOTITLE](/get-started/start-your-journey) category. The articles show you how to perform common tasks software developers do using {% data variables.product.github %}, such as:
+The best way to learn {% data variables.product.github %} is to use it. The hands-on tutorials in [AUTOTITLE](/get-started/start-your-journey) walk you through building a small website, called `stargazers-log`, step by step. You don't need to know Git before you start.
 
-* **Create a repository for your software project** and store the code on {% data variables.product.github %}, see [AUTOTITLE](/get-started/start-your-journey/creating-a-repository-for-your-project-on-github).
+As you work through the tutorials, you'll:
+
+* **Create a repository for your software project** and store the code on {% data variables.product.github %}.
 * **Plan your work** by creating issues and tracking your project work.
 * **Connect to your code on your local machine** and use the {% data variables.product.prodname_desktop %} application to manage code changes with Git.
 * **Write and store your code**, optionally pair with an AI assistant, and sync your changes with {% data variables.product.github %}.
 * **Review your proposed code changes** by creating pull requests and reviewing your own changes before you merge.
 * **Deploy your website** using automated deployment workflows, allowing you to publish a basic website for your software project.
+
+## Next steps
+
+To follow the tutorials, you need an account on {% data variables.product.github %}.
+
+{% ifversion fpt or ghec %}
+
+* If you don't have a personal account yet, [sign up for {% data variables.product.github %}](https://github.com/signup?ref_product=github&ref_type=engagement&ref_style=text). For help, see [AUTOTITLE](/account-and-profile/how-tos/account-management/creating-an-account-on-github).
+
+{% else %}
+
+* If you don't have an account on {% data variables.location.product_location %}, contact your site administrator.
+
+{% endif %}
+
+* When you're signed in, create the repository you'll use throughout the series. Continue to [AUTOTITLE](/get-started/start-your-journey/creating-a-repository-for-your-project-on-github).

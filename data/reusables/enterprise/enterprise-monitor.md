@@ -1,0 +1,1 @@
+<a href="https://enterprise.github.com/releases/__ghes_download_version__/download#utilities" target="_blank" class="btn btn-primary mt-3 mr-3 no-underline"><span>Download {% data variables.product.prodname_enterprise_monitor %}</span> {% octicon "link-external" height:16 aria-label="link-external" %}</a>

@@ -535,7 +535,7 @@
         {
           "type": "boolean",
           "name": "prevent_further_usage",
-          "description": "<p>Whether to prevent additional spending once the budget is exceeded. For <code>user</code> and <code>multi_user_customer</code> scopes, this must be <code>true</code>.</p>"
+          "description": "<p>Whether to prevent additional spending once the budget is exceeded. Set to <code>false</code> for an alerting-only budget, including user-level scopes.</p>"
         },
         {
           "type": "object",
@@ -665,6 +665,14 @@
                     "budget_entity_name": {
                       "type": "string",
                       "description": "The name of the entity to apply the budget to"
+                    },
+                    "user": {
+                      "type": "string",
+                      "description": "The user login when the budget is scoped to a single user (`user` scope)."
+                    },
+                    "consumed_amount": {
+                      "type": "number",
+                      "description": "The consumed amount for the specified user within the budget. Only included for `user`-scoped budgets."
                     },
                     "budget_amount": {
                       "type": "integer",
@@ -995,7 +1003,7 @@
         {
           "type": "boolean",
           "name": "prevent_further_usage",
-          "description": "<p>Whether to prevent additional spending once the budget is exceeded. For budgets with <code>user</code> or <code>multi_user_customer</code> scope, this must remain <code>true</code>.</p>"
+          "description": "<p>Whether to prevent additional spending once the budget is exceeded. Set to <code>false</code> for an alerting-only budget, including user-level scopes.</p>"
         },
         {
           "type": "object",
@@ -1402,7 +1410,7 @@
             "description": "<p>Response when getting a billing AI credit usage report</p>",
             "example": {
               "timePeriod": {
-                "year": 2025
+                "year": 2026
               },
               "organization": "GitHub",
               "usageItems": [
@@ -1417,7 +1425,13 @@
                   "discountQuantity": 0,
                   "discountAmount": 0,
                   "netQuantity": 100,
-                  "netAmount": 1
+                  "netAmount": 1,
+                  "tokenInput": 300,
+                  "tokenOutput": 120,
+                  "tokenImageInput": 0,
+                  "tokenImageOutput": 0,
+                  "tokenCacheRead": 80,
+                  "tokenCacheWrite": 20
                 }
               ]
             },
@@ -1508,6 +1522,42 @@
                       "netAmount": {
                         "type": "number",
                         "description": "Net amount of the usage line item."
+                      },
+                      "tokenInput": {
+                        "type": "integer",
+                        "format": "int64",
+                        "minimum": 0,
+                        "description": "Raw input tokens, without pricing or discount adjustments."
+                      },
+                      "tokenOutput": {
+                        "type": "integer",
+                        "format": "int64",
+                        "minimum": 0,
+                        "description": "Raw output tokens, without pricing or discount adjustments."
+                      },
+                      "tokenImageInput": {
+                        "type": "integer",
+                        "format": "int64",
+                        "minimum": 0,
+                        "description": "Raw image input tokens, without pricing or discount adjustments."
+                      },
+                      "tokenImageOutput": {
+                        "type": "integer",
+                        "format": "int64",
+                        "minimum": 0,
+                        "description": "Raw image output tokens, without pricing or discount adjustments."
+                      },
+                      "tokenCacheRead": {
+                        "type": "integer",
+                        "format": "int64",
+                        "minimum": 0,
+                        "description": "Raw cache read tokens, without pricing or discount adjustments."
+                      },
+                      "tokenCacheWrite": {
+                        "type": "integer",
+                        "format": "int64",
+                        "minimum": 0,
+                        "description": "Raw cache creation tokens, excluding extended cache creation."
                       }
                     },
                     "required": [
@@ -2346,7 +2396,7 @@
             "description": "<p>Response when getting a billing AI credit usage report</p>",
             "example": {
               "timePeriod": {
-                "year": 2025
+                "year": 2026
               },
               "user": "monalisa",
               "usageItems": [
@@ -2361,7 +2411,13 @@
                   "discountQuantity": 0,
                   "discountAmount": 0,
                   "netQuantity": 100,
-                  "netAmount": 1
+                  "netAmount": 1,
+                  "tokenInput": 300,
+                  "tokenOutput": 120,
+                  "tokenImageInput": 0,
+                  "tokenImageOutput": 0,
+                  "tokenCacheRead": 80,
+                  "tokenCacheWrite": 20
                 }
               ]
             },
@@ -2448,6 +2504,42 @@
                       "netAmount": {
                         "type": "number",
                         "description": "Net amount of the usage line item."
+                      },
+                      "tokenInput": {
+                        "type": "integer",
+                        "format": "int64",
+                        "minimum": 0,
+                        "description": "Raw input tokens, without pricing or discount adjustments."
+                      },
+                      "tokenOutput": {
+                        "type": "integer",
+                        "format": "int64",
+                        "minimum": 0,
+                        "description": "Raw output tokens, without pricing or discount adjustments."
+                      },
+                      "tokenImageInput": {
+                        "type": "integer",
+                        "format": "int64",
+                        "minimum": 0,
+                        "description": "Raw image input tokens, without pricing or discount adjustments."
+                      },
+                      "tokenImageOutput": {
+                        "type": "integer",
+                        "format": "int64",
+                        "minimum": 0,
+                        "description": "Raw image output tokens, without pricing or discount adjustments."
+                      },
+                      "tokenCacheRead": {
+                        "type": "integer",
+                        "format": "int64",
+                        "minimum": 0,
+                        "description": "Raw cache read tokens, without pricing or discount adjustments."
+                      },
+                      "tokenCacheWrite": {
+                        "type": "integer",
+                        "format": "int64",
+                        "minimum": 0,
+                        "description": "Raw cache creation tokens, excluding extended cache creation."
                       }
                     },
                     "required": [

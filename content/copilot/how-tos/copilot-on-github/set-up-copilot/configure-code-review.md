@@ -194,6 +194,28 @@ You can configure how {% data variables.copilot.copilot_code-review_short %} com
    * **Enable for selected organizations**: {% data variables.product.prodname_copilot_short %} approvals are enabled only for the organizations you select.
    * **Disabled everywhere**: Organizations cannot enable {% data variables.product.prodname_copilot_short %} approvals. This is the default.
 
+## Configuring dependency scans
+
+Enable **Dependency vulnerabilities** or **License compliance** to include the respective scan in pull request reviews on {% data variables.product.prodname_dotcom_the_website %}. The scans are in preview and are off by default. If preview features are restricted, an organization or enterprise owner must enable them before you can change these settings.
+
+Organization settings provide the default for repositories in the organization. A repository administrator can override either setting for an individual repository. After a repository setting is changed, the repository keeps its own value.
+
+For information about what the scans check and their limits, see [AUTOTITLE](/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review#dependency-scans).
+
+### Set the organization defaults
+
+{% data reusables.profile.access_org %}
+{% data reusables.profile.org_settings %}
+1. {% data reusables.user-settings.code-planning-automation %} click **{% octicon "copilot" aria-hidden="true" aria-label="copilot" %} {% data variables.product.prodname_copilot_short %}**, then **Code review**.
+1. Under "Security," turn **Dependency vulnerabilities** or **License compliance** on or off.
+
+### Override a setting for a repository
+
+{% data reusables.repositories.navigate-to-repo %}
+{% data reusables.repositories.sidebar-settings %}
+1. {% data reusables.user-settings.code-planning-automation %} click **{% octicon "copilot" aria-hidden="true" aria-label="copilot" %} {% data variables.product.prodname_copilot_short %}**, then **Code review**.
+1. Under "Security," turn **Dependency vulnerabilities** or **License compliance** on or off.
+
 ## Configuring {% data variables.copilot.copilot_code-review_short %} with the API
 
 You can use the {% data variables.product.github %} REST and GraphQL APIs to manage some {% data variables.copilot.copilot_code-review_short %} settings.
