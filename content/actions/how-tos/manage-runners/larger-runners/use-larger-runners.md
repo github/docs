@@ -98,7 +98,7 @@ jobs:
       - uses: {% data reusables.actions.action-checkout %}
       - uses: {% data reusables.actions.action-setup-node %}
         with:
-          node-version: '20'
+          node-version: '24'
       - run: npm install -g bats
       - run: bats -v
 ```
@@ -120,7 +120,7 @@ jobs:
       - uses: {% data reusables.actions.action-checkout %}
       - uses: {% data reusables.actions.action-setup-node %}
         with:
-          node-version: '20'
+          node-version: '24'
       - run: npm install -g bats
       - run: bats -v
 ```
