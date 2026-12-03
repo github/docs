@@ -154,6 +154,10 @@ describe('static assets', () => {
     // Missing assets get a short Cache-Control lifetime.
     checkCachingHeaders(res, true, 60)
   })
+  test('should only strip the cache busting prefix right after /assets/', async () => {
+    const res = await get('/assets/images/cb-1234/site/logo.png')
+    expect(res.statusCode).toBe(404)
+  })
   test('should 404 on /assets/ with plain text', async () => {
     const res = await get('/assets/never/heard/of.png')
     expect(res.statusCode).toBe(404)
