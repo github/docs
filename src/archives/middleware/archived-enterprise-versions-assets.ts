@@ -7,6 +7,7 @@ import { setFastlySurrogateKey, SURROGATE_ENUMS } from '@/frame/middleware/set-f
 import { archivedCacheControl, defaultCacheControl } from '@/frame/middleware/cache-control'
 import type { ExtendedRequest } from '@/types'
 import { createLogger } from '@/observability/logger'
+import setStaticAssetHeaders from '@/assets/middleware/static-asset-headers'
 
 const logger = createLogger(import.meta.url)
 
@@ -97,6 +98,11 @@ export default async function archivedEnterpriseVersionsAssets(
 
     const body = await readBodyWithTimeout(r, () => r.arrayBuffer(), 8_000)
 
+    // Match the headers on current /assets/ files. Other archived routes, such as /_next/ and
+    // /javascripts/, keep their current headers.
+    if (assetPath.startsWith('/assets/')) {
+      setStaticAssetHeaders(res, assetPath)
+    }
     res.set('accept-ranges', 'bytes')
     const contentType = r.headers.get('content-type')
     if (contentType) {

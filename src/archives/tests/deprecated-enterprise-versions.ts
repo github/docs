@@ -288,6 +288,7 @@ describe('JS and CSS assets', () => {
     expect(result.statusCode).toBe(200)
     expect(result.headers['x-is-archived']).toBe('true')
     expect(result.headers['content-type']).toBe('application/javascript; charset=utf-8')
+    expect(result.headers['content-security-policy']).toBeUndefined()
   })
 
   test('returns the expected image', async () => {
@@ -299,6 +300,8 @@ describe('JS and CSS assets', () => {
     expect(result.statusCode).toBe(200)
     expect(result.headers['x-is-archived']).toBe('true')
     expect(result.headers['content-type']).toBe('image/svg+xml; charset=utf-8')
+    expect(result.headers['x-content-type-options']).toBe('nosniff')
+    expect(result.headers['content-security-policy']).toContain('sandbox')
   })
 
   test('returns the expected node_modules', async () => {
