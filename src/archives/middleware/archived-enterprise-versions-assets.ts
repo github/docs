@@ -5,7 +5,11 @@ import patterns from '@/frame/lib/patterns'
 import { isArchivedVersion } from '@/archives/lib/is-archived-version'
 import { getArchivedProxyUrl } from '@/archives/lib/archived-proxy-url'
 import { setFastlySurrogateKey, SURROGATE_ENUMS } from '@/frame/middleware/set-fastly-surrogate-key'
-import { archivedCacheControl, defaultCacheControl } from '@/frame/middleware/cache-control'
+import {
+  archivedCacheControl,
+  defaultCacheControl,
+  noCacheControl,
+} from '@/frame/middleware/cache-control'
 import type { ExtendedRequest } from '@/types'
 import { createLogger } from '@/observability/logger'
 import setStaticAssetHeaders from '@/assets/middleware/static-asset-headers'
@@ -107,9 +111,16 @@ export default async function archivedEnterpriseVersionsAssets(
     res.set('x-is-archived', 'true')
     res.set('x-robots-tag', 'noindex')
 
-    // Match archived page caching for archived asset responses.
-    archivedCacheControl(res)
-    setFastlySurrogateKey(res, SURROGATE_ENUMS.MANUAL)
+    // /assets/ URLs pick the archive from the Referer, but current pages use the same URLs and
+    // the CDN cache key ignores the Referer, so keep these responses out of shared caches.
+    // Version-prefixed archive URLs never start with /assets/, even when an image path such as
+    // /assets/images/enterprise/3.4/... contains a version.
+    if (req.path.startsWith('/assets/')) {
+      noCacheControl(res)
+    } else {
+      archivedCacheControl(res)
+      setFastlySurrogateKey(res, SURROGATE_ENUMS.MANUAL)
+    }
 
     return res.send(Buffer.from(body))
   } catch (err) {

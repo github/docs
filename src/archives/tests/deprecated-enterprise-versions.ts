@@ -248,6 +248,7 @@ describe('JS and CSS assets', () => {
     expect(result.statusCode).toBe(200)
     expect(result.headers['x-is-archived']).toBe('true')
     expect(result.headers['content-type']).toBe('text/css; charset=utf-8')
+    expect(result.headers['surrogate-key']).toBe(SURROGATE_ENUMS.MANUAL)
   })
 
   test('returns the expected JS file > 2.18 by using Referrer', async () => {
@@ -327,6 +328,25 @@ describe('JS and CSS assets', () => {
     expect(result.statusCode).toBe(200)
     expect(result.headers['x-is-archived']).toBe('true')
     expect(result.headers['content-type']).toBe('image/svg+xml; charset=utf-8')
+    // Current pages use unprefixed /assets/ URLs too, so the CDN must not cache this response.
+    expect(result.headers['cache-control']).toContain('private')
+    expect(result.headers['surrogate-key']).not.toBe(SURROGATE_ENUMS.MANUAL)
+  })
+
+  test('does not let the CDN cache /assets/ images with a version in the middle of the path', async () => {
+    // Like assets/images/enterprise/<version>/..., this path contains the Referer's version.
+    const result = await get(
+      '/assets/cb-52309/images/enterprise/3.4/help/repository/repo-tabs-pull-requests.png',
+      {
+        headers: {
+          Referrer: '/en/enterprise-server@3.4/repositories',
+        },
+      },
+    )
+    expect(result.statusCode).toBe(200)
+    expect(result.headers['x-is-archived']).toBe('true')
+    expect(result.headers['cache-control']).toContain('private')
+    expect(result.headers['surrogate-key']).not.toBe(SURROGATE_ENUMS.MANUAL)
   })
 
   test('returns the expected CSS file ( <2.13 )', async () => {
