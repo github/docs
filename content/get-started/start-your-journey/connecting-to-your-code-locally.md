@@ -48,6 +48,22 @@ Cloning creates a copy of your repository on your computer that stays connected 
 
 If you don't see the "Let's get started!" screen, follow the steps in [Cloning a repository](/desktop/adding-and-cloning-repositories/cloning-and-forking-repositories-from-github-desktop#cloning-a-repository) to clone your `stargazers-log` repository.
 
+## Using the command line instead
+
+This series uses {% data variables.product.prodname_desktop %}, but you can also clone your repository with Git in the terminal. If you haven't installed Git yet, see [AUTOTITLE](/get-started/git-basics/set-up-git).
+
+1. On {% data variables.product.github %}, navigate to the main page of your `stargazers-log` repository.
+1. Above the list of files, click **{% octicon "code" aria-hidden="true" aria-label="code" %} Code**, then copy the HTTPS URL.
+1. In the terminal, change to the directory where you want to store your project, then enter the following command. Replace `REPOSITORY-URL` with the URL you copied.
+
+   ```shell copy
+   git clone REPOSITORY-URL
+   ```
+
+For more information, see [AUTOTITLE](/repositories/creating-and-managing-repositories/cloning-a-repository).
+
+If you only want a copy of a repository's files, without connecting it to {% data variables.product.github %}, you can download the files instead. See [AUTOTITLE](/repositories/working-with-files/using-files/downloading-files-from-github).
+
 ## Opening your code in an editor
 
 With your repository cloned, open it in a code editor to start working on the files.

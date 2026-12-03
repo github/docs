@@ -65,6 +65,27 @@ To learn more about push protection, see [AUTOTITLE](/code-security/how-tos/secu
 
 {% endif %}
 
+{% ifversion sha256-repositories %}
+
+## Dealing with hash algorithm mismatch errors
+
+Each repository uses either the SHA-1 or the SHA-256 hash algorithm. Git can't push or fetch between repositories that use different algorithms. If you try, you'll see one of these errors:
+
+* `fatal: the receiving end does not support this repository's hash algorithm`
+* `fatal: mismatched algorithms: client sha1; server sha256`
+
+You can't change a repository's hash algorithm. To fix the error, create a new repository that uses the matching algorithm:
+
+* If you're pushing a local repository to a new repository on {% data variables.product.github %}, check your local repository's algorithm before creating the new repository by running `git rev-parse --show-object-format`. Select the same algorithm when you create the new repository. Then add it as a remote and push your branch. Replace `NEW-REMOTE-NAME` and `NEW-REMOTE-URL` with the name and URL of the new remote, and replace `BRANCH-NAME` with your branch name:
+
+  
+* If you're fetching into a local repository that you created with `git init`, such as in a script, create the repository with the remote repository's algorithm instead. For example, to fetch from a SHA-256 repository, use `git init --object-format=sha256`.
+* If you cloned an empty SHA-256 repository with a version of Git older than 2.41, your local repository uses SHA-1. Upgrade Git, then clone the repository again into a new directory. If you already made commits, copy your files into the new clone and commit them again. This creates new commit history and doesn't preserve your original commits.
+
+For more information, see [AUTOTITLE](/repositories/creating-and-managing-repositories/about-repositories#about-sha-256-repositories).
+
+{% endif %}
+
 ## Pushing tags
 
 By default, and without additional parameters, `git push` sends all matching branches

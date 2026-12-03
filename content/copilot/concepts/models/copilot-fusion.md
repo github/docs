@@ -95,10 +95,12 @@ Explore the [Local Coding plugin in Awesome Copilot](https://github.com/github/a
 {% data variables.copilot.copilot_fusion_short %} is generally available in:
 
 * {% data variables.product.prodname_vscode %}
+* {% data variables.product.prodname_vs %}
 * {% data variables.copilot.copilot_cli_short %}
 * {% data variables.copilot.github_copilot_app %}
 * JetBrains IDEs
 * {% data variables.copilot.copilot_in_the_cloud_short %} on {% data variables.product.prodname_dotcom_the_website %}
+* {% data variables.product.prodname_mobile %}
 
 ### {% data variables.copilot.copilot_fusion_short %} effort level availability by {% data variables.product.prodname_copilot_short %} plan
 

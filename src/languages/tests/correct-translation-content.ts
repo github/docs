@@ -3961,4 +3961,22 @@ Para más información, consulta "[AUTOTITLE](/path)".
       expect(fix(good, 'ru')).toBe(good)
     })
   })
+
+  describe('ru roleColumns assign with em dash trim hyphen', () => {
+    test('restores assign, trim hyphen, and the role list quoting', () => {
+      expect(
+        fix(
+          '{%— назначение roleColumns = "read,triage,moderate,write,maintain", admin" | split: "," -%}',
+          'ru',
+        ),
+      ).toBe(
+        '{%- assign roleColumns = "read,triage,moderate,write,maintain,admin" | split: "," -%}',
+      )
+    })
+
+    test('leaves correct assign unchanged', () => {
+      const good = '{%- assign roleColumns = "read,triage,write,maintain,admin" | split: "," -%}'
+      expect(fix(good, 'ru')).toBe(good)
+    })
+  })
 })

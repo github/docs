@@ -7907,7 +7907,7 @@
         }
       ],
       "bodyParameters": [],
-      "descriptionHTML": "<p>Retrieve combined status, progress, cutover readiness, expiration, and timing for an Enterprise Live Migration (ELM) on the current GHES appliance.</p>",
+      "descriptionHTML": "<p>Retrieve combined status, progress, observed source archive state, cutover readiness, expiration, and timing for an Enterprise Live Migration (ELM) on the current GHES appliance.</p>",
       "codeExamples": [
         {
           "request": {
@@ -9358,28 +9358,26 @@
             "statusCode": "200",
             "contentType": "application/json",
             "description": "<p>Response</p>",
-            "example": [
-              {
-                "advancedSecurityEnabled": true,
-                "advancedSecuritySeats": 0,
-                "clusterSupport": false,
-                "company": "GitHub",
-                "croquetSupport": true,
-                "customTerms": true,
-                "evaluation": false,
-                "expireAt": "2025-01-02T07:59:59Z",
-                "insightsEnabled": true,
-                "insightsExpireAt": "2025-01-02T07:59:59.999Z",
-                "learningLabEvaluationExpires": "2023-01-02T07:59:59Z",
-                "learningLabSeats": 100,
-                "perpetual": false,
-                "referenceNumber": "32a145",
-                "seats": 0,
-                "sshAllowed": true,
-                "supportKey\"": "",
-                "unlimitedSeating": true
-              }
-            ],
+            "example": {
+              "advancedSecurityEnabled": true,
+              "advancedSecuritySeats": 0,
+              "clusterSupport": false,
+              "company": "GitHub",
+              "croquetSupport": true,
+              "customTerms": true,
+              "evaluation": false,
+              "expireAt": "2025-01-02T07:59:59Z",
+              "insightsEnabled": true,
+              "insightsExpireAt": "2025-01-02T07:59:59.999Z",
+              "learningLabEvaluationExpires": "2023-01-02T07:59:59Z",
+              "learningLabSeats": 100,
+              "perpetual": false,
+              "referenceNumber": "32a145",
+              "seats": 0,
+              "sshAllowed": true,
+              "supportKey": "",
+              "unlimitedSeating": true
+            },
             "schema": {
               "type": "object",
               "properties": {
