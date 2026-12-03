@@ -1,6 +1,6 @@
 import fs from 'fs'
 import path from 'path'
-import matter from '@gr2m/gray-matter'
+import matter from '@/frame/lib/gray-matter'
 import { addError } from 'markdownlint-rule-helpers'
 
 import { getFrontmatter } from '@/content-linter/lib/helpers/utils'
@@ -107,7 +107,10 @@ function buildIndex(contentDir: string): JourneyIndex {
     const raw = fs.readFileSync(full, 'utf8')
     // Check the raw text first, so only tagged files get parsed.
     if (!raw.includes('docsTeamMetrics')) continue
-    const fm = matter(raw).data as Record<string, unknown>
+    // getFrontmatter returns null for frontmatter it can't parse, which GHD012 reports
+    // when that file is linted, so one bad file doesn't fail every other file.
+    const fm = getFrontmatter(raw.split('\n'))
+    if (!fm) continue
     const tags = toTags(fm.docsTeamMetrics)
     if (tags.length === 0) continue
     if (fm.layout !== 'journey-landing') {

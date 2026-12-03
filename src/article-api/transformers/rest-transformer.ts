@@ -14,7 +14,7 @@ import {
   getAcceptHeader,
   getRequiredQueryParamsPath,
 } from '@/rest/components/get-rest-code-samples'
-import matter from '@gr2m/gray-matter'
+import matter from '@/frame/lib/gray-matter'
 import { fastTextOnly } from '@/content-render/unified/text-only'
 import GithubSlugger from 'github-slugger'
 
