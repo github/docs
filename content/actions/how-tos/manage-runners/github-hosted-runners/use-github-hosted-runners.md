@@ -51,7 +51,7 @@ jobs:
       - uses: {% data reusables.actions.action-checkout %}
       - uses: {% data reusables.actions.action-setup-node %}
         with:
-          node-version: '14'
+          node-version: '20'
       - run: npm help
 
   Run-PSScriptAnalyzer-on-Windows:
