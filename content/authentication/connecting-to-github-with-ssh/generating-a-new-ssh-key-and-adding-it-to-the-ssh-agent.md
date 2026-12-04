@@ -42,14 +42,14 @@ If you are a site administrator for {% data variables.location.product_location_
 1. Paste the text below, replacing the email used in the example with your {% data variables.product.github %} email address.
 
    ```shell
-   ssh-keygen -t ed25519 -C "your_email@example.com"
+   ssh-keygen -t rsa -b 4096 -C "your_email@example.com"
    ```
 
    > [!NOTE]
-   > If you are using a legacy system that doesn't support the Ed25519 algorithm, use:
+   > Alternatively, you can generate an ECDSA key using the P-384 curve:
    >
    > ```shell
-   > ssh-keygen -t rsa -b 4096 -C "your_email@example.com"
+   > ssh-keygen -t ecdsa -b 384 -C "your_email@example.com"
    > ```
 
    This creates a new SSH key, using the provided email as a label.
