@@ -1050,7 +1050,7 @@ steps:
       entrypoint: /a/different/executable
 ```
 
-The `entrypoint` keyword is meant to be used with Docker container actions, but you can also use it with JavaScript actions that don't define any inputs.
+The `entrypoint` keyword is meant to be used with Docker container actions. In JavaScript actions, it works like any other [`jobs.<job_id>.steps[*].with`](#jobsjob_idstepswith) input.
 
 ## `jobs.<job_id>.steps[*].env`
 
