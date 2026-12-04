@@ -1,10 +1,17 @@
+import { execFileSync } from 'child_process'
 import fs from 'fs'
 import os from 'os'
 import path from 'path'
 
 import { afterEach, beforeEach, describe, expect, test } from 'vitest'
 
-import { CRITICAL, checkFile, checkSVGContent } from '@/assets/lib/validate-asset'
+import {
+  CRITICAL,
+  checkExtension,
+  checkFile,
+  checkSVGContent,
+  listTrackedSymlinks,
+} from '@/assets/lib/validate-asset'
 
 const SVG_NS = 'http://www.w3.org/2000/svg'
 const XHTML_NS = 'http://www.w3.org/1999/xhtml'
@@ -98,5 +105,44 @@ describe('checkFile', () => {
     const filePath = writeFixture('shot.PNG', 'not a png')
     const result = await checkFile(filePath)
     expect(result?.[0]).toBe(CRITICAL)
+  })
+
+  test.each(['page.html', 'no-extension'])('rejects unknown file type %p', async (name) => {
+    const filePath = writeFixture(name, '<script>x()</script>')
+    const result = await checkFile(filePath)
+    expect(result?.[0]).toBe(CRITICAL)
+  })
+})
+
+describe('checkExtension', () => {
+  test.each(['a.html', 'a', 'a.XHTML'])('rejects %p', (name) => {
+    expect(checkExtension(name)?.[0]).toBe(CRITICAL)
+  })
+
+  test.each(['a.png', 'a.SVG', 'a.ico', 'a.webp', 'a.gif'])('accepts %p', (name) => {
+    expect(checkExtension(name)).toBeUndefined()
+  })
+})
+
+describe('listTrackedSymlinks', () => {
+  let tempDirectory: string
+
+  beforeEach(() => {
+    tempDirectory = fs.mkdtempSync(path.join(os.tmpdir(), 'validate-asset-git-'))
+  })
+
+  afterEach(() => {
+    fs.rmSync(tempDirectory, { recursive: true, force: true })
+  })
+
+  test('lists tracked symlinks under assets/ only', () => {
+    fs.mkdirSync(path.join(tempDirectory, 'assets', 'images'), { recursive: true })
+    fs.writeFileSync(path.join(tempDirectory, 'assets', 'images', 'ok.png'), 'x')
+    fs.symlinkSync('/', path.join(tempDirectory, 'assets', 'images', 'root'))
+    fs.symlinkSync('assets', path.join(tempDirectory, 'outside'))
+    execFileSync('git', ['init', '-q'], { cwd: tempDirectory })
+    execFileSync('git', ['add', '.'], { cwd: tempDirectory })
+
+    expect(listTrackedSymlinks(tempDirectory)).toEqual(['assets/images/root'])
   })
 })

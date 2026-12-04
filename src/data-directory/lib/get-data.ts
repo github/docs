@@ -2,7 +2,7 @@ import fs from 'fs'
 import path from 'path'
 
 import { loadYaml } from '@/frame/lib/load-yaml'
-import matter from '@gr2m/gray-matter'
+import matter from '@/frame/lib/gray-matter'
 import { merge, get } from 'lodash-es'
 
 import languages from '@/languages/lib/languages-server'

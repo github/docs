@@ -2,7 +2,7 @@ import fs from 'fs'
 import path from 'path'
 import type { NextConfig } from 'next'
 
-import frontmatter from '@gr2m/gray-matter'
+import frontmatter from '@/frame/lib/gray-matter'
 import { getLogLevelNumber } from '@/observability/logger/lib/log-levels'
 import { languageKeys } from '@/languages/lib/languages'
 

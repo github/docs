@@ -11,6 +11,7 @@ import {
   makeLanguageSurrogateKey,
 } from '@/frame/middleware/set-fastly-surrogate-key'
 import { createLogger } from '@/observability/logger'
+import { cbPathPartRegex } from '@/assets/middleware/asset-preprocessing'
 
 const logger = createLogger(import.meta.url)
 
@@ -52,6 +53,10 @@ export default async function dynamicAssets(
 
   // Dynamic WebP files are generated from PNG sources on demand.
   if (req.path.endsWith('.webp')) {
+    // Fastly caches by raw URL, so aliases such as // or /./ would each run sharp again.
+    if (path.posix.normalize(req.path) !== req.path) {
+      return sendNotFound(res)
+    }
     const { url, maxWidth, error } = deconstructImageURL(req.path)
     if (error) {
       logger.warn('Invalid dynamic asset URL', { path: req.path, error })
@@ -63,6 +68,20 @@ export default async function dynamicAssets(
       return sendNotFound(res)
     }
     try {
+      // The canonical cb value is the source PNG size, see rewrite-asset-urls.ts.
+      // Compare strings so leading zeros do not create more aliases.
+      const cb = (req.originalUrl || req.url).match(cbPathPartRegex)?.[1]
+      if (cb) {
+        const { size } = await fs.stat(filePath)
+        if (cb !== `${size}`) {
+          // Redirect to the cb-free URL, not the current size. During a rollout, pods with
+          // different PNG sizes would otherwise cache redirects that point at each other.
+          defaultCacheControl(res)
+          setFastlySurrogateKey(res, makeLanguageSurrogateKey(), true)
+          return res.safeRedirect(302, req.path)
+        }
+      }
+
       const originalBuffer = await fs.readFile(filePath)
       const image = sharp(originalBuffer)
 
@@ -125,10 +144,11 @@ function deconstructImageURL(url: string) {
   const match = url.match(maxWidthPathPartRegex)
   if (match) {
     const [whole, number] = match
-    maxWidth = parseInt(number)
-    if (isNaN(maxWidth) || maxWidth <= 0 || !VALID_MAX_WIDTHS.includes(maxWidth)) {
-      error = new Error(`width number (${maxWidth}) is not a valid number`)
+    // Compare the exact digits so mw-01440 is not another alias for mw-1440.
+    if (!VALID_MAX_WIDTHS.map(String).includes(number)) {
+      error = new Error(`width number (${number}) is not a valid number`)
     } else {
+      maxWidth = Number(number)
       url = url.replace(whole, '/')
     }
   }
