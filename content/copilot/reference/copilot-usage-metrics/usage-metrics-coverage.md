@@ -27,7 +27,7 @@ Detailed IDE breakdowns depend on client-side telemetry. Server-side telemetry c
 
 IDE-based metrics describe activity in supported editors, not {% data variables.copilot.copilot_chat_short %} on {% data variables.product.prodname_dotcom_the_website %} or {% data variables.product.prodname_mobile %} activity.
 
-However, the usage metrics APIs and exports also provide server-side client metrics in `totals_by_client`. These metrics count successful model requests through the {% data variables.product.prodname_copilot_short %} API. Known client values include `github_web` and `github_mobile`, so these surfaces aren't excluded from all usage metrics reports. Client request counts aren't equivalent to IDE activity or prompt counts. See [AUTOTITLE](/copilot/reference/copilot-usage-metrics/copilot-usage-metrics#client-metrics-fields).
+However, the usage metrics APIs and exports also provide server-side client metrics in `totals_by_client`. These metrics count successful model requests through the {% data variables.product.prodname_copilot_short %} API. Known client values include `github_web` and `github_mobile`, so these surfaces aren't excluded from all usage metrics reports. Client request counts aren't equivalent to IDE activity or prompt counts. See [AUTOTITLE](/copilot/reference/copilot-usage-metrics/metrics-api-fields#client-metrics-fields).
 
 ## License and seat data
 

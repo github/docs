@@ -15,6 +15,8 @@ children:
   - /content/copilot/how-tos/administer-copilot/view-code-generation
   - /content/copilot/how-tos/administer-copilot/view-impact-dashboard
   - /content/copilot/reference/copilot-usage-metrics/copilot-usage-metrics
+  - /content/copilot/reference/copilot-usage-metrics/ai-adoption-phases
+  - /content/copilot/reference/copilot-usage-metrics/metrics-api-fields
   - /content/copilot/reference/copilot-usage-metrics/usage-metrics-coverage
   - /content/copilot/reference/copilot-usage-metrics/industry-comparisons
   - /content/copilot/reference/copilot-usage-metrics/interpret-copilot-metrics
