@@ -255,7 +255,7 @@ jobs:
     steps:
       - uses: {% data reusables.actions.action-setup-python %}
         with:
-          python-version: '3.7'
+          python-version: '3.12'
           architecture: 'x64'
       - run: python script.py
 ```

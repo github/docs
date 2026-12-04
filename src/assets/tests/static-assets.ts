@@ -109,6 +109,35 @@ describe('static assets', () => {
     checkCachingHeaders(res, true)
   })
 
+  test.each(['/assets/images/site/logo.png', '/assets/cb-1234/images/octicons/hamburger.svg'])(
+    'should serve %p with nosniff and a sandbox CSP',
+    async (url) => {
+      const res = await get(url)
+      expect(res.statusCode).toBe(200)
+      expect(res.headers['x-content-type-options']).toBe('nosniff')
+      expect(res.headers['content-security-policy']).toBe(
+        "default-src 'none'; style-src 'unsafe-inline'; sandbox",
+      )
+    },
+  )
+
+  test('should serve PDFs with nosniff but no sandbox CSP', async () => {
+    const res = await get(
+      '/assets/images/help/site-policy/github-statement-against-modern-slavery-and-child-labor.pdf',
+    )
+    expect(res.statusCode).toBe(200)
+    expect(res.headers['content-type']).toBe('application/pdf')
+    expect(res.headers['x-content-type-options']).toBe('nosniff')
+    expect(res.headers['content-security-policy']).toBeUndefined()
+  })
+
+  test('should not use the asset CSP on pages', async () => {
+    const res = await get('/en')
+    expect(res.statusCode).toBe(200)
+    expect(res.headers['content-security-policy']).toContain('script-src')
+    expect(res.headers['content-security-policy']).not.toContain('sandbox')
+  })
+
   test('should serve /_next/static/ with optimal headers', async () => {
     // Any built CSS file proves _next static assets get optimal headers.
     const filePath = getNextStaticAsset('css')
@@ -124,6 +153,10 @@ describe('static assets', () => {
     expect(res.headers['content-type']).toContain('text/plain')
     // Missing assets get a short Cache-Control lifetime.
     checkCachingHeaders(res, true, 60)
+  })
+  test('should only strip the cache busting prefix right after /assets/', async () => {
+    const res = await get('/assets/images/cb-1234/site/logo.png')
+    expect(res.statusCode).toBe(404)
   })
   test('should 404 on /assets/ with plain text', async () => {
     const res = await get('/assets/never/heard/of.png')

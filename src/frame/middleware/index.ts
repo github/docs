@@ -57,6 +57,7 @@ import assetPreprocessing from '@/assets/middleware/asset-preprocessing'
 import archivedAssetRedirects from '@/archives/middleware/archived-asset-redirects'
 import favicons from './favicons'
 import setStaticAssetCaching from '@/assets/middleware/static-asset-caching'
+import setStaticAssetHeaders from '@/assets/middleware/static-asset-headers'
 import fastHead from './fast-head'
 import fastlyCacheTest from './fastly-cache-test'
 import trailingSlashes from './trailing-slashes'
@@ -130,6 +131,7 @@ export default function index(app: Express) {
       immutable: process.env.NODE_ENV !== 'development',
       // Let later middleware send the asset 404.
       fallthrough: true,
+      setHeaders: setStaticAssetHeaders,
     }),
   )
   app.use(asyncMiddleware(dynamicAssets))

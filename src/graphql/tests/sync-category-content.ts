@@ -4,7 +4,7 @@ import { existsSync } from 'fs'
 import path from 'path'
 
 import { afterEach, beforeEach, describe, expect, test } from 'vitest'
-import matter from '@gr2m/gray-matter'
+import matter from '@/frame/lib/gray-matter'
 
 import { MARKDOWN_COMMENT } from '@/automated-pipelines/lib/update-markdown'
 import {

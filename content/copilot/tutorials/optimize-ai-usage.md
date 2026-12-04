@@ -49,9 +49,9 @@ Selecting an effort level lets you prioritize the quality, cost, and capability 
 
 {% data variables.copilot.copilot_fusion_short %} keeps your main conversation on the same model whenever possible, so the conversation continues to benefit from cached tokens. Models that assist, such as a reviewer, receive only the context they need. To understand more about why this matters, see [4. Preserve the cache](#4-preserve-the-cache).
 
-<!-- expires 2026-11-30 -->
+<!-- expires 2026-12-31 -->
 {% data reusables.copilot.fusion-promotional-discount %}
-<!-- end expires 2026-11-30 -->
+<!-- end expires 2026-12-31 -->
 
 For more information, see [AUTOTITLE](/copilot/concepts/models/copilot-fusion).
 
