@@ -69,6 +69,8 @@ Billed users are calculated at the end of each billing cycle, based on the numbe
 
 When you add seats, you will be billed pro rata for those seats for the rest of the billing cycle. Included {% data variables.product.prodname_ai_credits_short %} for the seats may also be prorated. If you pay by credit card or PayPal, you will need to pay a prorated amount upfront to cover the seats for the rest of the current billing cycle.
 
+The upfront prorated charge may be rounded. Any remaining balance, which may be as little as $0.01 USD for each seat purchase, is charged when billing is finalized at the end of the current billing cycle. On your invoice, this adjustment may appear as "{% data variables.product.prodname_copilot %} Usage" alongside any additional usage charges.
+
 When you remove seats, billing for those seats continues until the end of the current billing cycle.
 
 > [!IMPORTANT]
