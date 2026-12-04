@@ -14,7 +14,7 @@ category:
   - Improve code quality
 ---
 
-You can set up code coverage for your repository in two ways: 
+You can set up code coverage for your repository in two ways:
 
 * **Automatic setup:** Use the AI-powered agent to generate a workflow automatically. Choose this option if:
   * You want to get started quickly without writing YAML configuration.
@@ -47,7 +47,7 @@ You can use the automatic setup option to generate a working code coverage workf
 1. In the sidebar, under "Security", click **{% data variables.code-quality.code_quality_ui_settings %}** to display the "{% data variables.code-quality.code_quality_ui %}" page.
 1. In the "Code coverage analysis" section, click the **Setup** dropdown box.
 1. In the list, select **Generate workflow with AI**. Wait for the agent to analyze your repository. The agent opens a draft pull request and posts a checklist of the steps it is working through.
-1. To review the pull request, click **Review pull request**. 
+1. To review the pull request, click **Review pull request**.
    Review the pull request once the agent completes its work. The pull request description summarizes the changes, including any project configuration updates, workflow file changes, and coverage output settings.
 1. If the workflow runs successfully in CI and coverage uploads correctly, merge the pull request.
 
@@ -169,3 +169,8 @@ jobs:
 1. After the workflow completes, look for a comment from `{% data variables.code-quality.pr_commenter %}` on the pull request. The comment includes:
    * The aggregate line coverage percentage for the pull request branch compared to the default branch.
    * A per-file breakdown showing which files gained or lost coverage.
+
+## Next steps
+
+* For full guidance on viewing and understanding coverage results on pull requests, see [AUTOTITLE](/code-security/how-tos/maintain-quality-code/view-coverage-on-prs).
+* To view repository-wide coverage and trends, see [AUTOTITLE](/code-security/how-tos/maintain-quality-code/view-repository-coverage).
