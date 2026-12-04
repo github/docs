@@ -268,8 +268,8 @@ registries:
   nuget-example:
     type: nuget-feed
     url: https://nuget.example.com/v3/index.json
-    username: ${{ secrets.USERNAME }}
-    password: ${{ secrets.PASSWORD }}
+    username: {% raw %}${{ secrets.USERNAME }}{% endraw %}
+    password: {% raw %}${{ secrets.PASSWORD }}{% endraw %}
   public:
     type: nuget-feed
     url: https://api.nuget.org/v3/index.json

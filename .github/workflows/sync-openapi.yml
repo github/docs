@@ -27,6 +27,10 @@ concurrency:
 
 jobs:
   generate-decorated-files:
+    permissions:
+      contents: write
+      pull-requests: write
+      id-token: write
     if: github.repository == 'github/docs-internal'
     runs-on: ubuntu-latest
     steps:
@@ -40,7 +44,11 @@ jobs:
           path: rest-api-description
           ref: ${{ inputs.SOURCE_BRANCH || github.event.client_payload.ref || 'main' }}
 
-      - uses: ./.github/actions/node-npm-setup
+      - uses: ./.github/actions/node-npm-setup-cfs
+        with:
+          registry: ${{ vars.CFS_NPM_REGISTRY }}
+          tenant-id: ${{ vars.CFS_GITHUBAZURE_TENANT_ID }}
+          reader-client-id: ${{ vars.CFS_GITHUBAZURE_READER_CLIENT_ID }}
 
       - name: Sync the REST, Webhooks, and GitHub Apps schemas
         env:

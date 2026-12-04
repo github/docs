@@ -18590,6 +18590,19 @@
                     "description": "Whether this comment was produced by Copilot code review. Not returned for issue timeline events.",
                     "type": "boolean"
                   },
+                  "copilot_code_review_severity": {
+                    "description": "The Copilot code review severity of this comment, or null if unavailable.",
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "low",
+                      "medium",
+                      "high",
+                      null
+                    ]
+                  },
                   "copilot_code_review_sources": {
                     "description": "Sources reported as contributing to this comment; may be incomplete. Not returned for issue timeline events.",
                     "type": "array",
@@ -19138,6 +19151,19 @@
                 "is_copilot_code_review": {
                   "description": "Whether this comment was produced by Copilot code review. Not returned for issue timeline events.",
                   "type": "boolean"
+                },
+                "copilot_code_review_severity": {
+                  "description": "The Copilot code review severity of this comment, or null if unavailable.",
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "low",
+                    "medium",
+                    "high",
+                    null
+                  ]
                 },
                 "copilot_code_review_sources": {
                   "description": "Sources reported as contributing to this comment; may be incomplete. Not returned for issue timeline events.",
@@ -19705,6 +19731,19 @@
                 "is_copilot_code_review": {
                   "description": "Whether this comment was produced by Copilot code review. Not returned for issue timeline events.",
                   "type": "boolean"
+                },
+                "copilot_code_review_severity": {
+                  "description": "The Copilot code review severity of this comment, or null if unavailable.",
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "low",
+                    "medium",
+                    "high",
+                    null
+                  ]
                 },
                 "copilot_code_review_sources": {
                   "description": "Sources reported as contributing to this comment; may be incomplete. Not returned for issue timeline events.",
@@ -20388,6 +20427,19 @@
                     "description": "Whether this comment was produced by Copilot code review. Not returned for issue timeline events.",
                     "type": "boolean"
                   },
+                  "copilot_code_review_severity": {
+                    "description": "The Copilot code review severity of this comment, or null if unavailable.",
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "low",
+                      "medium",
+                      "high",
+                      null
+                    ]
+                  },
                   "copilot_code_review_sources": {
                     "description": "Sources reported as contributing to this comment; may be incomplete. Not returned for issue timeline events.",
                     "type": "array",
@@ -21014,6 +21066,19 @@
                   "description": "Whether this comment was produced by Copilot code review. Not returned for issue timeline events.",
                   "type": "boolean"
                 },
+                "copilot_code_review_severity": {
+                  "description": "The Copilot code review severity of this comment, or null if unavailable.",
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "low",
+                    "medium",
+                    "high",
+                    null
+                  ]
+                },
                 "copilot_code_review_sources": {
                   "description": "Sources reported as contributing to this comment; may be incomplete. Not returned for issue timeline events.",
                   "type": "array",
@@ -21589,6 +21654,19 @@
                 "is_copilot_code_review": {
                   "description": "Whether this comment was produced by Copilot code review. Not returned for issue timeline events.",
                   "type": "boolean"
+                },
+                "copilot_code_review_severity": {
+                  "description": "The Copilot code review severity of this comment, or null if unavailable.",
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "low",
+                    "medium",
+                    "high",
+                    null
+                  ]
                 },
                 "copilot_code_review_sources": {
                   "description": "Sources reported as contributing to this comment; may be incomplete. Not returned for issue timeline events.",
@@ -36089,6 +36167,19 @@
                   "is_copilot_code_review": {
                     "description": "Whether this comment was produced by Copilot code review.",
                     "type": "boolean"
+                  },
+                  "copilot_code_review_severity": {
+                    "description": "The Copilot code review severity of this comment, or null if unavailable.",
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "low",
+                      "medium",
+                      "high",
+                      null
+                    ]
                   },
                   "copilot_code_review_sources": {
                     "description": "Sources reported as contributing to this comment; may be incomplete.",

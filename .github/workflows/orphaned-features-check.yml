@@ -15,13 +15,16 @@ on:
       - 'src/data-directory/scripts/find-orphaned-features/**'
       - .github/actions/clone-translations/action.yml
       - .github/actions/get-docs-early-access/action.yml
-      - .github/actions/node-npm-setup/action.yml
+      - .github/actions/node-npm-setup-cfs/action.yml
 
 permissions:
   contents: read
 
 jobs:
   orphaned-features-check:
+    permissions:
+      contents: read
+      id-token: write
     if: ${{ github.repository == 'github/docs-internal' }}
     runs-on: ubuntu-latest
     steps:
@@ -37,7 +40,11 @@ jobs:
         with:
           token: ${{ secrets.DOCS_BOT_PAT_BASE }}
 
-      - uses: ./.github/actions/node-npm-setup
+      - uses: ./.github/actions/node-npm-setup-cfs
+        with:
+          registry: ${{ vars.CFS_NPM_REGISTRY }}
+          tenant-id: ${{ vars.CFS_GITHUBAZURE_TENANT_ID }}
+          reader-client-id: ${{ vars.CFS_GITHUBAZURE_READER_CLIENT_ID }}
 
       # Early access docs use data/features too, so include them before deciding that a feature is unused.
       - uses: ./.github/actions/get-docs-early-access

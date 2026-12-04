@@ -6,6 +6,45 @@ interface CorrectionContext {
   [key: string]: unknown
 }
 
+// Translated octicon names mapped to the English identifier of the icon.
+const TRANSLATED_OCTICON_NAMES: Record<string, string> = {
+  проверить: 'check',
+  проверка: 'check',
+  проверено: 'verified',
+  карандаш: 'pencil',
+  плюс: 'plus',
+  'треугольник вниз': 'triangle-down',
+  'кредит-карта': 'credit-card',
+  'кредитная карта': 'credit-card',
+  'cartão de crédito': 'credit-card',
+  '신용 카드': 'credit-card',
+  корзина: 'trash',
+  шестеренка: 'gear',
+  歯車: 'gear',
+  'стрелка-переключатель': 'arrow-switch',
+  'стрелка-коммутатор': 'arrow-switch',
+  ракета: 'rocket',
+  экран: 'shield',
+  'три полосы': 'three-bars',
+  'три-бар': 'three-bars',
+  'три баров': 'three-bars',
+  глаз: 'eye',
+  'глаз закрыто': 'eye-closed',
+  'треугольник-правый': 'triangle-right',
+  'стрелка-справа': 'arrow-right',
+  'стрелка вправо': 'arrow-right',
+  'стрелка влево': 'arrow-left',
+  'стрелка вверх': 'arrow-up',
+  'специальные возможности': 'accessibility',
+  развернуть: 'unfold',
+  ползунки: 'sliders',
+  ответ: 'reply',
+  оповещение: 'alert',
+  'контрольный список': 'checklist',
+  'комментарий-обсуждение': 'comment-discussion',
+  дубликаты: 'duplicate',
+}
+
 export function correctTranslatedContentStrings(
   content: string,
   englishContent: string,
@@ -886,6 +925,10 @@ export function correctTranslatedContentStrings(
   }
 
   if (context.code === 'ru') {
+    content = content.replace(
+      /(\{%-?\s*(?:ifversion|elsif)\s+)репозиторий-совместная работа(\s*-?%\})/g,
+      '$1repository-collaborators$2',
+    )
     content = content.replaceAll(
       '{% данных {% данных variables.product.prodname_dotcom %} нижнего колонтитула {% ghversion %}, для всех пользователей и участников совместной работы на всех страницах репозитория и организации для репозиториев и организаций, принадлежащих к корпоративным variables.location.product_location_enterprise{%endif %}.',
       '{% data variables.product.prodname_dotcom %} нижнего колонтитула{% ifversion ghes %}, для всех пользователей и на всех страницах {% data variables.location.product_location_enterprise %}{% elsif ghec %} для всех пользователей и участников совместной работы на всех страницах репозитория и организации для репозиториев и организаций, принадлежащих к предприятию{% endif %}.',
@@ -1159,9 +1202,18 @@ export function correctTranslatedContentStrings(
       '{%. Назначение roleColumns = "read,triage,write,maintain", admin" | split: "," -%}',
       '{%- assign roleColumns = "read,triage,write,maintain,admin" | split: "," -%}',
     )
+
+    content = content.replace(
+      /\{%[—–-]\s*назначение roleColumns = "([a-z,]+)",\s*admin"(\s*\|\s*split:\s*","\s*-?%\})/g,
+      '{%- assign roleColumns = "$1,admin"$2',
+    )
   }
 
   if (context.code === 'fr') {
+    content = content.replace(
+      /(\{%-?\s*(?:ifversion|elsif)\s+management-console-manage-ghes-)parité(\s*-?%\})/g,
+      '$1parity$2',
+    )
     content = content.replaceAll('{% espaces de code %}', '{% codespaces %}')
     content = content.replaceAll('{%- espaces de code %}', '{%- codespaces %}')
     content = content.replaceAll('{% sinon %}', '{% else %}')
@@ -1710,6 +1762,13 @@ export function correctTranslatedContentStrings(
 
   content = content.replace(/\{%-?[^%]*?-?%\}/g, (match) => {
     return match.replace(/[«»“”„]/g, '"').replace(/[‘’‚]/g, "'")
+  })
+
+  // Translators sometimes translate the octicon name itself, but it is an icon
+  // identifier that must stay in English or the octicon tag throws.
+  content = content.replace(/(\{%-?\s*octicon\s+")([^"]+)(")/g, (match, open, name, close) => {
+    const english = TRANSLATED_OCTICON_NAMES[name.trim().toLowerCase()]
+    return english ? `${open}${english}${close}` : match
   })
 
   // The translator dropped the space between octicon and its quoted name.

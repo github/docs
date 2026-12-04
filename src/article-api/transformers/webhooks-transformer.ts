@@ -3,7 +3,7 @@ import type { PageTransformer } from './types'
 import { renderContent } from '@/content-render/index'
 import { fastTextOnly } from '@/content-render/unified/text-only'
 import { loadTemplate } from '@/article-api/lib/load-template'
-import matter from '@gr2m/gray-matter'
+import matter from '@/frame/lib/gray-matter'
 
 type PreparedWebhooks = Awaited<ReturnType<typeof prepareWebhooks>>
 

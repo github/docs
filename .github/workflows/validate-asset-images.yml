@@ -11,6 +11,7 @@ on:
       # Dependency changes can break the validator.
       - 'package*.json'
       - 'src/assets/scripts/validate-asset-images.ts'
+      - 'src/assets/lib/validate-asset.ts'
       - '.github/actions/node-npm-setup/action.yml'
 
 permissions:

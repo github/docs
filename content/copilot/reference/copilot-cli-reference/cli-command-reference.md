@@ -297,7 +297,7 @@ The colors named above relate to the default chat mode. Plan mode and autopilot 
 
 ### Sessions sidebar settings
 
-Use the `/settings sidebar` slash command in an interactive CLI session to adjust these settings for the sessions sidebar.
+Enter `/settings` in a local interactive CLI session, select **Sidebar** under **Interface**, then press <kbd>Enter</kbd> to adjust these settings. You can also set individual values directly, for example with `/settings sidebar.showCloseButton on`. Running `/settings sidebar` prints the current values rather than opening an editor.
 
 <!-- This table is written as an HTML table, rather than Markdown, so that the Description column can be given more width. -->
 <table>
@@ -429,14 +429,14 @@ This restore behavior is temporarily opt-in while its startup dialog is reworked
 
 ## Session picker shortcuts
 
-When the session picker is open (opened via `/resume` or `--continue`):
+When the session picker is open (opened via `/resume` or `--resume`):
 
 | Shortcut | Purpose |
 |----------|---------|
 | <kbd>↑</kbd>/<kbd>↓</kbd> | Move selection up or down. |
 | <kbd>Enter</kbd> | Open the selected session. |
-| `s` | Cycle the sort order: relevance → created → name → last used. |
-| <kbd>Tab</kbd> | Switch between the local and remote tabs. |
+| `s` | Cycle the sort order: relevance → last used → created → name. |
+| <kbd>←</kbd>/<kbd>→</kbd> | Change which sessions are listed, for example **All**, **Local**, or **Remote**. |
 | `x` | Delete the selected session. |
 | <kbd>Esc</kbd> | Close the picker. |
 
@@ -628,7 +628,9 @@ These are the slash commands you can use from within an interactive CLI session.
 | `/search [QUERY]`, `/find [QUERY]`                  | Search the conversation timeline. |
 | `/security-review [PROMPT]`                         | Run a focused security review of active local code changes and return prioritized vulnerability findings with remediation suggestions. This command is not a full repository security audit. |
 | `/session [info\|checkpoints [n]\|files\|plan\|rename [NAME]\|cleanup\|prune\|delete [ID]\|delete-all]`, `/sessions [info\|checkpoints [n]\|files\|plan\|rename [NAME]\|cleanup\|prune\|delete [ID]\|delete-all]`  | Show session information and manage sessions. The `info` subcommand shows session details including the session link (when available). Subcommands: `info`, `checkpoints`, `files`, `plan`, `rename`, `cleanup`, `prune`, `delete`, `delete-all`. |
-| `/settings [--repo\|--local] [show KEY\|KEY\|KEY VALUE]`,<br>`/config [--repo\|--local] [show KEY\|KEY\|KEY VALUE]` | Open the settings dialog, open it focused on a specific setting (`KEY`), set a setting inline (`KEY VALUE`), or display a setting's current value (`show KEY`). `show` masks secret-named values (for example, tokens or API keys nested under a setting) instead of printing them in clear text. The dialog shows **User**, **Repo**, **Repo (local)**, and **Problems** tabs—switch with <kbd>Tab</kbd>/<kbd>Shift</kbd>+<kbd>Tab</kbd>; a setting overridden in another scope shows a badge naming which scope wins. The **Problems** tab is a cross-scope view of settings that need attention (for example, unknown or invalid keys); its label shows a count, such as `Problems (2)`, when any scope has an issue, and otherwise just reads `Problems`. The dialog also includes a global search that finds visible settings, areas, and local resources. Add `--repo` or `--local` to target `.github/copilot/settings.json` or `.github/copilot/settings.local.json` instead of the user settings file—for example, `/settings --repo model gpt-6-astra`. Only [repo-overridable keys](/copilot/reference/copilot-cli-reference/cli-config-dir-reference#repository-settings-githubcopilotsettingsjson) can be set this way. Rows governed by an active organization or MDM managed policy render read-only with a `(managed)` tag. See [AUTOTITLE](/copilot/how-tos/copilot-cli/customize-copilot/change-settings). |
+| `/settings [KEY\|KEY VALUE\|show KEY\|unset KEY]` | With no arguments, open the configuration dashboard in a local session, or a standalone settings editor in a remote session. The dashboard groups settings and resources by area and provides global search. Settings lists use **User** by default. Where supported, choose **Repo** or **Repo (local)** to view and edit that scope's settings file instead. Labels such as `!repo` in the **Modified in** column identify scopes that override the displayed value. Policy-locked settings are read-only. **Problems** is under **Maintenance** in the sidebar. `KEY` opens a focused editor for a setting, a dedicated picker for `theme` or `model`, or prints the values of a group of settings, such as `sidebar`. `KEY VALUE` saves a user setting, `show KEY` prints its value with secret values masked, and `unset KEY` removes the saved value. See [AUTOTITLE](/copilot/how-tos/copilot-cli/customize-copilot/change-settings). |
+| `/settings --repo\|--local KEY VALUE`,<br>`/settings --repo\|--local show KEY`,<br>`/settings --repo\|--local unset KEY` | Set, show, or remove a value in `.github/copilot/settings.json` (`--repo`) or `.github/copilot/settings.local.json` (`--local`). Only [repo-overridable keys](/copilot/reference/copilot-cli-reference/cli-config-dir-reference#repository-settings-githubcopilotsettingsjson) can be changed this way. For example, `/settings --repo includeCoAuthoredBy false`. A scope option alone does not open the dashboard. |
+| `/config [NAME]` | With no arguments, open the same dashboard as `/settings`. In local sessions, `NAME` opens an area only if it is not also a setting name. For example, `/config mcp` opens **MCP servers**, but `/config sandbox` prints the current settings instead. `/config model` and `/config theme` open dedicated pickers. `/config` also accepts the inline set, show, unset, and scope forms of `/settings`. Remote sessions retain the standalone settings editor and settings commands, without dashboard area navigation. |
 | `/share [link\|off\|file\|html\|gist\|research] [...]`, `/export [...]` | Share the current session. With no subcommand, opens a sharing menu without sharing or exporting anything. `link` shares the session and prints a shareable {% data variables.product.github %} link. `off` or `link off` stops link sharing. `file [session\|research] [PATH]` exports to a Markdown file. `html [session\|research] [PATH]` exports to an HTML file. `gist [session\|research]` creates a {% data variables.product.github %} gist. `research [PATH]` exports the research report. |
 | `/skills`                                            | Open the plugins dashboard on the Skills tab. |
 | `/skills list`                                       | List all available skills. |
@@ -710,7 +712,7 @@ Use `/collect-debug-logs [file|gist|share] [PATH]` to gather debug logs for trou
 | `--connect[=SESSION-ID]`           | Connect directly to a remote session (optionally specify a session ID or task ID). Conflicts with `--resume` and `--continue`. |
 | `--context TIER`.                  | Set the context window tier for tiered-pricing models (overrides the persisted setting and is honored in fresh interactive sessions). Choices: "default", "long_context". |
 | `--config-dir=DIRECTORY`           | This option for setting the configuration directory is deprecated. Use the `COPILOT_HOME` environment variable instead. | <!-- markdownlint-disable-line GHD046 -->
-| `--continue`                       | Resume the most recent session in the current working directory, falling back to the globally most recent session. Conflicts with `--resume`. |
+| `--continue`                       | Resume the most recent session for the current repository and branch, falling back to the current repository, then the current working directory, then the globally most recent session. Conflicts with `--resume`. |
 | `--deny-tool=TOOL ...`             | Tools the CLI does not have permission to use. Will not prompt for permission. For multiple tools, use a quoted, comma-separated list. |
 | `--deny-url=URL ...`               | Deny access to specific URLs or domains, takes precedence over `--allow-url`. For multiple URLs, use a quoted, comma-separated list. |
 | `--disable-builtin-mcps`           | Disable the built-in server set for this run. This does not disable every plugin-provided server. See [Built-in MCP servers](#built-in-mcp-servers) for the affected servers and how to disable computer use. |

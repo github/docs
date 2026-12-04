@@ -2,7 +2,7 @@
 title: Changing settings with the `/settings` command
 shortTitle: Change settings
 allowTitleToDifferFromFilename: true
-intro: 'View and change your personal settings for {% data variables.copilot.copilot_cli %} with the `/settings` slash command.'
+intro: 'Customize the interface and behavior of {% data variables.copilot.copilot_cli %} to suit your workflow and repositories.'
 versions:
   feature: copilot
 contentType: how-tos
@@ -13,29 +13,29 @@ docsTeamMetrics:
   - copilot-cli
 ---
 
-You can use the `/settings` slash command to view and change your settings from within an interactive CLI session. This command controls user-level settings such as whether {% data variables.copilot.copilot_cli_short %} updates itself automatically, which color palette the interface uses, what's displayed in the footer, and many other options.
+Use the `/settings` slash command in an interactive session to display the settings dashboard, where you can browse configuration areas, find settings, and change their values.
 
-Use `/settings` to:
+The settings dashboard has a sidebar where you can choose from a thematically grouped collection of settings. When you select a collection, the main pane displays the settings or resources for that collection. In a narrow window, you see one pane at a time.
 
-* **Browse and edit settings interactively** — Run `/settings` on its own to open a searchable editor that lists every setting with a description and its current value.
-* **Change a setting with a single command** — Run `/settings KEY VALUE` to change a particular setting without opening the editor.
-* **Check a setting's value** — Run `/settings show KEY` to display the current value of a setting.
+> [!NOTE]
+> Settings always apply to {% data variables.copilot.copilot_cli_short %} on your own machine. If you connect to a session that runs somewhere else—such as a cloud environment or a session you join with `copilot --connect`—any changes you make using the `/settings` command are saved to the settings files on your machine, in the scope you choose. In this situation, changes do not affect the session you are connected to, which uses the settings on the machine where it runs. While you are connected, some areas, such as the lists of installed MCP servers and plugins, are not available in the settings dashboard.
 
-Changes you make with `/settings`, `/config KEY VALUE`, or `/config unset KEY` are written to your personal settings file (by default, `~/.copilot/settings.json`) and persist across sessions.
+## Opening the settings dashboard
 
-## Opening the settings editor
+1. Enter `/settings`:
 
-To browse and edit settings interactively, enter the slash command with no arguments:
+   ```copilot copy
+   /settings
+   ```
 
-```copilot copy
-/settings
-```
+1. In the sidebar, use <kbd>↑</kbd> and <kbd>↓</kbd> to select an area. For example, under **Interface**, select **Timeline**. Press <kbd>Enter</kbd> to move into its settings pane.
+1. Select a setting, such as `renderMarkdown`, and press <kbd>Enter</kbd> to change it. Boolean settings cycle between enabled, disabled, and unset. Other editable values open an editor or a list of choices.
 
-The editor lists every setting you can change, and the setting's current value. As you move up or down through the list, a short description of the highlighted setting is shown at the bottom of the editor. This allows you to browse and edit settings without needing to know their exact names.
+Settings are saved as you change them. Many changes take effect immediately. If you do not know which area contains a setting, select **All settings** under **Maintenance**.
 
-For more information about the available settings, see [AUTOTITLE](/copilot/reference/copilot-cli-reference/cli-config-dir-reference#user-settings-copilotsettingsjson).
+Areas under **Capabilities**, such as **MCP servers**, show the items you can manage, such as installed servers. Some also have a **Settings** view. When navigating those views, use <kbd>←</kbd> and <kbd>→</kbd> to switch between them. Some other areas, such as **Account**, open a separate dialog when you press <kbd>Enter</kbd>.
 
-While the editor is open, you can use the following keyboard shortcuts:
+The available keyboard actions depend on which pane has focus:
 
 <!-- Force table-layout: auto so the first column shrinks to its content width on all viewports. The site applies table-layout: fixed below 544px, which would otherwise collapse the first column and make its keys overflow. -->
 
@@ -43,118 +43,121 @@ While the editor is open, you can use the following keyboard shortcuts:
   <thead>
     <tr>
       <th style="white-space: nowrap;">Key</th>
-      <th style="width: 100%;">Action</th>
+      <th style="width: 100%;">Action and context</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td style="white-space: nowrap;"><kbd>↑</kbd> / <kbd>↓</kbd></td>
-      <td>Move between settings.</td>
+      <td>Move between areas in the sidebar, or between settings in a settings list.</td>
     </tr>
     <tr>
-      <td style="white-space: nowrap;"><kbd>/</kbd></td>
-      <td>Search and filter the list by a setting's name or description.</td>
+      <td style="white-space: nowrap;"><kbd>Enter</kbd> / <kbd>Tab</kbd> / <kbd>→</kbd></td>
+      <td>From the sidebar, enter the selected area.</td>
     </tr>
     <tr>
       <td style="white-space: nowrap;"><kbd>Enter</kbd></td>
-      <td>Toggle a boolean setting, or edit other types of values.</td>
+      <td>In a settings list, change the selected boolean setting or open its value editor.</td>
     </tr>
     <tr>
       <td style="white-space: nowrap;"><kbd>Ctrl</kbd>+<kbd>R</kbd></td>
-      <td>Reset the highlighted setting to its default.</td>
+      <td>In a settings list, remove the selected setting's saved value from the current scope. An inherited value or default can then apply.</td>
     </tr>
     <tr>
       <td style="white-space: nowrap;"><kbd>Ctrl</kbd>+<kbd>E</kbd></td>
-      <td>Open <code>settings.json</code> in your configured terminal editor to make advanced changes.</td>
+      <td>In a settings list, open the current scope's settings file in your editor.</td>
     </tr>
     <tr>
       <td style="white-space: nowrap;"><kbd>Esc</kbd></td>
-      <td>Clear the current search, or close the editor.</td>
+      <td>Back out of editing or search, then return to the sidebar (or search results). From the sidebar, close the dashboard.</td>
     </tr>
   </tbody>
 </table>
 
-Most changes take effect immediately—for example, switching the color palette updates the interface as soon as you select a new value.
+## Finding a setting or configuration area
 
-## Changing a single setting inline
+Use global search when you do not know where to find a setting or resource:
 
-If you already know which setting you want to change, you can set it directly from the CLI's prompt box, without opening the editor:
+1. With the sidebar focused, press <kbd>/</kbd>.
+1. Type a search term. Results include visible settings, configuration areas, and local resources, such as installed plugins.
+1. Use <kbd>↑</kbd> and <kbd>↓</kbd> to select a result, then press <kbd>Enter</kbd> to open it.
 
-```copilot
-/settings KEY VALUE
-```
+When you return from a result, the search remains open. Press <kbd>Esc</kbd> to clear the query, then press <kbd>Esc</kbd> again to return to the sidebar.
 
-For example:
+Pressing <kbd>/</kbd> inside a settings list instead filters that list by setting name or description.
+
+You can open some areas directly with `/config`. For example, `/config mcp` opens **MCP servers**. Bare `/config` opens the same dashboard as `/settings`, and it also supports the inline settings forms described below.
+
+## Choosing where to save a setting
+
+The settings lists in the dashboard open in the **User** scope by default. A scope determines which settings file you are viewing and where your changes are saved. The dashboard can edit settings in three files:
+
+| Scope | Settings file | Purpose |
+| --- | --- | --- |
+| **User** | `~/.copilot/settings.json` by default | Your personal defaults across repositories. |
+| **Repo** | `.github/copilot/settings.json` | Settings for everyone working in this repository. Commit this file to share them. |
+| **Repo (local)** | `.github/copilot/settings.local.json` | Your personal settings for this repository only. Add this file to `.gitignore` so you do not share them. |
+
+The repository file paths are relative to the repository's root directory. You do not need to create all three files before using the dashboard.
+
+Areas with settings that can be changed for a repository show a **Scope** selector above the settings list. While navigating the list, press <kbd>Tab</kbd> or <kbd>Shift</kbd>+<kbd>Tab</kbd> to switch between **User**, **Repo**, and **Repo (local)**. Other areas offer only **User** settings.
+
+Each scope shows its own saved values, not a combined view of all three files. Changing or resetting a setting affects only the selected scope's file. Switching scopes does not change which settings the CLI uses.
+
+For settings such as `includeCoAuthoredBy`, a value saved in **Repo (local)** takes precedence over **Repo**, which takes precedence over **User**. Changing your **User** value does not remove a repository override. Some settings combine restrictions instead. For example, a repository's list of disabled skills adds to your personal list rather than replacing it.
+
+If a setting is also saved in another scope, its row shows a label in the **Modified in** column to the right of the value:
+
+* `user`, `repo`, or `local` identifies another scope where the setting is saved.
+* A leading `!`, such as `!repo` or `!local`, means that scope overrides the value in the scope you are viewing.
+
+For example, if `includeCoAuthoredBy` is `on` in **User** and `off` in **Repo**, the **User** list still shows `on`, with `!repo` beside it. The repository value takes precedence. If you save a setting that another scope overrides, the confirmation message tells you that the value you saved is still overridden.
+
+To change the repository value, switch to **Repo**. To remove it, select the setting in **Repo** and press <kbd>Ctrl</kbd>+<kbd>R</kbd>. Your **User** value then applies unless **Repo (local)** also sets it.
+
+Settings locked by your organization or device management policy are labeled `(managed)` and cannot be changed here.
+
+For the available settings and how configuration sources combine, see [AUTOTITLE](/copilot/reference/copilot-cli-reference/cli-config-dir-reference).
+
+## Changing individual settings
+
+If you know a setting's name, you can use these forms in the interactive prompt box. Replace `KEY` with the setting name and `VALUE` with the value to save.
+
+| Command | Action |
+| --- | --- |
+| `/settings KEY VALUE` | Save a value. For example, `/settings autoUpdate off`. |
+| `/settings show KEY` | Print the current value. For example, `/settings show theme`. Secret values, such as tokens, are masked. |
+| `/settings unset KEY` | Remove the saved value so an inherited value or default can apply. For example, `/settings unset autoUpdate`. |
+| `/settings KEY` | Open a focused editor for a setting. `/settings theme` and `/settings model` open dedicated pickers. For a group of settings, such as `sidebar`, print their values instead. |
+
+As you enter a command, the CLI suggests setting names and supported boolean or enum values.
+
+* **Boolean settings** accept `on`/`off` or `true`/`false`.
+* **Settings with fixed choices** accept one of those values. For example, `/settings theme dim`.
+* **Nested settings** use a dotted path. For example, `/settings footer.showBranch off`.
+
+Inline changes target your user settings by default. To set, show, or unset a repository-overridable setting in another scope, add `--repo` or `--local`. For example:
 
 ```copilot copy
-/settings autoUpdate off
+/settings --repo includeCoAuthoredBy false
 ```
 
-{% data variables.product.prodname_copilot_short %} writes the value and confirms it, for example: `Set autoUpdate = false.`
+The scope options require a setting command. They do not open the dashboard in that scope.
 
-> [!NOTE]
-> * **Boolean settings** accept `on`/`off` or `true`/`false`. For example, `/settings renderMarkdown on`.
-> * **Settings with a fixed set of choices** accept one of those values. For example, `/settings theme dim` or `/settings banner never`.
-> * **Nested settings** use a dotted path. For example, `/settings footer.showBranch off` hides the Git branch in the footer.
+## Resolving settings problems
 
-You can configure settings that take set values without needing to remember the exact key or value, just by using the navigation and <kbd>Enter</kbd> keys. For example, to prevent the agent from using the `ask_user` question form (it can still ask questions in its replies):
+Some settings, such as `experimental` and proxy settings, require a restart to take full effect. Follow the CLI's restart guidance when you change them.
 
-1. Type `/settings`, without pressing <kbd>Enter</kbd>, to display a list of options.
-1. Use the <kbd>↓</kbd> key to move down the list until `❯` points to `/settings askUser`, then press <kbd>Enter</kbd>.
-1. Use the <kbd>↓</kbd> key to move down the list of options for this setting until `❯` points to `/settings askUser off`, then press <kbd>Enter</kbd>.
-1. Press <kbd>Enter</kbd> again to submit the `/settings askUser off` command.
+Lists, other structured values, and some security-sensitive settings cannot be changed inline. Change these settings in the dashboard instead, or press <kbd>Ctrl</kbd>+<kbd>E</kbd> in a settings list to edit the settings file directly. If the file opens in an external editor, follow the CLI's guidance about reloading or restarting after saving.
 
-   The CLI confirms the change: `Set askUser = false.`
+If a startup warning reports configuration problems, or a setting does not behave as expected:
 
-## Viewing valid values for a setting
+1. Enter `/config problems` to open **Problems** under **Maintenance**, then press <kbd>Enter</kbd> to move into the problems list.
+1. Select a reported problem, such as an unknown key or invalid value, and read its details.
+1. Fix the problem:
 
-To display the valid values that are available for a setting, enter `/settings KEY` with no value. For example, to see the valid values for `theme`:
-
-```copilot copy
-/settings theme
-```
-
-## Viewing the current value of a setting
-
-To display a setting's current value, use `show`. For example:
-
-```copilot copy
-/settings show theme
-```
-
-This outputs a line such as `theme = high-contrast`. The `show` form is useful for quickly checking a value, or for capturing settings in logs.
-
-## Changing settings that require a restart
-
-Most settings apply right away, but a few only take full effect after {% data variables.copilot.copilot_cli_short %} restarts—for example, `experimental` and the proxy settings. When you change one of these, {% data variables.product.prodname_copilot_short %} tells you a restart is needed, and may restart the session for you.
-
-## Settings you can't change from the command line
-
-Not every setting is editable through the inline `/settings KEY VALUE` method:
-
-* **Security-sensitive settings**—such as those that change how credentials are stored or that run a shell command—are deliberately excluded, because flipping them in a single line with no confirmation is risky.
-* **List and structured settings** can't be set inline. Enter `/settings` then press <kbd>Ctrl</kbd>+<kbd>E</kbd> to open `settings.json` in your configured terminal editor, then edit the setting there.
-* **Settings managed by your repository or organization** are shown for reference, but their values come from those sources and override your personal value. Changing them in your user settings has no effect.
-
-In each of these cases, {% data variables.product.prodname_copilot_short %} explains why the change wasn't applied and points you to the right place to make it.
-
-## Commands replaced by `/settings`
-
-Some older slash commands have been folded into `/settings`. They still work, but display a notice telling you about the equivalent `/settings` command.
-
-## Settings you might want to change
-
-Some commonly used settings include:
-
-* `autoUpdate` — Automatically download updated CLI versions.
-* `theme` — Color palette (`default`, `github`, `dim`, `high-contrast`, or `colorblind`).
-* `renderMarkdown` — Render Markdown in the terminal.
-* `banner` — How often to show the startup banner (`always`, `once`, or `never`).
-* `beep` — Beep when {% data variables.product.prodname_copilot_short %} needs your attention.
-* `includeCoAuthoredBy` — Add a `Co-authored-by` trailer to commits.
-* `footer.showBranch` — Show the current Git branch in the footer.
-
-For the full list of available settings and how user, repository, and organization settings combine, see [AUTOTITLE](/copilot/reference/copilot-cli-reference/cli-config-dir-reference).
+   * To remove an unknown key, press <kbd>Enter</kbd>, then press <kbd>Enter</kbd> again to confirm.
+   * To edit the file that contains the problem, press <kbd>Ctrl</kbd>+<kbd>E</kbd>. Correct the reported issue, save the file, and reopen the dashboard to check it again.
 
 ## Further reading
 

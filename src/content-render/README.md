@@ -63,6 +63,9 @@ Options:
 
 The Liquid instance used internally for direct access.
 
+On GHES pages, `{{ currentVersionObj.currentRelease | ghes_download_version }}` returns
+the latest patch's download version for the selected release series, using local release notes.
+
 ### Code block headers
 
 Add a header to code blocks with the `copy` annotation:

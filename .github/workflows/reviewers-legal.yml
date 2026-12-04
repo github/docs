@@ -23,6 +23,11 @@ permissions:
 
 jobs:
   reviewers-legal:
+    permissions:
+      contents: read
+      pull-requests: write
+      repository-projects: read
+      id-token: write
     if: >-
       ${{ github.repository == 'github/docs-internal' &&
           !github.event.pull_request.draft &&
@@ -44,7 +49,11 @@ jobs:
 
       - name: Set up Node and dependencies
         if: steps.changed_files.outputs.any_modified == 'true'
-        uses: ./.github/actions/node-npm-setup
+        uses: ./.github/actions/node-npm-setup-cfs
+        with:
+          registry: ${{ vars.CFS_NPM_REGISTRY }}
+          tenant-id: ${{ vars.CFS_GITHUBAZURE_TENANT_ID }}
+          reader-client-id: ${{ vars.CFS_GITHUBAZURE_READER_CLIENT_ID }}
 
       - name: Check content type
         if: steps.changed_files.outputs.any_modified == 'true'

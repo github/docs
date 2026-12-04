@@ -931,7 +931,7 @@ describe('correctTranslatedContentStrings', () => {
 
     test('fixes октикона → octicon', () => {
       expect(fix('{% октикона "плюс" aria-label="plus" %}', 'ru')).toBe(
-        '{% octicon "плюс" aria-label="plus" %}',
+        '{% octicon "plus" aria-label="plus" %}',
       )
       expect(fix('{%- октикона "plus" %}', 'ru')).toBe('{%- octicon "plus" %}')
       expect(fix('{% octicon "plus" %}', 'ru')).toBe('{% octicon "plus" %}')
@@ -3937,6 +3937,70 @@ Para más información, consulta "[AUTOTITLE](/path)".
     test.each(cases)('[%s] %s', (code, bad, good) => {
       expect(fix(bad, code)).toBe(good)
       expect(fix(good, code)).toBe(good)
+    })
+  })
+
+  describe('translated octicon names', () => {
+    test('translates icon names back to English', () => {
+      expect(fix('{% octicon "проверить" aria-label="Included" %}', 'ru')).toBe(
+        '{% octicon "check" aria-label="Included" %}',
+      )
+      expect(fix('{%- octicon "треугольник вниз" %}', 'ru')).toBe('{%- octicon "triangle-down" %}')
+      expect(fix('{% octicon "cartão de crédito" %}', 'pt')).toBe('{% octicon "credit-card" %}')
+      expect(fix('{% octicon "歯車" %}', 'ja')).toBe('{% octicon "gear" %}')
+      expect(fix('{% octicon "экран" aria-label="shield" %}', 'ru')).toBe(
+        '{% octicon "shield" aria-label="shield" %}',
+      )
+      expect(fix('{% octicon "проверено" aria-hidden="true" %}', 'ru')).toBe(
+        '{% octicon "verified" aria-hidden="true" %}',
+      )
+    })
+
+    test('leaves English octicon names unchanged', () => {
+      const good = '{% octicon "check" aria-label="Included" %}'
+      expect(fix(good, 'ru')).toBe(good)
+    })
+  })
+
+  describe('ru roleColumns assign with em dash trim hyphen', () => {
+    test('restores assign, trim hyphen, and the role list quoting', () => {
+      expect(
+        fix(
+          '{%— назначение roleColumns = "read,triage,moderate,write,maintain", admin" | split: "," -%}',
+          'ru',
+        ),
+      ).toBe(
+        '{%- assign roleColumns = "read,triage,moderate,write,maintain,admin" | split: "," -%}',
+      )
+    })
+
+    test('leaves correct assign unchanged', () => {
+      const good = '{%- assign roleColumns = "read,triage,write,maintain,admin" | split: "," -%}'
+      expect(fix(good, 'ru')).toBe(good)
+    })
+  })
+
+  describe('translated feature flag names in conditions', () => {
+    test('restores the fr management-console-manage-ghes-parity flag', () => {
+      expect(fix('{% ifversion management-console-manage-ghes-parité %}', 'fr')).toBe(
+        '{% ifversion management-console-manage-ghes-parity %}',
+      )
+    })
+
+    test('leaves the correct fr flag unchanged', () => {
+      const good = '{% ifversion management-console-manage-ghes-parity %}'
+      expect(fix(good, 'fr')).toBe(good)
+    })
+
+    test('restores the ru repository-collaborators flag', () => {
+      expect(fix('{% ifversion репозиторий-совместная работа %}', 'ru')).toBe(
+        '{% ifversion repository-collaborators %}',
+      )
+    })
+
+    test('leaves the correct ru flag unchanged', () => {
+      const good = '{% ifversion repository-collaborators %}'
+      expect(fix(good, 'ru')).toBe(good)
     })
   })
 })
