@@ -123,6 +123,7 @@ jobs:
           # docs-bot can read the private github/docs-internal-data repository.
           token: ${{ secrets.DOCS_BOT_PAT_BASE }}
           path: docs-internal-data
+          persist-credentials: false
 
       - name: Clone all translations
         if: ${{ matrix.language != 'en' }}

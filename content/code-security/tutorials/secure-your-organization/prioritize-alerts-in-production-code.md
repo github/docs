@@ -51,7 +51,7 @@ Once the alert list is displayed, use the `artifact-registry-url` or `artifact-r
     artifact-registry:jfrog-artifactory
     ```
 
-You can also use the `has:deployment` and `runtime-risk` filters to focus on vulnerabilites that deployment metadata shows as in deployment or at risk of runtime vulnerabilities. This data is populated automatically if you have connected {% data variables.product.prodname_mdc %}. For example:
+You can also use the `has:deployment` and `runtime-risk` filters to focus on vulnerabilities that deployment metadata shows as in deployment or at risk of runtime vulnerabilities. This data is populated automatically if you have connected {% data variables.product.prodname_mdc %}. For example:
 
 * To focus on alerts in deployed code that is exposed to the internet, you would use:
 

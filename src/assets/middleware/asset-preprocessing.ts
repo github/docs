@@ -7,7 +7,8 @@ import type { ExtendedRequest } from '@/types'
 // That path lets assets use aggressive Cache-Control and a Fastly surrogate key
 // that avoids soft purges on every deployment.
 
-const regex = /\/cb-\d+\//
+// Anchored so each asset has one cache-busted URL shape, not one per path segment.
+export const cbPathPartRegex = /^\/assets\/cb-(\d+)\//
 
 export default function assetPreprocessing(
   req: ExtendedRequest,
@@ -22,9 +23,9 @@ export default function assetPreprocessing(
     }
 
     // Only cache-busted assets can use the manual surrogate key safely.
-    if (regex.test(req.url)) {
+    if (cbPathPartRegex.test(req.url)) {
       // express.static() needs the original file path on disk.
-      req.url = req.url.replace(regex, '/')
+      req.url = req.url.replace(cbPathPartRegex, '/assets/')
     }
   }
   return next()

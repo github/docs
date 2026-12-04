@@ -425,3 +425,55 @@ describe('get-data applies corrections to translated variables', () => {
     }
   })
 })
+
+describe('get-data rejects JavaScript frontmatter', () => {
+  let dd: DataDirectory
+  const enDirBefore = languages.en.dir
+  const globals = globalThis as Record<string, unknown>
+  // Reusables and variables share the same text, so they also share a gray-matter cache key.
+  const jsFrontmatter = (language: string) =>
+    `---${language}\n{ title: (globalThis.__getDataSideEffect = true, 'x') }\n---\nBody`
+
+  beforeAll(() => {
+    dd = new DataDirectory({
+      data: {
+        variables: {
+          evil: {
+            js: jsFrontmatter('js'),
+            javascript: jsFrontmatter('javascript'),
+          },
+        },
+        reusables: {
+          evil_js: jsFrontmatter('js'),
+          evil_javascript: jsFrontmatter('javascript'),
+          yaml_frontmatter: '---\ntitle: Hello\n---\nYAML body',
+        },
+      },
+    })
+    languages.en.dir = dd.root
+  })
+
+  afterAll(() => {
+    dd.destroy()
+    languages.en.dir = enDirBefore
+    delete globals.__getDataSideEffect
+  })
+
+  test.each(['js', 'javascript'])('does not evaluate ---%s frontmatter', (language) => {
+    delete globals.__getDataSideEffect
+    // Read twice, because gray-matter caches inputs and a repeat read must still throw.
+    for (let i = 0; i < 2; i++) {
+      expect(() => getDataByLanguage(`reusables.evil_${language}`, 'en')).toThrow(
+        'JavaScript frontmatter is not allowed',
+      )
+      expect(() => getDataByLanguage(`variables.evil.${language}`, 'en')).toThrow(
+        'JavaScript frontmatter is not allowed',
+      )
+    }
+    expect(globals.__getDataSideEffect).toBeUndefined()
+  })
+
+  test('still strips YAML frontmatter from reusables', () => {
+    expect(getDataByLanguage('reusables.yaml_frontmatter', 'en')).toBe('YAML body')
+  })
+})

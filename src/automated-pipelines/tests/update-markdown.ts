@@ -4,7 +4,7 @@ import { existsSync, mkdirSync } from 'fs'
 import path from 'path'
 
 import { afterAll, beforeAll, describe, expect, test } from 'vitest'
-import matter from '@gr2m/gray-matter'
+import matter from '@/frame/lib/gray-matter'
 import type { FrontmatterVersions } from '@/types'
 
 import { updateContentDirectory } from '../lib/update-markdown'

@@ -45,6 +45,11 @@ docsTeamMetrics:
   - my-initiative
 ---
 `
+// GHD012 reports this file when it is linted, so it must not break linting other files.
+const JAVASCRIPT_FRONTMATTER = `---js
+{ docsTeamMetrics: ['my-initiative'] }
+---
+`
 const OTHER_TAG = `---
 title: Path-enforced article
 versions:
@@ -188,5 +193,16 @@ describe(docsTeamMetricsJourney.names.join(' - '), () => {
       'product/untagged-guide/index.md': TAGGED,
     })
     expect((await lint(landing)).length).toBe(0)
+  })
+
+  test('a file with JavaScript frontmatter does not break linting other files', async () => {
+    const [landing, , , untagged] = write({
+      'product/journey.md': LANDING,
+      'product/javascript.md': JAVASCRIPT_FRONTMATTER,
+      'product/tagged-guide.md': TAGGED,
+      'product/untagged-guide.md': UNTAGGED,
+    })
+    expect((await lint(landing)).length).toBe(1)
+    expect((await lint(untagged)).length).toBe(1)
   })
 })

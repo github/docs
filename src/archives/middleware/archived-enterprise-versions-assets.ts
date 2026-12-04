@@ -3,39 +3,31 @@ import type { Response, NextFunction } from 'express'
 
 import patterns from '@/frame/lib/patterns'
 import { isArchivedVersion } from '@/archives/lib/is-archived-version'
+import { getArchivedProxyUrl } from '@/archives/lib/archived-proxy-url'
 import { setFastlySurrogateKey, SURROGATE_ENUMS } from '@/frame/middleware/set-fastly-surrogate-key'
-import { archivedCacheControl, defaultCacheControl } from '@/frame/middleware/cache-control'
+import {
+  archivedCacheControl,
+  defaultCacheControl,
+  noCacheControl,
+} from '@/frame/middleware/cache-control'
 import type { ExtendedRequest } from '@/types'
 import { createLogger } from '@/observability/logger'
+import setStaticAssetHeaders from '@/assets/middleware/static-asset-headers'
 
 const logger = createLogger(import.meta.url)
 
 // Proxies archived CSS and JS assets from docs-ghes-<release number> repositories.
 // archived-enterprise-versions.ts handles non-asset paths.
 
-// req.path keeps percent-encoding, and fetch resolves encoded dot segments such as
-// %2e%2e, so the parsed URL must stay inside the docs-ghes repository for the version.
 export function getArchivedAssetProxyUrl(assetPath: string, version: string): string | null {
   if (
     assetPath.includes('../') ||
     assetPath.includes('://') ||
-    (assetPath.includes(':') && assetPath.includes('@')) ||
-    /%2f|%5c|\\/i.test(assetPath)
+    (assetPath.includes(':') && assetPath.includes('@'))
   ) {
     return null
   }
-
-  const repoPrefix = `/docs-ghes-${version}/`
-  let url: URL
-  try {
-    url = new URL(`https://github.github.com/docs-ghes-${version}${assetPath}`)
-  } catch {
-    return null
-  }
-  if (url.origin !== 'https://github.github.com' || !url.pathname.startsWith(repoPrefix)) {
-    return null
-  }
-  return url.href
+  return getArchivedProxyUrl(assetPath, version)
 }
 
 export default async function archivedEnterpriseVersionsAssets(
@@ -97,6 +89,11 @@ export default async function archivedEnterpriseVersionsAssets(
 
     const body = await readBodyWithTimeout(r, () => r.arrayBuffer(), 8_000)
 
+    // Match the headers on current /assets/ files. Other archived routes, such as /_next/ and
+    // /javascripts/, keep their current headers.
+    if (assetPath.startsWith('/assets/')) {
+      setStaticAssetHeaders(res, assetPath)
+    }
     res.set('accept-ranges', 'bytes')
     const contentType = r.headers.get('content-type')
     if (contentType) {
@@ -114,9 +111,16 @@ export default async function archivedEnterpriseVersionsAssets(
     res.set('x-is-archived', 'true')
     res.set('x-robots-tag', 'noindex')
 
-    // Match archived page caching for archived asset responses.
-    archivedCacheControl(res)
-    setFastlySurrogateKey(res, SURROGATE_ENUMS.MANUAL)
+    // /assets/ URLs pick the archive from the Referer, but current pages use the same URLs and
+    // the CDN cache key ignores the Referer, so keep these responses out of shared caches.
+    // Version-prefixed archive URLs never start with /assets/, even when an image path such as
+    // /assets/images/enterprise/3.4/... contains a version.
+    if (req.path.startsWith('/assets/')) {
+      noCacheControl(res)
+    } else {
+      archivedCacheControl(res)
+      setFastlySurrogateKey(res, SURROGATE_ENUMS.MANUAL)
+    }
 
     return res.send(Buffer.from(body))
   } catch (err) {

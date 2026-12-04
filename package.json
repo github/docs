@@ -351,9 +351,7 @@
       "undici": "^7.29.0"
     },
     "markdown-it": "^14.3.3",
-    "minimatch@10": {
-      "brace-expansion": "^5.0.8"
-    },
+    "minimatch@>=10": "^11.0.9",
     "sharp": "$sharp",
     "fast-uri": "^3.1.9"
   },

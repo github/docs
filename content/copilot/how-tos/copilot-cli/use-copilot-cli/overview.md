@@ -326,11 +326,13 @@ Press <kbd>Ctrl</kbd>+<kbd>T</kbd> to show or hide the model's thoughts as it wo
 
 ### Configure settings
 
-You can view and change your personal {% data variables.copilot.copilot_cli_short %} settings using the `/settings` slash command.
+You can view and change your {% data variables.copilot.copilot_cli_short %} settings using the `/settings` slash command.
 
-* Run `/settings` to open an interactive settings editor, where you can search for a setting by name and edit it. To restore a setting to its default value, highlight it in the list of settings and press <kbd>Ctrl</kbd>+<kbd>R</kbd>.
-* Run `/settings KEY VALUE` to change a setting directly in the CLI's prompt box. KEY is the name of the setting and VALUE is the value you want to set. This also works in scripts and in programmatic sessions started with `-p`.
+* Run `/settings` in a local session to open the configuration dashboard. Select an area from the sidebar, or press <kbd>/</kbd> while the sidebar has focus to search settings, areas, and local resources. In a settings list, press <kbd>Ctrl</kbd>+<kbd>R</kbd> to remove the selected setting's saved value from the current scope.
+* Run `/settings KEY VALUE` to change a setting directly in the CLI's prompt box. `KEY` is the name of the setting and `VALUE` is the value you want to set.
 * Run `/settings show KEY` to display a setting's current value as text, without opening the editor.
+
+For scripts outside an interactive session, use `copilot config`. See [AUTOTITLE](/copilot/reference/copilot-cli-reference/cli-command-reference#using-copilot-config).
 
 Most settings changes take effect immediately, without needing to restart {% data variables.copilot.copilot_cli_short %}.
 

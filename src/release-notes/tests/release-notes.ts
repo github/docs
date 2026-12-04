@@ -4,6 +4,8 @@ import nock from 'nock'
 import enterpriseServerReleases from '@/versions/lib/enterprise-server-releases'
 import { get, getDOM } from '@/tests/helpers/e2etest'
 import Page from '@/frame/lib/page'
+import { formatReleases } from '@/release-notes/lib/release-notes-utils'
+import { getReleaseNotes } from '@/release-notes/middleware/get-release-notes'
 
 // The English page versions frontmatter defines the versions this page supports.
 const page = await Page.init({
@@ -36,6 +38,26 @@ describe('server', () => {
     const res = await get(url)
     expect(res.statusCode).toBe(200)
   })
+
+  test.each(enterpriseServerReleases.supported)(
+    'uses the latest %s patch for the Enterprise Monitor download',
+    async (version) => {
+      const release = formatReleases(getReleaseNotes('enterprise-server', 'en')).find(
+        (item) => item.version === version,
+      )
+      const downloadVersion = release?.patches[0]?.downloadVersion
+      if (!downloadVersion) throw new Error(`Latest GHES download version not found for ${version}`)
+
+      const pathname = `/en/enterprise-server@${version}/admin/monitoring-and-managing-your-instance/monitoring-your-instance/monitoring-your-instance-with-ghe-monitor`
+      const downloadUrl = `https://enterprise.github.com/releases/${downloadVersion}/download`
+      const $ = await getDOM(pathname)
+      expect($('a.btn-primary').attr('href')).toBe(downloadUrl)
+
+      const markdown = await get(`/api/article/body?pathname=${encodeURIComponent(pathname)}`)
+      expect(markdown.statusCode).toBe(200)
+      expect(markdown.body).toContain(`href="${downloadUrl}"`)
+    },
+  )
 })
 
 describe('archived release notes', () => {
