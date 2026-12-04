@@ -28,7 +28,7 @@ For information on how to migrate an existing {% data variables.product.prodname
 
 {% data variables.product.prodname_github_apps %} also offer more control over repository access. With a {% data variables.product.prodname_github_app %}, the user or organization owner who installed the app can decide what repositories the app can access. Conversely, an {% data variables.product.prodname_oauth_app %} can access every repository that the user who authorized the app can access.
 
-{% data variables.product.prodname_github_apps %} use short lived tokens. If the token is leaked, the token will be valid for a shorter amount of time, which reduces the damage that can be done. Conversely, {% data variables.product.prodname_oauth_app %} tokens do not expire until the person who authorized the {% data variables.product.prodname_oauth_app %} revokes the token.
+{% data variables.product.prodname_github_apps %} use short-lived installation access tokens and, by default, expiring user access tokens. If a token is leaked, it will be valid for a shorter amount of time, which reduces the damage that can be done. {% ifversion oauth-token-expiration %}{% data variables.product.prodname_oauth_apps %} also support expiring user access tokens.{% else %}{% data variables.product.prodname_oauth_app %} tokens do not expire until the person who authorized the {% data variables.product.prodname_oauth_app %} revokes the token.{% endif %}
 
 These security features help harden your {% data variables.product.prodname_github_app %}'s security by limiting the damage that could be done if your app's credentials were leaked. Additionally, this lets organizations with stricter security policies use your app.
 

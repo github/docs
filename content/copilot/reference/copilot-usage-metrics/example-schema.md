@@ -39,6 +39,15 @@ The following examples show schemas for user-, enterprise-, and repository-level
   "loc_deleted_sum": 6,
   "loc_suggested_to_add_sum": 34,
   "loc_suggested_to_delete_sum": 6,
+  "pull_requests": {
+    "total_created": 1,
+    "total_created_by_copilot": 0,
+    "total_merged": 2,
+    "total_merged_created_by_copilot": 0,
+    "total_merged_reviewed_by_copilot": 1,
+    "total_reviewed": 0,
+    "total_reviewed_by_copilot": 1
+  },
   "totals_by_cli": {
     "last_known_cli_version": {
       "cli_version": "1.0.97",
@@ -279,6 +288,8 @@ The `totals_by_client` array appears at the top level of each user record in bot
 In this example, `used_copilot_code_review_active` and `used_copilot_code_review_passive` are `null` because there was no {% data variables.copilot.copilot_code-review_short %} signal for the user that day. `used_copilot_cloud_agent` and `used_copilot_coding_agent` always carry the same value.
 
 `client_telemetry_present` and `usage_metrics_requirements` appear at the top level of each user record in 1-day and 28-day per-user reports, for both enterprise and organization scopes. In 28-day reports, they describe the record's `day`. In this example, `usage_metrics_requirements.unmet` lists `vscode` because the user's last-known {% data variables.product.prodname_vscode_shortname %} version is below the supported minimum. `client_telemetry_present` is null or omitted when telemetry status is unknown or wasn't evaluated, such as for users with only {% data variables.copilot.copilot_cloud_agent %} or {% data variables.copilot.copilot_code-review_short %} activity. `usage_metrics_requirements` is null or omitted when no IDE or extension can be identified.
+
+The `pull_requests` object appears at the top level of each user record in 1-day and 28-day per-user reports, for both enterprise and organization scopes. It contains a subset of the aggregated `pull_requests` fields, with per-user definitions. For details, see [AUTOTITLE](/copilot/reference/copilot-usage-metrics/metrics-api-fields#per-user-pull-request-fields).
 
 ## Enterprise-level schema example
 

@@ -2832,6 +2832,33 @@ Para más información, consulta "[AUTOTITLE](/path)".
     })
   })
 
+  describe('technical-content#8326 per-file fixes', () => {
+    async function expectRenders(content: string) {
+      await render(content, 'free-pro-team@latest')
+      await render(content, ghesVersion)
+    }
+
+    test('fr: viewing-metrics-for-pull-request-alerts intro swaps endif and ifversion', async () => {
+      const broken =
+        'Surveillez les performances de {% data variables.product.prodname_ai_scan %}{% endif %} et de {% data variables.product.prodname_codeql %}{% ifversion ai-powered-security-detections %} dans les pull requests de vos organisations.'
+      const fixed =
+        'Surveillez les performances de {% data variables.product.prodname_codeql %}{% ifversion ai-powered-security-detections %} et de {% data variables.product.prodname_ai_scan %}{% endif %} dans les pull requests de vos organisations.'
+      expect(fix(broken, 'fr')).toBe(fixed)
+      expect(fix(fixed, 'fr')).toBe(fixed)
+      await expectRenders(fixed)
+    })
+
+    test('ko: code-scanning-on-pull-requests intro swaps endif and ifversion', async () => {
+      const broken =
+        '\n              {% data variables.product.prodname_ai_scan %}\n              {% endif %} 및 {% data variables.product.prodname_codeql %}{% ifversion ai-powered-security-detections %}가 조직 전체의 끌어오기 요청에서 취약성을 찾아내고 방지하는 데 어떻게 도움이 되는지 알아보세요.'
+      const fixed =
+        '{% data variables.product.prodname_codeql %}{% ifversion ai-powered-security-detections %} 및 {% data variables.product.prodname_ai_scan %}{% endif %}가 조직 전체의 끌어오기 요청에서 취약성을 찾아내고 방지하는 데 어떻게 도움이 되는지 알아보세요.'
+      expect(fix(broken, 'ko')).toBe(fixed)
+      expect(fix(fixed, 'ko')).toBe(fixed)
+      await expectRenders(fixed)
+    })
+  })
+
   describe('es: you-can-fork.md per-file fix', () => {
     test('replaces leading elsif with ifversion', () => {
       const broken = '{% elsif ghes or ghec %} Puedes bifurcar...'

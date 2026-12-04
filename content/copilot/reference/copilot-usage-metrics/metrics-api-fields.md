@@ -22,7 +22,7 @@ Reports cover an enterprise or organization. Available fields depend on the repo
 
 The following report types contain different fields:
 
-* **Per-user reports** (`*-users-1-day` and `*-users-28-day`) contain one record per user, including `user_id`, `user_login`, `ai_credits_used`, the `used_*` indicators, and `ai_adoption_phase`. They do not contain active-user counts, `pull_requests`, or `totals_by_ai_adoption_phase`.
+* **Per-user reports** (`*-users-1-day` and `*-users-28-day`) contain one record per user, including `user_id`, `user_login`, `ai_credits_used`, the `used_*` indicators, `ai_adoption_phase`, and a per-user `pull_requests` object. They do not contain active-user counts or `totals_by_ai_adoption_phase`.
 * **Aggregated reports** (`enterprise-1-day` and `organization-1-day`) contain one aggregated record per enterprise or organization, including active-user counts, `pull_requests`, and `totals_by_ai_adoption_phase`. They do not contain `user_id`, `user_login`, or the `used_*` indicators.
 * **28-day aggregate reports** (`enterprise-28-day` and `organization-28-day`) wrap an array of daily aggregated records in a `day_totals` field, with the reporting window and optional `copilot_feature_engagement` object at the top level. The object is not included in per-user reports.
 * **User-teams reports** (`*-user-teams-1-day`) map users to the teams they belong to. Join this report with per-user usage metrics to construct team-level metrics.
@@ -58,6 +58,7 @@ Per-user reports contain one record per user per day. The 28-day per-user report
 | `loc_suggested_to_delete_sum` | `integer` | No | Lines of code {% data variables.product.prodname_copilot_short %} suggested to delete (future support planned). |
 | `loc_added_sum` | `integer` | No | Lines of code actually added to the editor (accepted completions, applied code blocks, agent and edit mode). |
 | `loc_deleted_sum` | `integer` | No | Lines of code deleted from the editor (currently from agent edits). |
+| `pull_requests` | `object` | Yes | Daily pull request activity attributed to the user. Contains a subset of the aggregated `pull_requests` fields. Null or omitted when `client_telemetry_present` is `false`. See [Per-user pull request fields](#per-user-pull-request-fields). |
 | `used_agent` | `boolean` | No | Whether the user used agent mode in the IDE that day. Does not include {% data variables.copilot.copilot_code-review_short %} activity, which is captured separately in `used_copilot_code_review_active` and `used_copilot_code_review_passive`. |
 | `used_chat` | `boolean` | No | Whether the user used IDE chat that day. |
 | `used_cli` | `boolean` | No | Whether the user used {% data variables.copilot.copilot_cli_short %} that day. |
@@ -382,7 +383,7 @@ Each entry in the `totals_by_local_byok` array contains the following fields.
 
 Per-user reports put BYOK usage next to the activity fields you already use. You can group users by how much of their usage is local BYOK (`totals_by_local_byok`) or enterprise custom models (`is_custom_enterprise_model` in `totals_by_client`). Then compare those groups on fields such as `loc_added_sum`, `ai_credits_used`, and `ai_adoption_phase`.
 
-Pull request fields are aggregated rather than per user. To compare pull request throughput or merge rate, join on `user_login` with pull request data from [AUTOTITLE](/rest/pulls/pulls).
+Per-user reports also include `pull_requests` counts, so you can compare pull request throughput or merge rate for these groups. See [Per-user pull request fields](#per-user-pull-request-fields). For pull request data that isn't in the per-user object, such as time to merge, join on `user_login` with pull request data from [AUTOTITLE](/rest/pulls/pulls).
 
 These comparisons are observational. Users can mix models within a day, and outcomes aren't attributed to a specific model.
 
@@ -477,7 +478,7 @@ Usage metrics measure activity, not charges. Use billing usage reports to determ
 > [!IMPORTANT]
 > Organization- and enterprise-level reports may show different totals due to differences in user deduplication and attribution timing. For guidance on interpreting pull request metrics across scopes, see [AUTOTITLE](/copilot/reference/copilot-usage-metrics/reconciling-usage-metrics#interpreting-pull-request-lifecycle-metrics-across-scopes).
 
-The `pull_requests` object appears in aggregated enterprise and organization reports, and in repository-level reports. It captures daily pull request creation, review, merge, and suggestion activity, including activity performed by {% data variables.copilot.copilot_cloud_agent %} and {% data variables.copilot.copilot_code-review_short %}.
+The `pull_requests` object appears in aggregated enterprise and organization reports, and in repository-level reports. It captures daily pull request creation, review, merge, and suggestion activity, including activity performed by {% data variables.copilot.copilot_cloud_agent %} and {% data variables.copilot.copilot_code-review_short %}. The object also appears in per-user reports with a subset of these fields. See [Per-user pull request fields](#per-user-pull-request-fields).
 
 | Field | Type | Nullable | Description |
 |:--|:--|:--|:--|
@@ -496,6 +497,29 @@ The `pull_requests` object appears in aggregated enterprise and organization rep
 | `pull_requests.total_copilot_suggestions` | `integer` | No | Number of pull request review suggestions generated by {% data variables.copilot.copilot_code-review_short %} on this specific day. |
 | `pull_requests.total_copilot_applied_suggestions` | `integer` | No | Number of pull request review suggestions generated by {% data variables.copilot.copilot_code-review_short %} that were applied on this specific day. |
 | `pull_requests.copilot_suggestions_by_comment_type` | `array` | No | Aggregated counts of {% data variables.copilot.copilot_code-review_short %} suggestions, broken down by the assigned comment type (for example, `security` or `bug_risk`). Each entry includes `comment_type`, `total_copilot_suggestions`, and `total_copilot_applied_suggestions`. Always present but can be empty. |
+
+### Per-user pull request fields
+
+The `pull_requests` object appears at the top level of each user record in enterprise and organization per-user reports (`*-users-1-day` and `*-users-28-day`). It uses the same field names as the aggregated object, but contains only the following fields. The object is null or omitted when `client_telemetry_present` is `false`. Otherwise, each field is an integer and is never null. Users with no pull request activity on the record's day have values of `0`.
+
+Counts describe the record's `day` (UTC). They include pull requests in repositories that belong to the enterprise, for enterprise reports, or to the organization, for organization reports. Created, merged, and `total_reviewed_by_copilot` counts are attributed to the pull request's author, or to the user who started {% data variables.copilot.copilot_cloud_agent %} when the agent created the pull request. `total_reviewed` is attributed to each user who reviewed the pull request.
+
+| Field | Type | Nullable | Description |
+|:--|:--|:--|:--|
+| `pull_requests.total_created` | `integer` | No | Number of pull requests created on this specific day and attributed to the user. |
+| `pull_requests.total_created_by_copilot` | `integer` | No | Number of pull requests in `total_created` that {% data variables.copilot.copilot_cloud_agent %} created on the user's behalf. |
+| `pull_requests.total_reviewed` | `integer` | No | Number of distinct pull requests the user reviewed on this specific day. <br/><br/>Excludes reviews on pull requests that the user authored or started. A pull request reviewed by two users counts once for each user, so the sum across users can exceed the aggregated `total_reviewed`. |
+| `pull_requests.total_reviewed_by_copilot` | `integer` | No | Number of pull requests attributed to the user, as author or initiator, that {% data variables.copilot.copilot_code-review_short %} reviewed on this specific day, regardless of who requested the review. <br/><br/>This differs from the aggregated field, which counts all pull requests that {% data variables.copilot.copilot_code-review_short %} reviewed. |
+| `pull_requests.total_merged` | `integer` | No | Number of pull requests merged on this specific day and attributed to the user. |
+| `pull_requests.total_merged_created_by_copilot` | `integer` | No | Number of pull requests in `total_merged` that {% data variables.copilot.copilot_cloud_agent %} created. |
+| `pull_requests.total_merged_reviewed_by_copilot` | `integer` | No | Number of pull requests in `total_merged` that received at least one {% data variables.copilot.copilot_code-review_short %} review before they merged. |
+
+The median, suggestion, and `copilot_suggestions_by_comment_type` fields are not included in per-user records. Median time to merge is available only in aggregated and repository-level reports.
+
+Summed per-user counts can be lower than aggregated totals, because:
+
+* Users appear in per-user reports only on days they used {% data variables.product.prodname_copilot_short %}.
+* Pull requests from bot accounts are not attributed to any user, except pull requests created by {% data variables.copilot.copilot_cloud_agent %}, which are attributed to the user who started the agent.
 
 ## Pull request review time fields
 
