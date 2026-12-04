@@ -1,7 +1,7 @@
 ---
 title: Enabling extended metadata checks for your repository
 shortTitle: Enable metadata checks
-intro: Learn how to enable extended metadata checks for detected secrets so alerts detected by {% data variables.product.prodname_secret_scanning %} include additional information that help you assess and remediate leaks faster.
+intro: Learn how to enable extended metadata checks for detected secrets so alerts detected by {% data variables.product.prodname_secret_scanning %} include additional information that helps you assess and remediate leaks faster.
 product: '{% data reusables.gated-features.metadata-checks-ghas %}'
 permissions: '{% data reusables.permissions.push-protection %}'
 versions:
