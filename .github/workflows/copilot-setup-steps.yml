@@ -25,12 +25,6 @@ jobs:
         with:
           token: ${{ secrets.DOCS_BOT_PAT_BASE }}
 
-      # Fetch early-access content separately because docs-internal does not include it.
-      - uses: ./.github/actions/get-docs-early-access
-        if: ${{ github.repository == 'github/docs-internal' }}
-        with:
-          token: ${{ secrets.DOCS_BOT_PAT_BASE }}
-
       # Many test suites depend on Next.js build artifacts.
       - name: Build
         run: npm run build

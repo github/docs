@@ -14726,7 +14726,21 @@
       "codeExamples": [
         {
           "request": {
-            "description": "Example",
+            "description": "Example 1: Status Code 202",
+            "acceptHeader": "application/vnd.github.v3+json",
+            "parameters": {
+              "owner": "OWNER",
+              "repo": "REPO"
+            }
+          },
+          "response": {
+            "statusCode": "202",
+            "description": "<p>Accepted. Dependabot alerts are being restored asynchronously.</p>"
+          }
+        },
+        {
+          "request": {
+            "description": "Example 2: Status Code 204",
             "acceptHeader": "application/vnd.github.v3+json",
             "parameters": {
               "owner": "OWNER",
@@ -14740,6 +14754,10 @@
         }
       ],
       "statusCodes": [
+        {
+          "httpStatusCode": "202",
+          "description": "<p>Accepted. Dependabot alerts are being restored asynchronously.</p>"
+        },
         {
           "httpStatusCode": "204",
           "description": "<p>No Content</p>"

@@ -390,6 +390,13 @@ const weeklyWorkflows = dailyWorkflows.filter(({ data }) =>
 )
 
 describe('GitHub Actions workflows', () => {
+  test('Copilot setup does not fetch private early-access content', () => {
+    const workflow = workflows.find(({ filename }) => filename === 'copilot-setup-steps.yml')!
+    const steps = workflow.data.jobs['copilot-setup-steps'].steps
+    expect(steps.map((step) => step.uses)).not.toContain('./.github/actions/get-docs-early-access')
+    expect(steps.map((step) => step.with?.repository)).not.toContain('github/docs-early-access')
+  })
+
   test.each(cfsSetupWorkflows)('passes CFS variables at workflow scope $filename', ({ data }) => {
     for (const job of Object.values(data.jobs)) {
       for (const step of job.steps || []) {
