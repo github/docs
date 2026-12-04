@@ -7680,7 +7680,7 @@
         },
         {
           "httpStatusCode": "422",
-          "description": "<p>Copilot Business is not enabled for this enterprise, billing has not been set up for this enterprise or a public code suggestions policy has not been set for this enterprise.</p>"
+          "description": "<p>Copilot is not enabled for this enterprise, billing has not been set up for this enterprise or a public code suggestions policy has not been set for this enterprise.</p>"
         },
         {
           "httpStatusCode": "500",
@@ -7821,7 +7821,7 @@
         },
         {
           "httpStatusCode": "422",
-          "description": "<p>Copilot Business is not enabled for this enterprise, billing has not been set up for this enterprise or a public code suggestions policy has not been set for this enterprise.</p>"
+          "description": "<p>Copilot is not enabled for this enterprise, billing has not been set up for this enterprise or a public code suggestions policy has not been set for this enterprise.</p>"
         },
         {
           "httpStatusCode": "500",
@@ -8757,7 +8757,7 @@
         },
         {
           "httpStatusCode": "422",
-          "description": "<p>Copilot Business or Enterprise is not enabled for this enterprise.</p>"
+          "description": "<p>Copilot is not enabled for this enterprise.</p>"
         },
         {
           "httpStatusCode": "500",
@@ -9785,7 +9785,7 @@
         },
         {
           "httpStatusCode": "422",
-          "description": "<p>Copilot Business or Enterprise is not enabled for this organization, billing has not been set up for this organization, a public code suggestions policy has not been set for this organization, or the organization's Copilot access setting is set to enable Copilot for all users or is unconfigured.</p>"
+          "description": "<p>Copilot is not enabled for this organization, billing has not been set up for this organization, a public code suggestions policy has not been set for this organization, or the organization's Copilot access setting is set to enable Copilot for all users or is unconfigured.</p>"
         },
         {
           "httpStatusCode": "500",
@@ -9892,7 +9892,7 @@
         },
         {
           "httpStatusCode": "422",
-          "description": "<p>Copilot Business or Enterprise is not enabled for this organization, billing has not been set up for this organization, a public code suggestions policy has not been set for this organization, or the organization's Copilot access setting is set to enable Copilot for all users or is unconfigured.</p>"
+          "description": "<p>Copilot is not enabled for this organization, billing has not been set up for this organization, a public code suggestions policy has not been set for this organization, or the organization's Copilot access setting is set to enable Copilot for all users or is unconfigured.</p>"
         },
         {
           "httpStatusCode": "500",
@@ -9999,7 +9999,7 @@
         },
         {
           "httpStatusCode": "422",
-          "description": "<p>Copilot Business or Enterprise is not enabled for this organization, billing has not been set up for this organization, a public code suggestions policy has not been set for this organization, or the organization's Copilot access setting is set to enable Copilot for all users or is unconfigured.</p>"
+          "description": "<p>Copilot is not enabled for this organization, billing has not been set up for this organization, a public code suggestions policy has not been set for this organization, or the organization's Copilot access setting is set to enable Copilot for all users or is unconfigured.</p>"
         },
         {
           "httpStatusCode": "500",
@@ -10106,7 +10106,7 @@
         },
         {
           "httpStatusCode": "422",
-          "description": "<p>Copilot Business or Enterprise is not enabled for this organization, billing has not been set up for this organization, a public code suggestions policy has not been set for this organization, the seat management setting is set to enable Copilot for all users or is unconfigured, or a user's seat cannot be cancelled because it was assigned to them via a team.</p>"
+          "description": "<p>Copilot is not enabled for this organization, billing has not been set up for this organization, a public code suggestions policy has not been set for this organization, the seat management setting is set to enable Copilot for all users or is unconfigured, or a user's seat cannot be cancelled because it was assigned to them via a team.</p>"
         },
         {
           "httpStatusCode": "500",
@@ -10786,7 +10786,7 @@
         },
         {
           "httpStatusCode": "422",
-          "description": "<p>Copilot Business or Enterprise is not enabled for this organization or the user has a pending organization invitation.</p>"
+          "description": "<p>Copilot is not enabled for this organization or the user has a pending organization invitation.</p>"
         },
         {
           "httpStatusCode": "500",
