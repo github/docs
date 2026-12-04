@@ -151,4 +151,4 @@ The usage metrics API provides {% data variables.copilot.copilot_cli_short %} cu
 
 Each `totals_by_*` array includes up to five entries with the most activity. Customer-defined identifiers can be grouped under `other` or `custom`. These event counts do not measure exact adoption, and an absent entry does not mean zero usage. Do not add plugin and skill counts together, because plugin interactions are already included in skill totals.
 
-For field definitions and access requirements, see [Customization fields](/copilot/reference/copilot-usage-metrics/copilot-usage-metrics#customization-fields-api-only).
+For field definitions and access requirements, see [Customization fields](/copilot/reference/copilot-usage-metrics/metrics-api-fields#customization-fields-api-only).
