@@ -1,18 +1,12 @@
 ---
 title: GitHub Command Palette
 intro: 'Use the command palette to navigate, search, and run commands directly from your keyboard.'
-versions:
-  feature: command-palette
 shortTitle: GitHub Command Palette
 redirect_from:
   - /get-started/using-github/github-command-palette
 category:
   - Customize your experience
 ---
-
-{% data reusables.command-palette.beta-note %}
-
-{% data reusables.command-palette.default %}
 
 ## About the {% data variables.product.prodname_command_palette %}
 
