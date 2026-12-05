@@ -1,6 +1,6 @@
 ---
 title: Refreshing user access tokens
-intro: 'To enforce regular token rotation and reduce the impact of a compromised token, you can refresh expiring user access tokens for your {% data variables.product.prodname_github_app %}.'
+intro: 'To enforce regular token rotation and reduce the impact of a compromised token, you can configure your {% data variables.product.prodname_github_app %} to use user access tokens that expire.'
 redirect_from:
   - /apps/building-github-apps/refreshing-user-to-server-access-tokens
   - /developers/apps/refreshing-user-to-server-access-tokens
@@ -17,9 +17,9 @@ category:
 ## About user access tokens that expire
 
 > [!NOTE]
-> {% ifversion new-apps-require-expiring-user-tokens %}{% data reusables.apps.new-app-user-token-expiration %}{% else %}User access tokens that expire are currently an optional feature and are subject to change. For more information, see [Expiring user-to-server access tokens for GitHub Apps](https://developer.github.com/changes/2020-04-30-expiring-user-to-server-access-tokens-for-github-apps).{% endif %}
+> User access tokens that expire are currently an optional feature and are subject to change. For more information, see [Expiring user-to-server access tokens for GitHub Apps](https://developer.github.com/changes/2020-04-30-expiring-user-to-server-access-tokens-for-github-apps).
 
-To enforce regular token rotation and reduce the impact of a compromised token, {% data variables.product.prodname_github_app %} user access tokens expire by default. If your app uses user access tokens that expire, then you will receive a refresh token when you generate a user access token. The user access token expires after eight hours, and the refresh token expires after six months. For more information, see [AUTOTITLE](/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app).
+To enforce regular token rotation and reduce the impact of a compromised token, you can configure your {% data variables.product.prodname_github_app %} to use user access tokens that expire. If your app uses user access tokens that expire, then you will receive a refresh token when you generate a user access token. The user access token expires after eight hours, and the refresh token expires after six months. For more information, see [AUTOTITLE](/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app).
 
 You can use the refresh token to generate a new user access token and a new refresh token. Once you use a refresh token, that refresh token and the old user access token will no longer work.
 
@@ -35,13 +35,13 @@ The `scope` parameter does not grant permissions to a {% data variables.product.
 
 ## Configuring your app to use user access tokens that expire
 
-When you create your app, expiration of user access tokens is enabled by default. If your app is configured to use non-expiring user access tokens, you can enable expiration for newly issued tokens. For more information, see [AUTOTITLE](/apps/creating-github-apps/registering-a-github-app/registering-a-github-app).
+When you create your app, expiration of user access tokens is enabled unless you opt out. For more information, see [AUTOTITLE](/apps/creating-github-apps/registering-a-github-app/registering-a-github-app). You can also configure this setting after your app has been created.
 
 {% data reusables.apps.settings-step %}
 {% data reusables.apps.enterprise-apps-steps %}
 1. Next to the {% data variables.product.prodname_github_app %} that you want to modify, click **Edit**.
 1. In the {% data variables.product.prodname_github_apps %} settings sidebar, click **Optional Features**.
-1. Next to "User-to-server token expiration", click **Opt-in**{% ifversion new-apps-require-expiring-user-tokens %}, if available{% else %} or **Opt-out**{% endif %}. This setting may take a couple of seconds to apply.
+1. Next to "User-to-server token expiration", click **Opt-in** or **Opt-out**. This setting may take a couple of seconds to apply.
 
    {% data variables.product.company_short %} recommends that you opt in to this feature for improved security.
 

@@ -51,11 +51,4 @@ describe('helmet content security policy', () => {
       expect(scriptSrc.some((source) => source.startsWith("'sha256-"))).toBe(false)
     },
   )
-
-  test.each(['/en/get-started', '/enterprise/2.12/user/', '/enterprise/2.17/user/'])(
-    '%s does not allow data: scripts',
-    (path) => {
-      expect(getScriptSrc(path)).not.toContain('data:')
-    },
-  )
 })

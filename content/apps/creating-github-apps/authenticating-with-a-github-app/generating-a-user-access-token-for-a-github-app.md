@@ -12,7 +12,7 @@ category:
 
 ## About user access tokens
 
-> [!NOTE] {% ifversion new-apps-require-expiring-user-tokens %}{% data reusables.apps.new-app-user-token-expiration %}{% else %}{% data reusables.pre-release-program.expiring-user-access-tokens %}{% endif %}
+> [!NOTE] {% data reusables.pre-release-program.expiring-user-access-tokens %}
 >
 > {% data reusables.apps.github_app_auth_saml %}
 > {% ifversion ghec %}

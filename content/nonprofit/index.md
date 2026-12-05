@@ -1,7 +1,7 @@
 ---
 title: GitHub for Nonprofits documentation
-shortTitle: '{% data variables.product.prodname_github_for_nonprofits %}'
-intro: '{% data variables.product.prodname_github_for_nonprofits %} helps nonprofit organizations access developer tools, discounted plans, and programs that connect them with the {% data variables.product.company_short %} community.'
+shortTitle: GitHub for Nonprofits
+intro: 'GitHub for Nonprofits helps you teach or learn software development with the tools and support of {% data variables.product.company_short %}''s platform and community.'
 introLinks:
   quickstart: /nonprofit/quickstart
 redirect_from:
@@ -9,13 +9,11 @@ redirect_from:
 layout: discovery-landing
 includedCategories:
   - Apply for nonprofit benefits
-  - Access developer tools for your nonprofit
   - Contribute to open source for good
   - Submit a project for volunteer pods
 carousels:
   recommended:
     - /nonprofit/quickstart
-    - /nonprofit/developer-pack
     - /nonprofit/nonprofit-teams-plan/getting-started-with-the-github-team-plan-for-nonprofits
     - /nonprofit/nonprofit-enterprise-plan/getting-started-with-discounted-github-enterprise-cloud
     - /nonprofit/troubleshooting/frequently-asked-questions
@@ -25,10 +23,10 @@ versions:
   fpt: '*'
 children:
   - /quickstart
-  - /developer-pack
   - /nonprofit-teams-plan
   - /nonprofit-enterprise-plan
   - /contributing-to-open-source-for-good
   - /project-pods
   - /troubleshooting
 ---
+

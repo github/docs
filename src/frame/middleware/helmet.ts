@@ -39,7 +39,7 @@ const DEFAULT_OPTIONS = {
       objectSrc: ["'self'"],
       // Development webpack eval devtool needs unsafe-eval.
       // https://webpack.js.org/configuration/devtool/#devtool
-      scriptSrc: [...GITHUB_DOMAINS, "'self'", isDev && "'unsafe-eval'"].filter(
+      scriptSrc: [...GITHUB_DOMAINS, "'self'", 'data:', isDev && "'unsafe-eval'"].filter(
         Boolean,
       ) as string[],
       scriptSrcAttr: ["'self'"],

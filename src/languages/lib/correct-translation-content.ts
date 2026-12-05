@@ -1369,11 +1369,6 @@ export function correctTranslatedContentStrings(
       'automatisation{% endif %} »{% elsif ghes %} de la barre latérale',
       'automatisation »{% elsif ghes %}{% endif %} de la barre latérale',
     )
-
-    content = content.replaceAll(
-      'de {% data variables.product.prodname_ai_scan %}{% endif %} et de {% data variables.product.prodname_codeql %}{% ifversion ai-powered-security-detections %} dans',
-      'de {% data variables.product.prodname_codeql %}{% ifversion ai-powered-security-detections %} et de {% data variables.product.prodname_ai_scan %}{% endif %} dans',
-    )
   }
 
   if (context.code === 'ko') {
@@ -1584,10 +1579,6 @@ export function correctTranslatedContentStrings(
     content = content.replace(
       /\{% endif %\}\s*\{% data variables\.product\.prodname_codeql %\} 및 AI Scan\{% ifversion ai-powered-security-detections %\}이/g,
       '{% data variables.product.prodname_codeql %}{% ifversion ai-powered-security-detections %} 및 AI Scan{% endif %}이',
-    )
-    content = content.replace(
-      /\{% data variables\.product\.prodname_ai_scan %\}\s*\{% endif %\} 및 \{% data variables\.product\.prodname_codeql %\}\{% ifversion ai-powered-security-detections %\}가/g,
-      '{% data variables.product.prodname_codeql %}{% ifversion ai-powered-security-detections %} 및 {% data variables.product.prodname_ai_scan %}{% endif %}가',
     )
   }
 

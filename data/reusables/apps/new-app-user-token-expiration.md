@@ -1,1 +1,0 @@
-Starting January 5, 2027, newly registered {% data variables.product.prodname_github_apps %} and {% data variables.product.prodname_oauth_apps %} on {% data variables.product.prodname_dotcom_the_website %} will only support expiring user access tokens.
