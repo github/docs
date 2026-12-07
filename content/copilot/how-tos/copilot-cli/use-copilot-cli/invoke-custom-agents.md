@@ -33,10 +33,6 @@ A {% data variables.copilot.copilot_custom_agent_short %} is a specialized versi
       <td>Performs quick codebase analysis, allowing you to ask questions about your code without adding to your main context.</td>
     </tr>
     <tr>
-      <td>Task</td>
-      <td>Executes commands such as tests and builds, providing brief summaries on success and full output on failure.</td>
-    </tr>
-    <tr>
       <td>General-purpose</td>
       <td>Handles complex, multi-step tasks that require the full toolset and high-quality reasoning, running in a separate context to keep your main conversation clearly focused.</td>
     </tr>
