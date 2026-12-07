@@ -55,6 +55,13 @@ A universal user-level budget can apply to thousands of licensed users. {% data 
 
 For a complete view of all licensed users regardless of activity, use the **AI usage** or **Licensing** pages.
 
+#### When users appear in a cost center user-level budget
+
+A cost center user-level budget shows a licensed user count and a list of users. The count is the cost center's current members. The list shows users who consumed {% data variables.product.prodname_ai_credits_short %} against the budget in the current billing cycle. The two can differ:
+
+* A member who hasn't used {% data variables.product.prodname_copilot_short %} yet this billing cycle is counted, but doesn't appear in the list.
+* A user who left the cost center during the billing cycle still appears in the list. Usage from before they left stays with the cost center. See [AUTOTITLE](/billing/reference/cost-center-allocation#adding-or-removing-a-member).
+
 ### Cost center budget
 
 A cost center budget limits metered charges for a defined group of users or an organization. It applies from the first metered use, which is after pool exhaustion on plans with an included allowance. It does not limit a team's draw from an included pool.
