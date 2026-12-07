@@ -1399,6 +1399,51 @@
       "category": "pulls"
     },
     {
+      "name": "ArchivedEvent",
+      "id": "archivedevent",
+      "href": "/graphql/reference/pulls#object-archivedevent",
+      "description": "<p>Represents an <code>archived</code> event on a given pull request.</p>",
+      "isDeprecated": false,
+      "implements": [
+        {
+          "name": "Node",
+          "id": "node",
+          "href": "/graphql/reference/meta#interface-node"
+        }
+      ],
+      "fields": [
+        {
+          "name": "actor",
+          "description": "<p>Identifies the actor who performed the event.</p>",
+          "type": "Actor",
+          "id": "actor",
+          "href": "/graphql/reference/users#interface-actor"
+        },
+        {
+          "name": "createdAt",
+          "description": "<p>Identifies the date and time when the object was created.</p>",
+          "type": "DateTime!",
+          "id": "datetime",
+          "href": "/graphql/reference/other#scalar-datetime"
+        },
+        {
+          "name": "id",
+          "description": "<p>The Node ID of the ArchivedEvent object.</p>",
+          "type": "ID!",
+          "id": "id",
+          "href": "/graphql/reference/other#scalar-id"
+        },
+        {
+          "name": "pullRequest",
+          "description": "<p>PullRequest referenced by event.</p>",
+          "type": "PullRequest",
+          "id": "pullrequest",
+          "href": "/graphql/reference/pulls#object-pullrequest"
+        }
+      ],
+      "category": "pulls"
+    },
+    {
       "name": "AutoMergeDisabledEvent",
       "id": "automergedisabledevent",
       "href": "/graphql/reference/pulls#object-automergedisabledevent",
@@ -2134,6 +2179,13 @@
       "isDeprecated": false,
       "fields": [
         {
+          "name": "contributorId",
+          "description": "<p>The opaque identifier for a contributing custom agent. Agents with the same display name can have different identifiers.</p>",
+          "type": "String",
+          "id": "string",
+          "href": "/graphql/reference/other#scalar-string"
+        },
+        {
           "name": "kind",
           "description": "<p>The kind of contributing source.</p>",
           "type": "CopilotCodeReviewSourceKind!",
@@ -2153,6 +2205,20 @@
           "type": "String",
           "id": "string",
           "href": "/graphql/reference/other#scalar-string"
+        },
+        {
+          "name": "pluginName",
+          "description": "<p>The display name of the plugin that supplied the custom agent, if known.</p>",
+          "type": "String",
+          "id": "string",
+          "href": "/graphql/reference/other#scalar-string"
+        },
+        {
+          "name": "scope",
+          "description": "<p>Where the custom agent comes from, if known.</p>",
+          "type": "CopilotCodeReviewSourceScope",
+          "id": "copilotcodereviewsourcescope",
+          "href": "/graphql/reference/pulls#enum-copilotcodereviewsourcescope"
         }
       ],
       "category": "pulls"
@@ -3447,6 +3513,13 @@
         {
           "name": "includesCreatedEdit",
           "description": "<p>Check if this comment was edited and includes an edit with the creation data.</p>",
+          "type": "Boolean!",
+          "id": "boolean",
+          "href": "/graphql/reference/other#scalar-boolean"
+        },
+        {
+          "name": "isArchived",
+          "description": "<p>Indicates whether the pull request is archived.</p>",
           "type": "Boolean!",
           "id": "boolean",
           "href": "/graphql/reference/other#scalar-boolean"
@@ -8202,6 +8275,51 @@
         }
       ],
       "category": "pulls"
+    },
+    {
+      "name": "UnarchivedEvent",
+      "id": "unarchivedevent",
+      "href": "/graphql/reference/pulls#object-unarchivedevent",
+      "description": "<p>Represents an <code>unarchived</code> event on a given pull request.</p>",
+      "isDeprecated": false,
+      "implements": [
+        {
+          "name": "Node",
+          "id": "node",
+          "href": "/graphql/reference/meta#interface-node"
+        }
+      ],
+      "fields": [
+        {
+          "name": "actor",
+          "description": "<p>Identifies the actor who performed the event.</p>",
+          "type": "Actor",
+          "id": "actor",
+          "href": "/graphql/reference/users#interface-actor"
+        },
+        {
+          "name": "createdAt",
+          "description": "<p>Identifies the date and time when the object was created.</p>",
+          "type": "DateTime!",
+          "id": "datetime",
+          "href": "/graphql/reference/other#scalar-datetime"
+        },
+        {
+          "name": "id",
+          "description": "<p>The Node ID of the UnarchivedEvent object.</p>",
+          "type": "ID!",
+          "id": "id",
+          "href": "/graphql/reference/other#scalar-id"
+        },
+        {
+          "name": "pullRequest",
+          "description": "<p>PullRequest referenced by event.</p>",
+          "type": "PullRequest",
+          "id": "pullrequest",
+          "href": "/graphql/reference/pulls#object-pullrequest"
+        }
+      ],
+      "category": "pulls"
     }
   ],
   "interfaces": [
@@ -8274,6 +8392,10 @@
       "isDeprecated": false,
       "values": [
         {
+          "name": "CUSTOM_AGENT",
+          "description": "<p>A custom agent.</p>"
+        },
+        {
           "name": "CUSTOM_INSTRUCTIONS",
           "description": "<p>Custom instructions.</p>"
         },
@@ -8284,6 +8406,32 @@
         {
           "name": "SKILL",
           "description": "<p>A skill.</p>"
+        }
+      ],
+      "category": "pulls"
+    },
+    {
+      "name": "CopilotCodeReviewSourceScope",
+      "id": "copilotcodereviewsourcescope",
+      "href": "/graphql/reference/pulls#enum-copilotcodereviewsourcescope",
+      "description": "<p>Where a contributing custom agent comes from.</p>",
+      "isDeprecated": false,
+      "values": [
+        {
+          "name": "ENTERPRISE",
+          "description": "<p>An enterprise custom agent.</p>"
+        },
+        {
+          "name": "ORGANIZATION",
+          "description": "<p>An organization custom agent.</p>"
+        },
+        {
+          "name": "PLUGIN",
+          "description": "<p>A custom agent supplied by a plugin.</p>"
+        },
+        {
+          "name": "REPOSITORY",
+          "description": "<p>A repository custom agent.</p>"
         }
       ],
       "category": "pulls"
@@ -9332,6 +9480,11 @@
           "href": "/graphql/reference/pulls#object-addedtostackevent"
         },
         {
+          "name": "ArchivedEvent",
+          "id": "archivedevent",
+          "href": "/graphql/reference/pulls#object-archivedevent"
+        },
+        {
           "name": "AssignedEvent",
           "id": "assignedevent",
           "href": "/graphql/reference/issues#object-assignedevent"
@@ -9675,6 +9828,11 @@
           "name": "TransferredEvent",
           "id": "transferredevent",
           "href": "/graphql/reference/issues#object-transferredevent"
+        },
+        {
+          "name": "UnarchivedEvent",
+          "id": "unarchivedevent",
+          "href": "/graphql/reference/pulls#object-unarchivedevent"
         },
         {
           "name": "UnassignedEvent",
