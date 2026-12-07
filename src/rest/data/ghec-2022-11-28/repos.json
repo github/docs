@@ -15959,7 +15959,7 @@
         {
           "type": "object",
           "name": "custom_properties",
-          "description": "<p>The custom properties for the new repository. The keys are the custom property names, and the values are the corresponding custom property values.\nDuring rollout, this parameter is available only for organization-owned repositories when template repository custom properties support has been enabled for the destination organization. Otherwise, providing this parameter returns HTTP 422.</p>"
+          "description": "<p>The custom properties for the new repository. The keys are the custom property names, and the values are the corresponding custom property values.\nThis parameter is only supported for organization-owned repositories. Providing it when the owner is a user returns HTTP 422.</p>"
         }
       ],
       "descriptionHTML": "<p>Creates a new repository using a repository template. Use the <code>template_owner</code> and <code>template_repo</code> route parameters to specify the repository to use as the template. If the repository is not public, the authenticated user must own or be a member of an organization that owns the repository. To check if a repository is available to use as a template, get the repository's information using the <a href=\"https://docs.github.com/enterprise-cloud@latest/rest/repos/repos#get-a-repository\">Get a repository</a> endpoint and check that the <code>is_template</code> key is <code>true</code>.</p>\n<p>OAuth app tokens and personal access tokens (classic) need the <code>public_repo</code> or <code>repo</code> scope to create a public repository, and <code>repo</code> scope to create a private repository.</p>",

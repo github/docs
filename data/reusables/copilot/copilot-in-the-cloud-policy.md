@@ -5,4 +5,6 @@ The **{% data variables.copilot.copilot_in_the_cloud_short %}** policy determine
 * Whether users can access the chat interface or assign work to {% data variables.product.prodname_copilot_short %} on the {% data variables.product.github %} website and {% data variables.product.prodname_mobile %}
 * Whether users can start sessions in cloud sandboxes from local clients ({% data variables.copilot.copilot_cli_short %} and the {% data variables.copilot.github_copilot_app_short %})
 
-This feature is enabled by default. To ensure data security, chat sessions are scoped by default to either a single organization or the user's personal repositories. If you have enabled single sign-on (SSO), users will need to authenticate with SSO to access session data from a repository associated with that organization.
+The feature is enabled by default for eligible members, subject to enterprise and organization policies. By default, a chat session is scoped to one organization or the user's personal repositories. If an organization requires single sign-on (SSO), users must authenticate with SSO to access session data associated with its repositories.
+
+For a comparison of the previous policies and the controls available now, see [AUTOTITLE](/copilot/get-started/whats-changing-with-copilot-in-the-cloud).

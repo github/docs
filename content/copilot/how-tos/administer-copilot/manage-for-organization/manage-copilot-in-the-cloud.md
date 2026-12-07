@@ -30,17 +30,19 @@ category:
 Organizations with {% data variables.copilot.copilot_enterprise_short %} or {% data variables.copilot.copilot_business_short %} can enable or disable these features for members on the {% data variables.product.prodname_copilot_short %} policies page for their organization. See [Enabling {% data variables.product.prodname_copilot_short %} features in your organization](/copilot/how-tos/administer-copilot/manage-for-organization/manage-policies#enabling-copilot-features-and-models-in-your-organization).
 
 * For the "{% data variables.copilot.copilot_in_the_cloud_short %}" policy, select "Enabled".
-* Optionally, for the "MCP servers on {% data variables.product.prodname_dotcom_the_website %}" policy, select "Enabled".
+* Optionally, for the **MCP servers in {% data variables.product.prodname_copilot_short %}** policy, select **Enabled**.
+
+<a id="disabling-the-cloud-agent-in-your-repositories"></a>
 
 ## Disabling the cloud agent in your repositories
 
-By default, {% data variables.product.github %}'s cloud agent is available in all repositories in an organization where **{% data variables.copilot.copilot_in_the_cloud_short %}** is enabled. However, you can block the agent from being used in some or all repositories owned by your organization.
+When **{% data variables.copilot.copilot_in_the_cloud_short %}** is enabled, all repositories in your organization are included by default unless you restrict **Repository access**. If you exclude a repository, people can't chat with {% data variables.product.prodname_copilot_short %} about it on {% data variables.product.prodname_dotcom_the_website %} or {% data variables.product.prodname_mobile %}, or delegate work in it. For the effect of an existing exclusion, see [If you can no longer chat with {% data variables.product.prodname_copilot_short %} about a repository](/copilot/get-started/whats-changing-with-copilot-in-the-cloud#if-you-can-no-longer-chat-with-copilot-about-a-repository).
 
 {% data reusables.profile.access_org %}
 {% data reusables.profile.org_settings %}
 {% data reusables.copilot.cloud-agent-settings %}
-1. Use the "Repository access" control to define which repositories allow the agent.
-1. If you choose "Selected repositories", in the "Select repositories" dialog, select the repositories that allow {% data variables.copilot.copilot_cloud_agent %}, then click **Select**.
+1. Use **Repository access** to choose which repositories allow {% data variables.copilot.copilot_in_the_cloud_short %}.
+1. If you choose **Selected repositories**, select the repositories you want to include, then click **Select**.
 
 Once the agent is enabled for a repository, any user with access to {% data variables.product.prodname_copilot_short %} and write permission for the repository can delegate work to {% data variables.product.prodname_copilot_short %}.
 

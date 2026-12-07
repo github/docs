@@ -85,7 +85,7 @@ Each {% data variables.copilot.copilot_custom_agent_short %} is defined by a Mar
 
 1. Choose which tools your {% data variables.copilot.copilot_custom_agent_short %} should have access to.
 
-   By default, {% data variables.copilot.custom_agents_short %} have access to all tools. If you restrict an agent's access, a `tools` specification is added to the agent file.
+   By default, {% data variables.copilot.custom_agents_short %} have access to all available tools. If you restrict an agent's access, a `tools` specification is added to the agent file. When an agent runs as a subagent, it cannot use the `ask_user` tool, even if you selected it.
 
 1. Restart the CLI to load your new {% data variables.copilot.copilot_custom_agent_short %}.
 
