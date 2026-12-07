@@ -4943,6 +4943,10 @@
           "description": "<p>List of usage report exports</p>"
         },
         {
+          "httpStatusCode": "400",
+          "description": "<p>Bad Request</p>"
+        },
+        {
           "httpStatusCode": "401",
           "description": "<p>Requires authentication</p>"
         },
@@ -5287,6 +5291,10 @@
         {
           "httpStatusCode": "200",
           "description": "<p>Usage report export details</p>"
+        },
+        {
+          "httpStatusCode": "400",
+          "description": "<p>Bad Request</p>"
         },
         {
           "httpStatusCode": "401",
