@@ -35,11 +35,15 @@ All prices are **per 1 million tokens**.
 
 {% data variables.copilot.gpt_56_sol %}, {% data variables.copilot.gpt_56_luna %}, {% data variables.copilot.gpt_6_astra %}, {% data variables.copilot.gpt_6_luna %}, {% data variables.copilot.gpt_6_sol %}, {% data variables.copilot.gpt_61_sol %}, {% data variables.copilot.gpt_61_terra %}, {% data variables.copilot.gpt_62_astra %}, and {% data variables.copilot.gpt_62_sol %} include a cache write cost in addition to cached input. Earlier OpenAI models have no cache write cost.
 
+<div class="table-nowrap-first-column" role="region" aria-label="OpenAI model pricing" tabindex="0">
+
 | Model | Release status | Category | Tier | Threshold (input tokens) | Input | Cached input | Cache write | Output |
 | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: |
 | {% for entry in tables.copilot.models-and-pricing %}{% if entry.provider == "openai" %} |
 | {{ entry.model }} | {{ entry.release_status }} | {{ entry.category }} | {{ entry.tier }} | {{ entry.threshold }} | {{ entry.input }} | {{ entry.cached_input }} | {{ entry.cache_write }} | {{ entry.output }} |
 | {% endif %}{% endfor %} |
+
+</div>
 
 ### Anthropic
 
@@ -47,15 +51,21 @@ All prices are **per 1 million tokens**.
 
 Anthropic models include a cache write cost in addition to cached input.
 
+<div class="table-nowrap-first-column" role="region" aria-label="Anthropic model pricing" tabindex="0">
+
 | Model | Release status | Category | Tier | Threshold (input tokens) | Input | Cached input | Cache write | Output |
 | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: |
 | {% for entry in tables.copilot.models-and-pricing %}{% if entry.provider == "anthropic" %} |
 | {{ entry.model }} | {{ entry.release_status }} | {{ entry.category }} | {% if entry.tier %}{{ entry.tier }}{% else %}Default{% endif %} | {% if entry.threshold %}{{ entry.threshold }}{% else %}Not applicable{% endif %} | {{ entry.input }} | {{ entry.cached_input }} | {{ entry.cache_write }} | {{ entry.output }} |
 | {% endif %}{% endfor %} |
 
+</div>
+
 ### Google
 
 {% data reusables.copilot.extended-context-pricing %}
+
+<div class="table-nowrap-first-column" role="region" aria-label="Google model pricing" tabindex="0">
 
 | Model | Release status | Category | Tier | Threshold (input tokens) | Input | Cached input | Output |
 | --- | --- | --- | --- | --- | ---: | ---: | ---: |
@@ -63,7 +73,11 @@ Anthropic models include a cache write cost in addition to cached input.
 | {{ entry.model }} | {{ entry.release_status }} | {{ entry.category }} | {{ entry.tier }} | {{ entry.threshold }} | {{ entry.input }} | {{ entry.cached_input }} | {{ entry.output }} |
 | {% endif %}{% endfor %} |
 
+</div>
+
 ### Fine-tuned ({% data variables.product.github %})
+
+<div class="table-nowrap-first-column" role="region" aria-label="Fine-tuned model pricing" tabindex="0">
 
 | Model | Release status | Category | Input | Cached input | Output |
 | --- | --- | --- | ---: | ---: | ---: |
@@ -71,7 +85,11 @@ Anthropic models include a cache write cost in addition to cached input.
 | {{ entry.model }} | {{ entry.release_status }} | {{ entry.category }} | {{ entry.input }} | {{ entry.cached_input }} | {{ entry.output }} |
 | {% endif %}{% endfor %} |
 
+</div>
+
 ### Microsoft
+
+<div class="table-nowrap-first-column" role="region" aria-label="Microsoft model pricing" tabindex="0">
 
 | Model | Release status | Category | Input | Cached input | Output |
 | --- | --- | --- | ---: | ---: | ---: |
@@ -79,9 +97,13 @@ Anthropic models include a cache write cost in addition to cached input.
 | {{ entry.model }} | {{ entry.release_status }} | {{ entry.category }} | {{ entry.input }} | {{ entry.cached_input }} | {{ entry.output }} |
 | {% endif %}{% endfor %} |
 
+</div>
+
 ### xAI
 
 {% data reusables.copilot.extended-context-pricing %}
+
+<div class="table-nowrap-first-column" role="region" aria-label="xAI model pricing" tabindex="0">
 
 | Model | Release status | Category | Tier | Threshold (input tokens) | Input | Cached input | Output |
 | --- | --- | --- | --- | --- | ---: | ---: | ---: |
@@ -89,7 +111,11 @@ Anthropic models include a cache write cost in addition to cached input.
 | {{ entry.model }} | {{ entry.release_status }} | {{ entry.category }} | {{ entry.tier }} | {{ entry.threshold }} | {{ entry.input }} | {{ entry.cached_input }} | {{ entry.output }} |
 | {% endif %}{% endfor %} |
 
+</div>
+
 ### Moonshot AI
+
+<div class="table-nowrap-first-column" role="region" aria-label="Moonshot AI model pricing" tabindex="0">
 
 | Model | Release status | Category | Input | Cached input | Output |
 | --- | --- | --- | ---: | ---: | ---: |
@@ -97,15 +123,21 @@ Anthropic models include a cache write cost in addition to cached input.
 | {{ entry.model }} | {{ entry.release_status }} | {{ entry.category }} | {{ entry.input }} | {{ entry.cached_input }} | {{ entry.output }} |
 | {% endif %}{% endfor %} |
 
+</div>
+
 ### Image generation models
 
 Image generation models are billed separately from the model you use for your session. Text sent to the image generation model counts as text input, images sent to the model count as image input, and the generated image counts as image output. Image generation models produce images, not text, so they have no text output price. For more information, see [AUTOTITLE](/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/image-generation).
+
+<div class="table-nowrap-first-column" role="region" aria-label="Image generation model pricing" tabindex="0">
 
 | Model | Release status | Text input | Cached text input | Image input | Cached image input | Image output |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | {% for entry in tables.copilot.image-models-and-pricing %} |
 | {{ entry.model }} | {{ entry.release_status }} | {{ entry.text_input }} | {{ entry.cached_text_input }} | {{ entry.image_input }} | {{ entry.cached_image_input }} | {{ entry.image_output }} |
 | {% endfor %} |
+
+</div>
 
 ## Code completions
 
