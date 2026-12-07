@@ -1970,6 +1970,31 @@ type ArchiveRepositoryPayload {
 }
 
 """
+Represents an 'archived' event on a given pull request.
+"""
+type ArchivedEvent implements Node @docsCategory(name: "pulls") {
+  """
+  Identifies the actor who performed the event.
+  """
+  actor: Actor
+
+  """
+  Identifies the date and time when the object was created.
+  """
+  createdAt: DateTime!
+
+  """
+  The Node ID of the ArchivedEvent object
+  """
+  id: ID!
+
+  """
+  PullRequest referenced by event.
+  """
+  pullRequest: PullRequest
+}
+
+"""
 An object that can have users assigned to it.
 """
 interface Assignable @docsCategory(name: "issues") {
@@ -8006,6 +8031,11 @@ A validated source reported as contributing to a Copilot code review comment.
 """
 type CopilotCodeReviewSource @docsCategory(name: "pulls") {
   """
+  The opaque identifier for a contributing custom agent. Agents with the same display name can have different identifiers.
+  """
+  contributorId: String
+
+  """
   The kind of contributing source.
   """
   kind: CopilotCodeReviewSourceKind!
@@ -8021,12 +8051,27 @@ type CopilotCodeReviewSource @docsCategory(name: "pulls") {
   The validated repository-relative source path, if available. Commit OIDs are not exposed.
   """
   path: String
+
+  """
+  The display name of the plugin that supplied the custom agent, if known.
+  """
+  pluginName: String
+
+  """
+  Where the custom agent comes from, if known.
+  """
+  scope: CopilotCodeReviewSourceScope
 }
 
 """
 The kind of source reported as contributing to a Copilot code review comment.
 """
 enum CopilotCodeReviewSourceKind @docsCategory(name: "pulls") {
+  """
+  A custom agent.
+  """
+  CUSTOM_AGENT
+
   """
   Custom instructions.
   """
@@ -8041,6 +8086,31 @@ enum CopilotCodeReviewSourceKind @docsCategory(name: "pulls") {
   A skill.
   """
   SKILL
+}
+
+"""
+Where a contributing custom agent comes from.
+"""
+enum CopilotCodeReviewSourceScope @docsCategory(name: "pulls") {
+  """
+  An enterprise custom agent.
+  """
+  ENTERPRISE
+
+  """
+  An organization custom agent.
+  """
+  ORGANIZATION
+
+  """
+  A custom agent supplied by a plugin.
+  """
+  PLUGIN
+
+  """
+  A repository custom agent.
+  """
+  REPOSITORY
 }
 
 """
@@ -45546,6 +45616,11 @@ type PullRequest implements Assignable &
   includesCreatedEdit: Boolean!
 
   """
+  Indicates whether the pull request is archived.
+  """
+  isArchived: Boolean!
+
+  """
   The head and base repositories are different.
   """
   isCrossRepository: Boolean!
@@ -48292,6 +48367,7 @@ union PullRequestTimelineItems @docsCategory(name: "pulls") =
   | AddedToProjectEvent
   | AddedToProjectV2Event
   | AddedToStackEvent
+  | ArchivedEvent
   | AssignedEvent
   | AutoMergeDisabledEvent
   | AutoMergeEnabledEvent
@@ -48361,6 +48437,7 @@ union PullRequestTimelineItems @docsCategory(name: "pulls") =
   | SubIssueRemovedEvent
   | SubscribedEvent
   | TransferredEvent
+  | UnarchivedEvent
   | UnassignedEvent
   | UnlabeledEvent
   | UnlockedEvent
@@ -69269,6 +69346,31 @@ type UnarchiveRepositoryPayload {
   The repository that was unarchived.
   """
   repository: Repository
+}
+
+"""
+Represents an 'unarchived' event on a given pull request.
+"""
+type UnarchivedEvent implements Node @docsCategory(name: "pulls") {
+  """
+  Identifies the actor who performed the event.
+  """
+  actor: Actor
+
+  """
+  Identifies the date and time when the object was created.
+  """
+  createdAt: DateTime!
+
+  """
+  The Node ID of the UnarchivedEvent object
+  """
+  id: ID!
+
+  """
+  PullRequest referenced by event.
+  """
+  pullRequest: PullRequest
 }
 
 """
