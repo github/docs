@@ -286,7 +286,7 @@ If you don't see the expected results described in the testing steps, try the fo
 * Make sure that your webhook uses the JSON content type, if you have a choice about what content type to use. For more information about your webhook settings, see [AUTOTITLE](/webhooks/using-webhooks/creating-webhooks).
 * Make sure that both the smee client and your local server are running. You will have these processes running in two separate terminal windows.
 * Make sure that your server is listening to the same port where smee.io is forwarding webhooks. All of the examples in this article use port 3000.
-* Make sure that the path where smee.io is forwarding webhooks matches a route that is defined in your code. All of the examples in this article use the `/webhooks` path.
+* Make sure that the path where smee.io is forwarding webhooks matches a route that is defined in your code. All of the examples in this article use the `/webhook` path.
 * Check for error messages in the terminal windows where you are running the smee client and your local server.
 * Check {% data variables.product.company_short %} to verify that a webhook delivery was triggered. For more information, see [AUTOTITLE](/webhooks/testing-and-troubleshooting-webhooks/viewing-webhook-deliveries).
 * Check your webhook proxy URL on smee.io. You should see an event that corresponds to the event that you triggered or redelivered. This indicates that {% data variables.product.company_short %} successfully sent a webhook delivery to the payload URL that you specified.
@@ -316,7 +316,7 @@ When you do so, you may need to update your code to reflect the host and port wh
 
 ### Update the webhook URL
 
-Once you have a server that is set up to receive webhook traffic from {% data variables.product.company_short %}, update the URL in your webhook settings. You may need to update the route that your code handles to match the path portion of the new URL. For example, if your new webhook URL is `https://example.com/github-webhooks`, you should change the route in these examples from `/webhooks` to `/github-webhooks`.
+Once you have a server that is set up to receive webhook traffic from {% data variables.product.company_short %}, update the URL in your webhook settings. You may need to update the route that your code handles to match the path portion of the new URL. For example, if your new webhook URL is `https://example.com/github-webhooks`, you should change the route in these examples from `/webhook` to `/github-webhooks`.
 
 You should not use smee.io to forward your webhooks in production.
 
