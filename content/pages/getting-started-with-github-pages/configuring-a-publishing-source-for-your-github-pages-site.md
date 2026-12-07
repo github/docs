@@ -49,6 +49,8 @@ Your {% data variables.product.prodname_pages %} site will always be deployed wi
 
 To find potential errors with either the build or deployment, you can check the workflow run for your {% data variables.product.prodname_pages %} site by reviewing your repository's workflow runs. For more information, see [AUTOTITLE](/actions/how-tos/monitor-workflows/view-workflow-run-history). For more information about how to re-run the workflow in case of an error, see [AUTOTITLE](/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs).
 
+If you re-run a workflow run for a site that publishes from a branch, the run builds and deploys the latest commit on your publishing branch, not the commit from the original run.
+
 {% endif %}
 
 ## Publishing with a custom {% data variables.product.prodname_actions %} workflow
