@@ -113,7 +113,7 @@ This section uses an open source Java project called "sofa-jraft" as an example.
 
 1. Click **View** associated with a method to show its definition.
 
-    ![Screenshot of "Dependency mode" with one model for "com.alipay.sofa.jraft.option.BallotBoxOptions.getClosureQueue()". The "+" button is outlined.](/assets/images/help/security/codeql-for-vs-code-model-dependency-mode-expanded.png)
+    ![Screenshot of "Dependency mode" with one model for "com.alipay.sofa.jraft.option.BallotBoxOptions.getClosureQueue()". "View" is outlined.](/assets/images/help/security/codeql-for-vs-code-model-dependency-mode-expanded.png)
 
 1. When you have determined how to model the method, define the "Model type".
 
@@ -144,7 +144,7 @@ The editor will create a separate model file for each package that you model.
 
 Some methods support more than one data flow. It is important to model all the data flows for a method, otherwise you cannot detect all the potential problems associated with using the method. First you model one data flow for the method, and then use the **+** button in the method row to specify a second data flow model.
 
-![Screenshot of the "Dependency mode" view with public methods available in "com.alipay.soft.jraft.option". A "View" option is outlined in orange.](/assets/images/help/security/codeql-for-vs-code-model-dependency-mode-plus.png)
+![Screenshot of the "Dependency mode" view with public methods available in "com.alipay.sofa.jraft.option". The "+" button is outlined in orange.](/assets/images/help/security/codeql-for-vs-code-model-dependency-mode-plus.png)
 
 ## Testing {% data variables.product.prodname_codeql %} model packs in {% data variables.product.prodname_vscode_shortname %}
 

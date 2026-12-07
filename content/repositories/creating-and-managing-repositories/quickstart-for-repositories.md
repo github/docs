@@ -24,7 +24,7 @@ category:
 {% data reusables.repositories.create_new %}
 1. Type a short, memorable name for your repository. For example, "hello-world".
 
-   ![Screenshot of the first step in creating a repository. The "Repository name" field contains the text "hello-world" and is outlined in dark orange.](/assets/images/help/repository/create-repository-name.png)
+   ![Screenshot of the first step in creating a repository. The "Repository name" field contains the text "hello" and is outlined in dark orange.](/assets/images/help/repository/create-repository-name.png)
 1. Optionally, add a description of your repository. For example, "My first repository on {% data variables.product.github %}."
 {% data reusables.repositories.choose-repo-visibility %}
 {% data reusables.repositories.initialize-with-readme %}
