@@ -2,7 +2,7 @@
 title: What changed with Copilot in the cloud
 shortTitle: 'Changes to {% data variables.copilot.copilot_in_the_cloud_short %}'
 allowTitleToDifferFromFilename: true
-intro: 'The October 28, 2026 update brought web and mobile conversations and delegated work under one {% data variables.copilot.copilot_in_the_cloud_short %} policy, changing how repository access and cloud sessions are governed.'
+intro: 'The October 28, 2026, update brought web and mobile conversations and delegated work under one {% data variables.copilot.copilot_in_the_cloud_short %} policy, changing how repository access and cloud sessions are governed.'
 product: '{% data reusables.copilot.plans.permission-paid-plans-no-purchase-link %}'
 versions:
   feature: copilot
@@ -14,7 +14,7 @@ category:
 <!-- expires 2027-05-30 -->
 <!-- At retirement, redirect this article to /copilot/concepts/copilot-surfaces/copilot-on-github. -->
 
-{% data variables.copilot.copilot_in_the_cloud_short %} brings conversations and delegated work together in a single experience on {% data variables.product.prodname_dotcom_the_website %} and {% data variables.product.prodname_mobile %}. Developers can ask questions about a repository and request changes in the same conversation. The October 28, 2026 update brought these activities under one policy so your enterprise can enable and govern them together. See the [launch announcement in the {% data variables.product.github %} Changelog](https://blog.github.com/changelog/2026-10-28-work-from-anywhere-with-a-new-connected-copilot-cloud-experience/).
+{% data variables.copilot.copilot_in_the_cloud_short %} brings conversations and delegated work together in a single experience on {% data variables.product.prodname_dotcom_the_website %} and {% data variables.product.prodname_mobile %}. Developers can ask questions about a repository and request changes in the same conversation. The October 28, 2026, update brought these activities under one policy so your enterprise can enable and govern them together. See the [launch announcement in the {% data variables.product.github %} Changelog](https://blog.github.com/changelog/2026-10-28-work-from-anywhere-with-a-new-connected-copilot-cloud-experience/).
 
 Cloud sandboxes provide isolated, {% data variables.product.github %}-managed environments for this work, rather than using developers' machines. Developers can run sessions in parallel, continue them across clients, and leave work running when they disconnect.
 
