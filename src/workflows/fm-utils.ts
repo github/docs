@@ -1,5 +1,5 @@
 import { existsSync, readFileSync } from 'fs'
-import matter from '@gr2m/gray-matter'
+import matter from '@/frame/lib/gray-matter'
 
 export function checkContentType(filePaths: string[], contentType: string) {
   const unallowedChangedFiles = []

@@ -51,10 +51,10 @@ Runner scale set names are unique within the runner group they belong to. To dep
 
 ## Using labels to target runner scale sets
 
-You can also assign multiple labels to a runner scale set and use them to target runners in your workflow. To configure labels for a runner scale set, set the `runnerScaleSetLabels` values in your `values.yaml` file.
+You can also assign multiple labels to a runner scale set and use them to target runners in your workflow. To configure labels for a runner scale set, set the `scaleSetLabels` values in your `values.yaml` file.
 
 ```yaml
-runnerScaleSetLabels:
+scaleSetLabels:
   - linux
   - gpu
   - private-network

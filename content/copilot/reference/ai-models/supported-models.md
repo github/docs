@@ -84,7 +84,6 @@ Choosing a larger context window or higher reasoning will impact {% data variabl
 | {% data variables.copilot.claude_sonnet_5 %} | {% octicon "check" aria-label="Supported" %} | {% octicon "check" aria-label="Supported" %} |
 | {% data variables.copilot.claude_sonnet_55 %} | {% octicon "check" aria-label="Supported" %} | {% octicon "check" aria-label="Supported" %} |
 | {% data variables.copilot.claude_haiku_55 %} | {% octicon "check" aria-label="Supported" %} | {% octicon "check" aria-label="Supported" %} |
-| {% data variables.copilot.claude_opus_48_fast %} | {% octicon "x" aria-label="Not supported" %} | {% octicon "check" aria-label="Supported" %} |
 | {% data variables.copilot.claude_fable_5 %} | {% octicon "check" aria-label="Supported" %} | {% octicon "check" aria-label="Supported" %} |
 | {% data variables.copilot.claude_fable_51 %} | {% octicon "check" aria-label="Supported" %} | {% octicon "check" aria-label="Supported" %} |
 | {% data variables.copilot.claude_fable_52 %} | {% octicon "check" aria-label="Supported" %} | {% octicon "check" aria-label="Supported" %} |
@@ -209,6 +208,16 @@ Utility models power background features across surfaces, and cannot be disabled
 {% data reusables.copilot.model-autoenablement %}
 
 {% data reusables.copilot.model-autoenablement-excluded-models %}
+
+## Text watermarking
+
+To support transparency about AI-generated content, {% data variables.product.prodname_copilot_short %} uses text watermarking from model providers for text that models generate. A text watermark is an imperceptible signal embedded in the generated text. People can't see it, but detection tools can use it to identify the text as AI-generated.
+
+Each model provider applies its own watermarking technique, so the tools that can detect a watermark vary by provider. Because the watermark is part of the text itself, substantially editing, paraphrasing, or translating the text can weaken or remove it.
+
+Not all {% data variables.product.prodname_copilot_short %} output is watermarked. For example, output from some models and utility models, and {% data variables.copilot.next_edit_suggestions %}, might not include a watermark.
+
+For information about provenance signals on images that {% data variables.product.prodname_copilot_short %} generates, see [AUTOTITLE](/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/image-generation#content-provenance-and-safety).
 
 ## Model support
 

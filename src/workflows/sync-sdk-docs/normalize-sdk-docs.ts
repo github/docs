@@ -11,7 +11,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { parseArgs } from 'node:util'
-import matter from '@gr2m/gray-matter'
+import matter from '@/frame/lib/gray-matter'
 
 import { escapeLiquid } from '@/workflows/sync-sdk-docs/escape-liquid'
 import { stripHiddenBlocks, nextFenceState, type OpenFence } from './strip-hidden-blocks'

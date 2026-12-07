@@ -27,7 +27,7 @@ const primerHouseComponents = [
 
 // Flat config replaces rule options per block instead of merging them,
 // so file overrides call this with an allow list to keep every other ban.
-function primerRestrictedImports(allow: string[] = []): Linter.RuleEntry {
+function restrictedImports(allow: string[] = []): Linter.RuleEntry {
   return [
     'error',
     {
@@ -44,6 +44,15 @@ function primerRestrictedImports(allow: string[] = []): Linter.RuleEntry {
           message:
             'Do not use Primer React experimental components. Build a local component with Primer Brand tokens instead.',
         },
+        ...(allow.includes('@gr2m/gray-matter')
+          ? []
+          : [
+              {
+                name: '@gr2m/gray-matter',
+                message:
+                  'Import from @/frame/lib/gray-matter instead. It stops frontmatter from running JavaScript.',
+              },
+            ]),
       ],
     },
   ]
@@ -158,7 +167,7 @@ export default [
         },
       ],
 
-      'no-restricted-imports': primerRestrictedImports(),
+      'no-restricted-imports': restrictedImports(),
     },
   },
 
@@ -306,13 +315,21 @@ export default [
   {
     files: ['src/search/components/input/SearchOverlay.tsx'],
     rules: {
-      'no-restricted-imports': primerRestrictedImports(['IconButton', 'Banner']),
+      'no-restricted-imports': restrictedImports(['IconButton', 'Banner']),
     },
   },
   {
     files: ['src/search/components/input/AskAIResults.tsx'],
     rules: {
-      'no-restricted-imports': primerRestrictedImports(['IconButton']),
+      'no-restricted-imports': restrictedImports(['IconButton']),
+    },
+  },
+
+  // The wrapper is the only file that may import gray-matter directly.
+  {
+    files: ['src/frame/lib/gray-matter.ts'],
+    rules: {
+      'no-restricted-imports': restrictedImports(['@gr2m/gray-matter']),
     },
   },
 

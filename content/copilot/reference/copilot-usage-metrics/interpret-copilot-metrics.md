@@ -43,7 +43,7 @@ The "Requests per chat mode" and "Agent adoption" charts show how developers are
 
 ## Reviewing customization adoption with the API
 
-To assess how developers adopt customizations across {% data variables.copilot.copilot_cli_short %}, {% data variables.product.prodname_vscode_shortname %}, and other supported clients, use the usage metrics API. It reports skills, custom agents, Model Context Protocol (MCP) server connection activity, slash commands, and plugins for enterprises and organizations. The fields appear in per-user and aggregated 1-day reports, per-user 28-day reports, and aggregated 28-day `day_totals`. They are not available in the dashboard. For field definitions, supported clients, and minimum versions for reporting names, see [AUTOTITLE](/copilot/reference/copilot-usage-metrics/copilot-usage-metrics#customization-fields-api-only).
+To assess how developers adopt customizations across {% data variables.copilot.copilot_cli_short %}, {% data variables.product.prodname_vscode_shortname %}, and other supported clients, use the usage metrics API. It reports skills, custom agents, Model Context Protocol (MCP) server connection activity, slash commands, and plugins for enterprises and organizations. The fields appear in per-user and aggregated 1-day reports, per-user 28-day reports, and aggregated 28-day `day_totals`. They are not available in the dashboard. For field definitions, supported clients, and minimum versions for reporting names, see [AUTOTITLE](/copilot/reference/copilot-usage-metrics/metrics-api-fields#customization-fields-api-only).
 
 `interaction_count` represents a different event for each category: skill invocations, custom agent starts, MCP connection or reconnection attempts, slash command invocations, or plugin-associated skill invocations. These values count activity events, not users. MCP counts include both successful and failed connection attempts, but not tool calls through an already connected server or ongoing server use. Every plugin interaction is already included in skill interaction counts, while skill interactions that are not associated with a plugin appear only in skill totals. Do not add plugin and skill interaction counts together.
 
@@ -85,7 +85,7 @@ The "Language usage" and "Language usage per day" charts show which programming 
 
 ## Reviewing adoption cohorts
 
-The impact dashboard's adoption cohort distribution shows the share of users in each phase, and how that distribution shifts over time. For what each phase means and how classification works, see [AUTOTITLE](/copilot/reference/copilot-usage-metrics/copilot-usage-metrics#ai-adoption-phase-fields).
+The impact dashboard's adoption cohort distribution shows the share of users in each phase, and how that distribution shifts over time. For what each phase means and how classification works, see [AUTOTITLE](/copilot/reference/copilot-usage-metrics/ai-adoption-phases).
 
 | Signal | What it suggests | Suggested action |
 |:--|:--|:--|

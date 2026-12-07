@@ -29,13 +29,15 @@ type WorkflowMeta = {
     name: string
     on: WorkflowTriggers
     permissions: Record<string, string>
+    env?: Record<string, unknown>
     jobs: Record<string, WorkflowJob>
   }
 }
 
 interface WorkflowJob {
   if?: string
-  permissions?: Record<string, string>
+  permissions?: Record<string, string> | string
+  env?: Record<string, unknown>
   steps: WorkflowStep[]
 }
 
@@ -301,6 +303,35 @@ function isDirectCfsActionStep(step: WorkflowStep): boolean {
   return (step.uses || '').startsWith('github/cfs-at-github/npm@')
 }
 
+// A Copilot token in the step env means a script starts Copilot, even without a direct copilot call.
+// update.ts starts Copilot with whichever supported token it gets, so match the launcher too.
+function isAiStep(step: WorkflowStep): boolean {
+  return (
+    (step.uses || '').startsWith('actions/ai-inference@') ||
+    /(^|\s)copilot\s+-/m.test(step.run || '') ||
+    /\bsrc\/content-pipelines\/scripts\/update\.ts\b/.test(step.run || '') ||
+    Object.hasOwn((step.env as Record<string, unknown> | undefined) ?? {}, 'COPILOT_GITHUB_TOKEN')
+  )
+}
+
+function grantsIdToken(permissions: Record<string, string> | string | undefined): boolean {
+  return (
+    permissions === 'write-all' ||
+    (typeof permissions === 'object' && permissions['id-token'] === 'write')
+  )
+}
+
+// A Copilot token set at workflow or job scope reaches every step in the job.
+function jobRunsShellAiStepWithIdToken(data: WorkflowMeta['data'], job: WorkflowJob): boolean {
+  if (!grantsIdToken(job.permissions ?? data.permissions)) return false
+  const inheritsCopilotToken = [data.env, job.env].some(
+    (env) => env && Object.hasOwn(env, 'COPILOT_GITHUB_TOKEN'),
+  )
+  return (job.steps || []).some(
+    (step) => Boolean(step.run) && (inheritsCopilotToken || isAiStep(step)),
+  )
+}
+
 function isCfsSetupStep(step: WorkflowStep): boolean {
   const action = (step.uses || '').replace(/\/+$/, '')
   return action.endsWith('/node-npm-setup-cfs') || isDirectCfsActionStep(step)
@@ -359,6 +390,13 @@ const weeklyWorkflows = dailyWorkflows.filter(({ data }) =>
 )
 
 describe('GitHub Actions workflows', () => {
+  test('Copilot setup does not fetch private early-access content', () => {
+    const workflow = workflows.find(({ filename }) => filename === 'copilot-setup-steps.yml')!
+    const steps = workflow.data.jobs['copilot-setup-steps'].steps
+    expect(steps.map((step) => step.uses)).not.toContain('./.github/actions/get-docs-early-access')
+    expect(steps.map((step) => step.with?.repository)).not.toContain('github/docs-early-access')
+  })
+
   test.each(cfsSetupWorkflows)('passes CFS variables at workflow scope $filename', ({ data }) => {
     for (const job of Object.values(data.jobs)) {
       for (const step of job.steps || []) {
@@ -372,9 +410,11 @@ describe('GitHub Actions workflows', () => {
   test.each(cfsSetupWorkflows)('requires CFS job permissions and scope $filename', ({ data }) => {
     for (const job of Object.values(data.jobs)) {
       if (!job.steps?.some(isCfsSetupStep)) continue
-      const permissions = job.permissions ?? data.permissions
-      expect(permissions?.['id-token']).toBe('write')
-      expect(['read', 'write']).toContain(permissions?.contents)
+      // CFS jobs list scopes explicitly, never write-all.
+      expect(typeof (job.permissions ?? data.permissions)).toBe('object')
+      const permissions = (job.permissions ?? data.permissions) as Record<string, string>
+      expect(permissions['id-token']).toBe('write')
+      expect(['read', 'write']).toContain(permissions.contents)
       expect(hasDocsInternalOnlyRepositoryGuard(job.if)).toBe(true)
 
       const directIndex = job.steps.findIndex(isDirectCfsActionStep)
@@ -393,9 +433,6 @@ describe('GitHub Actions workflows', () => {
   test.each(cfsSetupWorkflows)(
     'removes CFS credentials before AI steps run $filename',
     ({ data }) => {
-      const isAiStep = (step: WorkflowStep) =>
-        (step.uses || '').startsWith('actions/ai-inference@') ||
-        /(^|\s)copilot\s+-/m.test(step.run || '')
       const isCfsCleanupStep = (step: WorkflowStep) =>
         (step.run || '').includes('rm -rf "$(dirname "$NPM_CONFIG_USERCONFIG")"')
       for (const job of Object.values(data.jobs)) {
@@ -411,6 +448,42 @@ describe('GitHub Actions workflows', () => {
       }
     },
   )
+
+  // Same-user code can read the OIDC request variables from its parent shell, so env -u isn't enough.
+  test.each(workflows)('runs shell AI steps without id-token: write $filename', ({ data }) => {
+    for (const job of Object.values(data.jobs)) {
+      expect(jobRunsShellAiStepWithIdToken(data, job)).toBe(false)
+    }
+  })
+
+  test('shell AI step guard covers the update.ts launcher, inherited tokens, and write-all', () => {
+    const updateStep = { run: 'npx tsx src/content-pipelines/scripts/update.ts' }
+    const otherStep = { run: 'npm run lint' }
+    const data = { name: 'fixture', on: {}, permissions: { contents: 'read' }, jobs: {} }
+    const idTokenJob = { permissions: { 'id-token': 'write' }, steps: [updateStep] }
+    const otherJob = { ...idTokenJob, steps: [otherStep] }
+
+    expect(jobRunsShellAiStepWithIdToken(data, otherJob)).toBe(false)
+    expect(jobRunsShellAiStepWithIdToken(data, idTokenJob)).toBe(true)
+    expect(
+      jobRunsShellAiStepWithIdToken(data, {
+        ...idTokenJob,
+        steps: [{ ...updateStep, env: { GH_TOKEN: 'x' } }],
+      }),
+    ).toBe(true)
+    expect(
+      jobRunsShellAiStepWithIdToken(data, { ...otherJob, env: { COPILOT_GITHUB_TOKEN: 'x' } }),
+    ).toBe(true)
+    expect(
+      jobRunsShellAiStepWithIdToken({ ...data, env: { COPILOT_GITHUB_TOKEN: 'x' } }, otherJob),
+    ).toBe(true)
+    expect(
+      jobRunsShellAiStepWithIdToken(data, {
+        permissions: 'write-all',
+        steps: [{ ...otherStep, env: { COPILOT_GITHUB_TOKEN: 'x' } }],
+      }),
+    ).toBe(true)
+  })
 
   test('CFS regression guards cover direct calls and reject weak repository guards', () => {
     expect(cfsSetupWorkflows.some(({ filename }) => filename === 'changelog-agent.yml')).toBe(true)

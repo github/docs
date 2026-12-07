@@ -925,6 +925,10 @@ export function correctTranslatedContentStrings(
   }
 
   if (context.code === 'ru') {
+    content = content.replace(
+      /(\{%-?\s*(?:ifversion|elsif)\s+)репозиторий-совместная работа(\s*-?%\})/g,
+      '$1repository-collaborators$2',
+    )
     content = content.replaceAll(
       '{% данных {% данных variables.product.prodname_dotcom %} нижнего колонтитула {% ghversion %}, для всех пользователей и участников совместной работы на всех страницах репозитория и организации для репозиториев и организаций, принадлежащих к корпоративным variables.location.product_location_enterprise{%endif %}.',
       '{% data variables.product.prodname_dotcom %} нижнего колонтитула{% ifversion ghes %}, для всех пользователей и на всех страницах {% data variables.location.product_location_enterprise %}{% elsif ghec %} для всех пользователей и участников совместной работы на всех страницах репозитория и организации для репозиториев и организаций, принадлежащих к предприятию{% endif %}.',
@@ -1198,9 +1202,18 @@ export function correctTranslatedContentStrings(
       '{%. Назначение roleColumns = "read,triage,write,maintain", admin" | split: "," -%}',
       '{%- assign roleColumns = "read,triage,write,maintain,admin" | split: "," -%}',
     )
+
+    content = content.replace(
+      /\{%[—–-]\s*назначение roleColumns = "([a-z,]+)",\s*admin"(\s*\|\s*split:\s*","\s*-?%\})/g,
+      '{%- assign roleColumns = "$1,admin"$2',
+    )
   }
 
   if (context.code === 'fr') {
+    content = content.replace(
+      /(\{%-?\s*(?:ifversion|elsif)\s+management-console-manage-ghes-)parité(\s*-?%\})/g,
+      '$1parity$2',
+    )
     content = content.replaceAll('{% espaces de code %}', '{% codespaces %}')
     content = content.replaceAll('{%- espaces de code %}', '{%- codespaces %}')
     content = content.replaceAll('{% sinon %}', '{% else %}')
@@ -1355,6 +1368,11 @@ export function correctTranslatedContentStrings(
     content = content.replaceAll(
       'automatisation{% endif %} »{% elsif ghes %} de la barre latérale',
       'automatisation »{% elsif ghes %}{% endif %} de la barre latérale',
+    )
+
+    content = content.replaceAll(
+      'de {% data variables.product.prodname_ai_scan %}{% endif %} et de {% data variables.product.prodname_codeql %}{% ifversion ai-powered-security-detections %} dans',
+      'de {% data variables.product.prodname_codeql %}{% ifversion ai-powered-security-detections %} et de {% data variables.product.prodname_ai_scan %}{% endif %} dans',
     )
   }
 
@@ -1566,6 +1584,10 @@ export function correctTranslatedContentStrings(
     content = content.replace(
       /\{% endif %\}\s*\{% data variables\.product\.prodname_codeql %\} 및 AI Scan\{% ifversion ai-powered-security-detections %\}이/g,
       '{% data variables.product.prodname_codeql %}{% ifversion ai-powered-security-detections %} 및 AI Scan{% endif %}이',
+    )
+    content = content.replace(
+      /\{% data variables\.product\.prodname_ai_scan %\}\s*\{% endif %\} 및 \{% data variables\.product\.prodname_codeql %\}\{% ifversion ai-powered-security-detections %\}가/g,
+      '{% data variables.product.prodname_codeql %}{% ifversion ai-powered-security-detections %} 및 {% data variables.product.prodname_ai_scan %}{% endif %}가',
     )
   }
 

@@ -117,6 +117,27 @@ Repository, organization, and enterprise policies determine whether internal rep
 
 {% endif %}
 
+{% ifversion sha256-repositories %}
+
+## About SHA-256 repositories
+
+> [!NOTE]
+> SHA-256 repositories are in {% data variables.release-phases.public_preview %} and subject to change.
+
+Git identifies every object in a repository, such as a commit or a file, by an object ID. The object ID is a hash of the object's contents. By default, repositories on {% data variables.product.github %} use the SHA-1 hash algorithm. When you create a repository, you can choose the more secure SHA-256 algorithm instead. To create a SHA-256 repository on your computer, run `git init --object-format=sha256`.
+
+Before you create a SHA-256 repository, keep these points in mind:
+
+* You can't change a repository's hash algorithm after you create it. Repositories created with SHA-1 continue to use SHA-1, and you can't convert them to SHA-256 in place.
+* Git can't push or fetch between repositories that use different hash algorithms. Clones and forks use the same hash algorithm as the original repository.
+* SHA-256 object IDs are 64 hexadecimal characters long, compared with 40 for SHA-1. Make sure any tools or scripts that read object IDs can handle both lengths. This includes the all-zero object ID that `push` webhook payloads use when a branch or tag is created or deleted.
+* You need Git 2.30 or later to work with SHA-256 repositories. To clone an empty SHA-256 repository, you need Git 2.41 or later.
+* {% data variables.product.prodname_cli %} and {% data variables.product.prodname_desktop %} don't have an option to create SHA-256 repositories.
+
+Don't use the length of a repository's object IDs to determine its hash algorithm. Instead, to check a local repository, run `git rev-parse --show-object-format`. To check a repository on {% data variables.product.github %}, use the REST API. For more information, see [AUTOTITLE](/rest/repos/repos#get-the-hash-algorithm-for-a-repository).
+
+{% endif %}
+
 ## Next steps
 
 Here are some helpful resources for taking your next steps with repositories.

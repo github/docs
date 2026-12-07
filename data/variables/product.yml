@@ -39,6 +39,9 @@ prodname_enterprise_backup_service: 'GitHub Enterprise Server Backup Service'
 # GitHub Connect (enterprise accounts, other unified features)
 prodname_github_connect: 'GitHub Connect'
 
+# GitHub Enterprise Monitor
+prodname_enterprise_monitor: 'GitHub Enterprise Monitor'
+
 # GitHub Enterprise Importer
 prodname_importer_proper_name: 'GitHub Enterprise Importer'
 prodname_importer_secondary_name: Importer
@@ -78,6 +81,10 @@ prodname_octernships: 'GitHub Octernships'
 prodname_octernship_singular: 'GitHub Octernship'
 prodname_certifications: 'GitHub Certifications'
 prodname_certifications_singular: 'GitHub Certification'
+
+# GitHub Social Impact
+prodname_github_for_nonprofits: 'GitHub for Nonprofits'
+prodname_nonprofit_developer_pack: 'GitHub Nonprofit Developer Pack'
 
 # GitHub Expert Services
 prodname_expert_services: 'GitHub Expert Services'

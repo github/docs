@@ -486,6 +486,8 @@ When configured with the PascalCase event name `PreToolUse`, the payload uses sn
 }
 ```
 
+<a id="claude-format-matchers-pascalcase-pretooluse"></a>
+
 **Claude-format matchers (PascalCase `PreToolUse`):** Hooks configured with the PascalCase event name `PreToolUse`—as used in Claude Code plugins and the Open Plugins format—apply Claude's matcher semantics instead of the native regex rule:
 
 * `*`, `**`, or an empty `matcher` value fires for every tool.

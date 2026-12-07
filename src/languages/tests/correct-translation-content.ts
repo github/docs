@@ -2832,6 +2832,33 @@ Para más información, consulta "[AUTOTITLE](/path)".
     })
   })
 
+  describe('technical-content#8326 per-file fixes', () => {
+    async function expectRenders(content: string) {
+      await render(content, 'free-pro-team@latest')
+      await render(content, ghesVersion)
+    }
+
+    test('fr: viewing-metrics-for-pull-request-alerts intro swaps endif and ifversion', async () => {
+      const broken =
+        'Surveillez les performances de {% data variables.product.prodname_ai_scan %}{% endif %} et de {% data variables.product.prodname_codeql %}{% ifversion ai-powered-security-detections %} dans les pull requests de vos organisations.'
+      const fixed =
+        'Surveillez les performances de {% data variables.product.prodname_codeql %}{% ifversion ai-powered-security-detections %} et de {% data variables.product.prodname_ai_scan %}{% endif %} dans les pull requests de vos organisations.'
+      expect(fix(broken, 'fr')).toBe(fixed)
+      expect(fix(fixed, 'fr')).toBe(fixed)
+      await expectRenders(fixed)
+    })
+
+    test('ko: code-scanning-on-pull-requests intro swaps endif and ifversion', async () => {
+      const broken =
+        '\n              {% data variables.product.prodname_ai_scan %}\n              {% endif %} 및 {% data variables.product.prodname_codeql %}{% ifversion ai-powered-security-detections %}가 조직 전체의 끌어오기 요청에서 취약성을 찾아내고 방지하는 데 어떻게 도움이 되는지 알아보세요.'
+      const fixed =
+        '{% data variables.product.prodname_codeql %}{% ifversion ai-powered-security-detections %} 및 {% data variables.product.prodname_ai_scan %}{% endif %}가 조직 전체의 끌어오기 요청에서 취약성을 찾아내고 방지하는 데 어떻게 도움이 되는지 알아보세요.'
+      expect(fix(broken, 'ko')).toBe(fixed)
+      expect(fix(fixed, 'ko')).toBe(fixed)
+      await expectRenders(fixed)
+    })
+  })
+
   describe('es: you-can-fork.md per-file fix', () => {
     test('replaces leading elsif with ifversion', () => {
       const broken = '{% elsif ghes or ghec %} Puedes bifurcar...'
@@ -3958,6 +3985,48 @@ Para más información, consulta "[AUTOTITLE](/path)".
 
     test('leaves English octicon names unchanged', () => {
       const good = '{% octicon "check" aria-label="Included" %}'
+      expect(fix(good, 'ru')).toBe(good)
+    })
+  })
+
+  describe('ru roleColumns assign with em dash trim hyphen', () => {
+    test('restores assign, trim hyphen, and the role list quoting', () => {
+      expect(
+        fix(
+          '{%— назначение roleColumns = "read,triage,moderate,write,maintain", admin" | split: "," -%}',
+          'ru',
+        ),
+      ).toBe(
+        '{%- assign roleColumns = "read,triage,moderate,write,maintain,admin" | split: "," -%}',
+      )
+    })
+
+    test('leaves correct assign unchanged', () => {
+      const good = '{%- assign roleColumns = "read,triage,write,maintain,admin" | split: "," -%}'
+      expect(fix(good, 'ru')).toBe(good)
+    })
+  })
+
+  describe('translated feature flag names in conditions', () => {
+    test('restores the fr management-console-manage-ghes-parity flag', () => {
+      expect(fix('{% ifversion management-console-manage-ghes-parité %}', 'fr')).toBe(
+        '{% ifversion management-console-manage-ghes-parity %}',
+      )
+    })
+
+    test('leaves the correct fr flag unchanged', () => {
+      const good = '{% ifversion management-console-manage-ghes-parity %}'
+      expect(fix(good, 'fr')).toBe(good)
+    })
+
+    test('restores the ru repository-collaborators flag', () => {
+      expect(fix('{% ifversion репозиторий-совместная работа %}', 'ru')).toBe(
+        '{% ifversion repository-collaborators %}',
+      )
+    })
+
+    test('leaves the correct ru flag unchanged', () => {
+      const good = '{% ifversion repository-collaborators %}'
       expect(fix(good, 'ru')).toBe(good)
     })
   })
