@@ -29,7 +29,7 @@ category:
 
 On the {% data variables.product.github %} website and {% data variables.product.prodname_mobile %}, {% data variables.product.prodname_copilot %} can answer questions about your repositories, plan and make changes, review pull requests, and automate repository tasks. You can ask questions and delegate work from a conversation, and use {% data variables.product.prodname_copilot_short %} directly in your issue and pull request workflows.
 
-With the new **{% data variables.copilot.copilot_in_the_cloud_short %}** experience, you can move between web or mobile and local clients ({% data variables.copilot.github_copilot_app_short %}, {% data variables.product.prodname_vscode_shortname %}, or {% data variables.copilot.copilot_cli_short %}), working with and steering {% data variables.product.prodname_copilot_short %} in the same session.
+With the new **{% data variables.copilot.copilot_in_the_cloud_short %}** experience, sessions that run in a cloud sandbox can continue between web or mobile and local clients ({% data variables.copilot.github_copilot_app_short %}, {% data variables.product.prodname_vscode_shortname %}, or {% data variables.copilot.copilot_cli_short %}). You can work with and steer {% data variables.product.prodname_copilot_short %} in the same session across these clients.
 
 {% data reusables.copilot.copilot-cloud-on-github-note %}
 
@@ -43,7 +43,7 @@ For example, you might use chat to understand how a repository handles authentic
 
 ## Key concepts for {% data variables.copilot.copilot_in_the_cloud_short %}
 
-{% data variables.copilot.copilot_in_the_cloud_short %} allows for a continuous task flow. {% data variables.product.prodname_copilot_short %} sessions that you start on in a cloud environment on {% data variables.product.github %} can continue seamlessly across different clients, such as the {% data variables.copilot.github_copilot_app %}, your IDE, mobile, and CLI. Your work and context are preserved across these clients, meaning you can move from asking questions to agentic work to task completion, in the same conversation.
+In {% data variables.copilot.copilot_in_the_cloud_short %}, a session can combine repository questions, planning, and code changes in one conversation. The environment determines where {% data variables.product.prodname_copilot_short %} runs and whether you can resume the session in another client.
 
 ### Client, session, and environment
 
@@ -61,12 +61,14 @@ For more information, see [AUTOTITLE](/copilot/concepts/security-governance-and-
 
 You can start a chat session with the following contexts automatically attached:
 
-* All repositories, owned by you or by an organization.
-* A specific file, issue, pull request.
+* All accessible repositories owned by you or by one organization.
+* A specific file, issue, or pull request.
 * A specific repository and branch.
 * A space.
 
 You can attach context with the repository selector, the **+** menu, or **@** mentions.
+
+By default, a chat session is scoped to one organization or your personal repositories. Repository access and organization policies still apply to the context you select.
 
 To let {% data variables.product.prodname_copilot_short %} retrieve information from supported services during a task, use customizations such as {% data variables.product.prodname_copilot_short %} connectors and personal custom Model Context Protocol (MCP) servers.
 
@@ -78,28 +80,39 @@ Choose a cloud sandbox when you want to continue a session across supported {% d
 
 ### Comparison of {% data variables.product.prodname_actions %}-based sessions and cloud sandboxes
 
-In {% data variables.copilot.copilot_in_the_cloud_short %}, you have three environment choices: Cloud (a cloud sandbox), {% data variables.product.prodname_actions %}-based, and Remote (a connection to a custom environment).
+The environments available in {% data variables.copilot.copilot_in_the_cloud_short %} depend on the client and workflow. Where you can choose between **Cloud** (a cloud sandbox) and **Actions** (a {% data variables.product.prodname_actions %}-based environment), **Cloud** is the default. Assigning an issue to {% data variables.product.prodname_copilot_short %} or mentioning `@copilot` in a pull request still starts a {% data variables.product.prodname_actions %}-based session.
+
+You choose the environment when you start a session. To use a different environment, start a new session. For entry points and environment selection, see [AUTOTITLE](/copilot/how-tos/use-copilot-agents/cloud-agent/start-copilot-sessions).
+
+Some clients also offer **Remote**, a connection to a custom environment that you manage. See [AUTOTITLE](/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/create-a-custom-environment).
 
 Initial performance testing on {% data variables.product.github %} indicates that sessions in cloud sandboxes completed execution faster on average than {% data variables.product.prodname_actions %}-based sessions.
 
 The following table compares {% data variables.product.prodname_actions %}-based sessions and cloud sandbox-based sessions.
 
-| | {% data variables.product.prodname_actions %} | Cloud sandbox |
+{% rowheaders %}
+
+| Capability | {% data variables.product.prodname_actions %} | Cloud sandbox |
 | --- | --- | --- |
 | **Session continuity** | Sessions are only available on the {% data variables.product.github %} website. | Sessions can be shared and resumed across clients. |
-| **Repository scoping** | Sessions require a repository. Changes are made only in the specific, single repository context. | Sessions can span across repositories in one organization. Changes can be made across multiple repositories |
-| **Chat data retention** | Data is retained for 28 days. | Data is retained for the life of the account. |
+| **Repository scoping** | Sessions require a repository. Changes are made only in the specific, single repository context. | Sessions can work across multiple repositories with the same owner, either your personal account or one organization. |
+| **Session data** | The runner environment is removed when the session ends. You can view the session log on {% data variables.product.prodname_dotcom_the_website %}. | A stopped sandbox keeps a snapshot so you can resume with your files and work in progress. |
+| **Session sharing** | Sessions are shared by default with people who have access to the repository. | Sessions are unshared by default. You can share a session with people who have access to the repository. |
 | **Custom environments** | Supports {% data variables.product.prodname_actions %}-specific custom compute, network and setup configuration, and self-hosted runners. | Cloud sandboxes honor repository and organization firewall allowlists, but do not support custom compute, {% data variables.product.prodname_actions %}-specific setup steps, or self-hosted runners. |
 | **Customizations and tool sharing** | Supports custom instructions, MCP servers, and content exclusions. | Supports custom instructions, dotfiles personalization, repository and personal MCP servers, connectors, and content exclusions with a single configuration across all cloud sandboxes. |
 | **Why choose this environment** | Suitable when you need repository-specific integrations, custom environments, or self-hosted runners. | Suitable for cross-repository chat, quick access to AI models, and when custom compute or network configurations are not required in cloud sandboxes. |
 
-In the {% data variables.copilot.copilot_in_the_cloud_short %} experience, cloud and {% data variables.product.prodname_actions %} compute draw on the same monthly {% data variables.product.github %} account allowance, separate from {% data variables.product.prodname_ai_credits_short %}. For details, see [AUTOTITLE](/billing/concepts/product-billing/cloud-and-local-sandboxes).
+{% endrowheaders %}
+
+Cloud sandbox compute and memory draw on the same monthly included compute usage as eligible {% data variables.product.prodname_actions %} runners, separate from {% data variables.product.prodname_ai_credits_short %}. While a sandbox is stopped, snapshot storage is metered. For rates, included usage, and billing ownership, see [AUTOTITLE](/billing/concepts/product-billing/cloud-and-local-sandboxes).
 
 ## Access and availability
 
 Available {% data variables.product.prodname_copilot_short %} features depend on your plan and organization policies. For setup guidance, see [AUTOTITLE](/copilot/how-tos/copilot-on-github/set-up-copilot). For usage allowances and costs, see [AUTOTITLE](/copilot/concepts/billing-and-usage).
 
-Repository owners and administrators can disable {% data variables.product.prodname_copilot_short %} for particular repositories, even when your plan and policies otherwise allow you to use it. Organization and enterprise policies continue to apply. See [AUTOTITLE](/copilot/concepts/enterprise/cloud-agent-access).
+Repository owners and administrators can disable {% data variables.product.prodname_copilot_short %} for particular repositories, even when your plan and policies otherwise allow you to use it. Organization and enterprise policies continue to apply. See [AUTOTITLE](/copilot/how-tos/administer-copilot/manage-for-enterprise/manage-agents/manage-copilot-in-the-cloud).
+
+Policy coverage differs between cloud sandbox and {% data variables.product.prodname_actions %}-based sessions. Check the environment-specific support in [AUTOTITLE](/copilot/reference/supported-surfaces-for-policies).
 
 To view organization data or sessions, you must meet your organization's single sign-on requirements.
 
@@ -113,6 +126,8 @@ You can start working with {% data variables.product.prodname_copilot_short %} f
 * The {% data variables.product.prodname_copilot_short %} panel, displayed when starting a session within a file, issue, or pull request
 * Your {% data variables.product.github %} dashboard at [github.com](https://github.com?ref_product=copilot&ref_type=engagement&ref_style=text&utm_source=dotcom-surface-concept-doc&utm_medium=docs&utm_campaign=universe-2026)
 * The **Agents** tab or panel within a repository
+
+In {% data variables.product.prodname_mobile %}, tap the **{% octicon "copilot" aria-hidden="true" aria-label="Copilot" %}** icon to start a conversation or return to your sessions. For setup and task entry points, see [AUTOTITLE](/copilot/how-tos/use-copilot-agents/cloud-agent/use-cloud-agent-on-mobile).
 
 ## Ways to work with {% data variables.product.prodname_copilot_short %}
 
@@ -142,7 +157,7 @@ On {% data variables.product.github %}, {% data variables.copilot.copilot_code-r
 
 ### Getting pull requests ready to merge
 
-With {% data variables.copilot.agent_merge %}, {% data variables.product.prodname_copilot_short %} watches a pull request and works on the blockers you select: failed {% data variables.product.prodname_actions %} workflows, merge conflicts, or both. Enable it with **Watch and fix** in the pull request's merge box. You can also enable it automatically for pull requests you create. See [AUTOTITLE](/copilot/how-tos/copilot-on-github/use-copilot-agents/get-pull-requests-ready-to-merge).
+With {% data variables.copilot.agent_merge %}, {% data variables.product.prodname_copilot_short %} watches a pull request and works on the blockers you select: failed {% data variables.product.prodname_actions %} workflows, merge conflicts, or both. Enable it with **Watch and fix** in the pull request's merge box. You can also enable it automatically for pull requests you create. See [AUTOTITLE](/copilot/how-tos/copilot-on-github/use-copilot-agents/watch-and-fix-pull-requests).
 
 ### Automations and agentic workflows
 
@@ -153,6 +168,8 @@ With {% data variables.copilot.agent_merge %}, {% data variables.product.prodnam
 ## Session history and remote control
 
 On {% data variables.product.github %}, session logs show the work and tools used. Shared sessions and pull requests let teammates with repository access follow the work and review changes. Logs do not replace your own review and testing. See [AUTOTITLE](/copilot/how-tos/copilot-on-github/use-copilot-agents/manage-and-track-agents).
+
+Session syncing, sharing, and remote control are separate capabilities. Syncing a local session makes its history available in your account without sharing it with other people or enabling remote control. See [AUTOTITLE](/copilot/concepts/security-governance-and-network-settings/session-data).
 
 To monitor and steer a session started from {% data variables.copilot.copilot_cli %}, enable remote control. The session continues running on your original local machine, which must stay online. See [AUTOTITLE](/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/about-remote-control).
 
@@ -188,7 +205,7 @@ Some existing {% data variables.copilot.copilot_spaces_short %} that include dat
 
 On {% data variables.product.prodname_dotcom_the_website %} and {% data variables.product.prodname_mobile %}, available models depend on your plan and account policies. See [AUTOTITLE](/copilot/reference/ai-models/supported-models).
 
-For {% data variables.copilot.copilot_in_the_cloud_short %}, the ability to select a model also depends on how you start the task. See [AUTOTITLE](/copilot/how-tos/use-copilot-agents/cloud-agent/changing-the-ai-model).
+For agent tasks, model selection also depends on how you start the task. If the entry point does not offer a model picker, {% data variables.product.prodname_copilot_short %} uses **Auto**. Supported models can also offer a reasoning-level selector. Higher reasoning levels can take longer and use more {% data variables.product.prodname_ai_credits_short %}. For the available options and supported entry points, see [AUTOTITLE](/copilot/how-tos/use-copilot-agents/cloud-agent/changing-the-ai-model).
 
 ## {% data variables.product.prodname_copilot_short %} limitations and compatibility
 
@@ -200,7 +217,7 @@ For information about built-in security protections, see [AUTOTITLE](/copilot/co
 
 * **Repository scope**: When {% data variables.product.prodname_copilot_short %} runs on {% data variables.product.prodname_actions %}, {% data variables.product.prodname_copilot_short %} can only make changes in the repository specified when you start a task. It cannot make changes across multiple repositories in one run. However, sessions that run in a cloud sandbox *can* work across multiple repositories.
 * **Context access**: In {% data variables.product.prodname_actions %}-based sessions, the {% data variables.product.github %} MCP server only provides access by default to context in the repository where the agent is working, such as issues and previous pull requests. You can configure broader access through repository MCP settings. See [AUTOTITLE](/copilot/how-tos/copilot-on-github/customize-copilot/configure-mcp-servers). For sessions in cloud sandboxes, you can give additional context by configuring access to third-party services through {% data variables.product.github %} connectors and personal custom MCP servers, see [AUTOTITLE](/copilot/concepts/customizations/copilot-connectors) and [AUTOTITLE](/copilot/concepts/customizations/mcp#personal-mcp-servers).
-* **Branches and pull requests**: In {% data variables.product.prodname_actions %}-based sessions and cloud sandbox sessions, {% data variables.product.prodname_copilot_short %} can only work on one branch at a time and can open one pull request per task.
+* **Branches and pull requests**: In {% data variables.product.prodname_actions %}-based sessions, {% data variables.product.prodname_copilot_short %} can work on one branch at a time and open one pull request per task. For cloud sandbox sessions started from Slack or Microsoft Teams, you can ask {% data variables.product.prodname_copilot_short %} to open a pull request in each selected repository. See [AUTOTITLE](/copilot/how-tos/copilot-integrations/integrate-cloud-agent-with-slack#working-across-multiple-repositories) and [AUTOTITLE](/copilot/how-tos/copilot-integrations/integrate-cloud-agent-with-teams#working-across-multiple-repositories).
 * **Session duration**: Each {% data variables.product.prodname_copilot_short %} session that runs on {% data variables.product.prodname_actions %} has a maximum execution time of 59 minutes. This limit cannot be extended or bypassed. If a task exceeds the limit, the session stops. For environment configuration details, see [AUTOTITLE](/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/customize-the-agent-environment).
 
 <a id="limitations-in-copilot-cloud-agents-compatibility-with-other-features"></a>
@@ -209,20 +226,29 @@ For information about built-in security protections, see [AUTOTITLE](/copilot/co
 
 * **Repository rules**: A ruleset or branch protection rule can prevent {% data variables.product.prodname_copilot_short %} from creating or updating pull requests. Repository administrators can configure a ruleset bypass for {% data variables.product.prodname_copilot_short %}. See [AUTOTITLE](/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository#granting-bypass-permissions-for-your-branch-or-tag-ruleset).
 * **Repository hosting**: {% data variables.product.prodname_copilot_short %} only works with repositories hosted on {% data variables.product.github %}. It cannot work on repositories stored on other code hosting platforms.
+* **Repository ownership**: {% data variables.copilot.copilot_cloud_agent %} is not available in repositories owned by {% data variables.enterprise.prodname_managed_users %}.
 
 ## The older experience
 
-The newer {% data variables.copilot.copilot_in_the_cloud_short %} experience differs from the older {% data variables.copilot.copilot_nonunified_experience_short %} in several key aspects, including default environments, policies, what session choices are available. Session context and customizations also differ.
+The newer {% data variables.copilot.copilot_in_the_cloud_short %} experience differs from the older {% data variables.copilot.copilot_nonunified_experience_short %} in default environments, policies, and session choices. Session context and customizations also differ.
 
 ### Comparison of the two experiences
 
-| | {% data variables.copilot.copilot_nonunified_experience_short %} | {% data variables.copilot.copilot_in_the_cloud_short %} |
-| --- | --- | --- |
-| **Default environment** | All web entry points for agents, including a repository's **Agents** tab, default to an {% data variables.product.prodname_actions %}-based environment. | Cloud is the default where an environment choice is offered. Defaults can vary by workflow, so check the selected environment before starting. |
-| **Policies** | Separate policies for {% data variables.product.prodname_copilot_short %} features such as {% data variables.copilot.copilot_cloud_agent_short %} and {% data variables.copilot.copilot_chat_dotcom_short %}. | A single organization and enterprise policy for {% data variables.copilot.copilot_in_the_cloud_short %} on {% data variables.product.prodname_dotcom_the_website %} and {% data variables.product.prodname_mobile %}. |
-| **Session choice** | Chat conversations and delegated cloud agent tasks are separate sessions. Agent tasks started from {% data variables.copilot.copilot_chat_short %} run in an {% data variables.product.prodname_actions %}-based environment. | You can choose where the chat and agent session runs, either in a cloud sandbox or an {% data variables.product.prodname_actions %}-based environment. |
+{% rowheaders %}
 
-### Session context
+| Capability | {% data variables.copilot.copilot_nonunified_experience_short %} | {% data variables.copilot.copilot_in_the_cloud_short %} |
+| --- | --- | --- |
+| **Default environment** | All web entry points for agents, including a repository's **Agents** tab, default to a {% data variables.product.prodname_actions %}-based environment. | Cloud is the default where an environment choice is offered. Defaults can vary by workflow, so check the selected environment before starting. |
+| **Policies** | Separate policies for {% data variables.product.prodname_copilot_short %} features such as {% data variables.copilot.copilot_cloud_agent_short %} and {% data variables.copilot.copilot_chat_dotcom_short %}. | The **{% data variables.copilot.copilot_in_the_cloud_short %}** policy governs web and mobile access and cloud sandbox sessions started from local clients. Repository exclusions carry over. Other feature policies still apply. |
+| **Session choice** | Chat conversations and delegated cloud agent tasks are separate sessions. Agent tasks started from {% data variables.copilot.copilot_chat_short %} run in a {% data variables.product.prodname_actions %}-based environment. | Chat and agent work can continue in one cloud sandbox session. Environment choices depend on the entry point. |
+| **Session context** | You can manually select multiple repositories for chat, but they are not automatically attached when you start a session. | You can start with context from accessible repositories owned by you or one organization. |
+| **Personal customizations** | Delegated tasks use repository customizations and repository MCP servers. | Cloud sandbox sessions also support dotfiles personalization, connectors, and personal MCP servers. These additions do not apply to {% data variables.product.prodname_actions %}-based sessions. |
+
+{% endrowheaders %}
+
+<a id="session-context-1"></a>
+
+### Session context in the older experience
 
 You can start a chat session with the following contexts automatically attached:
 
@@ -235,9 +261,13 @@ To start a conversation with the context of multiple repositories, manually sele
 
 You can attach other session context with the **+** menu, or **@** mentions.
 
-When starting a session from {% data variables.copilot.copilot_chat_short %}, you can't choose an environment; your session runs on {% data variables.product.prodname_actions %} automatically.
+When you delegate a task from {% data variables.copilot.copilot_chat_short %} in the older experience, the agent task runs on {% data variables.product.prodname_actions %}. You cannot choose a different environment for that task.
 
-### Sessions across surfaces
+In the older {% data variables.copilot.copilot_chat_short %} experience, conversation messages are kept for 28 days. See [AUTOTITLE](/copilot/how-tos/copilot-on-github/chat-with-copilot/chat-in-github#conversation-history-and-retention).
+
+<a id="sessions-across-surfaces-1"></a>
+
+### Sessions across surfaces in the older experience
 
 Some context, permissions, and configuration can carry between surfaces. The settings and context that apply depend on the {% data variables.product.prodname_copilot_short %} feature and the surface you use.
 
@@ -245,9 +275,9 @@ Some context, permissions, and configuration can carry between surfaces. The set
 
 Custom instructions let you save personal preferences for chat, repository conventions, and organization guidance.
 
-Copilot Spaces organize shared context for questions.
+{% data variables.copilot.copilot_spaces %} organize shared context for questions.
 
-For delegated work, custom agents and agent skills provide task-specific instructions and resources. Repository MCP servers connect agents to additional tools and data.
+For delegated work, {% data variables.copilot.custom_agents_short %} and agent skills provide task-specific instructions and resources. Repository MCP servers connect agents to additional tools and data.
 
 Hooks can run commands during agent work for validation or logging.
 
