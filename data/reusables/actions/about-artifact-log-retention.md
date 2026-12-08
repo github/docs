@@ -3,7 +3,7 @@ By default, checks, workflow runs, commit statuses, and the artifacts and log fi
 {% ifversion fpt or ghec %}
 
 > [!IMPORTANT]
-> Starting October 1, 2026, these policies will apply to checks, workflow runs, and commit statuses in addition to artifacts and logs. Until then, checks, workflow runs, and commit statuses are retained for 400+ days regardless of your configured retention period. Make sure to review your retention setting and make any adjustments before October 1. For more information, see [the {% data variables.product.company_short %} changelog](https://github.blog/changelog/2026-07-17-actions-retention-will-cover-checks-workflow-runs-and-statuses/).
+> Starting October 1, 2026, these policies will apply to checks, workflow runs, and commit statuses in addition to artifacts and logs. Until then, checks, workflow runs, and commit statuses are retained for 400+ days regardless of your configured retention period. Make sure to review your retention setting and make any adjustments before October 1. For more information, see [the {% data variables.product.company_short %} changelog](https://blog.github.com/changelog/2026-07-17-actions-retention-will-cover-checks-workflow-runs-and-statuses/).
 
 {% endif %}
 
