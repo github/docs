@@ -2630,10 +2630,152 @@ test.describe('rest API reference pages', () => {
     await page.getByRole('button', { name: 'Select API Version' }).click()
     await page.getByRole('menuitemradio', { name: '2022-11-28', exact: true }).click()
     await expect(page).toHaveURL(/\/en\/rest\/actions\/artifacts\?apiVersion=2022-11-28/)
+    await expect(page.getByRole('menu', { name: 'API Version' })).toHaveCount(0)
 
     // Without an apiVersion query, RestRedirect uses the saved cookie instead of the latest version.
     await page.goto('/rest/actions/cache')
     await expect(page).toHaveURL(/\/en\/rest\/actions\/cache\?apiVersion=2022-11-28/)
+  })
+
+  for (const key of ['Enter', 'Space']) {
+    test(`API version picker supports ${key} selection`, async ({ page }) => {
+      await page.goto('/rest/actions/artifacts')
+      await expect(page).toHaveURL(/\/en\/rest\/actions\/artifacts\?apiVersion=/)
+      const trigger = page.getByRole('button', { name: 'Select API Version' })
+      await trigger.focus()
+      await page.keyboard.press(key)
+      const menu = page.getByRole('menu', { name: 'API Version' })
+      await expect(menu.getByRole('menuitemradio').first()).toBeFocused()
+      await expect(menu.getByRole('menuitemradio').first()).toHaveAttribute('aria-checked', 'true')
+
+      // Brand fires onSelect from both the overlay's and the item's key handlers,
+      // so count clicks to catch a regression that bypasses the single-click guard.
+      await menu.evaluate((element) => {
+        element.addEventListener('click', () => {
+          document.body.dataset.apiVersionClicks = String(
+            Number(document.body.dataset.apiVersionClicks || 0) + 1,
+          )
+        })
+      })
+      // The oldest version sits just above the info row, which ArrowUp reaches by wrapping.
+      await page.keyboard.press('ArrowUp')
+      await page.keyboard.press('ArrowUp')
+      await expect(
+        menu.getByRole('menuitemradio', { name: '2022-11-28', exact: true }),
+      ).toBeFocused()
+      await page.keyboard.press(key)
+
+      await expect(page).toHaveURL(/\/en\/rest\/actions\/artifacts\?apiVersion=2022-11-28/)
+      await expect(menu).toHaveCount(0)
+      await expect(trigger).toBeFocused()
+      await expect(page.locator('body')).toHaveAttribute('data-api-version-clicks', '1')
+      await expect(page.getByTestId('api-version-picker').getByTestId('version')).toHaveText(
+        '2022-11-28',
+      )
+    })
+  }
+
+  for (const key of ['Shift+Tab', 'Tab']) {
+    test(`API version picker closes when ${key} leaves the menu`, async ({ page }) => {
+      await page.goto('/rest/actions/artifacts')
+      await expect(page).toHaveURL(/\/en\/rest\/actions\/artifacts\?apiVersion=/)
+      const trigger = page.getByRole('button', { name: 'Select API Version' })
+      await trigger.click()
+      const menu = page.getByRole('menu', { name: 'API Version' })
+      await expect(menu.getByRole('menuitemradio').first()).toBeFocused()
+
+      await page.keyboard.press(key)
+      await expect(menu).toHaveCount(0)
+      await expect(trigger).toHaveAttribute('aria-expanded', 'false')
+      if (key === 'Shift+Tab') {
+        await expect(page.getByTestId('sidebar-product-xl')).toBeFocused()
+      } else {
+        await expect(page.getByTestId('api-version-picker').locator(':focus')).toHaveCount(0)
+      }
+    })
+  }
+
+  for (const [key, row] of [
+    ['ArrowDown', 'first'],
+    ['ArrowUp', 'last'],
+  ] as const) {
+    test(`API version picker opens to the ${row} row with ${key}`, async ({ page }) => {
+      await page.goto('/rest/actions/artifacts')
+      await expect(page).toHaveURL(/\/en\/rest\/actions\/artifacts\?apiVersion=/)
+      await page.getByRole('button', { name: 'Select API Version' }).focus()
+      await page.keyboard.press(key)
+      const rows = page.getByRole('menu', { name: 'API Version' }).locator('[role^="menuitem"]')
+      await expect(rows[row]()).toBeFocused()
+    })
+  }
+
+  test('API version picker supports Home, End, and Escape', async ({ page }) => {
+    await page.goto('/rest/actions/artifacts')
+    await expect(page).toHaveURL(/\/en\/rest\/actions\/artifacts\?apiVersion=/)
+    const trigger = page.getByRole('button', { name: 'Select API Version' })
+    await trigger.click()
+    const menu = page.getByRole('menu', { name: 'API Version' })
+    const rows = menu.locator('[role^="menuitem"]')
+    await expect(rows.first()).toBeFocused()
+    await page.keyboard.press('End')
+    await expect(rows.last()).toBeFocused()
+    await page.keyboard.press('Home')
+    await expect(rows.first()).toBeFocused()
+    await page.keyboard.press('Escape')
+    await expect(menu).toHaveCount(0)
+    await expect(trigger).toBeFocused()
+  })
+
+  test('API version picker moves focus by first character', async ({ page }) => {
+    await page.goto('/rest/actions/artifacts')
+    await expect(page).toHaveURL(/\/en\/rest\/actions\/artifacts\?apiVersion=/)
+    await page.getByRole('button', { name: 'Select API Version' }).click()
+    const menu = page.getByRole('menu', { name: 'API Version' })
+    const latest = menu.getByRole('menuitemradio').first()
+    const oldest = menu.getByRole('menuitemradio', { name: '2022-11-28', exact: true })
+    await expect(latest).toBeFocused()
+    await expect(latest).toHaveAttribute('aria-keyshortcuts', '2')
+    await expect(oldest).toHaveAttribute('aria-keyshortcuts', '2')
+    await expect(menu.getByRole('menuitem', { name: 'About REST API versions' })).toHaveAttribute(
+      'aria-keyshortcuts',
+      'a',
+    )
+
+    await page.keyboard.press('a')
+    await expect(menu.getByRole('menuitem', { name: 'About REST API versions' })).toBeFocused()
+    // Repeated presses cycle through matching rows, wrapping past the end.
+    await page.keyboard.press('2')
+    await expect(latest).toBeFocused()
+    await page.keyboard.press('2')
+    await expect(oldest).toBeFocused()
+    await page.keyboard.press('2')
+    await expect(latest).toBeFocused()
+    await page.keyboard.press('z')
+    await expect(latest).toBeFocused()
+    await expect(menu).toBeVisible()
+  })
+
+  test('API version picker outlines hovered rows in forced-colors mode', async ({ page }) => {
+    await page.emulateMedia({ forcedColors: 'active' })
+    await page.goto('/rest/actions/artifacts')
+    await expect(page).toHaveURL(/\/en\/rest\/actions\/artifacts\?apiVersion=/)
+    await page.getByRole('button', { name: 'Select API Version' }).click()
+    const row = page.getByRole('menuitemradio', { name: '2022-11-28', exact: true })
+    await row.hover()
+    expect(await row.evaluate((element) => getComputedStyle(element).outlineStyle)).toBe('solid')
+  })
+
+  test('API version picker links to the API versions article', async ({ page }) => {
+    await page.goto('/rest/actions/artifacts')
+    await expect(page).toHaveURL(/\/en\/rest\/actions\/artifacts\?apiVersion=/)
+    await page.getByRole('button', { name: 'Select API Version' }).click()
+    const about = page
+      .getByRole('menu', { name: 'API Version' })
+      .getByRole('menuitem', { name: 'About REST API versions' })
+    await expect(about).not.toHaveAttribute('aria-checked')
+    await about.click()
+    await expect(page).toHaveURL(/\/en\/rest\/about-the-rest-api\/api-versions/)
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('API Versions')
   })
 
   test('selected code sample language matches the shown example after reload', async ({ page }) => {
