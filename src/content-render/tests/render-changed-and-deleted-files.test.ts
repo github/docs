@@ -7,7 +7,7 @@
 // export CHANGED_FILES="content/get-started/index.md content/actions/index.md"
 // export RENAMED_FILES="content/old/path.md,content/new/path.md"
 // export DELETED_FILES="$(git diff --name-only --diff-filter=D main...)"
-// npm run test -- src/content-render/tests/render-changed-and-deleted-files.ts
+// npm run test -- src/content-render/tests/render-changed-and-deleted-files.test.ts
 
 import path from 'path'
 
