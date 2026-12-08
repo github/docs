@@ -10,12 +10,11 @@
 
 Link checking is split across several GitHub Actions workflows:
 
-| Workflow                                                                                                                           | Runs               | Checks                                           |
-| ---------------------------------------------------------------------------------------------------------------------------------- | ------------------ | ------------------------------------------------ |
-| [`link-check-on-pr.yml`](https://github.com/github/docs-internal/blob/main/.github/workflows/link-check-on-pr.yml)                 | Every pull request | Internal links in the changed files              |
-| [`link-check-internal.yml`](https://github.com/github/docs-internal/blob/main/.github/workflows/link-check-internal.yml)           | Mondays, 16:20 UTC | All internal links, every version and language   |
-| [`link-check-external.yml`](https://github.com/github/docs-internal/blob/main/.github/workflows/link-check-external.yml)           | Mondays, 16:20 UTC | External links to other domains                  |
-| [`link-check-github-github.yml`](https://github.com/github/docs-internal/blob/main/.github/workflows/link-check-github-github.yml) | Mondays, 16:20 UTC | Accidental links to private `github/github` URLs |
+| Workflow                                                                                                                 | Runs               | Checks                                         |
+| ------------------------------------------------------------------------------------------------------------------------ | ------------------ | ---------------------------------------------- |
+| [`link-check-on-pr.yml`](https://github.com/github/docs-internal/blob/main/.github/workflows/link-check-on-pr.yml)       | Every pull request | Internal links in the changed files            |
+| [`link-check-internal.yml`](https://github.com/github/docs-internal/blob/main/.github/workflows/link-check-internal.yml) | Mondays, 16:20 UTC | All internal links, every version and language |
+| [`link-check-external.yml`](https://github.com/github/docs-internal/blob/main/.github/workflows/link-check-external.yml) | Mondays, 16:20 UTC | External links to other domains                |
 
 If the scheduled workflows find any broken links, they open an internal issue for the Docs Content team with the `broken link report` label. The pull request workflow comments on the PR instead.
 

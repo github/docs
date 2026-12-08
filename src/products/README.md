@@ -37,9 +37,9 @@ Utilities that read product metadata from `content/index.md`, build the product 
 ## Testing
 * Full subject tests: `npm test -- src/products/tests`
 * Targeted:
-  * `products.ts` validates `productMap` schema and presence of expected product IDs.
-  * `get-product-groups.ts` covers group helper mapping and localization.
-  * `product-names.ts` checks display name mappings.
+  * `products.test.ts` validates `productMap` schema and presence of expected product IDs.
+  * `get-product-groups.test.ts` covers group helper mapping and localization.
+  * `product-names.test.ts` checks display name mappings.
 
 ## Ownership & current state
 * Owners: Docs Engineering. Content changes (titles, grouping, product lists) coordinated with docs-content.

@@ -43,13 +43,6 @@ This quickstart takes about fifteen minutes and shows how to ask questions about
    a change, and what command does each run?
    ```
 
-   ```copilot copy
-   What behavior does
-   /src/color-schemes/tests/color-mode-script.ts cover?
-   Suggest one additional test case that would fit the
-   existing tests, and explain why.
-   ```
-
    To create a prompt from the above examples, select **Copy**, and paste it into the prompt box. Then press <kbd>Enter</kbd> to send the prompt.
 
    {% data variables.product.prodname_copilot_short %}'s answer appears in the conversation. Ask a focused question about a file, feature, or error to get a more useful answer.

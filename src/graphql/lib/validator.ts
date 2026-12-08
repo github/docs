@@ -1,4 +1,4 @@
-// src/graphql/tests/validate-schema.ts reads these schemas to validate generated data.
+// src/graphql/tests/validate-schema.test.ts reads these schemas to validate generated data.
 
 interface JSONSchema {
   type?: string | string[]
