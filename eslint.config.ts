@@ -15,8 +15,11 @@ import globals from 'globals'
 import customRules from 'eslint-plugin-custom-rules'
 import type { Linter } from 'eslint'
 
-// Primer React components that have a house replacement, so new code can't reintroduce them.
+// Primer React components that have a house or Brand replacement, so new code can't reintroduce them.
 const primerHouseComponents = [
+  { name: 'ActionMenu', replacement: 'ActionMenu from @primer/react-brand' },
+  { name: 'ActionList', replacement: 'ActionMenu from @primer/react-brand' },
+  { name: 'VisuallyHidden', replacement: 'the visually-hidden class' },
   { name: 'IconButton', replacement: '@/frame/components/ui/IconButton' },
   { name: 'Banner', replacement: '@/frame/components/ui/Banner' },
   { name: 'Flash', replacement: '@/frame/components/ui/Banner' },
