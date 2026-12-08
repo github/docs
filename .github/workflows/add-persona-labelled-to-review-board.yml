@@ -59,10 +59,40 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.DOCS_BOT_PAT_BASE }}
           ITEM_URL: ${{ github.event.issue.html_url || github.event.pull_request.html_url }}
+          AUTHOR: ${{ github.event.issue.user.login || github.event.pull_request.user.login }}
           PROJECT_NUMBER: 2936
         run: |
           echo "Adding $ITEM_URL to project $PROJECT_NUMBER..."
-          gh project item-add "$PROJECT_NUMBER" --owner github --url "$ITEM_URL"
+          item_id=$(gh project item-add "$PROJECT_NUMBER" --owner github --url "$ITEM_URL" --format json --jq '.id')
+          echo "Added as project item $item_id."
+
+          # Show the contributor's handle on the board, but keep any value
+          # another workflow (such as OS Ready for review) has already set.
+          item=$(gh api graphql -f id="$item_id" -f query='
+            query($id: ID!) {
+              node(id: $id) {
+                ... on ProjectV2Item {
+                  project {
+                    id
+                    field(name: "Contributor") { ... on ProjectV2Field { id } }
+                  }
+                  fieldValueByName(name: "Contributor") {
+                    ... on ProjectV2ItemFieldTextValue { text }
+                  }
+                }
+              }
+            }')
+          current=$(jq -r '.data.node.fieldValueByName.text // ""' <<< "$item")
+          if [ -n "$current" ]; then
+            echo "Contributor is already set to \"$current\", leaving it unchanged."
+            exit 0
+          fi
+          echo "Setting Contributor to $AUTHOR..."
+          gh project item-edit --id "$item_id" \
+            --project-id "$(jq -r '.data.node.project.id' <<< "$item")" \
+            --field-id "$(jq -r '.data.node.project.field.id' <<< "$item")" \
+            --text "$AUTHOR"
+          echo "Contributor set to $AUTHOR on item $item_id."
 
       - name: Update triage label and comment
         if: ${{ !cancelled() && steps.state.outcome == 'success' }}
