@@ -1,0 +1,48 @@
+// Match the full-width, left-aligned trigger from the sidebar's earlier Primer picker.
+.picker .trigger {
+  // Brand's open-state fill drops the muted version text below 4.5:1 contrast, so reuse the hover fill.
+  --brand-button-secondary-bgColor-active: var(
+    --brand-button-secondary-bgColor-hover
+  );
+
+  justify-content: space-between;
+  width: 100%;
+  min-height: 0;
+  padding-block: var(--base-size-4, 0.25rem);
+  padding-inline: var(--base-size-8, 0.5rem);
+  // Brand's ActionMenu remaps --brand-borderRadius-medium to the full radius on its trigger.
+  border-radius: var(--base-size-6, 0.375rem);
+}
+
+// Brand caps and centres the trigger's text span at 200px, which wraps the current version.
+.picker .trigger > span:first-child {
+  flex: 1;
+  max-width: none;
+  text-align: start;
+}
+
+.label {
+  color: var(--brand-color-text-default);
+  white-space: pre;
+}
+
+.value {
+  color: var(--brand-color-text-muted);
+  font-weight: var(--base-text-weight-normal, 400);
+}
+
+// The info row has no selection indicator column, so indent it to line up with the version rows.
+.picker .infoItem {
+  padding-inline-start: calc(
+    var(--brand-control-small-paddingInline-condensed) + var(--base-size-16) +
+      var(--brand-control-medium-gap)
+  );
+}
+
+// Forced colors drop Brand's hover fill, so draw hover as a system-color outline.
+@media (forced-colors: active) {
+  .picker [role="menu"] > li:hover {
+    outline: 1px solid Highlight;
+    outline-offset: -1px;
+  }
+}

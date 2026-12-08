@@ -2630,10 +2630,152 @@ test.describe('rest API reference pages', () => {
     await page.getByRole('button', { name: 'Select API Version' }).click()
     await page.getByRole('menuitemradio', { name: '2022-11-28', exact: true }).click()
     await expect(page).toHaveURL(/\/en\/rest\/actions\/artifacts\?apiVersion=2022-11-28/)
+    await expect(page.getByRole('menu', { name: 'API Version' })).toHaveCount(0)
 
     // Without an apiVersion query, RestRedirect uses the saved cookie instead of the latest version.
     await page.goto('/rest/actions/cache')
     await expect(page).toHaveURL(/\/en\/rest\/actions\/cache\?apiVersion=2022-11-28/)
+  })
+
+  for (const key of ['Enter', 'Space']) {
+    test(`API version picker supports ${key} selection`, async ({ page }) => {
+      await page.goto('/rest/actions/artifacts')
+      await expect(page).toHaveURL(/\/en\/rest\/actions\/artifacts\?apiVersion=/)
+      const trigger = page.getByRole('button', { name: 'Select API Version' })
+      await trigger.focus()
+      await page.keyboard.press(key)
+      const menu = page.getByRole('menu', { name: 'API Version' })
+      await expect(menu.getByRole('menuitemradio').first()).toBeFocused()
+      await expect(menu.getByRole('menuitemradio').first()).toHaveAttribute('aria-checked', 'true')
+
+      // Brand fires onSelect from both the overlay's and the item's key handlers,
+      // so count clicks to catch a regression that bypasses the single-click guard.
+      await menu.evaluate((element) => {
+        element.addEventListener('click', () => {
+          document.body.dataset.apiVersionClicks = String(
+            Number(document.body.dataset.apiVersionClicks || 0) + 1,
+          )
+        })
+      })
+      // The oldest version sits just above the info row, which ArrowUp reaches by wrapping.
+      await page.keyboard.press('ArrowUp')
+      await page.keyboard.press('ArrowUp')
+      await expect(
+        menu.getByRole('menuitemradio', { name: '2022-11-28', exact: true }),
+      ).toBeFocused()
+      await page.keyboard.press(key)
+
+      await expect(page).toHaveURL(/\/en\/rest\/actions\/artifacts\?apiVersion=2022-11-28/)
+      await expect(menu).toHaveCount(0)
+      await expect(trigger).toBeFocused()
+      await expect(page.locator('body')).toHaveAttribute('data-api-version-clicks', '1')
+      await expect(page.getByTestId('api-version-picker').getByTestId('version')).toHaveText(
+        '2022-11-28',
+      )
+    })
+  }
+
+  for (const key of ['Shift+Tab', 'Tab']) {
+    test(`API version picker closes when ${key} leaves the menu`, async ({ page }) => {
+      await page.goto('/rest/actions/artifacts')
+      await expect(page).toHaveURL(/\/en\/rest\/actions\/artifacts\?apiVersion=/)
+      const trigger = page.getByRole('button', { name: 'Select API Version' })
+      await trigger.click()
+      const menu = page.getByRole('menu', { name: 'API Version' })
+      await expect(menu.getByRole('menuitemradio').first()).toBeFocused()
+
+      await page.keyboard.press(key)
+      await expect(menu).toHaveCount(0)
+      await expect(trigger).toHaveAttribute('aria-expanded', 'false')
+      if (key === 'Shift+Tab') {
+        await expect(page.getByTestId('sidebar-product-xl')).toBeFocused()
+      } else {
+        await expect(page.getByTestId('api-version-picker').locator(':focus')).toHaveCount(0)
+      }
+    })
+  }
+
+  for (const [key, row] of [
+    ['ArrowDown', 'first'],
+    ['ArrowUp', 'last'],
+  ] as const) {
+    test(`API version picker opens to the ${row} row with ${key}`, async ({ page }) => {
+      await page.goto('/rest/actions/artifacts')
+      await expect(page).toHaveURL(/\/en\/rest\/actions\/artifacts\?apiVersion=/)
+      await page.getByRole('button', { name: 'Select API Version' }).focus()
+      await page.keyboard.press(key)
+      const rows = page.getByRole('menu', { name: 'API Version' }).locator('[role^="menuitem"]')
+      await expect(rows[row]()).toBeFocused()
+    })
+  }
+
+  test('API version picker supports Home, End, and Escape', async ({ page }) => {
+    await page.goto('/rest/actions/artifacts')
+    await expect(page).toHaveURL(/\/en\/rest\/actions\/artifacts\?apiVersion=/)
+    const trigger = page.getByRole('button', { name: 'Select API Version' })
+    await trigger.click()
+    const menu = page.getByRole('menu', { name: 'API Version' })
+    const rows = menu.locator('[role^="menuitem"]')
+    await expect(rows.first()).toBeFocused()
+    await page.keyboard.press('End')
+    await expect(rows.last()).toBeFocused()
+    await page.keyboard.press('Home')
+    await expect(rows.first()).toBeFocused()
+    await page.keyboard.press('Escape')
+    await expect(menu).toHaveCount(0)
+    await expect(trigger).toBeFocused()
+  })
+
+  test('API version picker moves focus by first character', async ({ page }) => {
+    await page.goto('/rest/actions/artifacts')
+    await expect(page).toHaveURL(/\/en\/rest\/actions\/artifacts\?apiVersion=/)
+    await page.getByRole('button', { name: 'Select API Version' }).click()
+    const menu = page.getByRole('menu', { name: 'API Version' })
+    const latest = menu.getByRole('menuitemradio').first()
+    const oldest = menu.getByRole('menuitemradio', { name: '2022-11-28', exact: true })
+    await expect(latest).toBeFocused()
+    await expect(latest).toHaveAttribute('aria-keyshortcuts', '2')
+    await expect(oldest).toHaveAttribute('aria-keyshortcuts', '2')
+    await expect(menu.getByRole('menuitem', { name: 'About REST API versions' })).toHaveAttribute(
+      'aria-keyshortcuts',
+      'a',
+    )
+
+    await page.keyboard.press('a')
+    await expect(menu.getByRole('menuitem', { name: 'About REST API versions' })).toBeFocused()
+    // Repeated presses cycle through matching rows, wrapping past the end.
+    await page.keyboard.press('2')
+    await expect(latest).toBeFocused()
+    await page.keyboard.press('2')
+    await expect(oldest).toBeFocused()
+    await page.keyboard.press('2')
+    await expect(latest).toBeFocused()
+    await page.keyboard.press('z')
+    await expect(latest).toBeFocused()
+    await expect(menu).toBeVisible()
+  })
+
+  test('API version picker outlines hovered rows in forced-colors mode', async ({ page }) => {
+    await page.emulateMedia({ forcedColors: 'active' })
+    await page.goto('/rest/actions/artifacts')
+    await expect(page).toHaveURL(/\/en\/rest\/actions\/artifacts\?apiVersion=/)
+    await page.getByRole('button', { name: 'Select API Version' }).click()
+    const row = page.getByRole('menuitemradio', { name: '2022-11-28', exact: true })
+    await row.hover()
+    expect(await row.evaluate((element) => getComputedStyle(element).outlineStyle)).toBe('solid')
+  })
+
+  test('API version picker links to the API versions article', async ({ page }) => {
+    await page.goto('/rest/actions/artifacts')
+    await expect(page).toHaveURL(/\/en\/rest\/actions\/artifacts\?apiVersion=/)
+    await page.getByRole('button', { name: 'Select API Version' }).click()
+    const about = page
+      .getByRole('menu', { name: 'API Version' })
+      .getByRole('menuitem', { name: 'About REST API versions' })
+    await expect(about).not.toHaveAttribute('aria-checked')
+    await about.click()
+    await expect(page).toHaveURL(/\/en\/rest\/about-the-rest-api\/api-versions/)
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('API Versions')
   })
 
   test('selected code sample language matches the shown example after reload', async ({ page }) => {
@@ -3756,6 +3898,211 @@ test.describe('copy as markdown button', () => {
 
     // The success checkmark clears after the 2s timeout.
     await expect(copyButton.locator('.octicon-check')).toHaveCount(0, { timeout: 5000 })
+  })
+
+  test('menu opens, moves focus, and closes with the keyboard and pointer', async ({ page }) => {
+    await page.goto(articlePath)
+    const trigger = page.getByRole('button', { name: 'More Markdown options' })
+    const menu = page.getByRole('menu', { name: 'More Markdown options' })
+    const items = menu.getByRole('menuitem')
+    await expect(trigger).toHaveAttribute('aria-haspopup', 'menu')
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false')
+    await expect(menu).toBeHidden()
+
+    await trigger.focus()
+    await page.keyboard.press('Enter')
+    await expect(menu).toBeVisible()
+    await expect(trigger).toHaveAttribute('aria-expanded', 'true')
+    await expect(items).toHaveText([/^Copy markdown/, /^View as Markdown/, /^Ask Copilot/])
+    await expect(items.nth(0)).toBeFocused()
+    for (const [key, index] of [
+      ['ArrowDown', 1],
+      ['ArrowDown', 2],
+      ['ArrowDown', 0],
+      ['ArrowUp', 2],
+      ['Home', 0],
+      ['End', 2],
+    ] as const) {
+      await page.keyboard.press(key)
+      await expect(items.nth(index)).toBeFocused()
+    }
+
+    await page.keyboard.press('Escape')
+    await expect(menu).toBeHidden()
+    await expect(trigger).toBeFocused()
+
+    await page.keyboard.press('ArrowUp')
+    await expect(items.nth(2)).toBeFocused()
+    await page.keyboard.press('Tab')
+    await expect(menu).toBeHidden()
+    await expect(trigger).not.toBeFocused()
+
+    await trigger.click()
+    await expect(menu).toBeVisible()
+    await page.locator('h1').click()
+    await expect(menu).toBeHidden()
+  })
+
+  test('menu moves focus to the item that starts with a typed letter', async ({ page }) => {
+    await page.goto(articlePath)
+    await page.getByRole('button', { name: 'More Markdown options' }).click()
+    const items = page.getByRole('menu').getByRole('menuitem')
+    for (const [index, shortcut] of ['c', 'v', 'a'].entries()) {
+      await expect(items.nth(index)).toHaveAttribute('aria-keyshortcuts', shortcut)
+    }
+    await expect(items.nth(0)).toBeFocused()
+    for (const [key, index] of [
+      ['v', 1],
+      ['Shift+A', 2],
+      ['z', 2],
+      ['c', 0],
+      ['c', 0],
+    ] as const) {
+      await page.keyboard.press(key)
+      await expect(items.nth(index)).toBeFocused()
+    }
+  })
+
+  test('menu links do not open article hovercards', async ({ page }) => {
+    const metaRequests: string[] = []
+    page.on('request', (request) => {
+      if (request.url().includes('/api/article/meta')) metaRequests.push(request.url())
+    })
+    await page.goto(articlePath)
+    await page.getByRole('button', { name: 'More Markdown options' }).click()
+    for (const name of ['View as Markdown', 'Ask Copilot']) {
+      const link = page.getByRole('menuitem', { name: new RegExp(`^${name}`) })
+      await expect(link).not.toHaveAttribute('aria-keyshortcuts', 'Alt+ArrowUp')
+      await link.hover()
+      // Wait past the hovercard's 300ms opening delay before checking that nothing was fetched.
+      await page.waitForTimeout(600)
+    }
+    expect(metaRequests).toEqual([])
+    await expect(page.getByTestId('popover')).toBeHidden()
+  })
+
+  test('menu links open in a new tab and send one menu event each', async ({ page, context }) => {
+    await page.addInitScript(() => {
+      const testWindow = window as unknown as { markdownBeacons: Promise<string>[] }
+      testWindow.markdownBeacons = []
+      navigator.sendBeacon = (url, data) => {
+        if (url === '/api/events' && data instanceof Blob) {
+          testWindow.markdownBeacons.push(data.text())
+        }
+        return true
+      }
+    })
+    await page.goto(articlePath)
+    const trigger = page.getByRole('button', { name: 'More Markdown options' })
+    const viewLink = page.getByRole('menuitem', { name: 'View as Markdown (opens in new tab)' })
+    const copilotLink = page.getByRole('menuitem', { name: 'Ask Copilot (opens in new tab)' })
+    const markdownHref = `/api/article/body?pathname=${articlePath}`
+    await trigger.click()
+    await expect(viewLink).toHaveAttribute('href', markdownHref)
+    await expect(copilotLink).toHaveAttribute('href', /^https:\/\/github\.com\/copilot\?prompt=/)
+    for (const link of [viewLink, copilotLink]) {
+      await expect(link).toHaveAttribute('target', '_blank')
+      await expect(link).toHaveAttribute('rel', 'noopener noreferrer')
+    }
+    await page.keyboard.press('Escape')
+
+    // A hidden page flushes queued events, so each activation's events can be checked on their own.
+    const flushMenuEvents = () =>
+      page.evaluate(async () => {
+        Object.defineProperty(document, 'visibilityState', {
+          configurable: true,
+          get: () => 'hidden',
+        })
+        document.dispatchEvent(new Event('visibilitychange'))
+        const testWindow = window as unknown as { markdownBeacons: Promise<string>[] }
+        const batches = await Promise.all(testWindow.markdownBeacons.splice(0))
+        return batches
+          .flatMap((batch) => JSON.parse(batch))
+          .filter((event) => event.link_container === 'markdown-source-menu')
+          .map((event) => event.link_url)
+      })
+    await context.route('https://github.com/**', (route) => route.fulfill({ body: '' }))
+
+    for (const link of [viewLink, copilotLink]) {
+      for (const key of [' ', 'Enter']) {
+        await trigger.focus()
+        await page.keyboard.press('Enter')
+        await link.focus()
+        const href = await link.evaluate((anchor: HTMLAnchorElement) => anchor.href)
+        const [newTab] = await Promise.all([context.waitForEvent('page'), page.keyboard.press(key)])
+        expect(newTab.url()).toBe(href)
+        await newTab.close()
+        await expect(link).toBeHidden()
+        await expect(trigger).toBeFocused()
+        expect(await flushMenuEvents()).toEqual([href])
+      }
+    }
+  })
+
+  test('menu Copy markdown item copies the page', async ({ page, context }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+    await page.goto(articlePath)
+    const trigger = page.getByRole('button', { name: 'More Markdown options' })
+    const copyButton = page.getByRole('button', { name: 'Copy markdown', exact: true })
+
+    await trigger.click()
+    await expect(page.getByRole('menuitem', { name: 'Copy markdown' })).toBeFocused()
+    await page.keyboard.press('Enter')
+
+    await expect(page.getByRole('menu')).toBeHidden()
+    await expect(trigger).toBeFocused()
+    await expect(copyButton.locator('.octicon-check')).toBeVisible()
+    const clipboardText = await page.evaluate(() => navigator.clipboard.readText())
+    expect(clipboardText).toContain('About GitHub')
+  })
+
+  test('primary Copy markdown button and focus leaving close the menu', async ({
+    page,
+    context,
+  }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+    await page.addInitScript(() => {
+      const testWindow = window as unknown as { markdownBeacons: Promise<string>[] }
+      testWindow.markdownBeacons = []
+      navigator.sendBeacon = (url, data) => {
+        if (url === '/api/events' && data instanceof Blob) {
+          testWindow.markdownBeacons.push(data.text())
+        }
+        return true
+      }
+    })
+    await page.goto(articlePath)
+    const trigger = page.getByRole('button', { name: 'More Markdown options' })
+    const copyButton = page.getByRole('button', { name: 'Copy markdown', exact: true })
+    const menu = page.getByRole('menu')
+
+    await trigger.click()
+    await expect(menu).toBeVisible()
+    await copyButton.click()
+    await expect(menu).toBeHidden()
+    await expect(copyButton.locator('.octicon-check')).toBeVisible()
+    const clipboardText = await page.evaluate(() => navigator.clipboard.readText())
+    expect(clipboardText).toContain('About GitHub')
+
+    // A hidden page flushes queued events.
+    const copyEvents = await page.evaluate(async () => {
+      Object.defineProperty(document, 'visibilityState', {
+        configurable: true,
+        get: () => 'hidden',
+      })
+      document.dispatchEvent(new Event('visibilitychange'))
+      const testWindow = window as unknown as { markdownBeacons: Promise<string>[] }
+      const batches = await Promise.all(testWindow.markdownBeacons)
+      return batches.flatMap((batch) => JSON.parse(batch)).filter((e) => e.type === 'clipboard')
+    })
+    expect(copyEvents).toHaveLength(1)
+
+    await trigger.click()
+    await expect(menu).toBeVisible()
+    await trigger.focus()
+    await page.keyboard.press('Shift+Tab')
+    await expect(copyButton).toBeFocused()
+    await expect(menu).toBeHidden()
   })
 })
 

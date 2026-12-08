@@ -1,6 +1,5 @@
 import { createContext, useContext } from 'react'
-import { getFeaturedLinksFromReq } from '@/landings/lib/featured-links'
-import type { RawTocItem, SimpleTocItem, FeaturedLink } from '@/landings/types'
+import type { RawTocItem, SimpleTocItem } from '@/landings/types'
 import { mapRawTocItemToSimpleTocItem } from '@/landings/types'
 
 export type TocLandingContextT = {
@@ -10,7 +9,6 @@ export type TocLandingContextT = {
   permissions: string
   tocItems: Array<SimpleTocItem>
   variant?: 'compact' | 'expanded'
-  featuredLinks: Record<string, Array<FeaturedLink>>
   renderedPage: string
   renderedPageHast?: import('hast').Root | null
 }
@@ -35,7 +33,6 @@ interface ContextRequest {
     genericTocNested?: unknown[]
     renderedPage?: string
     renderedPageHast?: import('hast').Root | null
-    featuredLinks?: Record<string, unknown[]>
     [key: string]: unknown
   }
   [key: string]: unknown
@@ -51,7 +48,6 @@ export const getTocLandingContextFromRequest = (req: ContextRequest): TocLanding
       (req.context.genericTocFlat || req.context.genericTocNested || []) as RawTocItem[]
     ).map(mapRawTocItemToSimpleTocItem),
     variant: req.context.genericTocFlat ? 'expanded' : 'compact',
-    featuredLinks: getFeaturedLinksFromReq(req),
     renderedPage: (req.context.renderedPage as string) || '',
     renderedPageHast: req.context.renderedPageHast ?? null,
   }
