@@ -385,7 +385,7 @@ If the configuration file is located in an external private repository and you a
     external-repository-token: {% raw %}${{ secrets.ACCESS_TOKEN }}{% endraw %}
 ```
 
-The settings in the configuration file are written in YAML format.
+The settings in the configuration file are written in YAML format. If the configuration file is invalid or cannot be loaded, the analysis fails.
 
 ### Specifying {% data variables.product.prodname_codeql %} query packs
 
