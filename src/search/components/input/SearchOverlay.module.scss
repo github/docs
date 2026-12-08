@@ -349,6 +349,12 @@ $optionActiveFill: rgba(129, 139, 152, 0.15);
   margin-bottom: 16px;
 }
 
+.errorBannerTitle {
+  margin: 0;
+  font-size: inherit;
+  font-weight: var(--base-text-weight-semibold, 600);
+}
+
 .viewAllResults {
   // Brand's Link centers its label, so a stretched one renders as a centered bar.
   // Set here, not on the parent, because the sibling scroller needs full width.
