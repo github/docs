@@ -7,6 +7,7 @@ import { useLanguages } from '@/languages/components/LanguagesContext'
 import { useUserLanguage } from '@/languages/components/useUserLanguage'
 import { ActionMenu as BrandActionMenu } from '@primer/react-brand'
 import { ActionMenuTrigger } from '@/frame/components/page-header/ActionMenuTrigger'
+import { onActionMenuItemKeyDownCapture } from '@/frame/components/lib/action-menu'
 
 // The picker shares its trigger, menu surface and rows with the plan/version
 // picker so the two header dropdowns cannot drift apart.
@@ -114,6 +115,7 @@ export const LanguagePicker = ({ onNavigate }: Props) => {
               value={lang.code}
               selected={lang === selectedLang}
               lang={lang.code}
+              onKeyDownCapture={onActionMenuItemKeyDownCapture}
               className={cx(
                 styles.headerMenuItem,
                 lang === selectedLang && styles.headerMenuItemSelected,

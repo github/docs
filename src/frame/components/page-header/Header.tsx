@@ -92,7 +92,7 @@ export const Header = ({ isNarrowMenuOpen, onNarrowMenuToggle }: Props) => {
           onNarrowMenuToggle={onNarrowMenuToggle}
           onClickCapture={handleClickCapture}
           onClick={handleClick}
-          leadingComponent={<VersionPicker variant="header" onNavigate={closeNarrowMenu} />}
+          leadingComponent={<VersionPicker onNavigate={closeNarrowMenu} />}
           trailingComponent={
             languagePickerVisible ? <LanguagePicker onNavigate={closeNarrowMenu} /> : undefined
           }
