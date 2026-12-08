@@ -3757,6 +3757,211 @@ test.describe('copy as markdown button', () => {
     // The success checkmark clears after the 2s timeout.
     await expect(copyButton.locator('.octicon-check')).toHaveCount(0, { timeout: 5000 })
   })
+
+  test('menu opens, moves focus, and closes with the keyboard and pointer', async ({ page }) => {
+    await page.goto(articlePath)
+    const trigger = page.getByRole('button', { name: 'More Markdown options' })
+    const menu = page.getByRole('menu', { name: 'More Markdown options' })
+    const items = menu.getByRole('menuitem')
+    await expect(trigger).toHaveAttribute('aria-haspopup', 'menu')
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false')
+    await expect(menu).toBeHidden()
+
+    await trigger.focus()
+    await page.keyboard.press('Enter')
+    await expect(menu).toBeVisible()
+    await expect(trigger).toHaveAttribute('aria-expanded', 'true')
+    await expect(items).toHaveText([/^Copy markdown/, /^View as Markdown/, /^Ask Copilot/])
+    await expect(items.nth(0)).toBeFocused()
+    for (const [key, index] of [
+      ['ArrowDown', 1],
+      ['ArrowDown', 2],
+      ['ArrowDown', 0],
+      ['ArrowUp', 2],
+      ['Home', 0],
+      ['End', 2],
+    ] as const) {
+      await page.keyboard.press(key)
+      await expect(items.nth(index)).toBeFocused()
+    }
+
+    await page.keyboard.press('Escape')
+    await expect(menu).toBeHidden()
+    await expect(trigger).toBeFocused()
+
+    await page.keyboard.press('ArrowUp')
+    await expect(items.nth(2)).toBeFocused()
+    await page.keyboard.press('Tab')
+    await expect(menu).toBeHidden()
+    await expect(trigger).not.toBeFocused()
+
+    await trigger.click()
+    await expect(menu).toBeVisible()
+    await page.locator('h1').click()
+    await expect(menu).toBeHidden()
+  })
+
+  test('menu moves focus to the item that starts with a typed letter', async ({ page }) => {
+    await page.goto(articlePath)
+    await page.getByRole('button', { name: 'More Markdown options' }).click()
+    const items = page.getByRole('menu').getByRole('menuitem')
+    for (const [index, shortcut] of ['c', 'v', 'a'].entries()) {
+      await expect(items.nth(index)).toHaveAttribute('aria-keyshortcuts', shortcut)
+    }
+    await expect(items.nth(0)).toBeFocused()
+    for (const [key, index] of [
+      ['v', 1],
+      ['Shift+A', 2],
+      ['z', 2],
+      ['c', 0],
+      ['c', 0],
+    ] as const) {
+      await page.keyboard.press(key)
+      await expect(items.nth(index)).toBeFocused()
+    }
+  })
+
+  test('menu links do not open article hovercards', async ({ page }) => {
+    const metaRequests: string[] = []
+    page.on('request', (request) => {
+      if (request.url().includes('/api/article/meta')) metaRequests.push(request.url())
+    })
+    await page.goto(articlePath)
+    await page.getByRole('button', { name: 'More Markdown options' }).click()
+    for (const name of ['View as Markdown', 'Ask Copilot']) {
+      const link = page.getByRole('menuitem', { name: new RegExp(`^${name}`) })
+      await expect(link).not.toHaveAttribute('aria-keyshortcuts', 'Alt+ArrowUp')
+      await link.hover()
+      // Wait past the hovercard's 300ms opening delay before checking that nothing was fetched.
+      await page.waitForTimeout(600)
+    }
+    expect(metaRequests).toEqual([])
+    await expect(page.getByTestId('popover')).toBeHidden()
+  })
+
+  test('menu links open in a new tab and send one menu event each', async ({ page, context }) => {
+    await page.addInitScript(() => {
+      const testWindow = window as unknown as { markdownBeacons: Promise<string>[] }
+      testWindow.markdownBeacons = []
+      navigator.sendBeacon = (url, data) => {
+        if (url === '/api/events' && data instanceof Blob) {
+          testWindow.markdownBeacons.push(data.text())
+        }
+        return true
+      }
+    })
+    await page.goto(articlePath)
+    const trigger = page.getByRole('button', { name: 'More Markdown options' })
+    const viewLink = page.getByRole('menuitem', { name: 'View as Markdown (opens in new tab)' })
+    const copilotLink = page.getByRole('menuitem', { name: 'Ask Copilot (opens in new tab)' })
+    const markdownHref = `/api/article/body?pathname=${articlePath}`
+    await trigger.click()
+    await expect(viewLink).toHaveAttribute('href', markdownHref)
+    await expect(copilotLink).toHaveAttribute('href', /^https:\/\/github\.com\/copilot\?prompt=/)
+    for (const link of [viewLink, copilotLink]) {
+      await expect(link).toHaveAttribute('target', '_blank')
+      await expect(link).toHaveAttribute('rel', 'noopener noreferrer')
+    }
+    await page.keyboard.press('Escape')
+
+    // A hidden page flushes queued events, so each activation's events can be checked on their own.
+    const flushMenuEvents = () =>
+      page.evaluate(async () => {
+        Object.defineProperty(document, 'visibilityState', {
+          configurable: true,
+          get: () => 'hidden',
+        })
+        document.dispatchEvent(new Event('visibilitychange'))
+        const testWindow = window as unknown as { markdownBeacons: Promise<string>[] }
+        const batches = await Promise.all(testWindow.markdownBeacons.splice(0))
+        return batches
+          .flatMap((batch) => JSON.parse(batch))
+          .filter((event) => event.link_container === 'markdown-source-menu')
+          .map((event) => event.link_url)
+      })
+    await context.route('https://github.com/**', (route) => route.fulfill({ body: '' }))
+
+    for (const link of [viewLink, copilotLink]) {
+      for (const key of [' ', 'Enter']) {
+        await trigger.focus()
+        await page.keyboard.press('Enter')
+        await link.focus()
+        const href = await link.evaluate((anchor: HTMLAnchorElement) => anchor.href)
+        const [newTab] = await Promise.all([context.waitForEvent('page'), page.keyboard.press(key)])
+        expect(newTab.url()).toBe(href)
+        await newTab.close()
+        await expect(link).toBeHidden()
+        await expect(trigger).toBeFocused()
+        expect(await flushMenuEvents()).toEqual([href])
+      }
+    }
+  })
+
+  test('menu Copy markdown item copies the page', async ({ page, context }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+    await page.goto(articlePath)
+    const trigger = page.getByRole('button', { name: 'More Markdown options' })
+    const copyButton = page.getByRole('button', { name: 'Copy markdown', exact: true })
+
+    await trigger.click()
+    await expect(page.getByRole('menuitem', { name: 'Copy markdown' })).toBeFocused()
+    await page.keyboard.press('Enter')
+
+    await expect(page.getByRole('menu')).toBeHidden()
+    await expect(trigger).toBeFocused()
+    await expect(copyButton.locator('.octicon-check')).toBeVisible()
+    const clipboardText = await page.evaluate(() => navigator.clipboard.readText())
+    expect(clipboardText).toContain('About GitHub')
+  })
+
+  test('primary Copy markdown button and focus leaving close the menu', async ({
+    page,
+    context,
+  }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+    await page.addInitScript(() => {
+      const testWindow = window as unknown as { markdownBeacons: Promise<string>[] }
+      testWindow.markdownBeacons = []
+      navigator.sendBeacon = (url, data) => {
+        if (url === '/api/events' && data instanceof Blob) {
+          testWindow.markdownBeacons.push(data.text())
+        }
+        return true
+      }
+    })
+    await page.goto(articlePath)
+    const trigger = page.getByRole('button', { name: 'More Markdown options' })
+    const copyButton = page.getByRole('button', { name: 'Copy markdown', exact: true })
+    const menu = page.getByRole('menu')
+
+    await trigger.click()
+    await expect(menu).toBeVisible()
+    await copyButton.click()
+    await expect(menu).toBeHidden()
+    await expect(copyButton.locator('.octicon-check')).toBeVisible()
+    const clipboardText = await page.evaluate(() => navigator.clipboard.readText())
+    expect(clipboardText).toContain('About GitHub')
+
+    // A hidden page flushes queued events.
+    const copyEvents = await page.evaluate(async () => {
+      Object.defineProperty(document, 'visibilityState', {
+        configurable: true,
+        get: () => 'hidden',
+      })
+      document.dispatchEvent(new Event('visibilitychange'))
+      const testWindow = window as unknown as { markdownBeacons: Promise<string>[] }
+      const batches = await Promise.all(testWindow.markdownBeacons)
+      return batches.flatMap((batch) => JSON.parse(batch)).filter((e) => e.type === 'clipboard')
+    })
+    expect(copyEvents).toHaveLength(1)
+
+    await trigger.click()
+    await expect(menu).toBeVisible()
+    await trigger.focus()
+    await page.keyboard.press('Shift+Tab')
+    await expect(copyButton).toBeFocused()
+    await expect(menu).toBeHidden()
+  })
 })
 
 test.describe('REST request example copy button', () => {
