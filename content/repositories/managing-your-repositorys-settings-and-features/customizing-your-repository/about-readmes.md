@@ -57,7 +57,7 @@ A README should only contain information necessary for developers to get started
 ## Further reading
 
 * [AUTOTITLE](/repositories/working-with-files/managing-files/adding-a-file-to-a-repository)
-* [5 tips for making your {% data variables.product.company_short %} profile page accessible](https://github.blog/2023-10-26-5-tips-for-making-your-github-profile-page-accessible/) in the {% data variables.product.company_short %} blog
+* [5 tips for making your {% data variables.product.company_short %} profile page accessible](https://blog.github.com/2023-10-26-5-tips-for-making-your-github-profile-page-accessible/) in the {% data variables.product.company_short %} blog
 {%- ifversion fpt or ghec %}
 * [AUTOTITLE](/codespaces/setting-up-your-project-for-codespaces/setting-up-your-repository/facilitating-quick-creation-and-resumption-of-codespaces)
 {%- endif %}

@@ -28,7 +28,7 @@ There are a number of command-line options that are particularly useful when run
 
 | Option | Description |
 |--------|-------------|
-| `-p PROMPT`, `--prompt=PROMPT` | Execute a prompt in non-interactive mode. The CLI exits after completion, with a nonzero status if the run is interrupted or the model returns a completely empty final response. The exit summary includes a `copilot --resume=SESSION-ID` hint for continuing the session. Use `@` followed by a file or directory path in the prompt to include it as context, for example `copilot -p "Explain @src/app.js"`. |
+| `-p PROMPT`, `--prompt=PROMPT` | Execute a prompt in non-interactive mode. The CLI exits after completion, with a nonzero status if the run is interrupted or the model returns a completely empty final response. Interruptions exit with status `130` for <kbd>Ctrl</kbd>+<kbd>C</kbd> and `143` for `SIGTERM`, including during startup. The exit summary includes a `copilot --resume=SESSION-ID` hint for continuing the session. Use `@` followed by a file or directory path in the prompt to include it as context, for example `copilot -p "Explain @src/app.js"`. |
 | `-s`                          | Suppress stats and decoration, outputting only the agent's response. Ideal for piping output in scripts. |
 | `--add-dir=DIRECTORY`         | Add a directory to the allowed-paths list. This can be used multiple times to add multiple directories. Useful when the agent needs to read/write outside the current working directory. |
 | `--agent=AGENT`               | Specify a {% data variables.copilot.copilot_custom_agent_short %} to use. |

@@ -57,28 +57,28 @@ sections:
           * [CodeQL 2.27.0](https://codeql.github.com/docs/codeql-overview/codeql-changelog/codeql-cli-2.27.0/)
         # https://github.com/github/releases/issues/10320
         - |
-          Users can detect leaked Lovable Labs secrets with {% data variables.product.prodname_secret_scanning %}. Push protection blocks APIclub, Mistral AI, PostHog, and Resend secrets by default. Extended metadata for Cohere, GoCardless, and Square secrets provides richer context to help users prioritize remediation. [Changelog](https://github.blog/changelog/2026-08-06-secret-scanning-coverage-updates)
+          Users can detect leaked Lovable Labs secrets with {% data variables.product.prodname_secret_scanning %}. Push protection blocks APIclub, Mistral AI, PostHog, and Resend secrets by default. Extended metadata for Cohere, GoCardless, and Square secrets provides richer context to help users prioritize remediation. [Changelog](https://blog.github.com/changelog/2026-08-06-secret-scanning-coverage-updates)
         # https://github.com/github/releases/issues/10212
         - |
-          Users can select the "Mitigated" dismissal reason for {% data variables.product.prodname_code_scanning %} alerts when compensating controls or other external factors address the risk. This reason helps users accurately report their security posture to auditors and filter out mitigated alerts to prioritize issues that require code changes. [Changelog](https://github.blog/changelog/2026-08-20-code-scanning-adds-a-mitigated-alert-dismissal-reason)
+          Users can select the "Mitigated" dismissal reason for {% data variables.product.prodname_code_scanning %} alerts when compensating controls or other external factors address the risk. This reason helps users accurately report their security posture to auditors and filter out mitigated alerts to prioritize issues that require code changes. [Changelog](https://blog.github.com/changelog/2026-08-20-code-scanning-adds-a-mitigated-alert-dismissal-reason)
         # https://github.com/github/releases/issues/10115
         - |
-          Users can detect leaked APIclub and Resend secrets with {% data variables.product.prodname_secret_scanning %}. Push protection blocks VolcEngine secrets by default. Developers can filter `secret_scanning_alert` webhook events by category using the new `secret_category` field, which identifies secrets as `default` or `generic`. [Changelog](https://github.blog/changelog/2026-07-16-improvements-to-secret-scanning-and-public-monitoring)
+          Users can detect leaked APIclub and Resend secrets with {% data variables.product.prodname_secret_scanning %}. Push protection blocks VolcEngine secrets by default. Developers can filter `secret_scanning_alert` webhook events by category using the new `secret_category` field, which identifies secrets as `default` or `generic`. [Changelog](https://blog.github.com/changelog/2026-07-16-improvements-to-secret-scanning-and-public-monitoring)
         # https://github.com/github/releases/issues/10039
         - |
-          Users can customize {% data variables.product.prodname_codeql %} scans at scale with custom configurations in {% data variables.product.prodname_code_scanning %} default setup. This allows users to tailor scans and adopt queries while continuing to deploy with default setup. [Changelog](https://github.blog/changelog/2026-08-04-customize-code-scanning-default-setup-at-scale)
+          Users can customize {% data variables.product.prodname_codeql %} scans at scale with custom configurations in {% data variables.product.prodname_code_scanning %} default setup. This allows users to tailor scans and adopt queries while continuing to deploy with default setup. [Changelog](https://blog.github.com/changelog/2026-08-04-customize-code-scanning-default-setup-at-scale)
         # https://github.com/github/releases/issues/9941
         - |
-          Users can prioritize remediation of leaked Asana, IBM, and MessageBird secrets with validity checks in {% data variables.product.prodname_secret_scanning %} that indicate whether the credentials are still active. [Changelog](https://github.blog/changelog/2026-07-03-secret-scanning-adds-validators-for-asana-ibm-and-messagebird)
+          Users can prioritize remediation of leaked Asana, IBM, and MessageBird secrets with validity checks in {% data variables.product.prodname_secret_scanning %} that indicate whether the credentials are still active. [Changelog](https://blog.github.com/changelog/2026-07-03-secret-scanning-adds-validators-for-asana-ibm-and-messagebird)
         # https://github.com/github/releases/issues/9827
         - |
-          Users can prioritize remediation of leaked Replicate secrets with extended metadata from {% data variables.product.prodname_secret_scanning %}, which provides richer context for the credentials. [Changelog](https://github.blog/changelog/2026-06-25-secret-scanning-adds-extended-metadata-for-replicate-secrets)
+          Users can prioritize remediation of leaked Replicate secrets with extended metadata from {% data variables.product.prodname_secret_scanning %}, which provides richer context for the credentials. [Changelog](https://blog.github.com/changelog/2026-06-25-secret-scanning-adds-extended-metadata-for-replicate-secrets)
         # https://github.com/github/releases/issues/9694
         - |
-          Developers can detect more types of secrets with new patterns and validators in {% data variables.product.prodname_secret_scanning %}. [Changelog](https://github.blog/changelog/2026-06-16-secret-scanning-updates-june-2026)
+          Developers can detect more types of secrets with new patterns and validators in {% data variables.product.prodname_secret_scanning %}. [Changelog](https://blog.github.com/changelog/2026-06-16-secret-scanning-updates-june-2026)
         # https://github.com/github/releases/issues/9588
         - |
-          Users can manage custom patterns for {% data variables.product.prodname_secret_scanning %} programmatically by using the REST API to create, import, update, delete, and list patterns. Users must still use the web UI to initiate and review dry runs and publish patterns. [Changelog](https://github.blog/changelog/2026-07-09-create-and-manage-secret-scanning-custom-patterns-via-rest-api)
+          Users can manage custom patterns for {% data variables.product.prodname_secret_scanning %} programmatically by using the REST API to create, import, update, delete, and list patterns. Users must still use the web UI to initiate and review dry runs and publish patterns. [Changelog](https://blog.github.com/changelog/2026-07-09-create-and-manage-secret-scanning-custom-patterns-via-rest-api)
         # https://github.com/github/releases/issues/8594
         - |
           Users can simplify secret scanning integrations and track delegated dismissal requests with new API filters, response fields, and email notifications.
@@ -88,7 +88,7 @@ sections:
           * Alert payloads in the API and webhooks include `closure_request_comment`, `closure_request_reviewer_comment`, and `closure_request_reviewer` for delegated dismissal requests. Alerts closed through an approved dismissal request also correctly include the requester's comment in `resolution_comment`.
           * Email notifications for bypass and dismissal requests include the request's expiration period. Developers also receive a confirmation email when they submit an alert dismissal request.
 
-          [Changelog](https://github.blog/changelog/2026-04-07-secret-scanning-improvements-to-alert-apis-webhooks-and-delegated-workflows)
+          [Changelog](https://blog.github.com/changelog/2026-04-07-secret-scanning-improvements-to-alert-apis-webhooks-and-delegated-workflows)
         # https://github.com/github/releases/issues/6754
         - |
           Users can triage and remediate leaked secrets more effectively with metadata checks in {% data variables.product.prodname_secret_scanning %} alerts that identify who owns a secret and what it can access, for supported providers. This feature is in public preview and subject to change.
@@ -100,19 +100,19 @@ sections:
       notes:
         # https://github.com/github/releases/issues/10188
         - |
-          Users can customize the format and length of branch names that {% data variables.product.prodname_dependabot %} creates for pull requests to meet CI naming requirements and avoid branch name length limits in monorepos. [Changelog](https://github.blog/changelog/2026-08-04-customize-dependabot-pull-request-branch-names)
+          Users can customize the format and length of branch names that {% data variables.product.prodname_dependabot %} creates for pull requests to meet CI naming requirements and avoid branch name length limits in monorepos. [Changelog](https://blog.github.com/changelog/2026-08-04-customize-dependabot-pull-request-branch-names)
         # https://github.com/github/releases/issues/9767
         - |
-          By default, {% data variables.product.prodname_dependabot %} waits until a package version has been available on its registry for at least 3 days before opening a version update pull request. This cooldown gives maintainers and the community more time to detect and report compromised or buggy releases before users merge updates. [Changelog](https://github.blog/changelog/2026-07-14-dependabot-version-updates-introduce-default-package-cooldown)
+          By default, {% data variables.product.prodname_dependabot %} waits until a package version has been available on its registry for at least 3 days before opening a version update pull request. This cooldown gives maintainers and the community more time to detect and report compromised or buggy releases before users merge updates. [Changelog](https://blog.github.com/changelog/2026-07-14-dependabot-version-updates-introduce-default-package-cooldown)
         # https://github.com/github/releases/issues/8604
         - |
-          Users can explicitly configure npm private registry scopes for {% data variables.product.prodname_dependabot %} with the new `scope` property in `dependabot.yml`. {% data variables.product.prodname_dependabot %} uses these scopes to generate `.npmrc` configuration instead of attempting to infer it, avoiding registry configuration errors caused by unreliable inference. [Changelog](https://github.blog/changelog/2026-06-30-dependabot-no-longer-infers-npmrc)
+          Users can explicitly configure npm private registry scopes for {% data variables.product.prodname_dependabot %} with the new `scope` property in `dependabot.yml`. {% data variables.product.prodname_dependabot %} uses these scopes to generate `.npmrc` configuration instead of attempting to infer it, avoiding registry configuration errors caused by unreliable inference. [Changelog](https://blog.github.com/changelog/2026-06-30-dependabot-no-longer-infers-npmrc)
 
     - heading: Secure coding features
       notes:
         # https://github.com/github/releases/issues/9862
         - |
-          Developers can identify known malicious packages in PyPI, Maven, RubyGems, NuGet, Go, Rust, and Composer through the {% data variables.product.prodname_advisory_database %}, in addition to npm. The database automatically ingests malware advisories from OpenSSF's malicious-packages repository to expand coverage across these ecosystems. [Changelog](https://github.blog/changelog/2026-06-25-dependabot-alerts-on-malicious-packages-across-more-ecosystems)
+          Developers can identify known malicious packages in PyPI, Maven, RubyGems, NuGet, Go, Rust, and Composer through the {% data variables.product.prodname_advisory_database %}, in addition to npm. The database automatically ingests malware advisories from OpenSSF's malicious-packages repository to expand coverage across these ecosystems. [Changelog](https://blog.github.com/changelog/2026-06-25-dependabot-alerts-on-malicious-packages-across-more-ecosystems)
 
     - heading: GitHub Actions
       notes:
@@ -121,16 +121,16 @@ sections:
           {% data reusables.actions.actions-runner-release-note %}
         # https://github.com/github/releases/issues/9154
         - |
-          Users with workflow approval permissions can run CI/CD workflows for pull requests created by `github-actions[bot]` by selecting **Approve workflows to run**. After approval, these pull requests trigger workflow runs just like user-created pull requests. [Changelog](https://github.blog/changelog/2026-05-21-bot-created-pull-requests-can-run-workflows-if-approved)
+          Users with workflow approval permissions can run CI/CD workflows for pull requests created by `github-actions[bot]` by selecting **Approve workflows to run**. After approval, these pull requests trigger workflow runs just like user-created pull requests. [Changelog](https://blog.github.com/changelog/2026-05-21-bot-created-pull-requests-can-run-workflows-if-approved)
         # https://github.com/github/releases/issues/7636
         - |
-          Administrators can control which {% data variables.product.prodname_actions %} workflows run across repositories by configuring workflow execution protection rulesets. These rulesets define allowed actors, such as individual users, repository roles, and trusted automations, and allowed events, such as `push`, `pull_request`, and `workflow_dispatch`. The protections block unauthorized actors and events before workflow execution begins, rather than relying on the workflow file in the triggering commit. [Changelog](https://github.blog/changelog/2026-09-17-workflow-execution-protections-in-github-actions-generally-available)
+          Administrators can control which {% data variables.product.prodname_actions %} workflows run across repositories by configuring workflow execution protection rulesets. These rulesets define allowed actors, such as individual users, repository roles, and trusted automations, and allowed events, such as `push`, `pull_request`, and `workflow_dispatch`. The protections block unauthorized actors and events before workflow execution begins, rather than relying on the workflow file in the triggering commit. [Changelog](https://blog.github.com/changelog/2026-09-17-workflow-execution-protections-in-github-actions-generally-available)
 
     - heading: Organizations
       notes:
         # https://github.com/github/releases/issues/10380
         - |
-          Governance and compliance teams can monitor repository rule evaluation and adherence across an organization with the organization-level Rule Insights dashboard. The dashboard aggregates insights across all repositories and supports custom property filtering, aggregated metrics, CSV export, and REST API access. [Changelog](https://github.blog/changelog/2026-08-04-rule-insights-for-organizations-in-public-preview)
+          Governance and compliance teams can monitor repository rule evaluation and adherence across an organization with the organization-level Rule Insights dashboard. The dashboard aggregates insights across all repositories and supports custom property filtering, aggregated metrics, CSV export, and REST API access. [Changelog](https://blog.github.com/changelog/2026-08-04-rule-insights-for-organizations-in-public-preview)
 
           This feature is in public preview and subject to change.
         # https://github.com/github/releases/issues/9897
@@ -144,31 +144,31 @@ sections:
           Developers can work on multiple tasks concurrently in the same repository by using {% data variables.product.prodname_cli %} to create Git worktrees when checking out issues or pull requests and remove worktrees when finished.
         # https://github.com/github/releases/issues/9689
         - |
-          Users can quickly navigate between repositories in an organization with the repository switcher in the global navigation. Clicking the chevron next to the repository name opens a dialog where users can search for or select another repository. [Changelog](https://github.blog/changelog/2026-06-18-repository-switcher-generally-available-in-global-navigation)
+          Users can quickly navigate between repositories in an organization with the repository switcher in the global navigation. Clicking the chevron next to the repository name opens a dialog where users can search for or select another repository. [Changelog](https://blog.github.com/changelog/2026-06-18-repository-switcher-generally-available-in-global-navigation)
 
     - heading: Issues
       notes:
         # https://github.com/github/releases/issues/10322
         - |
-          Users with the triage role can create issues in repositories that restrict issue creation to collaborators. Previously, this required the write, maintain, or admin role. [Changelog](https://github.blog/changelog/2026-08-03-triage-role-can-bypass-issue-creation-restrictions)
+          Users with the triage role can create issues in repositories that restrict issue creation to collaborators. Previously, this required the write, maintain, or admin role. [Changelog](https://blog.github.com/changelog/2026-08-03-triage-role-can-bypass-issue-creation-restrictions)
         # https://github.com/github/releases/issues/10110
         - |
-          Users can access frequently used projects, saved views, and milestones with one click by pinning up to 25 items total to the repository sidebar. Users can pin and unpin items from the projects, saved views, and milestones listing pages. [Changelog](https://github.blog/changelog/2026-08-19-pin-projects-views-and-milestones-to-the-repository-sidebar)
+          Users can access frequently used projects, saved views, and milestones with one click by pinning up to 25 items total to the repository sidebar. Users can pin and unpin items from the projects, saved views, and milestones listing pages. [Changelog](https://blog.github.com/changelog/2026-08-19-pin-projects-views-and-milestones-to-the-repository-sidebar)
         # https://github.com/github/releases/issues/10108
         - |
           Users can find and apply relevant labels more quickly on issues, pull requests, and the new-issue form with a "Suggested labels" group at the top of the label picker. The group prioritizes labels recently used by the user, then fills remaining suggestions with popular labels in the repository. The alphabetical list remains below the suggestions, and searching hides the suggested group to show matching labels.
         # https://github.com/github/releases/issues/10106
         - |
-          Maintainers can reduce label clutter without losing history by archiving labels from the Labels page or through the API. Archived labels disappear from pickers, autocomplete, and suggestions and cannot be newly applied, but remain on existing issues, pull requests, and discussions and stay searchable and filterable. Maintainers can review archived labels in a separate view on the Labels page and unarchive them at any time using the page or API. [Changelog](https://github.blog/changelog/2026-08-27-label-archiving-is-generally-available)
+          Maintainers can reduce label clutter without losing history by archiving labels from the Labels page or through the API. Archived labels disappear from pickers, autocomplete, and suggestions and cannot be newly applied, but remain on existing issues, pull requests, and discussions and stay searchable and filterable. Maintainers can review archived labels in a separate view on the Labels page and unarchive them at any time using the page or API. [Changelog](https://blog.github.com/changelog/2026-08-27-label-archiving-is-generally-available)
         # https://github.com/github/releases/issues/10102
         - |
           Users can focus on open work by selecting **Hide closed issues** from the menu in the top-right corner of an issue's sub-issues pane. Users can show closed sub-issues again at any time, and the setting applies only to the current session.
         # https://github.com/github/releases/issues/10098
         - |
-          Users can connect related issues with the "Relates to" relationship without implying blocking, hierarchy, or duplication, or changing either issue's open or closed state. The relationship appears in both issues' sidebars with each linked issue's current state and is available through APIs and webhooks. This feature is in public preview and subject to change. [Changelog](https://github.blog/changelog/2026-08-06-connecting-issues-and-multi-select-field-support)
+          Users can connect related issues with the "Relates to" relationship without implying blocking, hierarchy, or duplication, or changing either issue's open or closed state. The relationship appears in both issues' sidebars with each linked issue's current state and is available through APIs and webhooks. This feature is in public preview and subject to change. [Changelog](https://blog.github.com/changelog/2026-08-06-connecting-issues-and-multi-select-field-support)
         # https://github.com/github/releases/issues/9643
         - |
-          Repository administrators can manage issue volume by restricting issue creation to collaborators only, without disabling issues entirely. [Changelog](https://github.blog/changelog/2026-06-29-restrict-issue-creation-to-collaborators-only)
+          Repository administrators can manage issue volume by restricting issue creation to collaborators only, without disabling issues entirely. [Changelog](https://blog.github.com/changelog/2026-06-29-restrict-issue-creation-to-collaborators-only)
         # https://github.com/github/releases/issues/5246
         - |
           Users can capture and search consistent, structured information across their team's issues with issue fields, such as priority and status. Issue fields keep this information in sync across projects without relying on labels or copying details into issue descriptions.
@@ -177,37 +177,37 @@ sections:
       notes:
         # https://github.com/github/releases/issues/10100
         - |
-          Users can create more precise project views by combining filters with logical `OR`, explicit `AND`, and parentheses for grouping. For example, `(status:Done OR status:Todo) is:issue` shows issues with either status. [Changelog](https://github.blog/changelog/2026-07-14-advanced-search-for-projects-is-generally-available)
+          Users can create more precise project views by combining filters with logical `OR`, explicit `AND`, and parentheses for grouping. For example, `(status:Done OR status:Todo) is:issue` shows issues with either status. [Changelog](https://blog.github.com/changelog/2026-07-14-advanced-search-for-projects-is-generally-available)
         # https://github.com/github/releases/issues/9476
         - |
-          Organizations can create multi-select fields in both issue fields and projects, allowing users to assign multiple values to a single field, such as affected teams, modules, or categories. This feature is in public preview and subject to change. [Changelog](https://github.blog/changelog/2026-07-23-multi-select-fields-for-projects-and-issues-in-public-preview)
+          Organizations can create multi-select fields in both issue fields and projects, allowing users to assign multiple values to a single field, such as affected teams, modules, or categories. This feature is in public preview and subject to change. [Changelog](https://blog.github.com/changelog/2026-07-23-multi-select-fields-for-projects-and-issues-in-public-preview)
 
     - heading: Pull requests
       notes:
         # https://github.com/github/releases/issues/10090
         - |
-          Maintainers can manage pull request limits centrally across all repositories in an organization, instead of configuring each repository individually. [Changelog](https://github.blog/changelog/2026-08-06-set-pull-request-limits-at-the-organization-level)
+          Maintainers can manage pull request limits centrally across all repositories in an organization, instead of configuring each repository individually. [Changelog](https://blog.github.com/changelog/2026-08-06-set-pull-request-limits-at-the-organization-level)
         # https://github.com/github/releases/issues/8830
         - |
-          Repository maintainers can manage contribution volume by setting a maximum number of pull requests each non-collaborator can have open at the same time. Contributors who reach the limit must close an existing pull request or have one merged before opening another. Maintainers can add trusted contributors to an allowlist to bypass the limit without granting collaborator access. [Changelog](https://github.blog/changelog/2026-06-17-limit-open-pull-requests-for-users-without-write-access)
+          Repository maintainers can manage contribution volume by setting a maximum number of pull requests each non-collaborator can have open at the same time. Contributors who reach the limit must close an existing pull request or have one merged before opening another. Maintainers can add trusted contributors to an allowlist to bypass the limit without granting collaborator access. [Changelog](https://blog.github.com/changelog/2026-06-17-limit-open-pull-requests-for-users-without-write-access)
         # https://github.com/github/releases/issues/7391
         - |
-          Repository administrators can hide closed pull requests from public view without permanently deleting them by archiving them. Maintainers can still preview archived content to retain records for legal, policy, or moderation needs. Archiving does not make pull requests private or replace access controls or repository visibility settings. [Changelog](https://github.blog/changelog/2026-07-16-repository-admins-can-archive-pull-requests)
+          Repository administrators can hide closed pull requests from public view without permanently deleting them by archiving them. Maintainers can still preview archived content to retain records for legal, policy, or moderation needs. Archiving does not make pull requests private or replace access controls or repository visibility settings. [Changelog](https://blog.github.com/changelog/2026-07-16-repository-admins-can-archive-pull-requests)
 
     - heading: Releases
       notes:
         # https://github.com/github/releases/issues/8242
         - |
-          Users can jump between releases on a repository's releases page using a table of contents in the left sidebar, reducing the need to scroll through lengthy release notes. Release metadata appears below each release title, matching the layout of individual release pages. [Changelog](https://github.blog/changelog/2026-06-30-releases-sidebar-navigation-and-per-asset-download-counts)
+          Users can jump between releases on a repository's releases page using a table of contents in the left sidebar, reducing the need to scroll through lengthy release notes. Release metadata appears below each release title, matching the layout of individual release pages. [Changelog](https://blog.github.com/changelog/2026-06-30-releases-sidebar-navigation-and-per-asset-download-counts)
 
     - heading: Integrations and extensions
       notes:
         # https://github.com/github/releases/issues/10567
         - |
-          Developers of {% data variables.product.prodname_github_apps %} with token expiration disabled can use `offline_access` support to test and gradually roll out token expiration without enabling it for the entire app at once. [Changelog](https://github.blog/changelog/2026-10-13-github-app-improvements-for-least-privilege-and-management)
+          Developers of {% data variables.product.prodname_github_apps %} with token expiration disabled can use `offline_access` support to test and gradually roll out token expiration without enabling it for the entire app at once. [Changelog](https://blog.github.com/changelog/2026-10-13-github-app-improvements-for-least-privilege-and-management)
         # https://github.com/github/releases/issues/6373
         - |
-          OAuth apps and GitHub Apps can enable wildcard matching for their redirect URIs, and OAuth apps can now register multiple redirect URIs. [Changelog](https://github.blog/changelog/2026-08-14-multiple-redirect-uris-and-token-refresh-for-oauth-apps)
+          OAuth apps and GitHub Apps can enable wildcard matching for their redirect URIs, and OAuth apps can now register multiple redirect URIs. [Changelog](https://blog.github.com/changelog/2026-08-14-multiple-redirect-uris-and-token-refresh-for-oauth-apps)
 
   changes:
     # https://github.com/github/releases/issues/9722
@@ -298,4 +298,4 @@ sections:
       Retired: {% data variables.product.prodname_nes %}, introduced for cluster topologies and gated by the `app.nes.enabled` feature flag, is has been removed in {% data variables.product.prodname_ghe_server %} 3.23. There is no replacement. If you previously enabled the `app.nes.enabled` flag, we recommend you stop using it before upgrading to 3.23.      
     # https://github.com/github/releases/issues/9250
     - |
-      Retired: {% data variables.product.prodname_dependabot %} no longer supports Python version 3.9, which reached end of life on October 31, 2025. If you continue to use Python 3.9, there’s a risk that Dependabot will not create pull requests to update dependencies. If this affects you, please update to a supported release of Python. [Changelog](https://github.blog/changelog/2026-06-23-deprecation-of-python-3-9-for-dependabot)
+      Retired: {% data variables.product.prodname_dependabot %} no longer supports Python version 3.9, which reached end of life on October 31, 2025. If you continue to use Python 3.9, there’s a risk that Dependabot will not create pull requests to update dependencies. If this affects you, please update to a supported release of Python. [Changelog](https://blog.github.com/changelog/2026-06-23-deprecation-of-python-3-9-for-dependabot)

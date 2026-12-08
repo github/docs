@@ -15,4 +15,4 @@ Enterprise-installed {% data variables.product.prodname_github_apps %} cannot ca
 {%- endif %}
 * Call the enterprise SCIM APIs
 
-Check the [changelog](https://github.blog/changelog/) for updates on new APIs and permissions for {% data variables.product.prodname_github_apps %}.
+Check the [changelog](https://blog.github.com/changelog/) for updates on new APIs and permissions for {% data variables.product.prodname_github_apps %}.

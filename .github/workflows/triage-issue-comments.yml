@@ -15,6 +15,11 @@ jobs:
   triage-issue-comments:
     if: ${{ github.repository == 'github/docs' && !github.event.issue.pull_request }}
     runs-on: ubuntu-latest
+    # Share this group with the persona workflow so its triage removal can't interleave with this label check.
+    concurrency:
+      group: triage-label-${{ github.event.issue.number }}
+      cancel-in-progress: false
+      queue: max
 
     steps:
       - name: Check if the event originated from a team member

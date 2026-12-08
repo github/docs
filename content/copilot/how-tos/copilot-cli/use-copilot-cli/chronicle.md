@@ -335,14 +335,28 @@ The simplest way to delete sessions is to use the `/session` slash command in an
 
 You can also delete a session from the session picker. Highlight a session that isn't currently open, press <kbd>x</kbd>, then choose **Delete**. See [Using the session picker](#using-the-session-picker).
 
-When you delete a session that has been synced to your account, `/session delete` asks whether you also want to delete the synced (remote) copy. Deleting the synced copy also removes the session from your `/chronicle` insights and query results. The `/session delete-all` and `/session prune` subcommands only affect local sessions and do not delete synced data. To remove synced data for those sessions, manually delete it from {% data variables.product.prodname_dotcom_the_website %}.
+When you use `/session delete` for a session that has been synced to your account, the CLI asks whether you also want to delete the synced (remote) copy. Choose **Delete local only** to keep the synced copy in your account, or **Delete local and synced data** to delete both copies.
+
+The `/session delete-all` and `/session prune` subcommands only affect local sessions and do not delete synced data. If you have already deleted the local copy, you can still delete the synced session, either from the **Remote** list in the CLI's session picker or on {% data variables.product.prodname_dotcom_the_website %}, as described below.
 
 For the full list of `/session` subcommands, see [AUTOTITLE](/copilot/reference/copilot-cli-reference/cli-command-reference).
 
 ### Deleting session data manually
 
-* **Local data**: To remove data for a particular CLI session locally, delete the relevant session directory from `~/.copilot/session-state/`. To clear all local session data, delete everything under `~/.copilot/session-state/`. Deleting session directories manually does not remove those sessions from the session store (`~/.copilot/session-store.db`), even if you reindex the session store afterward. This means the sessions can still appear in `/chronicle` reports and in answers to questions about your session history. To remove sessions from the session store as well, use the `/session` slash commands. Deleting local files does not affect session data that has been synced to your account. You cannot delete synced data locally.
-* **Synced data**: You can delete or hide synced CLI sessions from {% data variables.product.prodname_dotcom_the_website %}. Hiding a session removes it from your session index so it no longer appears in query results. Deleting a session removes it from your session list on {% data variables.product.prodname_dotcom_the_website %}. Deletion applies to sessions from {% data variables.copilot.copilot_cli_short %}, {% data variables.product.prodname_vscode_shortname %}, and the {% data variables.copilot.github_copilot_app %}.
+* **Local data**: To remove data for a particular CLI session locally, delete the relevant session directory from `~/.copilot/session-state/`. To clear all local session data, delete everything under `~/.copilot/session-state/`. Deleting session directories manually does not remove those sessions from the session store (`~/.copilot/session-store.db`), even if you reindex the session store afterward. This means the sessions can still appear in `/chronicle` reports and in answers to questions about your session history. To remove sessions from the session store as well, use the `/session` slash commands. Deleting local files does not affect session data that has been synced to your account.
+* **Synced data**: You can delete a synced CLI session from your {% data variables.product.github %} account, even if you have already deleted its local files. You can do this in the CLI or on {% data variables.product.prodname_dotcom_the_website %}. This deletes the synced session, not local copies on your machines. Deletion cannot be undone.
+
+  To delete a synced session in the CLI:
+
+  1. In an interactive CLI session, enter `/resume` to open the session picker.
+  1. Use the left or right arrow key to switch to **Remote**, then highlight the synced session you want to delete.
+  1. Press <kbd>x</kbd>, then choose **Delete** to confirm.
+
+  To delete a synced session on {% data variables.product.prodname_dotcom_the_website %}:
+
+  1. Go to your {% data variables.product.prodname_copilot_short %} home page at [github.com/copilot](https://github.com/copilot?ref_product=copilot&ref_type=engagement&ref_style=text).
+  1. Next to the session you want to delete, click {% octicon "kebab-horizontal" aria-label="Manage session" %}, then click **Delete**.
+  1. In the "Delete session" dialog, click **Delete**.
 
 ## Reindexing the session store
 

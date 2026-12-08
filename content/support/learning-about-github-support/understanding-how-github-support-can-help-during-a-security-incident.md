@@ -53,7 +53,7 @@ To review changes made to a repository, use the activity view. You can see a det
 
 ## Further reading
 
-* [Full exposure: a practical approach to handling sensitive data leaks](https://github.blog/security/full-exposure-a-practical-approach-to-handling-sensitive-data-leaks/) in the {% data variables.product.github %} blog
+* [Full exposure: a practical approach to handling sensitive data leaks](https://blog.github.com/security/full-exposure-a-practical-approach-to-handling-sensitive-data-leaks/) in the {% data variables.product.github %} blog
 * [{% data variables.product.prodname_ghe_cloud %} Trust Center](https://ghec.github.trust.page/) for {% data variables.product.github %}'s security, privacy, and compliance information
-* [{% data variables.product.github %} security blog](https://github.blog/security/) for security research, announcements, and best practices from {% data variables.product.github %}
+* [{% data variables.product.github %} security blog](https://blog.github.com/security/) for security research, announcements, and best practices from {% data variables.product.github %}
 * [{% data variables.product.github %} Bug Bounty](https://bounty.github.com/) to report a security vulnerability you find in a {% data variables.product.github %} product
