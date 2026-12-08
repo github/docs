@@ -321,6 +321,34 @@ Keep the following in mind:
 * On macOS and Linux, sandboxed programs cannot bypass the proxy by connecting directly. On Windows, the sandbox relies on programs honoring the proxy settings. Windows also requires a supported version and **Allow local network**, which permits private-network access as well.
 * Your organization can enforce the proxy URL through managed settings. When it does, the URL is shown as `(managed)`, but you can still provide your own username and password.
 
+#### Trusting additional CA certificates
+
+In {% data variables.copilot.copilot_cli_short %}, you can trust an additional CA for a TLS-inspecting proxy by adding `sandbox.userPolicy.network.extraCaCertificates` to your personal `settings.json` file:
+
+```json
+{
+  "sandbox": {
+    "userPolicy": {
+      "network": {
+        "extraCaCertificates": [
+          "/etc/ssl/corp-root-ca.pem"
+        ]
+      }
+    }
+  }
+}
+```
+
+Each entry must be an absolute path to a readable public PEM file containing one or more X.509 CA certificates, all marked `CA:TRUE`, and no private keys. If a path is relative or the file is missing, unreadable, contains a private key, or contains a non-CA certificate, affected sandboxed launches that use the local proxy stop with an error naming the path.
+
+Trust only CAs you recognize. A trusted CA can vouch for any destination, so restrict write access to certificate files. These certificates are added to the local proxy trust roots while it is active. Enable sandboxing and configure an upstream proxy to activate the local proxy. An inherited host proxy alone does not activate it. Network permissions and TLS verification still apply.
+
+These certificates are available to sandboxed applications that honor the standard CA environment variables. Applications that use a separate trust store, including Java and Windows built-in `curl.exe`, need separate configuration. This setting does not configure destination-certificate trust for the built-in web requests or remote MCP connections.
+
+Your administrator can add CA paths through managed settings. You can also add your own paths, but you cannot remove paths set by your administrator. Repository settings cannot set this key. For more information, see [AUTOTITLE](/copilot/reference/enterprise-administrators/enterprise-managed-settings#sandboxuserpolicynetwork).
+
+When sandboxing is enabled, run `/sandbox policy` to see the configured CA file paths. The list does not show whether the files exist, are valid, or are currently in use.
+
 ### Enabling and disabling the sandbox quickly
 
 You can toggle the sandbox on or off without opening the full configuration interface:
