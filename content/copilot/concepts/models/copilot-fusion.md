@@ -9,13 +9,18 @@ versions:
 contentType: concepts
 category:
   - Learn about Copilot
+  - Build agents at enterprise scale
 ---
+
+<!-- expires 2026-12-31 -->
+{% data reusables.copilot.fusion-promotional-discount %}
+<!-- end expires 2026-12-31 -->
 
 ## Overview
 
 {% data variables.copilot.copilot_fusion_short %} is an intelligent runtime model router and orchestrator. It chooses models and execution patterns for your task, then returns a single response. For example, it can choose one model to draft a solution and a separate model for review.
 
-You select {% data variables.copilot.copilot_fusion_short %} in the model picker, but you aren't selecting a specific model. You're choosing a system that routes and orchestrates models at runtime. You don't need to switch models during a task or decide which model suits each step. For each request, {% data variables.copilot.copilot_fusion_short %} selects the right execution pattern, the right level of reasoning effort, and the models that run it.
+You select {% data variables.copilot.copilot_fusion_short %} in the model picker, but you aren't selecting a specific model. You're choosing a system that routes and orchestrates models at runtime. You don't need to switch models during a task or decide which model suits each step. For each request, {% data variables.copilot.copilot_fusion_short %} selects the right execution pattern and the models that run it.
 
 {% data variables.copilot.copilot_fusion_short %} also considers real-time system health and availability when choosing models. Routing occurs along natural cache boundaries and large changes in conversation complexity to avoid additional cache-related costs without quality improvements.
 
@@ -81,14 +86,21 @@ While this is in {% data variables.release-phases.public_preview %}, you must en
 
 As an alternative to {% data variables.copilot.copilot_fusion_short %}, you can configure a {% data variables.copilot.copilot_custom_agent_short %} to use a specific local model, and then, in your prompt, instruct {% data variables.product.prodname_copilot_short %} to use that custom agent for the task, or for a specific part of the task. See [AUTOTITLE](/copilot/how-tos/copilot-cli/customize-copilot/create-custom-agents-for-cli#delegating-focused-tasks-to-a-specific-model).
 
+### Extend local coding with custom agents and skills
+
+Explore the [Local Coding plugin in Awesome Copilot](https://github.com/github/awesome-copilot/tree/main/plugins/local-coding) to enable additional on-device coding scenarios through custom agents and skills.
+
 ## Policies and availability
 
 {% data variables.copilot.copilot_fusion_short %} is generally available in:
 
 * {% data variables.product.prodname_vscode %}
+* {% data variables.product.prodname_vs %}
 * {% data variables.copilot.copilot_cli_short %}
 * {% data variables.copilot.github_copilot_app %}
 * JetBrains IDEs
+* {% data variables.copilot.copilot_in_the_cloud_short %} on {% data variables.product.prodname_dotcom_the_website %}
+* {% data variables.product.prodname_mobile %}
 
 ### {% data variables.copilot.copilot_fusion_short %} effort level availability by {% data variables.product.prodname_copilot_short %} plan
 
@@ -105,7 +117,7 @@ As an alternative to {% data variables.copilot.copilot_fusion_short %}, you can 
 
 ### Policies
 
-When you use {% data variables.copilot.copilot_fusion_short %}, it chooses from the models available, subject to your policies and subscription type. Available models may change over time.
+When you use {% data variables.copilot.copilot_fusion_short %}, it chooses from a defined list of supported models. See [AUTOTITLE](/copilot/reference/ai-models/supported-models#supported-ai-models-for-copilot-auto-model-selection-and-copilot-fusion). The models available to you depend on your policies and subscription type, and may change over time.
 
 {% data variables.copilot.copilot_fusion_short %}, **won't** include these models:
 * Models not available in your plan.
@@ -119,9 +131,9 @@ If none of the models {% data variables.copilot.copilot_fusion_short %} uses are
 
 ## Billing for {% data variables.copilot.copilot_fusion_short %}
 
-<!-- expires 2026-11-30 -->
+<!-- expires 2026-12-31 -->
 {% data reusables.copilot.fusion-promotional-discount %}
-<!-- end expires 2026-11-30 -->
+<!-- end expires 2026-12-31 -->
 
 When you use {% data variables.copilot.copilot_fusion_short %}, you're billed for each model it uses, at that model's standard rate. There's no separate charge for {% data variables.copilot.copilot_fusion_short %}. Because {% data variables.copilot.copilot_fusion_high %} and {% data variables.copilot.copilot_fusion_max %} can use more than one model for a task, a task may consume more {% data variables.product.prodname_ai_credits_short %} than it would with {% data variables.copilot.copilot_fusion_standard %}. For per-model rates, see [AUTOTITLE](/copilot/reference/copilot-billing/models-and-pricing).
 

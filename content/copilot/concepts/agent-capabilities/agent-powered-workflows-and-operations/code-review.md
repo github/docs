@@ -16,6 +16,7 @@ contentType: concepts
 category:
   - Learn about Copilot
   - All day breakfast - Review your way to a sunny day
+  - Move review earlier and make it smarter
 ---
 
 ## Introduction
@@ -35,14 +36,14 @@ This article provides an overview of {% data variables.copilot.copilot_code-revi
 * {% data variables.product.prodname_vs %}
 * Xcode
 * JetBrains IDEs
-* Azure DevOps ({% data variables.release-phases.public_preview %})
+* Azure DevOps
 
 > [!NOTE]
 > If you receive {% data variables.product.prodname_copilot_short %} from an organization, your organization must enable the **{% data variables.copilot.copilot_code-review_short %}** option in the {% data variables.product.prodname_copilot_short %} policy settings. This applies to reviews on {% data variables.product.prodname_dotcom_the_website %} or in {% data variables.product.prodname_mobile %}. See [AUTOTITLE](/copilot/how-tos/administer-copilot/manage-for-organization/manage-policies).
 
 ## {% data variables.copilot.copilot_code-review_short %} without a {% data variables.product.prodname_copilot_short %} license
 
-Organization members **without a {% data variables.product.prodname_copilot_short %} license** can use {% data variables.copilot.copilot_code-review_short %} on {% data variables.product.prodname_dotcom_the_website %}. An enterprise administrator or organization owner must enable it. This capability is available to organizations on **{% data variables.copilot.copilot_business_short %}** and **{% data variables.copilot.copilot_enterprise_short %}** plans.
+Organization members **without a {% data variables.product.prodname_copilot_short %} license** can use {% data variables.copilot.copilot_code-review_short %} on {% data variables.product.prodname_dotcom_the_website %}. An enterprise administrator or organization owner must enable it. This capability is available to organizations on **{% data variables.copilot.copilot_business_short %}** and **{% data variables.copilot.copilot_enterprise_short %}** plans, and to organizations in enterprises that use **{% data variables.product.prodname_copilot_short %} access**. The organization doesn't need to assign any {% data variables.product.prodname_copilot_short %} licenses. For steps, see [AUTOTITLE](/copilot/how-tos/administer-copilot/manage-for-organization/enable-copilot-code-review) or [AUTOTITLE](/copilot/how-tos/administer-copilot/manage-for-enterprise/manage-agents/enable-copilot-code-review#allowing-reviews-without-a-copilot-license).
 
 ### Enabling code review for users without a license
 
@@ -71,6 +72,11 @@ In repositories where automatic code review is enabled, {% data variables.produc
 {% data variables.copilot.copilot_code-review_short %} utilizes agentic capabilities to extend its functionality.
 
 * **Full project context gathering**. This provides more specific, accurate, and contextually aware code reviews. This capability analyzes your entire repository to better understand the context of code changes.
+* **Cross-repository context**. On {% data variables.product.prodname_dotcom_the_website %}, {% data variables.product.prodname_copilot_short %} can search the default branch of related public repositories during a review to find code that depends on your change and related context, such as documentation. Repository administrators can manage this with the **Search public repositories** setting. If you receive {% data variables.product.prodname_copilot_short %} from an organization or enterprise, the **Opt in to preview features** policy must be enabled. See [Opting in to previews or feedback](/copilot/how-tos/administer-copilot/manage-for-organization/manage-policies#opting-in-to-previews-or-feedback).
+
+  > [!NOTE]
+  > {% data reusables.copilot.code-review.cross-repo-context-preview-note %}
+
 * **The ability to pass suggestions to {% data variables.copilot.copilot_cloud_agent %}**. This automates creating a new pull request against your branch with the suggested fixes applied. Passing suggestions to {% data variables.copilot.copilot_cloud_agent %} is in public preview and subject to change.
 
 These capabilities are enabled automatically for all plans that include {% data variables.copilot.copilot_code-review_short %}. See [Review effort level](#review-effort-level) later in this article for information about choosing between Lite, Balanced, and Max analysis levels.
@@ -106,25 +112,23 @@ Each time {% data variables.product.prodname_copilot_short %} reviews a pull req
 
 Code reviews have two cost components: {% data variables.product.prodname_ai_credits_short %} for the model interaction (the review itself), and {% data variables.product.prodname_actions %} minutes for the agentic capabilities (context gathering and tool use). For more information on {% data variables.product.prodname_actions %} usage, see [Usage of {% data variables.product.prodname_actions %} runners for agentic capabilities in code review](#usage-of-github-actions-runners-for-agentic-capabilities-in-code-review).
 
-By default, when a repository automatically requests a code review, {% data variables.product.prodname_ai_credits_short %} consumption is attributed to the pull request author. If another user manually requests a review, consumption is attributed to that user instead.
+When a repository automatically requests a review billed to a member, {% data variables.product.prodname_ai_credits_short %} consumption is attributed to the pull request author. If another user manually requests a review, consumption is attributed to that user instead.
 
 For pull requests authored by {% data variables.copilot.copilot_cloud_agent %}, usage is attributed first to the human co-author associated with the change. If the co-author cannot be billed, usage is billed directly to the organization.
 
 For pull requests authored by other bots, or when a bot requests the review, usage is billed directly to the organization. These pull requests are eligible for agentic review.
 
-For requests associated with organization members who have paid {% data variables.product.prodname_copilot_short %} licenses, the member's entitlement is billed by default. An enterprise or organization owner can instead choose to bill the organization. Billing the organization requires {% data variables.product.prodname_ai_credits_short %} paid usage, but a budget is optional. This choice applies to both manually requested and automatic code reviews, and changes billing only. On its own, it does not grant access to {% data variables.copilot.copilot_code-review_short %}.
+Dependency vulnerability and license compliance scans add to the {% data variables.product.prodname_ai_credits_short %} a review uses.
 
-### Reviews requested with an external {% data variables.product.prodname_copilot_short %} license
+Enterprise or organization owners can choose the billing source for requests associated with organization members who have paid {% data variables.product.prodname_copilot_short %} licenses. They can bill the member's entitlement or the organization that owns the repository. Billing the organization requires {% data variables.product.prodname_ai_credits_short %} paid usage, but a budget is optional. This choice applies to both manually requested and automatic code reviews, and changes billing only. On its own, it does not grant access to {% data variables.copilot.copilot_code-review_short %}.
 
-By default, people can use an external {% data variables.product.prodname_copilot_short %} license to request a review from {% data variables.product.prodname_copilot_short %}. An external {% data variables.product.prodname_copilot_short %} license is one that is not provided by the organization or enterprise that owns the repository, such as a personal license or a license from another enterprise. Licenses assigned by another organization in the same enterprise do **not** count as external.
+### Default billing for licensed members
 
-To prevent people from using an external {% data variables.product.prodname_copilot_short %} license to request reviews, organization owners and repository administrators can enable the **Block reviews requested with an external {% data variables.product.prodname_copilot_short %} license** setting for an organization or a single repository. When the setting is enabled:
+If an administrator has not saved a billing choice, eligible reviews associated with members who have paid {% data variables.product.prodname_copilot_short %} licenses are billed to the organization that owns the repository. Organization settings respect inherited enterprise policies.
 
-* {% data variables.product.prodname_copilot_short %} is not offered as a reviewer to people who are not authorized, and API review requests from those people do not start a review.
-* In personal repositories, only the repository owner or a direct collaborator can request a review.
-* Automatic reviews from personal settings do not run for people who are not authorized. Automatic reviews configured by repository or organization rulesets still run.
+To bill members' entitlements instead, select **Member** in your enterprise or organization settings. Organization-funded reviews can increase your organization's spending.
 
-For configuration steps, see [AUTOTITLE](/copilot/how-tos/copilot-on-github/set-up-copilot/configure-code-review#customizing-copilot-code-review).
+The separate setting for members without a {% data variables.product.prodname_copilot_short %} license is off by default. Choosing a billing source for licensed members does not enable access for members without a license or change {% data variables.product.prodname_actions %} billing.
 
 ### Users without a {% data variables.product.prodname_copilot_short %} license or plan that includes {% data variables.copilot.copilot_code-review_short %}
 
@@ -137,6 +141,12 @@ When {% data variables.copilot.copilot_code-review_short %} is enabled for these
 ### What happens when a budget is reached
 
 For {% data variables.copilot.copilot_business_short %} and {% data variables.copilot.copilot_enterprise_short %}, code review access is governed by the budgets that apply to the selected billing source. If usage is billed to a user, code reviews are blocked when the user reaches their budget. If usage is billed to an organization, code reviews are blocked when the applicable organization budget, cost center budget, or enterprise spending limit is exhausted. Code reviews are blocked along with other {% data variables.product.prodname_ai_credits_short %}-consuming features. See [AUTOTITLE](/copilot/concepts/billing-and-usage/organizations-and-enterprises/budgets#what-happens-when-a-user-is-blocked).
+
+### Reviews requested with an external {% data variables.product.prodname_copilot_short %} license
+
+An external {% data variables.product.prodname_copilot_short %} license is one that is not provided by the organization or enterprise that owns the repository, such as a personal license or a license from another enterprise. Licenses assigned by another organization in the same enterprise are not external.
+
+Organization owners and repository administrators can optionally block reviews that people request with an external license. This setting does not stop automatic reviews configured by repository or organization rulesets. When the setting is enabled, {% data variables.product.prodname_copilot_short %} is not offered as a reviewer to people using an external license, API review requests from those people do not start a review, and automatic reviews from their personal settings do not run. In personal repositories, only the repository owner or a direct collaborator can request a review. For configuration steps, see [AUTOTITLE](/copilot/how-tos/copilot-on-github/set-up-copilot/configure-code-review#customizing-copilot-code-review).
 
 ## Model usage
 
@@ -178,19 +188,27 @@ For full instructions, see [AUTOTITLE](/copilot/how-tos/copilot-on-github/set-up
 
 ## Review effort level
 
-{% data variables.copilot.copilot_code-review_short %} supports multiple {% data variables.product.prodname_copilot_short %} review effort levels, so you can choose the level of thoroughness that matches the criticality of your code.
+{% data variables.copilot.copilot_code-review_short %} offers several review effort levels:
 
 * **Lite**: Standard review. Provides fast, targeted feedback on common issues such as bugs, security vulnerabilities, and style inconsistencies.
 * **Balanced**: Routes pull requests to a higher-reasoning model for longer analysis of complex logic, security-sensitive code, and cross-service changes (default). Balanced reviews use more {% data variables.product.prodname_ai_credits_short %}, and may consume marginally more {% data variables.product.prodname_actions %} minutes, than Lite reviews.
 * **Max**: The highest-effort review. Uses multiple high-reasoning models for the most intensive review of pull requests that require the most scrutiny.
 
->[!NOTE] Max review effort level is currently in {% data variables.release-phases.public_preview %} and subject to change.
+You can select **Adaptive** to let {% data variables.product.prodname_copilot_short %} choose Lite, Balanced, or Max based on the complexity and risk of your pull request. Adaptive never picks a level above the maximum review effort level set for your enterprise, organization, or repository. Unless you set a different default, the review effort level defaults to Balanced, not Adaptive.
 
-Use Max for high-risk or release-critical pull requests that need the most thorough review. Use Balanced for security-sensitive code, multi-service pull requests, or repositories with strict quality standards. Use Lite for routine changes where fast feedback is more important than exhaustive analysis.
+> [!NOTE] Max review effort level and Adaptive are currently in {% data variables.release-phases.public_preview %} and subject to change.
+
+Alternatively, you can choose an effort level yourself: 
+
+* Use Max for high-risk or release-critical pull requests that need the most thorough review. 
+* Use Balanced for security-sensitive code, multi-service pull requests, or repositories with strict quality standards. 
+* Use Lite for routine changes where fast feedback is more important than exhaustive analysis.
 
 Higher effort levels consume more {% data variables.product.prodname_ai_credits_short %}. On average, a review costs an estimated {% data variables.copilot.copilot_code_review_lite_average_cost %} with Lite, {% data variables.copilot.copilot_code_review_balanced_average_cost %} with Balanced, and {% data variables.copilot.copilot_code_review_max_average_cost %} with Max. For typical ranges, see [Estimated consumption](#estimated-consumption).
 
-You can select {% data variables.product.prodname_copilot_short %} review effort when requesting a review in the pull request, under the **Reviewers** section where {% data variables.product.prodname_copilot_short %} appears as a reviewer. You can also set a default {% data variables.product.prodname_copilot_short %} review effort in your {% data variables.copilot.copilot_code-review_short %} settings. Organization owners can set a default {% data variables.product.prodname_copilot_short %} review effort for automatic code reviews in their organization. Repository administrators can override the organization default for a specific repository.
+You can select an effort level or Adaptive when requesting a review in the pull request, under the **Reviewers** section where {% data variables.product.prodname_copilot_short %} appears as a reviewer. 
+
+You can also set an effort level or set Adaptive as the default {% data variables.product.prodname_copilot_short %} review effort in your {% data variables.copilot.copilot_code-review_short %} settings. Organization owners can set a default {% data variables.product.prodname_copilot_short %} review effort for automatic code reviews in their organization. Repository administrators can override the organization default for a specific repository.
 
 When {% data variables.product.prodname_copilot_short %} determines which review effort to use, it checks the following options in order and uses the first one that applies:
 
@@ -199,7 +217,8 @@ When {% data variables.product.prodname_copilot_short %} determines which review
 1. The requestor's {% data variables.product.prodname_copilot_short %} review effort. For a new pull request, the requestor is the author. When someone marks a draft ready for review, that person is the requestor.
 1. A {% data variables.product.prodname_copilot_short %} review effort set for the repository
 1. A {% data variables.product.prodname_copilot_short %} review effort set for the organization, or the repository owner's {% data variables.product.prodname_copilot_short %} review effort on a user-owned repository
-1. {% data variables.product.github %}'s built-in default, which is Balanced.
+1. A {% data variables.product.prodname_copilot_short %} review effort set for the enterprise
+1. {% data variables.product.github %}'s built-in default, which is Balanced
 
 After {% data variables.copilot.copilot_code-review_short %} reviews a pull request, the pull request overview comment shows the effort level used for each review run.
 
@@ -235,11 +254,22 @@ You can configure MCP servers in your repository settings. Repository MCP config
 
 {% data reusables.copilot.code-review.mcp-tools-setting %}
 
+## Dependency scans
+
+On {% data variables.product.prodname_dotcom_the_website %}, repository administrators and organization owners can enable scans for dependencies added or changed in pull requests. The scans are in preview and are off by default.
+
+* **Dependency vulnerabilities** checks for {% data variables.product.company_short %}-reviewed advisories in the {% data variables.product.prodname_advisory_database %}. Low-severity advisories are not reported.
+* **License compliance** checks licenses against a built-in set of commonly allowed open source licenses, not your enterprise's license policy. If a ruleset with the **Require license compliance results before merging** condition applies to the pull request's base branch, this scan does not run.
+
+The scans check supported package manager manifests, such as `package.json`, `pyproject.toml`, and `go.mod`. They can also check transitive dependencies, but only those that the pull request adds or changes in a lockfile. They do not run on lockfile-only changes. Both scans support npm, pip, Maven, NuGet, Composer, Go modules, Rust, RubyGems, and pub. The vulnerability scan also supports Erlang and Swift.
+
+{% data variables.product.prodname_copilot_short %} reports findings as review comments on added manifest lines. If license information is unavailable, the scan does not report it as a license finding. If a scan cannot check a package, {% data variables.product.prodname_copilot_short %} might not approve the pull request.
+
 ## Excluded files
 
 Some file types are excluded from {% data variables.copilot.copilot_code-review_short %}:
 
-* Dependency management files, such as package.json and Gemfile.lock
+* Some dependency management files, such as Gemfile.lock
 * Log files
 * SVG files
 

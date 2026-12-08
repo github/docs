@@ -6,6 +6,45 @@ interface CorrectionContext {
   [key: string]: unknown
 }
 
+// Translated octicon names mapped to the English identifier of the icon.
+const TRANSLATED_OCTICON_NAMES: Record<string, string> = {
+  проверить: 'check',
+  проверка: 'check',
+  проверено: 'verified',
+  карандаш: 'pencil',
+  плюс: 'plus',
+  'треугольник вниз': 'triangle-down',
+  'кредит-карта': 'credit-card',
+  'кредитная карта': 'credit-card',
+  'cartão de crédito': 'credit-card',
+  '신용 카드': 'credit-card',
+  корзина: 'trash',
+  шестеренка: 'gear',
+  歯車: 'gear',
+  'стрелка-переключатель': 'arrow-switch',
+  'стрелка-коммутатор': 'arrow-switch',
+  ракета: 'rocket',
+  экран: 'shield',
+  'три полосы': 'three-bars',
+  'три-бар': 'three-bars',
+  'три баров': 'three-bars',
+  глаз: 'eye',
+  'глаз закрыто': 'eye-closed',
+  'треугольник-правый': 'triangle-right',
+  'стрелка-справа': 'arrow-right',
+  'стрелка вправо': 'arrow-right',
+  'стрелка влево': 'arrow-left',
+  'стрелка вверх': 'arrow-up',
+  'специальные возможности': 'accessibility',
+  развернуть: 'unfold',
+  ползунки: 'sliders',
+  ответ: 'reply',
+  оповещение: 'alert',
+  'контрольный список': 'checklist',
+  'комментарий-обсуждение': 'comment-discussion',
+  дубликаты: 'duplicate',
+}
+
 export function correctTranslatedContentStrings(
   content: string,
   englishContent: string,
@@ -886,6 +925,10 @@ export function correctTranslatedContentStrings(
   }
 
   if (context.code === 'ru') {
+    content = content.replace(
+      /(\{%-?\s*(?:ifversion|elsif)\s+)репозиторий-совместная работа(\s*-?%\})/g,
+      '$1repository-collaborators$2',
+    )
     content = content.replaceAll(
       '{% данных {% данных variables.product.prodname_dotcom %} нижнего колонтитула {% ghversion %}, для всех пользователей и участников совместной работы на всех страницах репозитория и организации для репозиториев и организаций, принадлежащих к корпоративным variables.location.product_location_enterprise{%endif %}.',
       '{% data variables.product.prodname_dotcom %} нижнего колонтитула{% ifversion ghes %}, для всех пользователей и на всех страницах {% data variables.location.product_location_enterprise %}{% elsif ghec %} для всех пользователей и участников совместной работы на всех страницах репозитория и организации для репозиториев и организаций, принадлежащих к предприятию{% endif %}.',
@@ -1159,9 +1202,18 @@ export function correctTranslatedContentStrings(
       '{%. Назначение roleColumns = "read,triage,write,maintain", admin" | split: "," -%}',
       '{%- assign roleColumns = "read,triage,write,maintain,admin" | split: "," -%}',
     )
+
+    content = content.replace(
+      /\{%[—–-]\s*назначение roleColumns = "([a-z,]+)",\s*admin"(\s*\|\s*split:\s*","\s*-?%\})/g,
+      '{%- assign roleColumns = "$1,admin"$2',
+    )
   }
 
   if (context.code === 'fr') {
+    content = content.replace(
+      /(\{%-?\s*(?:ifversion|elsif)\s+management-console-manage-ghes-)parité(\s*-?%\})/g,
+      '$1parity$2',
+    )
     content = content.replaceAll('{% espaces de code %}', '{% codespaces %}')
     content = content.replaceAll('{%- espaces de code %}', '{%- codespaces %}')
     content = content.replaceAll('{% sinon %}', '{% else %}')
@@ -1316,6 +1368,11 @@ export function correctTranslatedContentStrings(
     content = content.replaceAll(
       'automatisation{% endif %} »{% elsif ghes %} de la barre latérale',
       'automatisation »{% elsif ghes %}{% endif %} de la barre latérale',
+    )
+
+    content = content.replaceAll(
+      'de {% data variables.product.prodname_ai_scan %}{% endif %} et de {% data variables.product.prodname_codeql %}{% ifversion ai-powered-security-detections %} dans',
+      'de {% data variables.product.prodname_codeql %}{% ifversion ai-powered-security-detections %} et de {% data variables.product.prodname_ai_scan %}{% endif %} dans',
     )
   }
 
@@ -1528,6 +1585,10 @@ export function correctTranslatedContentStrings(
       /\{% endif %\}\s*\{% data variables\.product\.prodname_codeql %\} 및 AI Scan\{% ifversion ai-powered-security-detections %\}이/g,
       '{% data variables.product.prodname_codeql %}{% ifversion ai-powered-security-detections %} 및 AI Scan{% endif %}이',
     )
+    content = content.replace(
+      /\{% data variables\.product\.prodname_ai_scan %\}\s*\{% endif %\} 및 \{% data variables\.product\.prodname_codeql %\}\{% ifversion ai-powered-security-detections %\}가/g,
+      '{% data variables.product.prodname_codeql %}{% ifversion ai-powered-security-detections %} 및 {% data variables.product.prodname_ai_scan %}{% endif %}가',
+    )
   }
 
   if (context.code === 'de') {
@@ -1712,6 +1773,13 @@ export function correctTranslatedContentStrings(
     return match.replace(/[«»“”„]/g, '"').replace(/[‘’‚]/g, "'")
   })
 
+  // Translators sometimes translate the octicon name itself, but it is an icon
+  // identifier that must stay in English or the octicon tag throws.
+  content = content.replace(/(\{%-?\s*octicon\s+")([^"]+)(")/g, (match, open, name, close) => {
+    const english = TRANSLATED_OCTICON_NAMES[name.trim().toLowerCase()]
+    return english ? `${open}${english}${close}` : match
+  })
+
   // The translator dropped the space between octicon and its quoted name.
   content = content.replace(/\{%(-?)\s*octicon(?=")/g, '{%$1 octicon ')
 
@@ -1731,6 +1799,45 @@ export function correctTranslatedContentStrings(
     /\{%(-?)\s+(ifversion|elsif|if)\s+([^%]*?)\s*(-?)%\}/g,
     (_m, dashOpen, tag, body, dashClose) =>
       `{%${dashOpen} ${tag} ${body.replace(/\s+/g, ' ').trim()} ${dashClose}%}`,
+  )
+
+  // Translators sometimes translated parts of the reusable path inside a data tag.
+  // Each key is the exact corrupted path (after the "data" keyword is repaired) and maps
+  // to the real English reusable.
+  const translatedReusablePaths: Record<string, string> = {
+    'reusables.release-notes.2024-06-possible-frontend-5-minute-outage-во время горячего обновления':
+      'reusables.release-notes.2024-06-possible-frontend-5-minute-outage-during-hotpatch-upgrade',
+    'reusables.organizations.navigate-to-спонсирование':
+      'reusables.organizations.navigate-to-sponsoring',
+    'reusables.sponsors.navigate-to-спонс-dashboard':
+      'reusables.sponsors.navigate-to-sponsors-dashboard',
+    'reusables.enterprise_installation.configuration-распознаваемой':
+      'reusables.enterprise_installation.configuration-recognized',
+    'reusables.가능 명령 줄.멀티 OS 터미널을 여세요':
+      'reusables.command_line.open_the_multi_os_terminal',
+    'reusables.코드ql-cli.man-pages-version-note': 'reusables.codeql-cli.man-pages-version-note',
+    'reusables.기업 계정.정책 탭': 'reusables.enterprise-accounts.policies-tab',
+    'reusables.기업 계정.옵션 탭': 'reusables.enterprise-accounts.options-tab',
+    'reusables.기업 계정.기업 액세스': 'reusables.enterprise-accounts.access-enterprise',
+    'reusables.command_line.打开多操作系统终端':
+      'reusables.command_line.open_the_multi_os_terminal',
+  }
+  for (const [bad, good] of Object.entries(translatedReusablePaths)) {
+    content = content.replaceAll(`{% data ${bad} %}`, `{% data ${good} %}`)
+    content = content.replaceAll(`{%- data ${bad} %}`, `{%- data ${good} %}`)
+  }
+  // Korean "data reusable" (without a space-separated "가능") joined to the next path part.
+  content = content.replace(
+    /\{%(-?) 데이터 재사용가(?:능한?)?\.copilot\.프롬프트-파일-미리보기-노트 %\}/g,
+    '{%$1 data reusables.copilot.prompt-files-preview-note %}',
+  )
+  content = content.replace(
+    /\{%(-?) (?:(?:데이터|data) 재사용 ?가능한?|data reusables(?:\.가능한?)?)\.copilot\.프롬프트-파일-추가-읽기 %\}/g,
+    '{%$1 data reusables.copilot.prompt-files-further-reading %}',
+  )
+  content = content.replace(
+    /\{%(-?) (?:(?:데이터|data) 재사용 ?가능한?|data reusables(?:\.가능한?)?)\.copilot\.코드-완성-가능-모델 %\}/g,
+    '{%$1 data reusables.copilot.code-completion-available-models %}',
   )
 
   if (englishContent && content.includes('{% octicon ')) {

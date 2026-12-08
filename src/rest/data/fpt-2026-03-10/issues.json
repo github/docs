@@ -463,6 +463,33 @@
                     "description": "State of the issue; either 'open' or 'closed'",
                     "type": "string"
                   },
+                  "status": {
+                    "description": "The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change.",
+                    "type": [
+                      "object",
+                      "null"
+                    ],
+                    "properties": {
+                      "id": {
+                        "description": "The stable identifier of the planning status.",
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "name": {
+                        "description": "The display name of the planning status, which may change in the future.",
+                        "type": "string"
+                      },
+                      "category": {
+                        "description": "A stable identifier for the category, such as `backlog`, `planned`, `started`, `completed`, `not_planned` or `duplicate`. Clients should expect new keys to be added.",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name",
+                      "category"
+                    ]
+                  },
                   "state_reason": {
                     "description": "The reason for the current state",
                     "type": [
@@ -3762,6 +3789,33 @@
                     "description": "State of the issue; either 'open' or 'closed'",
                     "type": "string"
                   },
+                  "status": {
+                    "description": "The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change.",
+                    "type": [
+                      "object",
+                      "null"
+                    ],
+                    "properties": {
+                      "id": {
+                        "description": "The stable identifier of the planning status.",
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "name": {
+                        "description": "The display name of the planning status, which may change in the future.",
+                        "type": "string"
+                      },
+                      "category": {
+                        "description": "A stable identifier for the category, such as `backlog`, `planned`, `started`, `completed`, `not_planned` or `duplicate`. Clients should expect new keys to be added.",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name",
+                      "category"
+                    ]
+                  },
                   "state_reason": {
                     "description": "The reason for the current state",
                     "type": [
@@ -6989,6 +7043,33 @@
                     "description": "State of the issue; either 'open' or 'closed'",
                     "type": "string"
                   },
+                  "status": {
+                    "description": "The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change.",
+                    "type": [
+                      "object",
+                      "null"
+                    ],
+                    "properties": {
+                      "id": {
+                        "description": "The stable identifier of the planning status.",
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "name": {
+                        "description": "The display name of the planning status, which may change in the future.",
+                        "type": "string"
+                      },
+                      "category": {
+                        "description": "A stable identifier for the category, such as `backlog`, `planned`, `started`, `completed`, `not_planned` or `duplicate`. Clients should expect new keys to be added.",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name",
+                      "category"
+                    ]
+                  },
                   "state_reason": {
                     "description": "The reason for the current state",
                     "type": [
@@ -9884,6 +9965,11 @@
           "description": "<p>The contents of the issue.</p>"
         },
         {
+          "type": "string",
+          "name": "status",
+          "description": "<p>The initial status of the issue. Can be <code>Backlog</code>, <code>Todo</code>, <code>In progress</code>, or <code>In review</code>. If omitted, the issue starts in <code>Backlog</code>. If you do not have permission to set the status, the supplied value is ignored and the issue starts in <code>Backlog</code>. Cannot be <code>null</code> or an empty string. Ignored when issue statuses aren't available in the repository. Issue statuses are in public preview and subject to change.</p>"
+        },
+        {
           "type": "null or string or integer",
           "name": "milestone",
           "description": "<p>The <code>number</code> of the milestone to associate this issue with. <em>NOTE: Only users with push access can set the milestone for new issues. The milestone is silently dropped otherwise.</em></p>"
@@ -10137,6 +10223,33 @@
                 "state": {
                   "description": "State of the issue; either 'open' or 'closed'",
                   "type": "string"
+                },
+                "status": {
+                  "description": "The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change.",
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "id": {
+                      "description": "The stable identifier of the planning status.",
+                      "type": "integer",
+                      "format": "int64"
+                    },
+                    "name": {
+                      "description": "The display name of the planning status, which may change in the future.",
+                      "type": "string"
+                    },
+                    "category": {
+                      "description": "A stable identifier for the category, such as `backlog`, `planned`, `started`, `completed`, `not_planned` or `duplicate`. Clients should expect new keys to be added.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "category"
+                  ]
                 },
                 "state_reason": {
                   "description": "The reason for the current state",
@@ -13241,6 +13354,33 @@
                   "description": "State of the issue; either 'open' or 'closed'",
                   "type": "string"
                 },
+                "status": {
+                  "description": "The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change.",
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "id": {
+                      "description": "The stable identifier of the planning status.",
+                      "type": "integer",
+                      "format": "int64"
+                    },
+                    "name": {
+                      "description": "The display name of the planning status, which may change in the future.",
+                      "type": "string"
+                    },
+                    "category": {
+                      "description": "A stable identifier for the category, such as `backlog`, `planned`, `started`, `completed`, `not_planned` or `duplicate`. Clients should expect new keys to be added.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "category"
+                  ]
+                },
                 "state_reason": {
                   "description": "The reason for the current state",
                   "type": [
@@ -16315,6 +16455,33 @@
                   "description": "State of the issue; either 'open' or 'closed'",
                   "type": "string"
                 },
+                "status": {
+                  "description": "The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change.",
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "id": {
+                      "description": "The stable identifier of the planning status.",
+                      "type": "integer",
+                      "format": "int64"
+                    },
+                    "name": {
+                      "description": "The display name of the planning status, which may change in the future.",
+                      "type": "string"
+                    },
+                    "category": {
+                      "description": "A stable identifier for the category, such as `backlog`, `planned`, `started`, `completed`, `not_planned` or `duplicate`. Clients should expect new keys to be added.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "category"
+                  ]
+                },
                 "state_reason": {
                   "description": "The reason for the current state",
                   "type": [
@@ -19230,6 +19397,11 @@
           ]
         },
         {
+          "type": "string",
+          "name": "status",
+          "description": "<p>The status to give the issue. Can be <code>Backlog</code>, <code>Todo</code>, <code>In progress</code>, <code>In review</code>, <code>Done</code>, <code>Not planned</code>, or <code>Duplicate</code>. If omitted, the current status is preserved unless <code>state</code> or <code>state_reason</code> changes. Setting a status also updates <code>state</code> and <code>state_reason</code> as needed. If provided, <code>state</code> and <code>state_reason</code> must be consistent with the requested status. Changing the status to <code>Duplicate</code> requires <code>duplicate_issue_id</code>. Cannot be <code>null</code> or an empty string. The status and other applied field changes are saved together. If the status cannot be saved, those field changes are rolled back. Ignored when issue statuses aren't available in the repository. Issue statuses are in public preview and subject to change.</p>"
+        },
+        {
           "type": "string or null",
           "name": "state_reason",
           "description": "<p>The reason for the state change. Ignored unless <code>state</code> is changed.</p>",
@@ -19519,6 +19691,33 @@
                     "state": {
                       "description": "State of the issue; either 'open' or 'closed'",
                       "type": "string"
+                    },
+                    "status": {
+                      "description": "The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change.",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "properties": {
+                        "id": {
+                          "description": "The stable identifier of the planning status.",
+                          "type": "integer",
+                          "format": "int64"
+                        },
+                        "name": {
+                          "description": "The display name of the planning status, which may change in the future.",
+                          "type": "string"
+                        },
+                        "category": {
+                          "description": "A stable identifier for the category, such as `backlog`, `planned`, `started`, `completed`, `not_planned` or `duplicate`. Clients should expect new keys to be added.",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name",
+                        "category"
+                      ]
                     },
                     "state_reason": {
                       "description": "The reason for the current state",
@@ -23068,6 +23267,33 @@
                     "description": "State of the issue; either 'open' or 'closed'",
                     "type": "string"
                   },
+                  "status": {
+                    "description": "The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change.",
+                    "type": [
+                      "object",
+                      "null"
+                    ],
+                    "properties": {
+                      "id": {
+                        "description": "The stable identifier of the planning status.",
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "name": {
+                        "description": "The display name of the planning status, which may change in the future.",
+                        "type": "string"
+                      },
+                      "category": {
+                        "description": "A stable identifier for the category, such as `backlog`, `planned`, `started`, `completed`, `not_planned` or `duplicate`. Clients should expect new keys to be added.",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name",
+                      "category"
+                    ]
+                  },
                   "state_reason": {
                     "description": "The reason for the current state",
                     "type": [
@@ -26169,6 +26395,33 @@
                 "state": {
                   "description": "State of the issue; either 'open' or 'closed'",
                   "type": "string"
+                },
+                "status": {
+                  "description": "The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change.",
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "id": {
+                      "description": "The stable identifier of the planning status.",
+                      "type": "integer",
+                      "format": "int64"
+                    },
+                    "name": {
+                      "description": "The display name of the planning status, which may change in the future.",
+                      "type": "string"
+                    },
+                    "category": {
+                      "description": "A stable identifier for the category, such as `backlog`, `planned`, `started`, `completed`, `not_planned` or `duplicate`. Clients should expect new keys to be added.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "category"
+                  ]
                 },
                 "state_reason": {
                   "description": "The reason for the current state",
@@ -29276,6 +29529,33 @@
                 "state": {
                   "description": "State of the issue; either 'open' or 'closed'",
                   "type": "string"
+                },
+                "status": {
+                  "description": "The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change.",
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "id": {
+                      "description": "The stable identifier of the planning status.",
+                      "type": "integer",
+                      "format": "int64"
+                    },
+                    "name": {
+                      "description": "The display name of the planning status, which may change in the future.",
+                      "type": "string"
+                    },
+                    "category": {
+                      "description": "A stable identifier for the category, such as `backlog`, `planned`, `started`, `completed`, `not_planned` or `duplicate`. Clients should expect new keys to be added.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "category"
+                  ]
                 },
                 "state_reason": {
                   "description": "The reason for the current state",
@@ -33380,6 +33660,33 @@
                     "description": "State of the issue; either 'open' or 'closed'",
                     "type": "string"
                   },
+                  "status": {
+                    "description": "The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change.",
+                    "type": [
+                      "object",
+                      "null"
+                    ],
+                    "properties": {
+                      "id": {
+                        "description": "The stable identifier of the planning status.",
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "name": {
+                        "description": "The display name of the planning status, which may change in the future.",
+                        "type": "string"
+                      },
+                      "category": {
+                        "description": "A stable identifier for the category, such as `backlog`, `planned`, `started`, `completed`, `not_planned` or `duplicate`. Clients should expect new keys to be added.",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name",
+                      "category"
+                    ]
+                  },
                   "state_reason": {
                     "description": "The reason for the current state",
                     "type": [
@@ -36298,7 +36605,7 @@
         }
       ],
       "bodyParameters": [],
-      "descriptionHTML": "<p>Lists artifacts attached to an issue. Results are ordered by artifact number.</p>\n<p>The <code>type</code> parameter filters the response to artifacts of one type.\nResults can be requested by page. The page defaults to <code>1</code>; the page size\ndefaults to <code>30</code> and can be set from <code>1</code> to <code>100</code>.</p>\n<p>The response is a bare array and does not include pagination metadata such as\na <code>Link</code> header, a total count, or the service's <code>has_next_page</code> signal.</p>",
+      "descriptionHTML": "<p>Lists artifacts attached to an issue. Results are ordered by artifact number.</p>\n<p>This endpoint can be used without authentication for public repositories.\nUnauthenticated requests are subject to the standard unauthenticated rate limit.</p>\n<p>The <code>type</code> parameter filters the response to artifacts of one type.\nResults can be requested by page. The page defaults to <code>1</code>; the page size\ndefaults to <code>30</code> and can be set from <code>1</code> to <code>100</code>.</p>\n<p>The response is a bare array and does not include pagination metadata such as\na <code>Link</code> header, a total count, or the service's <code>has_next_page</code> signal.</p>",
       "codeExamples": [
         {
           "request": {
@@ -36837,7 +37144,7 @@
         }
       ],
       "bodyParameters": [],
-      "descriptionHTML": "<p>Returns an artifact attached to an issue by its per-issue artifact number,\nalong with its version history ordered from newest to oldest.</p>",
+      "descriptionHTML": "<p>Returns an artifact attached to an issue by its per-issue artifact number,\nalong with its version history ordered from newest to oldest.</p>\n<p>This endpoint can be used without authentication for public repositories.\nUnauthenticated requests are subject to the standard unauthenticated rate limit.</p>",
       "codeExamples": [
         {
           "request": {
@@ -38173,6 +38480,33 @@
                 "state": {
                   "description": "State of the issue; either 'open' or 'closed'",
                   "type": "string"
+                },
+                "status": {
+                  "description": "The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change.",
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "id": {
+                      "description": "The stable identifier of the planning status.",
+                      "type": "integer",
+                      "format": "int64"
+                    },
+                    "name": {
+                      "description": "The display name of the planning status, which may change in the future.",
+                      "type": "string"
+                    },
+                    "category": {
+                      "description": "A stable identifier for the category, such as `backlog`, `planned`, `started`, `completed`, `not_planned` or `duplicate`. Clients should expect new keys to be added.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "category"
+                  ]
                 },
                 "state_reason": {
                   "description": "The reason for the current state",
@@ -41266,6 +41600,33 @@
                 "state": {
                   "description": "State of the issue; either 'open' or 'closed'",
                   "type": "string"
+                },
+                "status": {
+                  "description": "The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change.",
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "id": {
+                      "description": "The stable identifier of the planning status.",
+                      "type": "integer",
+                      "format": "int64"
+                    },
+                    "name": {
+                      "description": "The display name of the planning status, which may change in the future.",
+                      "type": "string"
+                    },
+                    "category": {
+                      "description": "A stable identifier for the category, such as `backlog`, `planned`, `started`, `completed`, `not_planned` or `duplicate`. Clients should expect new keys to be added.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "category"
+                  ]
                 },
                 "state_reason": {
                   "description": "The reason for the current state",
@@ -49798,6 +50159,33 @@
                             "description": "State of the issue; either 'open' or 'closed'",
                             "type": "string"
                           },
+                          "status": {
+                            "description": "The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change.",
+                            "type": [
+                              "object",
+                              "null"
+                            ],
+                            "properties": {
+                              "id": {
+                                "description": "The stable identifier of the planning status.",
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "name": {
+                                "description": "The display name of the planning status, which may change in the future.",
+                                "type": "string"
+                              },
+                              "category": {
+                                "description": "A stable identifier for the category, such as `backlog`, `planned`, `started`, `completed`, `not_planned` or `duplicate`. Clients should expect new keys to be added.",
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name",
+                              "category"
+                            ]
+                          },
                           "state_reason": {
                             "description": "The reason for the current state",
                             "type": [
@@ -56114,6 +56502,33 @@
                         "state": {
                           "description": "State of the issue; either 'open' or 'closed'",
                           "type": "string"
+                        },
+                        "status": {
+                          "description": "The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change.",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
+                          "properties": {
+                            "id": {
+                              "description": "The stable identifier of the planning status.",
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "name": {
+                              "description": "The display name of the planning status, which may change in the future.",
+                              "type": "string"
+                            },
+                            "category": {
+                              "description": "A stable identifier for the category, such as `backlog`, `planned`, `started`, `completed`, `not_planned` or `duplicate`. Clients should expect new keys to be added.",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "name",
+                            "category"
+                          ]
                         },
                         "state_reason": {
                           "description": "The reason for the current state",
@@ -79440,6 +79855,33 @@
                     "description": "State of the issue; either 'open' or 'closed'",
                     "type": "string"
                   },
+                  "status": {
+                    "description": "The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change.",
+                    "type": [
+                      "object",
+                      "null"
+                    ],
+                    "properties": {
+                      "id": {
+                        "description": "The stable identifier of the planning status.",
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "name": {
+                        "description": "The display name of the planning status, which may change in the future.",
+                        "type": "string"
+                      },
+                      "category": {
+                        "description": "A stable identifier for the category, such as `backlog`, `planned`, `started`, `completed`, `not_planned` or `duplicate`. Clients should expect new keys to be added.",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name",
+                      "category"
+                    ]
+                  },
                   "state_reason": {
                     "description": "The reason for the current state",
                     "type": [
@@ -82541,6 +82983,33 @@
                 "state": {
                   "description": "State of the issue; either 'open' or 'closed'",
                   "type": "string"
+                },
+                "status": {
+                  "description": "The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change.",
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "id": {
+                      "description": "The stable identifier of the planning status.",
+                      "type": "integer",
+                      "format": "int64"
+                    },
+                    "name": {
+                      "description": "The display name of the planning status, which may change in the future.",
+                      "type": "string"
+                    },
+                    "category": {
+                      "description": "A stable identifier for the category, such as `backlog`, `planned`, `started`, `completed`, `not_planned` or `duplicate`. Clients should expect new keys to be added.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "category"
+                  ]
                 },
                 "state_reason": {
                   "description": "The reason for the current state",
@@ -85649,6 +86118,33 @@
                 "state": {
                   "description": "State of the issue; either 'open' or 'closed'",
                   "type": "string"
+                },
+                "status": {
+                  "description": "The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change.",
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "id": {
+                      "description": "The stable identifier of the planning status.",
+                      "type": "integer",
+                      "format": "int64"
+                    },
+                    "name": {
+                      "description": "The display name of the planning status, which may change in the future.",
+                      "type": "string"
+                    },
+                    "category": {
+                      "description": "A stable identifier for the category, such as `backlog`, `planned`, `started`, `completed`, `not_planned` or `duplicate`. Clients should expect new keys to be added.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "category"
+                  ]
                 },
                 "state_reason": {
                   "description": "The reason for the current state",
@@ -88793,6 +89289,33 @@
                   "state": {
                     "description": "State of the issue; either 'open' or 'closed'",
                     "type": "string"
+                  },
+                  "status": {
+                    "description": "The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change.",
+                    "type": [
+                      "object",
+                      "null"
+                    ],
+                    "properties": {
+                      "id": {
+                        "description": "The stable identifier of the planning status.",
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "name": {
+                        "description": "The display name of the planning status, which may change in the future.",
+                        "type": "string"
+                      },
+                      "category": {
+                        "description": "A stable identifier for the category, such as `backlog`, `planned`, `started`, `completed`, `not_planned` or `duplicate`. Clients should expect new keys to be added.",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name",
+                      "category"
+                    ]
                   },
                   "state_reason": {
                     "description": "The reason for the current state",
@@ -97320,6 +97843,33 @@
                   "description": "State of the issue; either 'open' or 'closed'",
                   "type": "string"
                 },
+                "status": {
+                  "description": "The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change.",
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "id": {
+                      "description": "The stable identifier of the planning status.",
+                      "type": "integer",
+                      "format": "int64"
+                    },
+                    "name": {
+                      "description": "The display name of the planning status, which may change in the future.",
+                      "type": "string"
+                    },
+                    "category": {
+                      "description": "A stable identifier for the category, such as `backlog`, `planned`, `started`, `completed`, `not_planned` or `duplicate`. Clients should expect new keys to be added.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "category"
+                  ]
+                },
                 "state_reason": {
                   "description": "The reason for the current state",
                   "type": [
@@ -100420,6 +100970,33 @@
                 "state": {
                   "description": "State of the issue; either 'open' or 'closed'",
                   "type": "string"
+                },
+                "status": {
+                  "description": "The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change.",
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "id": {
+                      "description": "The stable identifier of the planning status.",
+                      "type": "integer",
+                      "format": "int64"
+                    },
+                    "name": {
+                      "description": "The display name of the planning status, which may change in the future.",
+                      "type": "string"
+                    },
+                    "category": {
+                      "description": "A stable identifier for the category, such as `backlog`, `planned`, `started`, `completed`, `not_planned` or `duplicate`. Clients should expect new keys to be added.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "category"
+                  ]
                 },
                 "state_reason": {
                   "description": "The reason for the current state",
@@ -103552,6 +104129,33 @@
                     "description": "State of the issue; either 'open' or 'closed'",
                     "type": "string"
                   },
+                  "status": {
+                    "description": "The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change.",
+                    "type": [
+                      "object",
+                      "null"
+                    ],
+                    "properties": {
+                      "id": {
+                        "description": "The stable identifier of the planning status.",
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "name": {
+                        "description": "The display name of the planning status, which may change in the future.",
+                        "type": "string"
+                      },
+                      "category": {
+                        "description": "A stable identifier for the category, such as `backlog`, `planned`, `started`, `completed`, `not_planned` or `duplicate`. Clients should expect new keys to be added.",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name",
+                      "category"
+                    ]
+                  },
                   "state_reason": {
                     "description": "The reason for the current state",
                     "type": [
@@ -106654,6 +107258,33 @@
                 "state": {
                   "description": "State of the issue; either 'open' or 'closed'",
                   "type": "string"
+                },
+                "status": {
+                  "description": "The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change.",
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "id": {
+                      "description": "The stable identifier of the planning status.",
+                      "type": "integer",
+                      "format": "int64"
+                    },
+                    "name": {
+                      "description": "The display name of the planning status, which may change in the future.",
+                      "type": "string"
+                    },
+                    "category": {
+                      "description": "A stable identifier for the category, such as `backlog`, `planned`, `started`, `completed`, `not_planned` or `duplicate`. Clients should expect new keys to be added.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "category"
+                  ]
                 },
                 "state_reason": {
                   "description": "The reason for the current state",
@@ -109769,6 +110400,33 @@
                 "state": {
                   "description": "State of the issue; either 'open' or 'closed'",
                   "type": "string"
+                },
+                "status": {
+                  "description": "The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change.",
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "id": {
+                      "description": "The stable identifier of the planning status.",
+                      "type": "integer",
+                      "format": "int64"
+                    },
+                    "name": {
+                      "description": "The display name of the planning status, which may change in the future.",
+                      "type": "string"
+                    },
+                    "category": {
+                      "description": "A stable identifier for the category, such as `backlog`, `planned`, `started`, `completed`, `not_planned` or `duplicate`. Clients should expect new keys to be added.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "category"
+                  ]
                 },
                 "state_reason": {
                   "description": "The reason for the current state",
@@ -120811,6 +121469,33 @@
                                 "description": "State of the issue; either 'open' or 'closed'",
                                 "type": "string"
                               },
+                              "status": {
+                                "description": "The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change.",
+                                "type": [
+                                  "object",
+                                  "null"
+                                ],
+                                "properties": {
+                                  "id": {
+                                    "description": "The stable identifier of the planning status.",
+                                    "type": "integer",
+                                    "format": "int64"
+                                  },
+                                  "name": {
+                                    "description": "The display name of the planning status, which may change in the future.",
+                                    "type": "string"
+                                  },
+                                  "category": {
+                                    "description": "A stable identifier for the category, such as `backlog`, `planned`, `started`, `completed`, `not_planned` or `duplicate`. Clients should expect new keys to be added.",
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "name",
+                                  "category"
+                                ]
+                              },
                               "state_reason": {
                                 "description": "The reason for the current state",
                                 "type": [
@@ -124056,6 +124741,19 @@
                               "description": "Whether this comment was produced by Copilot code review. Not returned for issue timeline events.",
                               "type": "boolean"
                             },
+                            "copilot_code_review_severity": {
+                              "description": "The Copilot code review severity of this comment, or null if unavailable.",
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "enum": [
+                                "low",
+                                "medium",
+                                "high",
+                                null
+                              ]
+                            },
                             "copilot_code_review_sources": {
                               "description": "Sources reported as contributing to this comment; may be incomplete. Not returned for issue timeline events.",
                               "type": "array",
@@ -124069,7 +124767,8 @@
                                     "enum": [
                                       "SKILL",
                                       "MCP",
-                                      "CUSTOM_INSTRUCTIONS"
+                                      "CUSTOM_INSTRUCTIONS",
+                                      "CUSTOM_AGENT"
                                     ]
                                   },
                                   "name": {
@@ -124078,6 +124777,24 @@
                                   },
                                   "path": {
                                     "description": "The validated repository-relative source path, if available. Commit OIDs are not exposed.",
+                                    "type": "string"
+                                  },
+                                  "contributor_id": {
+                                    "description": "The opaque identifier for a contributing custom agent. Agents with the same display name can have different identifiers.",
+                                    "type": "string"
+                                  },
+                                  "scope": {
+                                    "description": "Where the custom agent comes from, if known.",
+                                    "type": "string",
+                                    "enum": [
+                                      "REPOSITORY",
+                                      "ORGANIZATION",
+                                      "ENTERPRISE",
+                                      "PLUGIN"
+                                    ]
+                                  },
+                                  "plugin_name": {
+                                    "description": "The display name of the plugin that supplied the custom agent, if known.",
                                     "type": "string"
                                   }
                                 },

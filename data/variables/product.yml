@@ -39,6 +39,9 @@ prodname_enterprise_backup_service: 'GitHub Enterprise Server Backup Service'
 # GitHub Connect (enterprise accounts, other unified features)
 prodname_github_connect: 'GitHub Connect'
 
+# GitHub Enterprise Monitor
+prodname_enterprise_monitor: 'GitHub Enterprise Monitor'
+
 # GitHub Enterprise Importer
 prodname_importer_proper_name: 'GitHub Enterprise Importer'
 prodname_importer_secondary_name: Importer
@@ -79,6 +82,10 @@ prodname_octernship_singular: 'GitHub Octernship'
 prodname_certifications: 'GitHub Certifications'
 prodname_certifications_singular: 'GitHub Certification'
 
+# GitHub Social Impact
+prodname_github_for_nonprofits: 'GitHub for Nonprofits'
+prodname_nonprofit_developer_pack: 'GitHub Nonprofit Developer Pack'
+
 # GitHub Expert Services
 prodname_expert_services: 'GitHub Expert Services'
 
@@ -104,7 +111,7 @@ prodname_codeql_cli: 'CodeQL CLI'
 # CodeQL usually bumps its minor version for each minor version of GHES.
 # Update this whenever a new enterprise version of CodeQL is being prepared.
 codeql_cli_ghes_recommended_version: >-
-  {% ifversion ghes < 3.20 %}2.22.4{% elsif ghes < 3.21 %}2.23.9{% elsif ghes < 3.22 %}2.24.3{% elsif ghes < 3.23 %}2.25.6{% endif %}
+  {% ifversion ghes < 3.20 %}2.22.4{% elsif ghes < 3.21 %}2.23.9{% elsif ghes < 3.22 %}2.24.3{% elsif ghes < 3.23 %}2.25.6{% elsif ghes < 3.24 %}2.27.0{% endif %}
 codeql_cli_version_min_version_create_bundle: '2.17.6'
 # Projects v2
 prodname_projects_v2: 'Projects'
@@ -156,7 +163,7 @@ prodname_unfurls: 'Content Attachments'
 prodname_actions: 'GitHub Actions'
 prodname_actions_runner_controller: 'Actions Runner Controller'
 runner_required_version: >-
-  {% ifversion ghes < 3.20 %}2.328.0{% elsif ghes < 3.21 %}2.330.0{% elsif ghes < 3.22 %}2.331.0{% elsif ghes < 3.23 %}2.334.0{% endif %}
+  {% ifversion ghes < 3.20 %}2.328.0{% elsif ghes < 3.21 %}2.330.0{% elsif ghes < 3.22 %}2.331.0{% elsif ghes < 3.23 %}2.334.0{% elsif ghes < 3.24 %}2.337.0{% endif %}
 
 # GitHub Debug
 prodname_debug: 'GitHub Debug'
@@ -296,6 +303,9 @@ prodname_secret_scanning_caps: 'Secret scanning'
 # Code scanning
 prodname_code_scanning: 'code scanning'
 prodname_code_scanning_caps: 'Code scanning'
+prodname_ai_scan: 'AI Scan'
+prodname_ai_scan_for_repositories: 'AI Scan for repositories'
+prodname_ai_scan_for_pull_requests: 'AI Scan for pull requests'
 prodname_ai_applications_scanning: 'AI applications scanning'
 
 # Visual Studio

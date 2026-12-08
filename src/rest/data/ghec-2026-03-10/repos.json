@@ -19,7 +19,7 @@
         },
         {
           "name": "type",
-          "description": "<p>Specifies the types of repositories you want returned. <code>internal</code> is not yet supported when a GitHub App calls this endpoint with an installation access token.</p>",
+          "description": "<p>Specifies the types of repositories you want returned.</p>\n<ul>\n<li><code>all</code>: All repositories the caller can access in the organization.</li>\n<li><code>private</code>: Private repositories.</li>\n<li><code>forks</code>: Repositories that are forks of another repository.</li>\n<li><code>sources</code>: Repositories that are not forks.</li>\n<li><code>member</code>: Repositories that the authenticated user has access to through direct collaboration or organization permissions, such as team membership or organization ownership.</li>\n<li><code>internal</code>: Internal repositories.</li>\n</ul>\n<p>These filters can overlap. For example, a fork can be private or internal, and either a fork or a source repository can be returned by <code>member</code>. Only one <code>type</code> value can be specified per request. All results are subject to the caller's access permissions.</p>\n<p>For more information, see \"<a href=\"https://docs.github.com/enterprise-cloud@latest/repositories/creating-and-managing-repositories/about-repositories#repository-terminology\">Repository terminology</a>.\"</p>\n<p><code>internal</code> is not yet supported when a GitHub App calls this endpoint with an installation access token.</p>",
           "in": "query",
           "required": false,
           "schema": {
@@ -1138,6 +1138,15 @@
             "PR_BODY",
             "PR_TITLE",
             "BLANK"
+          ]
+        },
+        {
+          "type": "string",
+          "name": "hash_algorithm",
+          "description": "<p>The hash algorithm to be used for this repository.  This value cannot be changed after repository creation.</p>\n<ul>\n<li><code>sha1</code> - Use the SHA-1 hash algorithm.</li>\n<li><code>sha256</code> - Use the SHA-256 hash algorithm, which requires Git 2.30 or newer.</li>\n</ul>\n<div class=\"ghd-alert ghd-alert-accent\" data-container=\"alert\"><p class=\"ghd-alert-title\"><svg version=\"1.1\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" class=\"octicon mr-2\" aria-hidden><path d=\"M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z\"></path></svg>Note</p>\n<p>\nRepositories with the SHA-256 hash algorithm are in preview and subject to change.</p>\n</div>",
+          "enum": [
+            "sha1",
+            "sha256"
           ]
         },
         {
@@ -15611,7 +15620,21 @@
       "codeExamples": [
         {
           "request": {
-            "description": "Example",
+            "description": "Example 1: Status Code 202",
+            "acceptHeader": "application/vnd.github.v3+json",
+            "parameters": {
+              "owner": "OWNER",
+              "repo": "REPO"
+            }
+          },
+          "response": {
+            "statusCode": "202",
+            "description": "<p>Accepted. Dependabot alerts are being restored asynchronously.</p>"
+          }
+        },
+        {
+          "request": {
+            "description": "Example 2: Status Code 204",
             "acceptHeader": "application/vnd.github.v3+json",
             "parameters": {
               "owner": "OWNER",
@@ -15625,6 +15648,10 @@
         }
       ],
       "statusCodes": [
+        {
+          "httpStatusCode": "202",
+          "description": "<p>Accepted. Dependabot alerts are being restored asynchronously.</p>"
+        },
         {
           "httpStatusCode": "204",
           "description": "<p>No Content</p>"
@@ -15760,6 +15787,11 @@
           "name": "private",
           "description": "<p>Either <code>true</code> to create a new private repository or <code>false</code> to create a new public one.</p>",
           "default": false
+        },
+        {
+          "type": "object",
+          "name": "custom_properties",
+          "description": "<p>The custom properties for the new repository. The keys are the custom property names, and the values are the corresponding custom property values.\nThis parameter is only supported for organization-owned repositories. Providing it when the owner is a user returns HTTP 422.</p>"
         }
       ],
       "descriptionHTML": "<p>Creates a new repository using a repository template. Use the <code>template_owner</code> and <code>template_repo</code> route parameters to specify the repository to use as the template. If the repository is not public, the authenticated user must own or be a member of an organization that owns the repository. To check if a repository is available to use as a template, get the repository's information using the <a href=\"https://docs.github.com/enterprise-cloud@latest/rest/repos/repos#get-a-repository\">Get a repository</a> endpoint and check that the <code>is_template</code> key is <code>true</code>.</p>\n<p>OAuth app tokens and personal access tokens (classic) need the <code>public_repo</code> or <code>repo</code> scope to create a public repository, and <code>repo</code> scope to create a private repository.</p>",
@@ -21219,6 +21251,15 @@
           "name": "is_template",
           "description": "<p>Whether this repository acts as a template that can be used to generate new repositories.</p>",
           "default": false
+        },
+        {
+          "type": "string",
+          "name": "hash_algorithm",
+          "description": "<p>The hash algorithm to be used for this repository.  This value cannot be changed after repository creation.</p>\n<ul>\n<li><code>sha1</code> - Use the SHA-1 hash algorithm.</li>\n<li><code>sha256</code> - Use the SHA-256 hash algorithm, which requires Git 2.30 or newer.</li>\n</ul>\n<div class=\"ghd-alert ghd-alert-accent\" data-container=\"alert\"><p class=\"ghd-alert-title\"><svg version=\"1.1\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" class=\"octicon mr-2\" aria-hidden><path d=\"M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z\"></path></svg>Note</p>\n<p>\nRepositories with the SHA-256 hash algorithm are in preview and subject to change.</p>\n</div>",
+          "enum": [
+            "sha1",
+            "sha256"
+          ]
         }
       ],
       "descriptionHTML": "<p>Creates a new repository for the authenticated user.</p>\n<p>OAuth app tokens and personal access tokens (classic) need the <code>public_repo</code> or <code>repo</code> scope to create a public repository, and <code>repo</code> scope to create a private repository.</p>",
@@ -25962,12 +26003,12 @@
               "attestations": [
                 {
                   "repository_id": 1,
-                  "bundle_url": "https://tmastaging.blob.core.windows.net/attestations/1/2024/11/08/4.json.sn?se=2024-11-09T17%3A13%3A43Z&sig=jPSbbJnIEshUyCjBLU5Ykq0uuGc5UYxTZE1%2FhdBNMXk%3D&sp=r&spr=https%2Chttp&sr=b&st=2024-11-08T17%3A13%3A43Z&sv=2024-08-04",
+                  "bundle_url": "https://www.example.com/attestations/1/2024/11/08/4.json.sn?se=2024-11-09T17%3A13%3A43Z&sig=jPSbbJnIEshUyCjBLU5Ykq0uuGc5UYxTZE1%2FhdBNMXk%3D&sp=r&spr=https%2Chttp&sr=b&st=2024-11-08T17%3A13%3A43Z&sv=2024-08-04",
                   "initiator": "user"
                 },
                 {
                   "repository_id": 1,
-                  "bundle_url": "https://tmastaging.blob.core.windows.net/attestations/1/2024/11/08/5.json.sn?se=2024-11-09T17%3A13%3A43Z&sig=jPSbbJnIEshUyCjBLU5Ykq0uuGc5UYxTZE1%2FhdBNMXk%3D&sp=r&spr=https%2Chttp&sr=b&st=2024-11-08T17%3A13%3A43Z&sv=2024-08-04",
+                  "bundle_url": "https://www.example.com/attestations/1/2024/11/08/5.json.sn?se=2024-11-09T17%3A13%3A43Z&sig=jPSbbJnIEshUyCjBLU5Ykq0uuGc5UYxTZE1%2FhdBNMXk%3D&sp=r&spr=https%2Chttp&sr=b&st=2024-11-08T17%3A13%3A43Z&sv=2024-08-04",
                   "initiator": "user"
                 }
               ]
@@ -35858,16 +35899,20 @@
                 "node_id": "IT_kwDNAd3NAZo",
                 "name": "Task",
                 "description": "A specific piece of work",
+                "color": "gray",
                 "created_at": "2024-12-11T14:39:09Z",
-                "updated_at": "2024-12-11T14:39:09Z"
+                "updated_at": "2024-12-11T14:39:09Z",
+                "is_enabled": true
               },
               {
                 "id": 411,
                 "node_id": "IT_kwDNAd3NAZs",
                 "name": "Bug",
                 "description": "An unexpected problem or behavior",
+                "color": "red",
                 "created_at": "2024-12-11T14:39:09Z",
-                "updated_at": "2024-12-11T14:39:09Z"
+                "updated_at": "2024-12-11T14:39:09Z",
+                "is_enabled": true
               }
             ],
             "schema": {
@@ -36093,6 +36138,142 @@
         "serverToServer": false,
         "fineGrainedPat": false,
         "permissions": []
+      }
+    }
+  ],
+  "planning-statuses": [
+    {
+      "serverUrl": "https://api.github.com",
+      "verb": "get",
+      "requestPath": "/repos/{owner}/{repo}/planning-statuses",
+      "title": "List planning statuses for a repository",
+      "category": "repos",
+      "subcategory": "planning-statuses",
+      "parameters": [
+        {
+          "name": "owner",
+          "description": "<p>The account owner of the repository. The name is not case sensitive.</p>",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "repo",
+          "description": "<p>The name of the repository without the <code>.git</code> extension. The name is not case sensitive.</p>",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "bodyParameters": [],
+      "descriptionHTML": "<p>Lists the selectable planning statuses available.\nPlanning statuses are returned in deterministic display order:\nBacklog, Todo, In progress, In review, Done, Not planned, and Duplicate.\nClients should expect new keys to be added.\nReturns <code>404 Not Found</code> when issue statuses aren't available in the repository.</p>\n<div class=\"ghd-alert ghd-alert-accent\" data-container=\"alert\"><p class=\"ghd-alert-title\"><svg version=\"1.1\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" class=\"octicon mr-2\" aria-hidden><path d=\"M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z\"></path></svg>Note</p>\n<p>\nIssue statuses are in public preview and subject to change.</p>\n</div>\n<p>You need read access to the repository's issues to use this endpoint.</p>\n<p>OAuth app tokens and personal access tokens (classic) need the <code>repo</code> scope\nto use this endpoint with a private repository.</p>\n<p>Fine-grained access tokens require the \"Issues\" repository permission (read).</p>",
+      "codeExamples": [
+        {
+          "request": {
+            "description": "Example",
+            "acceptHeader": "application/vnd.github.v3+json",
+            "parameters": {
+              "owner": "OWNER",
+              "repo": "REPO"
+            }
+          },
+          "response": {
+            "statusCode": "200",
+            "contentType": "application/json",
+            "description": "<p>Available planning statuses in display order</p>",
+            "example": [
+              {
+                "id": 2,
+                "name": "Backlog",
+                "category": "backlog"
+              },
+              {
+                "id": 3,
+                "name": "Todo",
+                "category": "planned"
+              },
+              {
+                "id": 4,
+                "name": "In progress",
+                "category": "started"
+              },
+              {
+                "id": 8,
+                "name": "In review",
+                "category": "started"
+              },
+              {
+                "id": 5,
+                "name": "Done",
+                "category": "completed"
+              },
+              {
+                "id": 6,
+                "name": "Not planned",
+                "category": "not_planned"
+              },
+              {
+                "id": 7,
+                "name": "Duplicate",
+                "category": "duplicate"
+              }
+            ],
+            "schema": {
+              "type": "array",
+              "items": {
+                "title": "Planning status",
+                "description": "A planning status and its lifecycle category.",
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "format": "int64",
+                    "description": "The stable identifier of the planning status."
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "The display name of the planning status, which may change in the future."
+                  },
+                  "category": {
+                    "type": "string",
+                    "description": "A stable identifier for the category, such as `backlog`, `planned`, `started`, `completed`, `not_planned` or `duplicate`. Clients should expect new keys to be added."
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "category"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "statusCodes": [
+        {
+          "httpStatusCode": "200",
+          "description": "<p>Available planning statuses in display order</p>"
+        },
+        {
+          "httpStatusCode": "404",
+          "description": "<p>Resource not found</p>"
+        }
+      ],
+      "previews": [],
+      "progAccess": {
+        "userToServerRest": true,
+        "serverToServer": true,
+        "fineGrainedPat": true,
+        "permissions": [
+          {
+            "\"Issues\" repository permissions": "read"
+          }
+        ],
+        "allowsPublicRead": true
       }
     }
   ],

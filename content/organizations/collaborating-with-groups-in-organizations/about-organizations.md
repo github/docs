@@ -16,7 +16,13 @@ category:
 
 {% data reusables.organizations.about-organizations %} For more information about account types, see [AUTOTITLE](/get-started/learning-about-github/types-of-github-accounts).
 
-You can invite people to join your organization, then give these organization members a variety of roles that grant different levels of access to the organization and its data. For more information, see [AUTOTITLE](/organizations/managing-peoples-access-to-your-organization-with-roles/roles-in-an-organization). If an organization exceeds 100,000 members, some UI experiences and API functionality may be degraded.
+You can invite people to join your organization, then give these organization members a variety of roles that grant different levels of access to the organization and its data. See [AUTOTITLE](/organizations/managing-peoples-access-to-your-organization-with-roles/roles-in-an-organization).
+
+{% ifversion fpt or ghec %}
+Separate safeguard limits apply to users and teams in organizations, and to users and organizations in enterprise accounts. See [AUTOTITLE](/organizations/managing-organization-settings/organization-and-enterprise-account-limits).
+{% elsif ghes %}
+If an organization exceeds 100,000 members, some UI experiences and API functionality may be degraded.
+{% endif %}
 
 In addition to managing access to the organization itself, you can separately manage access to your organization's repositories, projects, and apps. For more information, see [AUTOTITLE](/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization),  and [AUTOTITLE](/organizations/managing-programmatic-access-to-your-organization).
 

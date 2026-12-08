@@ -1970,6 +1970,31 @@ type ArchiveRepositoryPayload {
 }
 
 """
+Represents an 'archived' event on a given pull request.
+"""
+type ArchivedEvent implements Node @docsCategory(name: "pulls") {
+  """
+  Identifies the actor who performed the event.
+  """
+  actor: Actor
+
+  """
+  Identifies the date and time when the object was created.
+  """
+  createdAt: DateTime!
+
+  """
+  The Node ID of the ArchivedEvent object
+  """
+  id: ID!
+
+  """
+  PullRequest referenced by event.
+  """
+  pullRequest: PullRequest
+}
+
+"""
 An object that can have users assigned to it.
 """
 interface Assignable @docsCategory(name: "issues") {
@@ -7819,14 +7844,14 @@ The effort level for a Copilot code review. For more information, see [Review ef
 """
 enum CopilotCodeReviewEffort @docsCategory(name: "copilot") {
   """
+  Copilot picks the effort for each pull request.
+  """
+  ADAPTIVE
+
+  """
   Balanced effort and depth.
   """
   BALANCED
-
-  """
-  Copilot picks the effort for each pull request.
-  """
-  DYNAMIC
 
   """
   Lower effort, faster review.
@@ -7844,14 +7869,14 @@ A Copilot code review effort level. For more information, see [Review effort lev
 """
 enum CopilotCodeReviewEffortLevel @docsCategory(name: "copilot") {
   """
+  Copilot picks the effort for each pull request.
+  """
+  ADAPTIVE
+
+  """
   Balanced effort and depth.
   """
   BALANCED
-
-  """
-  Copilot picks the effort for each pull request.
-  """
-  DYNAMIC
 
   """
   Lower effort, faster review.
@@ -7962,6 +7987,26 @@ enum CopilotCodeReviewRunnerType @docsCategory(name: "copilot") {
 }
 
 """
+The severity Copilot code review assigned to a review comment.
+"""
+enum CopilotCodeReviewSeverity @docsCategory(name: "pulls") {
+  """
+  High severity.
+  """
+  HIGH
+
+  """
+  Low severity.
+  """
+  LOW
+
+  """
+  Medium severity.
+  """
+  MEDIUM
+}
+
+"""
 Which review comment severities Copilot code review leaves out.
 """
 enum CopilotCodeReviewSeverityFilter @docsCategory(name: "copilot") {
@@ -7986,6 +8031,11 @@ A validated source reported as contributing to a Copilot code review comment.
 """
 type CopilotCodeReviewSource @docsCategory(name: "pulls") {
   """
+  The opaque identifier for a contributing custom agent. Agents with the same display name can have different identifiers.
+  """
+  contributorId: String
+
+  """
   The kind of contributing source.
   """
   kind: CopilotCodeReviewSourceKind!
@@ -8001,12 +8051,27 @@ type CopilotCodeReviewSource @docsCategory(name: "pulls") {
   The validated repository-relative source path, if available. Commit OIDs are not exposed.
   """
   path: String
+
+  """
+  The display name of the plugin that supplied the custom agent, if known.
+  """
+  pluginName: String
+
+  """
+  Where the custom agent comes from, if known.
+  """
+  scope: CopilotCodeReviewSourceScope
 }
 
 """
 The kind of source reported as contributing to a Copilot code review comment.
 """
 enum CopilotCodeReviewSourceKind @docsCategory(name: "pulls") {
+  """
+  A custom agent.
+  """
+  CUSTOM_AGENT
+
   """
   Custom instructions.
   """
@@ -8021,6 +8086,31 @@ enum CopilotCodeReviewSourceKind @docsCategory(name: "pulls") {
   A skill.
   """
   SKILL
+}
+
+"""
+Where a contributing custom agent comes from.
+"""
+enum CopilotCodeReviewSourceScope @docsCategory(name: "pulls") {
+  """
+  An enterprise custom agent.
+  """
+  ENTERPRISE
+
+  """
+  An organization custom agent.
+  """
+  ORGANIZATION
+
+  """
+  A custom agent supplied by a plugin.
+  """
+  PLUGIN
+
+  """
+  A repository custom agent.
+  """
+  REPOSITORY
 }
 
 """
@@ -8973,7 +9063,8 @@ input CreateIssueInput {
   The Node ID of the planning status the issue starts in. It must be an open one
   listed in the owner's planningStatuses. If you don't have permission to set
   the status, it's ignored and the issue starts in Backlog. Issue statuses are
-  in preview and only available to accounts enrolled in the preview.
+  in public preview and subject to change. They're rolling out gradually, so
+  they might not be available in your repositories yet.
   """
   statusId: ID @possibleTypes(concreteTypes: ["PlanningStatus"])
 
@@ -15185,18 +15276,23 @@ type EnterpriseBillingInfo @docsCategory(name: "enterprise-admin") {
 
   """
   The bandwidth quota in GB for all organizations owned by the enterprise.
+  Quotas based on LFS data packs have been removed. Always returns 0.
   """
-  bandwidthQuota: Float!
+  bandwidthQuota: Float! @deprecated(reason: "Quotas based on LFS data packs have been removed. Always returns 0.")
 
   """
-  The bandwidth usage in GB for all organizations owned by the enterprise.
+  The bandwidth usage in GB for all organizations owned by the enterprise. LFS
+  bandwidth usage is now reported through the REST API. Always returns 0.
   """
   bandwidthUsage: Float!
+    @deprecated(reason: "LFS bandwidth usage is now reported through the REST API. Always returns 0.")
 
   """
-  The bandwidth usage as a percentage of the bandwidth quota.
+  The bandwidth usage as a percentage of the bandwidth quota. Quotas based on
+  LFS data packs have been removed. Always returns 0.
   """
   bandwidthUsagePercentage: Int!
+    @deprecated(reason: "Quotas based on LFS data packs have been removed. Always returns 0.")
 
   """
   The storage quota in GB for all organizations owned by the enterprise.
@@ -21094,8 +21190,9 @@ type Issue implements Assignable &
 
   """
   The status of this issue, or null when it has none or issue statuses aren't
-  available in the repository. Issue statuses are in preview and only available
-  to accounts enrolled in the preview.
+  available in the repository. Issue statuses are in public preview and subject
+  to change. They're rolling out gradually, so they might not be available in
+  your repositories yet.
   """
   status: PlanningStatus
 
@@ -21376,8 +21473,9 @@ type Issue implements Assignable &
   viewerCanSetMilestone: Boolean!
 
   """
-  Whether the viewer can set this issue's status. Issue statuses are in preview
-  and only available to accounts enrolled in the preview.
+  Whether the viewer can set this issue's status. Issue statuses are in public
+  preview and subject to change. They're rolling out gradually, so they might
+  not be available in your repositories yet.
   """
   viewerCanSetStatus: Boolean!
 
@@ -29557,7 +29655,8 @@ type Mutation @docsCategory(name: "meta") {
 
   """
   Sets the status of an issue, closing or reopening it when the status calls for
-  it. Issue statuses are in preview and only available to accounts enrolled in the preview.
+  it. Issue statuses are in public preview and subject to change. They're
+  rolling out gradually, so they might not be available in your repositories yet.
   """
   setIssueStatus(
     """
@@ -36627,8 +36726,9 @@ type Organization implements Actor &
   """
   The planning statuses issues in the organization's repositories can be in, or
   null when issue statuses aren't available. Planning statuses are returned in
-  display order. Issue statuses are in preview and only available to accounts
-  enrolled in the preview.
+  display order. Issue statuses are in public preview and subject to change.
+  They're rolling out gradually, so they might not be available in your
+  repositories yet.
   """
   planningStatuses(
     """
@@ -37769,14 +37869,14 @@ information, see [Review effort level](https://docs.github.com/en/copilot/concep
 """
 enum OrganizationCopilotCodeReviewEffortSetting @docsCategory(name: "copilot") {
   """
+  Copilot picks the effort for each pull request.
+  """
+  ADAPTIVE
+
+  """
   Balanced effort and depth.
   """
   BALANCED
-
-  """
-  Copilot picks the effort for each pull request.
-  """
-  DYNAMIC
 
   """
   Clear the organization's value so repositories inherit the default.
@@ -40213,7 +40313,9 @@ enum PinnedIssueFieldOrderField @docsCategory(name: "issues") {
 }
 
 """
-A planning status an issue can be in. Issue statuses are in preview and only available to accounts enrolled in the preview.
+A planning status an issue can be in. Issue statuses are in public preview and
+subject to change. They're rolling out gradually, so they might not be available
+in your repositories yet.
 """
 type PlanningStatus implements Node @docsCategory(name: "issues") {
   """
@@ -40234,13 +40336,13 @@ type PlanningStatus implements Node @docsCategory(name: "issues") {
 
 """
 The category of a planning status, which decides whether the issue is open or
-closed. Issue statuses are in preview and only available to accounts enrolled in the preview.
+closed. Issue statuses are in public preview and subject to change. They're
+rolling out gradually, so they might not be available in your repositories yet.
 """
 type PlanningStatusCategory @docsCategory(name: "issues") {
   """
-  A stable identifier for the category, such as `new`, `backlog`, `planned`,
-  `started`, `completed`, `not_planned` or `duplicate`. Clients should expect
-  new keys to be added.
+  A stable identifier for the category, such as `backlog`, `planned`, `started`,
+  `completed`, `not_planned` or `duplicate`. Clients should expect new keys to be added.
   """
   key: String!
 
@@ -45514,6 +45616,11 @@ type PullRequest implements Assignable &
   includesCreatedEdit: Boolean!
 
   """
+  Indicates whether the pull request is archived.
+  """
+  isArchived: Boolean!
+
+  """
   The head and base repositories are different.
   """
   isCrossRepository: Boolean!
@@ -47189,6 +47296,11 @@ type PullRequestReviewComment implements Comment &
   commit: Commit
 
   """
+  The Copilot code review severity of this comment, or null if unavailable.
+  """
+  copilotCodeReviewSeverity: CopilotCodeReviewSeverity
+
+  """
   Sources reported as contributing to this comment; may be incomplete.
   """
   copilotCodeReviewSources: [CopilotCodeReviewSource!]!
@@ -47764,6 +47876,11 @@ type PullRequestReviewThread implements Node @docsCategory(name: "pulls") {
   repository: Repository!
 
   """
+  The reason this thread was resolved, if one was recorded. Currently only Copilot code review threads record a reason.
+  """
+  resolutionReason: PullRequestReviewThreadResolutionReason
+
+  """
   The user who resolved this thread
   """
   resolvedBy: User
@@ -48250,6 +48367,7 @@ union PullRequestTimelineItems @docsCategory(name: "pulls") =
   | AddedToProjectEvent
   | AddedToProjectV2Event
   | AddedToStackEvent
+  | ArchivedEvent
   | AssignedEvent
   | AutoMergeDisabledEvent
   | AutoMergeEnabledEvent
@@ -48319,6 +48437,7 @@ union PullRequestTimelineItems @docsCategory(name: "pulls") =
   | SubIssueRemovedEvent
   | SubscribedEvent
   | TransferredEvent
+  | UnarchivedEvent
   | UnassignedEvent
   | UnlabeledEvent
   | UnlockedEvent
@@ -56552,8 +56671,9 @@ type Repository implements Node &
   """
   The planning statuses issues in this repository can be in, or null when issue
   statuses aren't available for this repository or viewer. Planning statuses are
-  returned in display order. Issue statuses are in preview and only available to
-  accounts enrolled in the preview.
+  returned in display order. Issue statuses are in public preview and subject to
+  change. They're rolling out gradually, so they might not be available in your
+  repositories yet.
   """
   planningStatuses(
     """
@@ -57595,14 +57715,14 @@ see [Review effort level](https://docs.github.com/en/copilot/concepts/agent-capa
 """
 enum RepositoryCopilotCodeReviewEffortSetting @docsCategory(name: "copilot") {
   """
+  Copilot picks the effort for each pull request.
+  """
+  ADAPTIVE
+
+  """
   Balanced effort and depth.
   """
   BALANCED
-
-  """
-  Copilot picks the effort for each pull request.
-  """
-  DYNAMIC
 
   """
   Clear the repository's value so it inherits the effort from its organization, enterprise, or GitHub's default.
@@ -57628,6 +57748,11 @@ type RepositoryCopilotCodeReviewSettings @docsCategory(name: "copilot") {
   The review efforts that can currently be set for this repository, in display order.
   """
   availableReviewEfforts: [CopilotCodeReviewEffortLevel!]!
+
+  """
+  Whether reviews can use public repository search.
+  """
+  crossRepoContextEnabled: Boolean!
 
   """
   Whether reviews use the repository's custom instructions.
@@ -59198,6 +59323,11 @@ enum RepositoryRuleType {
   Tag name pattern
   """
   TAG_NAME_PATTERN
+
+  """
+  The rule type is unavailable in the current schema. This value cannot be used to create or update a rule.
+  """
+  UNKNOWN
 
   """
   Only allow users with bypass permission to update matching refs.
@@ -69219,6 +69349,31 @@ type UnarchiveRepositoryPayload {
 }
 
 """
+Represents an 'unarchived' event on a given pull request.
+"""
+type UnarchivedEvent implements Node @docsCategory(name: "pulls") {
+  """
+  Identifies the actor who performed the event.
+  """
+  actor: Actor
+
+  """
+  Identifies the date and time when the object was created.
+  """
+  createdAt: DateTime!
+
+  """
+  The Node ID of the UnarchivedEvent object
+  """
+  id: ID!
+
+  """
+  PullRequest referenced by event.
+  """
+  pullRequest: PullRequest
+}
+
+"""
 Represents an 'unassigned' event on any assignable object.
 """
 type UnassignedEvent implements Node @docsCategory(name: "issues") {
@@ -71535,7 +71690,8 @@ input UpdateIssueInput {
   planning status closes the issue, `stateInput.rationale` is used as the close
   rationale, and a Duplicate planning status takes the issue it duplicates from
   `stateInput.duplicateIssueId`. The issue's status can't be cleared. Issue
-  statuses are in preview and only available to accounts enrolled in the preview.
+  statuses are in public preview and subject to change. They're rolling out
+  gradually, so they might not be available in your repositories yet.
   """
   statusId: ID @possibleTypes(concreteTypes: ["PlanningStatus"])
 
@@ -72825,6 +72981,12 @@ input UpdateRepositoryCopilotCodeReviewSettingsInput {
   A unique identifier for the client performing the mutation.
   """
   clientMutationId: String
+
+  """
+  Whether reviews can use public repository search. Can only be set when the
+  public repository search setting is available for the repository.
+  """
+  crossRepoContextEnabled: Boolean
 
   """
   Whether reviews use the repository's custom instructions.
@@ -74258,8 +74420,9 @@ type User implements Actor &
   """
   The planning statuses issues in the user's repositories can be in, or null
   when issue statuses aren't available. Planning statuses are returned in
-  display order. Issue statuses are in preview and only available to accounts
-  enrolled in the preview.
+  display order. Issue statuses are in public preview and subject to change.
+  They're rolling out gradually, so they might not be available in your
+  repositories yet.
   """
   planningStatuses(
     """

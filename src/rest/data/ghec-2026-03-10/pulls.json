@@ -14724,7 +14724,7 @@
         }
       ],
       "bodyParameters": [],
-      "descriptionHTML": "<p>Lists a maximum of 250 commits for a pull request. To receive a complete\ncommit list for pull requests with more than 250 commits, use the <a href=\"https://docs.github.com/enterprise-cloud@latest/rest/commits/commits#list-commits\">List commits</a>\nendpoint.</p>\n<p>This endpoint supports the following custom media types. For more information, see \"<a href=\"https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types\">Media types</a>.\"</p>\n<ul>\n<li><strong><code>application/vnd.github.raw+json</code></strong>: Returns the raw markdown body. Response will include <code>body</code>. This is the default if you do not pass any specific media type.</li>\n<li><strong><code>application/vnd.github.text+json</code></strong>: Returns a text only representation of the markdown body. Response will include <code>body_text</code>.</li>\n<li><strong><code>application/vnd.github.html+json</code></strong>: Returns HTML rendered from the body's markdown. Response will include <code>body_html</code>.</li>\n<li><strong><code>application/vnd.github.full+json</code></strong>: Returns raw, text, and HTML representations. Response will include <code>body</code>, <code>body_text</code>, and <code>body_html</code>.</li>\n</ul>",
+      "descriptionHTML": "<p>Lists a maximum of 250 commits for a pull request. To receive a complete\ncommit list for pull requests with more than 250 commits, use the <a href=\"https://docs.github.com/enterprise-cloud@latest/rest/commits/commits#list-commits\">List commits</a>\nendpoint.</p>",
       "codeExamples": [
         {
           "request": {
@@ -15419,7 +15419,7 @@
         }
       ],
       "bodyParameters": [],
-      "descriptionHTML": "<p>Lists the files in a specified pull request.</p>\n<div class=\"ghd-alert ghd-alert-accent\" data-container=\"alert\"><p class=\"ghd-alert-title\"><svg version=\"1.1\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" class=\"octicon mr-2\" aria-hidden><path d=\"M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z\"></path></svg>Note</p>\n<p>\nResponses include a maximum of 3000 files. The paginated response returns 30 files per page by default.</p>\n</div>\n<p>This endpoint supports the following custom media types. For more information, see \"<a href=\"https://docs.github.com/enterprise-cloud@latest/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types\">Media types</a>.\"</p>\n<ul>\n<li><strong><code>application/vnd.github.raw+json</code></strong>: Returns the raw markdown body. Response will include <code>body</code>. This is the default if you do not pass any specific media type.</li>\n<li><strong><code>application/vnd.github.text+json</code></strong>: Returns a text only representation of the markdown body. Response will include <code>body_text</code>.</li>\n<li><strong><code>application/vnd.github.html+json</code></strong>: Returns HTML rendered from the body's markdown. Response will include <code>body_html</code>.</li>\n<li><strong><code>application/vnd.github.full+json</code></strong>: Returns raw, text, and HTML representations. Response will include <code>body</code>, <code>body_text</code>, and <code>body_html</code>.</li>\n</ul>",
+      "descriptionHTML": "<p>Lists the files in a specified pull request.</p>\n<div class=\"ghd-alert ghd-alert-accent\" data-container=\"alert\"><p class=\"ghd-alert-title\"><svg version=\"1.1\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" class=\"octicon mr-2\" aria-hidden><path d=\"M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z\"></path></svg>Note</p>\n<p>\nResponses include a maximum of 3000 files. The paginated response returns 30 files per page by default.</p>\n</div>",
       "codeExamples": [
         {
           "request": {
@@ -17895,6 +17895,19 @@
                     "description": "Whether this comment was produced by Copilot code review. Not returned for issue timeline events.",
                     "type": "boolean"
                   },
+                  "copilot_code_review_severity": {
+                    "description": "The Copilot code review severity of this comment, or null if unavailable.",
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "low",
+                      "medium",
+                      "high",
+                      null
+                    ]
+                  },
                   "copilot_code_review_sources": {
                     "description": "Sources reported as contributing to this comment; may be incomplete. Not returned for issue timeline events.",
                     "type": "array",
@@ -17908,7 +17921,8 @@
                           "enum": [
                             "SKILL",
                             "MCP",
-                            "CUSTOM_INSTRUCTIONS"
+                            "CUSTOM_INSTRUCTIONS",
+                            "CUSTOM_AGENT"
                           ]
                         },
                         "name": {
@@ -17917,6 +17931,24 @@
                         },
                         "path": {
                           "description": "The validated repository-relative source path, if available. Commit OIDs are not exposed.",
+                          "type": "string"
+                        },
+                        "contributor_id": {
+                          "description": "The opaque identifier for a contributing custom agent. Agents with the same display name can have different identifiers.",
+                          "type": "string"
+                        },
+                        "scope": {
+                          "description": "Where the custom agent comes from, if known.",
+                          "type": "string",
+                          "enum": [
+                            "REPOSITORY",
+                            "ORGANIZATION",
+                            "ENTERPRISE",
+                            "PLUGIN"
+                          ]
+                        },
+                        "plugin_name": {
+                          "description": "The display name of the plugin that supplied the custom agent, if known.",
                           "type": "string"
                         }
                       },
@@ -18444,6 +18476,19 @@
                   "description": "Whether this comment was produced by Copilot code review. Not returned for issue timeline events.",
                   "type": "boolean"
                 },
+                "copilot_code_review_severity": {
+                  "description": "The Copilot code review severity of this comment, or null if unavailable.",
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "low",
+                    "medium",
+                    "high",
+                    null
+                  ]
+                },
                 "copilot_code_review_sources": {
                   "description": "Sources reported as contributing to this comment; may be incomplete. Not returned for issue timeline events.",
                   "type": "array",
@@ -18457,7 +18502,8 @@
                         "enum": [
                           "SKILL",
                           "MCP",
-                          "CUSTOM_INSTRUCTIONS"
+                          "CUSTOM_INSTRUCTIONS",
+                          "CUSTOM_AGENT"
                         ]
                       },
                       "name": {
@@ -18466,6 +18512,24 @@
                       },
                       "path": {
                         "description": "The validated repository-relative source path, if available. Commit OIDs are not exposed.",
+                        "type": "string"
+                      },
+                      "contributor_id": {
+                        "description": "The opaque identifier for a contributing custom agent. Agents with the same display name can have different identifiers.",
+                        "type": "string"
+                      },
+                      "scope": {
+                        "description": "Where the custom agent comes from, if known.",
+                        "type": "string",
+                        "enum": [
+                          "REPOSITORY",
+                          "ORGANIZATION",
+                          "ENTERPRISE",
+                          "PLUGIN"
+                        ]
+                      },
+                      "plugin_name": {
+                        "description": "The display name of the plugin that supplied the custom agent, if known.",
                         "type": "string"
                       }
                     },
@@ -19011,6 +19075,19 @@
                   "description": "Whether this comment was produced by Copilot code review. Not returned for issue timeline events.",
                   "type": "boolean"
                 },
+                "copilot_code_review_severity": {
+                  "description": "The Copilot code review severity of this comment, or null if unavailable.",
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "low",
+                    "medium",
+                    "high",
+                    null
+                  ]
+                },
                 "copilot_code_review_sources": {
                   "description": "Sources reported as contributing to this comment; may be incomplete. Not returned for issue timeline events.",
                   "type": "array",
@@ -19024,7 +19101,8 @@
                         "enum": [
                           "SKILL",
                           "MCP",
-                          "CUSTOM_INSTRUCTIONS"
+                          "CUSTOM_INSTRUCTIONS",
+                          "CUSTOM_AGENT"
                         ]
                       },
                       "name": {
@@ -19033,6 +19111,24 @@
                       },
                       "path": {
                         "description": "The validated repository-relative source path, if available. Commit OIDs are not exposed.",
+                        "type": "string"
+                      },
+                      "contributor_id": {
+                        "description": "The opaque identifier for a contributing custom agent. Agents with the same display name can have different identifiers.",
+                        "type": "string"
+                      },
+                      "scope": {
+                        "description": "Where the custom agent comes from, if known.",
+                        "type": "string",
+                        "enum": [
+                          "REPOSITORY",
+                          "ORGANIZATION",
+                          "ENTERPRISE",
+                          "PLUGIN"
+                        ]
+                      },
+                      "plugin_name": {
+                        "description": "The display name of the plugin that supplied the custom agent, if known.",
                         "type": "string"
                       }
                     },
@@ -19693,6 +19789,19 @@
                     "description": "Whether this comment was produced by Copilot code review. Not returned for issue timeline events.",
                     "type": "boolean"
                   },
+                  "copilot_code_review_severity": {
+                    "description": "The Copilot code review severity of this comment, or null if unavailable.",
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "low",
+                      "medium",
+                      "high",
+                      null
+                    ]
+                  },
                   "copilot_code_review_sources": {
                     "description": "Sources reported as contributing to this comment; may be incomplete. Not returned for issue timeline events.",
                     "type": "array",
@@ -19706,7 +19815,8 @@
                           "enum": [
                             "SKILL",
                             "MCP",
-                            "CUSTOM_INSTRUCTIONS"
+                            "CUSTOM_INSTRUCTIONS",
+                            "CUSTOM_AGENT"
                           ]
                         },
                         "name": {
@@ -19715,6 +19825,24 @@
                         },
                         "path": {
                           "description": "The validated repository-relative source path, if available. Commit OIDs are not exposed.",
+                          "type": "string"
+                        },
+                        "contributor_id": {
+                          "description": "The opaque identifier for a contributing custom agent. Agents with the same display name can have different identifiers.",
+                          "type": "string"
+                        },
+                        "scope": {
+                          "description": "Where the custom agent comes from, if known.",
+                          "type": "string",
+                          "enum": [
+                            "REPOSITORY",
+                            "ORGANIZATION",
+                            "ENTERPRISE",
+                            "PLUGIN"
+                          ]
+                        },
+                        "plugin_name": {
+                          "description": "The display name of the plugin that supplied the custom agent, if known.",
                           "type": "string"
                         }
                       },
@@ -20319,6 +20447,19 @@
                   "description": "Whether this comment was produced by Copilot code review. Not returned for issue timeline events.",
                   "type": "boolean"
                 },
+                "copilot_code_review_severity": {
+                  "description": "The Copilot code review severity of this comment, or null if unavailable.",
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "low",
+                    "medium",
+                    "high",
+                    null
+                  ]
+                },
                 "copilot_code_review_sources": {
                   "description": "Sources reported as contributing to this comment; may be incomplete. Not returned for issue timeline events.",
                   "type": "array",
@@ -20332,7 +20473,8 @@
                         "enum": [
                           "SKILL",
                           "MCP",
-                          "CUSTOM_INSTRUCTIONS"
+                          "CUSTOM_INSTRUCTIONS",
+                          "CUSTOM_AGENT"
                         ]
                       },
                       "name": {
@@ -20341,6 +20483,24 @@
                       },
                       "path": {
                         "description": "The validated repository-relative source path, if available. Commit OIDs are not exposed.",
+                        "type": "string"
+                      },
+                      "contributor_id": {
+                        "description": "The opaque identifier for a contributing custom agent. Agents with the same display name can have different identifiers.",
+                        "type": "string"
+                      },
+                      "scope": {
+                        "description": "Where the custom agent comes from, if known.",
+                        "type": "string",
+                        "enum": [
+                          "REPOSITORY",
+                          "ORGANIZATION",
+                          "ENTERPRISE",
+                          "PLUGIN"
+                        ]
+                      },
+                      "plugin_name": {
+                        "description": "The display name of the plugin that supplied the custom agent, if known.",
                         "type": "string"
                       }
                     },
@@ -20895,6 +21055,19 @@
                   "description": "Whether this comment was produced by Copilot code review. Not returned for issue timeline events.",
                   "type": "boolean"
                 },
+                "copilot_code_review_severity": {
+                  "description": "The Copilot code review severity of this comment, or null if unavailable.",
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "low",
+                    "medium",
+                    "high",
+                    null
+                  ]
+                },
                 "copilot_code_review_sources": {
                   "description": "Sources reported as contributing to this comment; may be incomplete. Not returned for issue timeline events.",
                   "type": "array",
@@ -20908,7 +21081,8 @@
                         "enum": [
                           "SKILL",
                           "MCP",
-                          "CUSTOM_INSTRUCTIONS"
+                          "CUSTOM_INSTRUCTIONS",
+                          "CUSTOM_AGENT"
                         ]
                       },
                       "name": {
@@ -20917,6 +21091,24 @@
                       },
                       "path": {
                         "description": "The validated repository-relative source path, if available. Commit OIDs are not exposed.",
+                        "type": "string"
+                      },
+                      "contributor_id": {
+                        "description": "The opaque identifier for a contributing custom agent. Agents with the same display name can have different identifiers.",
+                        "type": "string"
+                      },
+                      "scope": {
+                        "description": "Where the custom agent comes from, if known.",
+                        "type": "string",
+                        "enum": [
+                          "REPOSITORY",
+                          "ORGANIZATION",
+                          "ENTERPRISE",
+                          "PLUGIN"
+                        ]
+                      },
+                      "plugin_name": {
+                        "description": "The display name of the plugin that supplied the custom agent, if known.",
                         "type": "string"
                       }
                     },
@@ -34900,6 +35092,19 @@
                     "description": "Whether this comment was produced by Copilot code review.",
                     "type": "boolean"
                   },
+                  "copilot_code_review_severity": {
+                    "description": "The Copilot code review severity of this comment, or null if unavailable.",
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "low",
+                      "medium",
+                      "high",
+                      null
+                    ]
+                  },
                   "copilot_code_review_sources": {
                     "description": "Sources reported as contributing to this comment; may be incomplete.",
                     "type": "array",
@@ -34913,7 +35118,8 @@
                           "enum": [
                             "SKILL",
                             "MCP",
-                            "CUSTOM_INSTRUCTIONS"
+                            "CUSTOM_INSTRUCTIONS",
+                            "CUSTOM_AGENT"
                           ]
                         },
                         "name": {
@@ -34922,6 +35128,24 @@
                         },
                         "path": {
                           "description": "The validated repository-relative source path, if available. Commit OIDs are not exposed.",
+                          "type": "string"
+                        },
+                        "contributor_id": {
+                          "description": "The opaque identifier for a contributing custom agent. Agents with the same display name can have different identifiers.",
+                          "type": "string"
+                        },
+                        "scope": {
+                          "description": "Where the custom agent comes from, if known.",
+                          "type": "string",
+                          "enum": [
+                            "REPOSITORY",
+                            "ORGANIZATION",
+                            "ENTERPRISE",
+                            "PLUGIN"
+                          ]
+                        },
+                        "plugin_name": {
+                          "description": "The display name of the plugin that supplied the custom agent, if known.",
                           "type": "string"
                         }
                       },

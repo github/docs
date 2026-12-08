@@ -24,6 +24,9 @@ concurrency:
 
 jobs:
   sync:
+    permissions:
+      contents: read
+      id-token: write
     name: Sync llms.txt
     if: github.repository == 'github/docs-internal'
     runs-on: ubuntu-latest
@@ -34,7 +37,11 @@ jobs:
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
         with:
           persist-credentials: false
-      - uses: ./.github/actions/node-npm-setup
+      - uses: ./.github/actions/node-npm-setup-cfs
+        with:
+          registry: ${{ vars.CFS_NPM_REGISTRY }}
+          tenant-id: ${{ vars.CFS_GITHUBAZURE_TENANT_ID }}
+          reader-client-id: ${{ vars.CFS_GITHUBAZURE_READER_CLIENT_ID }}
 
       - name: Generate llms.txt for docs.github.com
         env:

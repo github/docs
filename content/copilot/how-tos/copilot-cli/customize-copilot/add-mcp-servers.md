@@ -60,7 +60,7 @@ For installation instructions, available tools, and URLs for specific MCP server
    * If you chose **STDIO**:
 
      * Next to **Command**, enter the command to start the server, including any arguments. For example, `npx @playwright/mcp@latest`. This corresponds to both the `command` and `args` properties in the JSON configuration file.
-     * Next to **Environment Variables**, optionally specify environment variables the server needs, such as API keys or tokens, as JSON key-value pairs. For example, `{"API_KEY": "YOUR-API-KEY"}`. The `PATH` variable is automatically inherited from your environment. All other environment variables must be configured here.
+     * Next to **Environment Variables**, optionally specify environment variables the server needs, such as API keys or tokens, as JSON key-value pairs. For example, `{"API_KEY": "YOUR-API-KEY"}`. The `PATH` variable and a small set of platform-specific environment variables are automatically inherited from your environment. Other required environment variables must be configured here.
 
    * If you chose **HTTP** or **SSE**:
 
@@ -125,7 +125,7 @@ copilot mcp add --transport http \
 
 ### Editing the configuration file
 
-You can also add MCP servers by editing the configuration file at `~/.copilot/mcp-config.json`. This is useful if you want to share configurations or add multiple servers at once.
+You can also add MCP servers by editing the configuration file at `~/.copilot/mcp-config.json`. This is useful if you want to share configurations or add multiple servers at once. Remove credentials entered directly in the file before sharing it.
 
 The following example shows a configuration file with a local server and a remote HTTP server:
 
@@ -156,6 +156,9 @@ For more information on MCP server configuration, see [AUTOTITLE](/copilot/how-t
 ### Adding per-repository MCP servers
 
 You can configure MCP servers for a specific project by adding a JSON file to the repository. This is useful when you want servers to be available only when working in that project, or when you want to share an MCP setup with collaborators by committing it to the repository.
+
+> [!WARNING]
+> Do not commit credentials in a project-level MCP configuration. Set credentials as environment variables and reference them in the configuration, for example `${VAR}`.
 
 {% data variables.copilot.copilot_cli_short %} looks for project-level configuration in the following locations:
 
@@ -193,7 +196,7 @@ The same server can also be configured with the bare top-level format:
 ```
 
 > [!NOTE]
-> Project-level MCP servers are loaded only after you confirm folder trust on first launch. They are silently skipped in untrusted directories. For more information on folder trust, see [AUTOTITLE](/copilot/concepts/copilot-surfaces/copilot-cli#trusted-directories).
+> Project-level MCP servers are loaded only after you confirm folder trust on first launch. They are skipped in untrusted directories. Prompt mode warns when workspace MCP configuration is skipped because the folder is not trusted. For more information on folder trust, see [AUTOTITLE](/copilot/concepts/copilot-surfaces/copilot-cli#trusted-directories).
 
 In prompt mode (`copilot -p`), project-level MCP servers are loaded automatically if the current directory is already trusted. If the directory is not trusted, project-level MCP servers are skipped by default. To load them anyway, set the `GITHUB_COPILOT_PROMPT_MODE_WORKSPACE_MCP` environment variable to `true`, since prompt mode cannot show an interactive trust prompt. For more information, see [AUTOTITLE](/copilot/reference/copilot-cli-reference/cli-command-reference#environment-variables).
 
@@ -224,11 +227,11 @@ You can manage your configured MCP servers using the `/mcp` commands in interact
 
 * **List configured MCP servers:** Use the command `/mcp`. This opens the plugins dashboard showing all configured MCP servers and their current status. Use `/mcp list` to print the same information as plain text.
 
-* **View details about a specific server:** Use the command `/mcp show SERVER-NAME`. This displays the status of the specified server and the list of tools it provides.
+* **View details about a specific server:** Use the command `/mcp get SERVER-NAME`. This displays the status of the specified server and the list of tools it provides.
 
 * **Edit a server's configuration:** Use the command `/mcp edit SERVER-NAME`.
 
-* **Delete a server:** Use the command `/mcp delete SERVER-NAME`.
+* **Delete a server:** Use the command `/mcp remove SERVER-NAME`.
 
 * **Disable a server:** Use the command `/mcp disable SERVER-NAME`. A disabled server remains configured but is not used by {% data variables.product.prodname_copilot_short %}. This setting persists across sessions.
 
@@ -252,7 +255,7 @@ You can also manage MCP servers from the terminal without entering interactive m
   copilot mcp get SERVER-NAME
   ```
 
-  Shows a server's type, status, and available tools. Add `--json` for JSON output.
+  Shows a server's configuration and whether it is enabled. Add `--json` for JSON output.
 
 * **Remove a server:**
 

@@ -31,7 +31,7 @@ Rewind works in any directory, including folders that aren't Git repositories. I
 
 Use <kbd>Esc</kbd> when you want gradual, targeted control. While {% data variables.product.prodname_copilot_short %} is working, the first press displays a reminder and a second press interrupts the operation. A single press also closes an open dialog or denies a pending permission request.
 
-Use <kbd>Ctrl</kbd>+<kbd>C</kbd> when you want to cancel without the confirming second press that <kbd>Esc</kbd> requires. A single <kbd>Ctrl</kbd>+<kbd>C</kbd> immediately cancels the active operation and clears any queued prompts. Any file write that is already in progress will complete—files are not left corrupted mid-write—but any remaining planned changes are abandoned. Pressing <kbd>Ctrl</kbd>+<kbd>C</kbd> a second time within two seconds, when the input area is empty, exits the session entirely.
+Use <kbd>Ctrl</kbd>+<kbd>C</kbd> when you want to cancel without the confirming second press that <kbd>Esc</kbd> requires. A single <kbd>Ctrl</kbd>+<kbd>C</kbd> immediately cancels the active operation and clears any queued prompts. Any file write that is already in progress will complete—files are not left corrupted mid-write—but any remaining planned changes are abandoned. Once no work is running and the input area is empty, press <kbd>Ctrl</kbd>+<kbd>C</kbd> twice within two seconds to exit. 
 
 ### What pressing Esc does in different situations
 
@@ -105,7 +105,7 @@ If you choose to rewind only the conversation, your files are left untouched. Th
 File restoration is skipped or unavailable in these situations:
 
 * **Files over 10 MB**: Changes to individual files larger than 10 MB aren't captured.
-* **More than 500 changed files**: If a single turn changes more than 500 files, file changes for that turn aren't captured. Other turns are unaffected.
+* **More than 500 changed files**: If a single turn changes more than 500 files, only 500 of them are captured. When you rewind past that turn, the remaining files aren't restored, and {% data variables.product.prodname_copilot_short %} reports them as files that couldn't be restored.
 * **Files you changed yourself**: If a file's current contents no longer match what {% data variables.product.prodname_copilot_short %} last wrote, the file is left untouched.
 * **Sessions without file tracking**: If a session started before file-change tracking was enabled, only conversation rewind is available.
 * **Remote-backed or busy sessions**: Rewind isn't available for remote-backed sessions or while work is still in progress.

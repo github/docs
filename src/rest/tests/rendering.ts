@@ -171,6 +171,29 @@ describe('REST references docs', () => {
     })
   })
 
+  test('code sample selectors mark the default language and response format as current', async () => {
+    const $ = await getDOM('/en/rest/actions/artifacts')
+
+    const currentByLabel = (list: ReturnType<typeof $>) =>
+      list
+        .find('button')
+        .map((i, el) => `${$(el).text()}=${$(el).attr('aria-current')}`)
+        .get()
+
+    const languageSelector = $('ul[aria-label^="Example language selector for"]').first()
+    expect(currentByLabel(languageSelector)).toEqual([
+      'cURL=true',
+      'JavaScript=false',
+      'GitHub CLI=false',
+    ])
+
+    const responseSelector = $('ul[aria-label^="Example response format selector for"]').first()
+    expect(currentByLabel(responseSelector)).toEqual([
+      'Example response=true',
+      'Response schema=false',
+    ])
+  })
+
   // All five /rest/meta permissionless operations support every fine-grained token type,
   // so noFineGrainedAccess is false and the RestAuth null guard never fires.
   test('RestAuth component hides auth section for permissionless endpoints', async () => {

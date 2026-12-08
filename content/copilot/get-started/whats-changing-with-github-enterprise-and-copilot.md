@@ -8,6 +8,7 @@ versions:
 contentType: get-started
 category:
   - Manage Copilot for a team
+  - Build agents at enterprise scale
 ---
 
 "{% data variables.product.prodname_copilot_short %} access" is a new way for eligible enterprises to provide {% data variables.product.prodname_copilot_short %} to their developers. In this model, there is no {% data variables.product.prodname_copilot_short %} seat charge for users with a {% data variables.product.prodname_ghe_cloud %} license. For users without that license, {% data variables.copilot.copilot_standalone_short %} costs {% data variables.copilot.copilot_standalone_price_per_month %} per user per month. In both cases, metered usage is billed separately.
@@ -65,10 +66,19 @@ Before your transition takes effect:
 
    If your allowlist permits only `*.business.githubcopilot.com`, add `*.enterprise.githubcopilot.com` to avoid interrupting access. See [AUTOTITLE](/copilot/how-tos/administer-copilot/manage-for-enterprise/manage-access/manage-network-access).
 
-## Request a voluntary transition
+## Schedule a voluntary transition
 
-For an existing enterprise with {% data variables.copilot.copilot_business_short %} or {% data variables.copilot.copilot_enterprise_short %}, contact your {% data variables.product.github %} or Microsoft account team. They can confirm eligibility, review the expected access and billing impact, and coordinate an available transition date. Contacting your account team does not itself change access or billing or guarantee a transition date.
+Existing enterprises with {% data variables.copilot.copilot_business_short %} or {% data variables.copilot.copilot_enterprise_short %} can schedule a transition from their enterprise settings:
 
-Transitions take effect on the first day of a month. Confirm the effective date with your account team.
+1. On the enterprise's **Licensing** page, select **Explore your transition**.
+1. Review billing changes and recommended actions.
 
-Don't have a dedicated account team? [Contact sales](https://github.com/enterprise/contact).
+   > [!IMPORTANT]
+   > Lower seat charges do not mean a lower total bill. With no included credits, your total monthly cost may increase or decrease, based on your AI usage.
+
+1. Choose a transition date. It must be the first day of a billing cycle.
+1. Review the transition details, confirm you understand the billing implications, then select **Schedule transition**.
+
+Your current {% data variables.copilot.copilot_business_short %} or {% data variables.copilot.copilot_enterprise_short %} plan stays in place until the scheduled date. On that date, {% data variables.product.prodname_copilot_short %} access replaces the current plan across the enterprise. You can reschedule or cancel the transition before then.
+
+If self-scheduling isn't available in your enterprise settings, contact your {% data variables.product.github %} or Microsoft account team to confirm eligibility and coordinate the transition.

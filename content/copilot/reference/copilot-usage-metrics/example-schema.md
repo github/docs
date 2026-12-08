@@ -39,6 +39,15 @@ The following examples show schemas for user-, enterprise-, and repository-level
   "loc_deleted_sum": 6,
   "loc_suggested_to_add_sum": 34,
   "loc_suggested_to_delete_sum": 6,
+  "pull_requests": {
+    "total_created": 1,
+    "total_created_by_copilot": 0,
+    "total_merged": 2,
+    "total_merged_created_by_copilot": 0,
+    "total_merged_reviewed_by_copilot": 1,
+    "total_reviewed": 0,
+    "total_reviewed_by_copilot": 1
+  },
   "totals_by_cli": {
     "last_known_cli_version": {
       "cli_version": "1.0.97",
@@ -272,13 +281,15 @@ The customization fields shown in this example appear in both 1-day and 28-day p
 
 Customizations with unavailable names or names that look like file paths remain grouped under `other` or `custom`. In per-user 1-day reports, each of the five customization arrays retains up to 25 named entries per user. Additional entries are combined into a trailing `other` entry. An entry's absence from a capped array does not mean that it had zero usage.
 
-For coverage and naming rules, see [AUTOTITLE](/copilot/reference/copilot-usage-metrics/copilot-usage-metrics#customization-fields-api-only).
+For coverage and naming rules, see [AUTOTITLE](/copilot/reference/copilot-usage-metrics/metrics-api-fields#customization-fields-api-only).
 
 The `totals_by_client` array appears at the top level of each user record in both 1-day and 28-day per-user reports, for both enterprise and organization scopes. It counts successful model requests server-side, so it can include clients, such as OpenCode, that don't appear in `totals_by_ide`. Each `totals_by_model` entry includes `is_custom_enterprise_model`. In this example, `gpt-5.6-sol` appears twice for `copilot_cli` because the user ran it both as a {% data variables.product.prodname_copilot_short %}-hosted model and as an enterprise custom model. Local BYOK requests don't go through {% data variables.product.github %}, so they appear in `totals_by_local_byok` rather than `totals_by_client`.
 
 In this example, `used_copilot_code_review_active` and `used_copilot_code_review_passive` are `null` because there was no {% data variables.copilot.copilot_code-review_short %} signal for the user that day. `used_copilot_cloud_agent` and `used_copilot_coding_agent` always carry the same value.
 
 `client_telemetry_present` and `usage_metrics_requirements` appear at the top level of each user record in 1-day and 28-day per-user reports, for both enterprise and organization scopes. In 28-day reports, they describe the record's `day`. In this example, `usage_metrics_requirements.unmet` lists `vscode` because the user's last-known {% data variables.product.prodname_vscode_shortname %} version is below the supported minimum. `client_telemetry_present` is null or omitted when telemetry status is unknown or wasn't evaluated, such as for users with only {% data variables.copilot.copilot_cloud_agent %} or {% data variables.copilot.copilot_code-review_short %} activity. `usage_metrics_requirements` is null or omitted when no IDE or extension can be identified.
+
+The `pull_requests` object appears at the top level of each user record in 1-day and 28-day per-user reports, for both enterprise and organization scopes. It contains a subset of the aggregated `pull_requests` fields, with per-user definitions. For details, see [AUTOTITLE](/copilot/reference/copilot-usage-metrics/metrics-api-fields#per-user-pull-request-fields).
 
 ## Enterprise-level schema example
 
@@ -898,11 +909,13 @@ The following example shows a repository-level report from an NDJSON file downlo
 
 Both enterprise- and organization-scoped rows include `organization_id`, which identifies the organization that owns the repository. Enterprise-scoped rows also include `enterprise_id`. Organization-scoped rows include `enterprise_id` only when an enterprise owns the organization.
 
-The `copilot_code_review` object is present on every row. Its counts are `0` and its arrays are empty when the repository had no {% data variables.copilot.copilot_code-review_short %} activity that day. For how comments are counted, see [AUTOTITLE](/copilot/reference/copilot-usage-metrics/copilot-usage-metrics#copilot-code-review-outcome-fields).
+The `copilot_code_review` object is present on every row. Its counts are `0` and its arrays are empty when the repository had no {% data variables.copilot.copilot_code-review_short %} activity that day. For how comments are counted, see [AUTOTITLE](/copilot/reference/copilot-usage-metrics/metrics-api-fields#copilot-code-review-outcome-fields).
 
-The `pull_request_review_times` array is empty when the repository merged no qualifying pull requests that day. For which pull requests are counted, see [AUTOTITLE](/copilot/reference/copilot-usage-metrics/copilot-usage-metrics#pull-request-review-time-fields).
+The `pull_request_review_times` array is empty when the repository merged no qualifying pull requests that day. For which pull requests are counted, see [AUTOTITLE](/copilot/reference/copilot-usage-metrics/metrics-api-fields#pull-request-review-time-fields).
 
-For the field reference, see [AUTOTITLE](/copilot/reference/copilot-usage-metrics/copilot-usage-metrics#repository-level-fields-api-only).
+For the field reference, see [AUTOTITLE](/copilot/reference/copilot-usage-metrics/metrics-api-fields#repository-level-fields).
+
+In `example-service-gamma` below, 2 of 3 evaluated comments were addressed. Its high-severity address rate is 1 of 1, while its count of merged pull requests without {% data variables.product.prodname_copilot_short %} review is `1 - 1 = 0`. These calculations use different populations. For guidance on interpreting the corresponding dashboard signals, see [AUTOTITLE](/copilot/reference/copilot-usage-metrics/repository-insights-metrics).
 
 ```json copy
 [

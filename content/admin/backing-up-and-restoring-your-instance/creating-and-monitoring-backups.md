@@ -48,7 +48,7 @@ You can monitor backup activity through the {% data variables.enterprise.managem
 
 ### Viewing backup status in the {% data variables.enterprise.management_console %}
 
-1. On the "Backup Service" page, navigate to the "Backup History" section.
+1. On the "Backup Service" page, navigate to the "Backups" section.
 1. Review the status of recent backups.
 
 ### Monitoring via SSH

@@ -16,8 +16,7 @@ import type { GeneralSearchHit, GeneralSearchResponse } from '@/search/types'
 import type { estypes } from '@elastic/elasticsearch'
 import { GENERAL_SEARCH_RESULTS } from '@/events/components/event-groups'
 import { RenderedHTML } from '@/frame/components/ui/RenderedHTML/RenderedHTML'
-import { renderHTMLString } from '@/frame/components/ui/RenderedHTML/render-html-string'
-import { markdownComponents } from '@/frame/components/ui/MarkdownContent/markdownComponents'
+import { renderHitTitle } from '@/search/components/results/highlighted-title'
 
 type Props = {
   results: GeneralSearchResponse
@@ -99,8 +98,7 @@ function SearchResultHit({
   debug: boolean
   eventGroupId: React.MutableRefObject<string>
 }) {
-  const title =
-    hit.highlights.title && hit.highlights.title.length > 0 ? hit.highlights.title[0] : hit.title
+  const titleHighlight = hit.highlights.title?.[0]
 
   let content = ''
   if (hit.highlights.content_explicit?.length) {
@@ -129,7 +127,7 @@ function SearchResultHit({
             })
           }}
         >
-          {renderHTMLString(title, markdownComponents)}
+          {renderHitTitle(hit.title, titleHighlight)}
         </Link>
       </Heading>
       {hit.toplevel && (

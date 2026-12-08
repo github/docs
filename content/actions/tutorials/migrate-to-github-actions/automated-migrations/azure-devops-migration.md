@@ -481,7 +481,7 @@ variables:
 - template: 'templates/vars.yml'
 
 steps:
-- template: "./templates/${{ variables.one }}"
+- template: "./templates/{% raw %}${{ variables.one }}{% endraw %}"
 ```
 
 ```yaml
@@ -513,7 +513,7 @@ parameters:
   - release_step
 steps:
 - {% raw %}${{ each step in parameters.steps }}{% endraw %}:
-    - template: "${{ step }}-variables.yml"
+    - template: "{% raw %}${{ step }}{% endraw %}-variables.yml"
 ```
 
 #### Template parameters

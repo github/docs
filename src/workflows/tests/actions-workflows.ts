@@ -1,11 +1,13 @@
 import { fileURLToPath } from 'url'
 import path from 'path'
 import fs from 'fs'
+import os from 'os'
 
-import { describe, expect, test } from 'vitest'
+import { describe, expect, test, vi } from 'vitest'
 import { load } from 'js-yaml'
 import { flatten } from 'flat'
 import { chain, get } from 'lodash-es'
+import walkSync from 'walk-sync'
 
 const githubOwnedActionsRegex =
   /^(actions\/(cache|checkout|download-artifact|upload-artifact)@v\d+(\.\d+)*)$/
@@ -27,17 +29,21 @@ type WorkflowMeta = {
     name: string
     on: WorkflowTriggers
     permissions: Record<string, string>
+    env?: Record<string, unknown>
     jobs: Record<string, WorkflowJob>
   }
 }
 
 interface WorkflowJob {
   if?: string
+  permissions?: Record<string, string> | string
+  env?: Record<string, unknown>
   steps: WorkflowStep[]
 }
 
 interface WorkflowStep {
   uses?: string
+  run?: string
   with?: Record<string, unknown>
   [key: string]: unknown
 }
@@ -56,6 +62,123 @@ const workflows: WorkflowMeta[] = fs
     return { filename, fullpath, data }
   })
 
+describe('invalid PR run cancellation', () => {
+  const repo = { owner: 'github', repo: 'docs' }
+  const source = { full_name: 'contributor/docs' }
+  const pr = { number: 123, head: { sha: 'abc123', ref: 'patch-1', repo: source } }
+  const context = { repo, payload: { pull_request: pr } }
+  const core = { info: vi.fn() }
+  const run = {
+    id: 1,
+    name: 'Test',
+    event: 'pull_request',
+    path: '.github/workflows/test.yml',
+    status: 'in_progress',
+    head_branch: pr.head.ref,
+    head_repository: source,
+    pull_requests: [] as { number: number }[],
+  }
+  const workflow = workflows.find(({ filename }) => filename === 'close-on-invalid-label.yaml')!
+  const script = workflow.data.jobs['close-on-adding-invalid-label'].steps.find(
+    ({ name }) => name === 'Cancel CI for the invalid PR',
+  )!.with!.script
+
+  function cancellationClient(runs = [run], labels = ['invalid']) {
+    return {
+      rest: {
+        pulls: {
+          get: vi
+            .fn()
+            .mockResolvedValue({ data: { ...pr, labels: labels.map((name) => ({ name })) } }),
+        },
+        actions: { listWorkflowRunsForRepo: vi.fn(), cancelWorkflowRun: vi.fn() },
+      },
+      paginate: vi.fn().mockResolvedValue(runs),
+    }
+  }
+
+  async function execute(github: object) {
+    core.info.mockClear()
+    await new Function('github', 'context', 'core', `return (async () => { ${script} })()`)(
+      github,
+      context,
+      core,
+    )
+  }
+
+  test('cancels fork CI without PR metadata, but not unrelated runs or protected workflows', async () => {
+    const github = cancellationClient([
+      run,
+      {
+        ...run,
+        id: 2,
+        event: 'pull_request_target',
+        path: '.github/workflows/triage-pull-requests.yml',
+        status: 'queued',
+      },
+      ...[
+        'test-changed-content.yml',
+        'content-linter-rules-docs.yml',
+        'article-api-docs.yml',
+        'move-content.yml',
+      ].map((file, index) => ({ ...run, id: index + 3, path: `.github/workflows/${file}` })),
+      { ...run, head_branch: 'another-branch' },
+      { ...run, head_repository: { full_name: 'another/docs' } },
+      { ...run, pull_requests: [{ number: 456 }] },
+      { ...run, event: 'push' },
+      { ...run, status: 'completed' },
+      ...[
+        'repo-sync.yml',
+        'check-for-spammy-prs.yml',
+        'close-on-invalid-label.yaml',
+        'triage-unallowed-contributions.yml',
+        'review-comment.yml',
+        'notify-when-maintainers-cannot-edit.yaml',
+      ].map((file) => ({ ...run, path: `.github/workflows/${file}` })),
+    ])
+    await execute(github)
+    expect(github.paginate).toHaveBeenCalledWith(github.rest.actions.listWorkflowRunsForRepo, {
+      ...repo,
+      head_sha: pr.head.sha,
+      per_page: 100,
+    })
+    expect(github.rest.actions.cancelWorkflowRun.mock.calls).toEqual([
+      [{ ...repo, run_id: 1 }],
+      [{ ...repo, run_id: 2 }],
+      ...[3, 4, 5, 6].map((run_id) => [{ ...repo, run_id }]),
+    ])
+    expect(core.info).toHaveBeenCalledWith(
+      'Skipping run 1 (.github/workflows/review-comment.yml): workflow is not a cancellation target.',
+    )
+    expect(core.info).toHaveBeenCalledWith(
+      'Cancellation summary: 6 requested, 0 no longer cancellable, 11 skipped.',
+    )
+  })
+
+  test.each([{ labels: [] }, { labels: ['invalid', 'skip-spammy-check'] }])(
+    'leaves recovered PRs alone ($labels)',
+    async ({ labels }) => {
+      const github = cancellationClient([run], labels)
+      await execute(github)
+      expect(github.paginate).not.toHaveBeenCalled()
+      expect(core.info).toHaveBeenCalledWith(expect.stringContaining('Skipping cancellation:'))
+    },
+  )
+
+  test('continues past a cancellation race but surfaces permission failures', async () => {
+    const github = cancellationClient([run, { ...run, id: 2 }])
+    github.rest.actions.cancelWorkflowRun.mockRejectedValueOnce({ status: 409 })
+    await execute(github)
+    expect(github.rest.actions.cancelWorkflowRun).toHaveBeenCalledTimes(2)
+    expect(core.info).toHaveBeenCalledWith(
+      'Cancellation summary: 1 requested, 1 no longer cancellable, 0 skipped.',
+    )
+    const error = { status: 403 }
+    github.rest.actions.cancelWorkflowRun.mockRejectedValueOnce(error)
+    await expect(execute(github)).rejects.toBe(error)
+  })
+})
+
 function actionsUsedInWorkflow(workflow: WorkflowMeta) {
   return Object.keys(flatten(workflow))
     .filter((key) => key.endsWith('.uses'))
@@ -69,6 +192,154 @@ const allUsedActions = chain(workflows)
   .filter((use) => !use.startsWith('.'))
   .sort()
   .value()
+
+const cfsWorkflowInputs = {
+  registry: '${{ vars.CFS_NPM_REGISTRY }}',
+  'tenant-id': '${{ vars.CFS_GITHUBAZURE_TENANT_ID }}',
+  'reader-client-id': '${{ vars.CFS_GITHUBAZURE_READER_CLIENT_ID }}',
+}
+
+const exactDocsInternalRepoEqualityRegex =
+  /^(?:github\.repository\s*==\s*['"]github\/docs-internal['"]|['"]github\/docs-internal['"]\s*==\s*github\.repository)$/
+
+function unwrapOuterParens(expression: string): string {
+  let expr = expression.trim()
+  while (expr.startsWith('(') && expr.endsWith(')')) {
+    let depth = 0
+    let quote: string | null = null
+    let wrapsEntireExpr = true
+    for (let i = 0; i < expr.length; i++) {
+      const ch = expr[i]
+      if (quote) {
+        if (ch === quote) {
+          if (expr[i + 1] === quote) {
+            i++
+          } else {
+            quote = null
+          }
+        }
+        continue
+      }
+      if (ch === "'" || ch === '"') {
+        quote = ch
+      } else if (ch === '(') {
+        depth++
+      } else if (ch === ')') {
+        depth--
+        if (depth === 0 && i < expr.length - 1) {
+          wrapsEntireExpr = false
+          break
+        }
+      }
+    }
+    if (!wrapsEntireExpr || depth !== 0 || quote !== null) break
+    expr = expr.slice(1, -1).trim()
+  }
+  return expr
+}
+
+function splitTopLevelOperator(expression: string, operator: '||' | '&&'): string[] {
+  const parts: string[] = []
+  let depth = 0
+  let quote: string | null = null
+  let start = 0
+  for (let i = 0; i < expression.length; i++) {
+    const ch = expression[i]
+    if (quote) {
+      if (ch === quote) {
+        if (expression[i + 1] === quote) {
+          i++
+        } else {
+          quote = null
+        }
+      }
+      continue
+    }
+    if (ch === "'" || ch === '"') {
+      quote = ch
+    } else if (ch === '(') {
+      depth++
+    } else if (ch === ')') {
+      depth--
+      if (depth < 0) return []
+    } else if (depth === 0 && expression.slice(i, i + 2) === operator) {
+      parts.push(expression.slice(start, i).trim())
+      start = i + 2
+      i++
+    }
+  }
+  if (depth !== 0 || quote !== null) return []
+  parts.push(expression.slice(start).trim())
+  if (parts.some((part) => !part)) return []
+  return parts
+}
+
+function hasDocsInternalOnlyRepositoryGuard(condition?: string): boolean {
+  if (typeof condition !== 'string') return false
+  const expr = unwrapOuterParens(
+    condition
+      .trim()
+      .replace(/^\$\{\{\s*([\s\S]*?)\s*\}\}$/, '$1')
+      .trim(),
+  )
+  if (!expr) return false
+
+  const orBranches = splitTopLevelOperator(expr, '||')
+  if (orBranches.length === 0) return false
+  if (orBranches.length > 1) {
+    return orBranches.every((branch) => hasDocsInternalOnlyRepositoryGuard(branch))
+  }
+
+  const andConjuncts = splitTopLevelOperator(expr, '&&')
+  if (andConjuncts.length === 0) return false
+  if (andConjuncts.length > 1) {
+    return andConjuncts.some((conjunct) => hasDocsInternalOnlyRepositoryGuard(conjunct))
+  }
+
+  return exactDocsInternalRepoEqualityRegex.test(expr)
+}
+
+function isDirectCfsActionStep(step: WorkflowStep): boolean {
+  return (step.uses || '').startsWith('github/cfs-at-github/npm@')
+}
+
+// A Copilot token in the step env means a script starts Copilot, even without a direct copilot call.
+// update.ts starts Copilot with whichever supported token it gets, so match the launcher too.
+function isAiStep(step: WorkflowStep): boolean {
+  return (
+    (step.uses || '').startsWith('actions/ai-inference@') ||
+    /(^|\s)copilot\s+-/m.test(step.run || '') ||
+    /\bsrc\/content-pipelines\/scripts\/update\.ts\b/.test(step.run || '') ||
+    Object.hasOwn((step.env as Record<string, unknown> | undefined) ?? {}, 'COPILOT_GITHUB_TOKEN')
+  )
+}
+
+function grantsIdToken(permissions: Record<string, string> | string | undefined): boolean {
+  return (
+    permissions === 'write-all' ||
+    (typeof permissions === 'object' && permissions['id-token'] === 'write')
+  )
+}
+
+// A Copilot token set at workflow or job scope reaches every step in the job.
+function jobRunsShellAiStepWithIdToken(data: WorkflowMeta['data'], job: WorkflowJob): boolean {
+  if (!grantsIdToken(job.permissions ?? data.permissions)) return false
+  const inheritsCopilotToken = [data.env, job.env].some(
+    (env) => env && Object.hasOwn(env, 'COPILOT_GITHUB_TOKEN'),
+  )
+  return (job.steps || []).some(
+    (step) => Boolean(step.run) && (inheritsCopilotToken || isAiStep(step)),
+  )
+}
+
+function isCfsSetupStep(step: WorkflowStep): boolean {
+  const action = (step.uses || '').replace(/\/+$/, '')
+  return action.endsWith('/node-npm-setup-cfs') || isDirectCfsActionStep(step)
+}
+
+const cfsSetupWorkflows = workflows.filter(({ data }) =>
+  Object.values(data.jobs).some((job) => job.steps?.some(isCfsSetupStep)),
+)
 
 const scheduledWorkflows = workflows.filter(({ data }) => data.on.schedule)
 
@@ -119,6 +390,239 @@ const weeklyWorkflows = dailyWorkflows.filter(({ data }) =>
 )
 
 describe('GitHub Actions workflows', () => {
+  test('Copilot setup does not fetch private early-access content', () => {
+    const workflow = workflows.find(({ filename }) => filename === 'copilot-setup-steps.yml')!
+    const steps = workflow.data.jobs['copilot-setup-steps'].steps
+    expect(steps.map((step) => step.uses)).not.toContain('./.github/actions/get-docs-early-access')
+    expect(steps.map((step) => step.with?.repository)).not.toContain('github/docs-early-access')
+  })
+
+  test.each(cfsSetupWorkflows)('passes CFS variables at workflow scope $filename', ({ data }) => {
+    for (const job of Object.values(data.jobs)) {
+      for (const step of job.steps || []) {
+        if (isCfsSetupStep(step)) {
+          expect(step.with).toEqual(cfsWorkflowInputs)
+        }
+      }
+    }
+  })
+
+  test.each(cfsSetupWorkflows)('requires CFS job permissions and scope $filename', ({ data }) => {
+    for (const job of Object.values(data.jobs)) {
+      if (!job.steps?.some(isCfsSetupStep)) continue
+      // CFS jobs list scopes explicitly, never write-all.
+      expect(typeof (job.permissions ?? data.permissions)).toBe('object')
+      const permissions = (job.permissions ?? data.permissions) as Record<string, string>
+      expect(permissions['id-token']).toBe('write')
+      expect(['read', 'write']).toContain(permissions.contents)
+      expect(hasDocsInternalOnlyRepositoryGuard(job.if)).toBe(true)
+
+      const directIndex = job.steps.findIndex(isDirectCfsActionStep)
+      if (directIndex > -1) {
+        const setupNodeIndex = job.steps.findIndex((step) =>
+          (step.uses || '').startsWith('actions/setup-node@'),
+        )
+        expect(setupNodeIndex).toBeGreaterThan(-1)
+        expect(setupNodeIndex).toBeLessThan(directIndex)
+        expect(job.steps[setupNodeIndex].with?.['package-manager-cache']).toBe(false)
+        expect(job.steps[setupNodeIndex].with?.cache).toBeUndefined()
+      }
+    }
+  })
+
+  test.each(cfsSetupWorkflows)(
+    'removes CFS credentials before AI steps run $filename',
+    ({ data }) => {
+      const isCfsCleanupStep = (step: WorkflowStep) =>
+        (step.run || '').includes('rm -rf "$(dirname "$NPM_CONFIG_USERCONFIG")"')
+      for (const job of Object.values(data.jobs)) {
+        const steps = job.steps || []
+        const setupIndex = steps.findIndex(isCfsSetupStep)
+        if (setupIndex === -1) continue
+        for (const [aiIndex, step] of steps.entries()) {
+          if (aiIndex <= setupIndex || !isAiStep(step)) continue
+          const cleanupIndex = steps.findIndex(isCfsCleanupStep)
+          expect(cleanupIndex).toBeGreaterThan(setupIndex)
+          expect(cleanupIndex).toBeLessThan(aiIndex)
+        }
+      }
+    },
+  )
+
+  // Same-user code can read the OIDC request variables from its parent shell, so env -u isn't enough.
+  test.each(workflows)('runs shell AI steps without id-token: write $filename', ({ data }) => {
+    for (const job of Object.values(data.jobs)) {
+      expect(jobRunsShellAiStepWithIdToken(data, job)).toBe(false)
+    }
+  })
+
+  test('shell AI step guard covers the update.ts launcher, inherited tokens, and write-all', () => {
+    const updateStep = { run: 'npx tsx src/content-pipelines/scripts/update.ts' }
+    const otherStep = { run: 'npm run lint' }
+    const data = { name: 'fixture', on: {}, permissions: { contents: 'read' }, jobs: {} }
+    const idTokenJob = { permissions: { 'id-token': 'write' }, steps: [updateStep] }
+    const otherJob = { ...idTokenJob, steps: [otherStep] }
+
+    expect(jobRunsShellAiStepWithIdToken(data, otherJob)).toBe(false)
+    expect(jobRunsShellAiStepWithIdToken(data, idTokenJob)).toBe(true)
+    expect(
+      jobRunsShellAiStepWithIdToken(data, {
+        ...idTokenJob,
+        steps: [{ ...updateStep, env: { GH_TOKEN: 'x' } }],
+      }),
+    ).toBe(true)
+    expect(
+      jobRunsShellAiStepWithIdToken(data, { ...otherJob, env: { COPILOT_GITHUB_TOKEN: 'x' } }),
+    ).toBe(true)
+    expect(
+      jobRunsShellAiStepWithIdToken({ ...data, env: { COPILOT_GITHUB_TOKEN: 'x' } }, otherJob),
+    ).toBe(true)
+    expect(
+      jobRunsShellAiStepWithIdToken(data, {
+        permissions: 'write-all',
+        steps: [{ ...otherStep, env: { COPILOT_GITHUB_TOKEN: 'x' } }],
+      }),
+    ).toBe(true)
+  })
+
+  test('CFS regression guards cover direct calls and reject weak repository guards', () => {
+    expect(cfsSetupWorkflows.some(({ filename }) => filename === 'changelog-agent.yml')).toBe(true)
+    expect(
+      cfsSetupWorkflows.some(({ data }) =>
+        Object.values(data.jobs).some((job) => job.steps?.some(isDirectCfsActionStep)),
+      ),
+    ).toBe(true)
+
+    expect(hasDocsInternalOnlyRepositoryGuard("github.repository == 'github/docs-internal'")).toBe(
+      true,
+    )
+    expect(
+      hasDocsInternalOnlyRepositoryGuard(
+        "${{ always() && github.repository == 'github/docs-internal' && (a || b) }}",
+      ),
+    ).toBe(true)
+    expect(hasDocsInternalOnlyRepositoryGuard(undefined)).toBe(false)
+    expect(hasDocsInternalOnlyRepositoryGuard("github.repository == 'github/docs'")).toBe(false)
+    expect(
+      hasDocsInternalOnlyRepositoryGuard(
+        "github.repository == 'github/docs-internal' || github.repository == 'github/docs'",
+      ),
+    ).toBe(false)
+    expect(
+      hasDocsInternalOnlyRepositoryGuard(
+        "github.repository == 'github/docs-internal' || github.event_name == 'workflow_dispatch'",
+      ),
+    ).toBe(false)
+    expect(
+      hasDocsInternalOnlyRepositoryGuard("!(github.repository == 'github/docs-internal')"),
+    ).toBe(false)
+    expect(
+      hasDocsInternalOnlyRepositoryGuard(
+        "${{ !(always() && github.repository == 'github/docs-internal') }}",
+      ),
+    ).toBe(false)
+    expect(
+      hasDocsInternalOnlyRepositoryGuard(
+        "always() && !(always() && github.repository == 'github/docs-internal')",
+      ),
+    ).toBe(false)
+    expect(
+      hasDocsInternalOnlyRepositoryGuard(
+        "always() && (github.repository == 'github/docs-internal' || github.event_name == 'workflow_dispatch')",
+      ),
+    ).toBe(false)
+    expect(
+      hasDocsInternalOnlyRepositoryGuard(
+        "always() && (a || (b && github.repository == 'github/docs-internal'))",
+      ),
+    ).toBe(false)
+    expect(
+      hasDocsInternalOnlyRepositoryGuard(
+        "((github.repository == 'github/docs-internal' && a) || (b && github.repository == 'github/docs-internal'))",
+      ),
+    ).toBe(true)
+  })
+
+  test('CFS composite forwards required inputs instead of reading workflow variables', () => {
+    const action = load(
+      fs.readFileSync(path.join(workflowsDir, '../actions/node-npm-setup-cfs/action.yml'), 'utf8'),
+    ) as {
+      inputs: Record<string, { required: boolean }>
+      runs: { steps: WorkflowStep[] }
+    }
+    const setupNodeIndex = action.runs.steps.findIndex((step) =>
+      (step.uses || '').startsWith('actions/setup-node@'),
+    )
+    const configureIndex = action.runs.steps.findIndex(isDirectCfsActionStep)
+    const installIndex = action.runs.steps.findIndex(
+      (step) => typeof step.run === 'string' && /\bnpm\s+ci\b/.test(step.run),
+    )
+    const configure = action.runs.steps[configureIndex]
+    expect(setupNodeIndex).toBeGreaterThan(-1)
+    expect(configureIndex).toBeGreaterThan(setupNodeIndex)
+    expect(installIndex).toBeGreaterThan(configureIndex)
+    expect(action.runs.steps[setupNodeIndex].with?.['package-manager-cache']).toBe(false)
+    expect(action.runs.steps[setupNodeIndex].with?.cache).toBeUndefined()
+    expect(configure?.uses).toMatch(actionHashRegexp)
+    for (const input of Object.keys(cfsWorkflowInputs)) {
+      expect(action.inputs[input].required).toBe(true)
+      expect(configure?.with?.[input]).toBe(`\${{ inputs.${input} }}`)
+    }
+    expect(JSON.stringify(action.runs)).not.toMatch(/\$\{\{\s*vars\./)
+  })
+
+  test('CFS cache fingerprints setup actions in either checkout location', () => {
+    const action = load(
+      fs.readFileSync(path.join(workflowsDir, '../actions/node-npm-setup-cfs/action.yml'), 'utf8'),
+    ) as { runs: { steps: WorkflowStep[] } }
+    const key = action.runs.steps.find((step) => step.id === 'cache-node_modules')?.with?.key
+    expect(typeof key).toBe('string')
+    const patterns = [...String(key).matchAll(/hashFiles\(([^)]+)\)/g)]
+      .flatMap(([, args]) => [...args.matchAll(/'([^']+)'/g)].map(([, pattern]) => pattern))
+      .filter((pattern) => pattern.endsWith('/action.yml'))
+    const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'cfs-action-cache-'))
+    const actionPaths = [
+      '.github/actions/node-npm-setup-cfs/action.yml',
+      '.workflow-actions/.github/actions/node-npm-setup-cfs/action.yml',
+    ]
+    try {
+      for (const actionPath of actionPaths) {
+        const fullpath = path.join(directory, actionPath)
+        fs.mkdirSync(path.dirname(fullpath), { recursive: true })
+        fs.writeFileSync(fullpath, 'name: Test setup action\n')
+      }
+      expect(walkSync(directory, { globs: patterns, directories: false }).sort()).toEqual(
+        actionPaths.sort(),
+      )
+    } finally {
+      fs.rmSync(directory, { recursive: true })
+    }
+  })
+
+  test('release PM setup uses the workflow revision while keeping the release PR checkout', () => {
+    const workflow = workflows.find(({ filename }) => filename === 'notify-release-pms.yml')!
+    const steps = workflow.data.jobs.notify.steps
+    const releaseCheckout = steps.find(
+      (step) => checkoutRegexp.test(step.uses || '') && !step.with?.path,
+    )
+    expect(releaseCheckout?.with?.ref).toBe('${{ steps.pr-ref.outputs.ref }}')
+
+    const setupIndex = steps.findIndex(
+      (step) => step.uses === './.workflow-actions/.github/actions/node-npm-setup-cfs',
+    )
+    expect(setupIndex).toBeGreaterThan(-1)
+    const actionCheckout = steps
+      .slice(0, setupIndex)
+      .find(
+        (step) => checkoutRegexp.test(step.uses || '') && step.with?.path === '.workflow-actions',
+      )
+    expect(actionCheckout?.with).toMatchObject({
+      ref: '${{ github.workflow_sha }}',
+      'sparse-checkout': '.github/actions/node-npm-setup-cfs',
+      'persist-credentials': false,
+    })
+  })
+
   test.each(allUsedActions)('requires specific hash: %p', (actionName) => {
     const matchesGitHubOwnedActions = githubOwnedActionsRegex.test(actionName)
     const matchesActionHash = actionHashRegexp.test(actionName)

@@ -33,7 +33,9 @@ All prices are **per 1 million tokens**.
 
 {% data reusables.copilot.extended-context-pricing %}
 
-{% data variables.copilot.gpt_56_sol %}, {% data variables.copilot.gpt_56_terra %}, {% data variables.copilot.gpt_56_luna %}, {% data variables.copilot.gpt_6_astra %}, {% data variables.copilot.gpt_6_luna %}, {% data variables.copilot.gpt_6_sol %}, {% data variables.copilot.gpt_61_sol %}, and {% data variables.copilot.gpt_61_terra %} include a cache write cost in addition to cached input. Earlier OpenAI models have no cache write cost.
+{% data variables.copilot.gpt_56_sol %}, {% data variables.copilot.gpt_56_luna %}, {% data variables.copilot.gpt_6_astra %}, {% data variables.copilot.gpt_6_luna %}, {% data variables.copilot.gpt_6_sol %}, {% data variables.copilot.gpt_61_sol %}, {% data variables.copilot.gpt_61_terra %}, {% data variables.copilot.gpt_62_astra %}, and {% data variables.copilot.gpt_62_sol %} include a cache write cost in addition to cached input. Earlier OpenAI models have no cache write cost.
+
+<div class="table-nowrap-first-column" role="region" aria-label="OpenAI model pricing" tabindex="0">
 
 | Model | Release status | Category | Tier | Threshold (input tokens) | Input | Cached input | Cache write | Output |
 | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: |
@@ -41,11 +43,15 @@ All prices are **per 1 million tokens**.
 | {{ entry.model }} | {{ entry.release_status }} | {{ entry.category }} | {{ entry.tier }} | {{ entry.threshold }} | {{ entry.input }} | {{ entry.cached_input }} | {{ entry.cache_write }} | {{ entry.output }} |
 | {% endif %}{% endfor %} |
 
+</div>
+
 ### Anthropic
 
 {% data reusables.copilot.extended-context-pricing %}
 
 Anthropic models include a cache write cost in addition to cached input.
+
+<div class="table-nowrap-first-column" role="region" aria-label="Anthropic model pricing" tabindex="0">
 
 | Model | Release status | Category | Tier | Threshold (input tokens) | Input | Cached input | Cache write | Output |
 | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: |
@@ -53,9 +59,13 @@ Anthropic models include a cache write cost in addition to cached input.
 | {{ entry.model }} | {{ entry.release_status }} | {{ entry.category }} | {% if entry.tier %}{{ entry.tier }}{% else %}Default{% endif %} | {% if entry.threshold %}{{ entry.threshold }}{% else %}Not applicable{% endif %} | {{ entry.input }} | {{ entry.cached_input }} | {{ entry.cache_write }} | {{ entry.output }} |
 | {% endif %}{% endfor %} |
 
+</div>
+
 ### Google
 
 {% data reusables.copilot.extended-context-pricing %}
+
+<div class="table-nowrap-first-column" role="region" aria-label="Google model pricing" tabindex="0">
 
 | Model | Release status | Category | Tier | Threshold (input tokens) | Input | Cached input | Output |
 | --- | --- | --- | --- | --- | ---: | ---: | ---: |
@@ -63,7 +73,11 @@ Anthropic models include a cache write cost in addition to cached input.
 | {{ entry.model }} | {{ entry.release_status }} | {{ entry.category }} | {{ entry.tier }} | {{ entry.threshold }} | {{ entry.input }} | {{ entry.cached_input }} | {{ entry.output }} |
 | {% endif %}{% endfor %} |
 
+</div>
+
 ### Fine-tuned ({% data variables.product.github %})
+
+<div class="table-nowrap-first-column" role="region" aria-label="Fine-tuned model pricing" tabindex="0">
 
 | Model | Release status | Category | Input | Cached input | Output |
 | --- | --- | --- | ---: | ---: | ---: |
@@ -71,7 +85,11 @@ Anthropic models include a cache write cost in addition to cached input.
 | {{ entry.model }} | {{ entry.release_status }} | {{ entry.category }} | {{ entry.input }} | {{ entry.cached_input }} | {{ entry.output }} |
 | {% endif %}{% endfor %} |
 
+</div>
+
 ### Microsoft
+
+<div class="table-nowrap-first-column" role="region" aria-label="Microsoft model pricing" tabindex="0">
 
 | Model | Release status | Category | Input | Cached input | Output |
 | --- | --- | --- | ---: | ---: | ---: |
@@ -79,9 +97,13 @@ Anthropic models include a cache write cost in addition to cached input.
 | {{ entry.model }} | {{ entry.release_status }} | {{ entry.category }} | {{ entry.input }} | {{ entry.cached_input }} | {{ entry.output }} |
 | {% endif %}{% endfor %} |
 
+</div>
+
 ### xAI
 
 {% data reusables.copilot.extended-context-pricing %}
+
+<div class="table-nowrap-first-column" role="region" aria-label="xAI model pricing" tabindex="0">
 
 | Model | Release status | Category | Tier | Threshold (input tokens) | Input | Cached input | Output |
 | --- | --- | --- | --- | --- | ---: | ---: | ---: |
@@ -89,7 +111,11 @@ Anthropic models include a cache write cost in addition to cached input.
 | {{ entry.model }} | {{ entry.release_status }} | {{ entry.category }} | {{ entry.tier }} | {{ entry.threshold }} | {{ entry.input }} | {{ entry.cached_input }} | {{ entry.output }} |
 | {% endif %}{% endfor %} |
 
+</div>
+
 ### Moonshot AI
+
+<div class="table-nowrap-first-column" role="region" aria-label="Moonshot AI model pricing" tabindex="0">
 
 | Model | Release status | Category | Input | Cached input | Output |
 | --- | --- | --- | ---: | ---: | ---: |
@@ -97,15 +123,21 @@ Anthropic models include a cache write cost in addition to cached input.
 | {{ entry.model }} | {{ entry.release_status }} | {{ entry.category }} | {{ entry.input }} | {{ entry.cached_input }} | {{ entry.output }} |
 | {% endif %}{% endfor %} |
 
+</div>
+
 ### Image generation models
 
 Image generation models are billed separately from the model you use for your session. Text sent to the image generation model counts as text input, images sent to the model count as image input, and the generated image counts as image output. Image generation models produce images, not text, so they have no text output price. For more information, see [AUTOTITLE](/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/image-generation).
+
+<div class="table-nowrap-first-column" role="region" aria-label="Image generation model pricing" tabindex="0">
 
 | Model | Release status | Text input | Cached text input | Image input | Cached image input | Image output |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | {% for entry in tables.copilot.image-models-and-pricing %} |
 | {{ entry.model }} | {{ entry.release_status }} | {{ entry.text_input }} | {{ entry.cached_text_input }} | {{ entry.image_input }} | {{ entry.cached_image_input }} | {{ entry.image_output }} |
 | {% endfor %} |
+
+</div>
 
 ## Code completions
 
@@ -136,10 +168,10 @@ You can view your current {% data variables.product.prodname_actions %} usage fo
 
 [^gemini-flash-promo]: {% data variables.copilot.gemini_38_flash %} is available at the promotional pricing of $0.75 per 1M input tokens, $0.075 per 1M cached input tokens, and $3.75 per 1M output tokens through December 31, 2026.
 
-<!-- expires 2026-12-01 -->
+<!-- expires 2027-05-17 -->
 
-[^gemini-4-argon-promo]: {% data variables.copilot.gemini_4_argon %} is available at the promotional pricing of $2.00 per 1M input tokens, $0.10 per 1M cached input tokens, and $10.00 per 1M output tokens until December 1, 2026.
+[^mai-code-2-promo]: {% data variables.copilot.mai_code_2 %} is available at the promotional pricing of $0.50 per 1M input tokens, $0.025 per 1M cached input tokens, and $2.50 per 1M output tokens until May 17, 2027. Starting May 17, 2027, pricing is $1.00 per 1M input tokens, $0.05 per 1M cached input tokens, and $5.00 per 1M output tokens.
 
-[^gemini-4-carbon-promo]: {% data variables.copilot.gemini_4_carbon %} is available at the promotional pricing of $2.00 per 1M input tokens, $0.10 per 1M cached input tokens, and $10.00 per 1M output tokens until December 1, 2026. Starting December 1, 2026, pricing is $4.00 per 1M input tokens, $0.20 per 1M cached input tokens, and $20.00 per 1M output tokens.
+[^mai-code-2-flash-promo]: {% data variables.copilot.mai_code_2_flash %} is available at the promotional pricing of $0.05 per 1M input tokens, $0.005 per 1M cached input tokens, and $0.25 per 1M output tokens until May 17, 2027. Starting May 17, 2027, pricing is $0.10 per 1M input tokens, $0.01 per 1M cached input tokens, and $0.50 per 1M output tokens.
 
-<!-- end expires 2026-12-01 -->
+<!-- end expires 2027-05-17 -->

@@ -75,4 +75,15 @@ describe('dynamic assets middleware', () => {
     expect(res.statusCode).toBe(404)
     expect(res.body).toBe('Asset not found')
   })
+
+  test.each([
+    '/assets/images/./_fixtures/electrocat.webp',
+    '/assets/images/_fixtures/../_fixtures/electrocat.webp',
+    '/assets/images//_fixtures/electrocat.webp',
+  ])('does not convert non-normalized path %p', async (requestPath) => {
+    const res = mockResponse()
+    await dynamicAssets(mockRequest(requestPath), res as unknown as Response, vi.fn())
+    expect(res.statusCode).toBe(404)
+    expect(res.body).toBe('Asset not found')
+  })
 })

@@ -39,7 +39,13 @@ A pull request can qualify for automatic review from several independent sources
 
 ## Configuring your {% data variables.product.prodname_copilot_short %} review effort
 
-You can choose the {% data variables.product.prodname_copilot_short %} review effort that {% data variables.copilot.copilot_code-review_short %} uses for the reviews you request. Your choice applies to automatic reviews and to reviews you request manually. For an overview of the levels and how {% data variables.product.prodname_copilot_short %} decides which to use, see [AUTOTITLE](/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review#review-effort-level).
+You can choose the {% data variables.product.prodname_copilot_short %} review effort (**Lite**, **Balanced**, or **Max**) that {% data variables.copilot.copilot_code-review_short %} uses for the reviews you request. 
+
+Alternatively, you can set **Adaptive** and let {% data variables.product.prodname_copilot_short %} choose the review effort level based on the complexity and risk of your pull request. Adaptive never picks a level above the maximum review effort level set for your enterprise, organization, or repository. Unless you set a different default, the review effort level defaults to Balanced, not Adaptive.
+
+> [!NOTE] Adaptive is currently in {% data variables.release-phases.public_preview %} and subject to change.
+
+Your choice applies to automatic reviews and to reviews you request manually. For an overview of the levels and how {% data variables.product.prodname_copilot_short %} decides which to use, see [AUTOTITLE](/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review#review-effort-level).
 
 {% data reusables.user-settings.copilot-settings %}
 {% data reusables.copilot.code-review.user-settings-sidebar %}
@@ -47,6 +53,7 @@ You can choose the {% data variables.product.prodname_copilot_short %} review ef
    * **Lite**: Standard review.
    * **Balanced**: Deeper analysis of complex logic, security-sensitive code, and cross-service changes.
    * **Max**: The highest-effort review. Uses multiple high-reasoning models for the most intensive review of pull requests that require the most scrutiny.
+   * **Adaptive**: Let {% data variables.product.prodname_copilot_short %} choose the review effort level based on the complexity and risk of your pull request.
 
 To return to the built-in default, select the **Default** option at the top of the menu. Until you choose a specific level, the control shows the built-in default, **Default (Balanced)**.
 
@@ -76,15 +83,22 @@ You can configure how {% data variables.copilot.copilot_code-review_short %} com
    * **Lite**: Standard review.
    * **Balanced**: Deeper analysis of complex logic, security-sensitive code, and cross-service changes.
    * **Max**: The highest-effort review. Uses multiple high-reasoning models for the most intensive review of pull requests that require the most scrutiny.
+   * **Adaptive**: Let {% data variables.product.prodname_copilot_short %} choose the review effort level based on the complexity and risk of your pull request.
 
    Balanced and Max reviews use more {% data variables.product.prodname_ai_credits_short %}, and may consume marginally more {% data variables.product.prodname_actions %} minutes. See [AUTOTITLE](/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review#estimated-consumption).
-1. To limit the review effort available within the repository, next to "Maximum review effort," select **No limit**, **Lite**, **Balanced**, or **Max**.
+1. To limit the review effort available within the repository, next to "Maximum review effort," select **No limit**, **Lite**, **Balanced**, or **Max**. 
+   
+   If Adaptive is the default for the repository, {% data variables.product.prodname_copilot_short %} won't select a review effort level above the configured maximum.
 1. To choose whether {% data variables.product.prodname_copilot_short %} can approve pull requests in your repository, configure the settings under "Auto-approval."
    * **Allow {% data variables.product.prodname_copilot_short %} to approve pull requests**: Toggle on to let {% data variables.product.prodname_copilot_short %} submit approving reviews.
    * **Allow {% data variables.product.prodname_copilot_short %} approvals to count toward merge requirements**: Toggle on so {% data variables.product.prodname_copilot_short %} approvals can satisfy pull request approval requirements.
    * **File paths**: Optionally, limit which pull requests count toward merge requirements. Enter one file glob per line to count approvals only on pull requests where every changed file matches one of the globs. Leave blank to count approvals for all files. Up to 15 globs are supported.
 
-1. To prevent people from using an external {% data variables.product.prodname_copilot_short %} license to request reviews in this repository, enable **Block reviews requested with an external {% data variables.product.prodname_copilot_short %} license**. If this setting is enabled for your organization, you cannot turn it off for the repository. See [AUTOTITLE](/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review#reviews-requested-with-an-external-copilot-license).
+1. Optionally, to block reviews that people request with an external {% data variables.product.prodname_copilot_short %} license in this repository, enable **Block reviews requested with an external {% data variables.product.prodname_copilot_short %} license**. This setting does not stop automatic reviews from rulesets. If it is enabled for your organization, you cannot turn it off for the repository. See [AUTOTITLE](/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review#reviews-requested-with-an-external-copilot-license).
+1. To prevent {% data variables.product.prodname_copilot_short %} from searching public repositories for context during reviews, turn off **Search public repositories**. This setting is on by default.
+
+   > [!NOTE]
+   > {% data reusables.copilot.code-review.cross-repo-context-preview-note %}
 
 ## Configuring automatic code review for repositories in an organization
 
@@ -120,21 +134,27 @@ You can configure how {% data variables.copilot.copilot_code-review_short %} com
    * **Lite**: Standard review.
    * **Balanced**: Deeper analysis of complex logic, security-sensitive code, and cross-service changes.
    * **Max**: The highest-effort review. Uses multiple high-reasoning models for the most intensive review of pull requests that require the most scrutiny.
+   * **Adaptive**: Let {% data variables.product.prodname_copilot_short %} choose the review effort level based on the complexity and risk of your pull request.
 
     Balanced and Max reviews use more {% data variables.product.prodname_ai_credits_short %}, and may consume marginally more {% data variables.product.prodname_actions %} minutes. See [AUTOTITLE](/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review#estimated-consumption).
-1. To limit the review effort available across the organization, next to "Maximum review effort," select **No limit**, **Lite**, **Balanced**, or **Max**. This maximum applies to every repository in the organization. Repositories can choose the selected effort level or a lower level, but cannot exceed the maximum.
+1. To limit the review effort available across the organization, next to "Maximum review effort," select **No limit**, **Lite**, **Balanced**, or **Max**. This maximum applies to every repository in the organization. Repositories can choose the selected effort level or a lower level, but cannot exceed the maximum. 
+   
+   If Adaptive is the default, {% data variables.product.prodname_copilot_short %} won't select a review effort level above the configured maximum.
 1. To choose how {% data variables.product.prodname_ai_credits_short %} usage associated with members who have paid {% data variables.product.prodname_copilot_short %} licenses is billed, next to **Choose how members with a {% data variables.product.prodname_copilot_short %} license are billed**, select an option.
-   * **Member**: Use the member's {% data variables.product.prodname_copilot_short %} entitlement. If the member's quota is exhausted, the code review fails. This is the default.
-   * **Organization**: Bill the organization.
+   * **Default**: Bill the organization that owns the repository. This option appears when an administrator has not saved a billing choice.
+   * **Member**: Use the member's {% data variables.product.prodname_copilot_short %} entitlement. If the member's quota is exhausted, the code review fails.
+   * **Organization**: Bill the organization that owns the repository.
 
-   This choice applies to both manually requested and automatic code reviews, and changes billing only. It does not grant access to {% data variables.copilot.copilot_code-review_short %}. To use **Organization**, {% data variables.product.prodname_ai_credits_short %} paid usage must be enabled for the organization. Setting a budget is optional. See [AUTOTITLE](/copilot/concepts/billing/organizations-and-enterprises/usage-based-billing#what-happens-if-i-exceed-my-included-ai-credits).
+   If your enterprise enforces a billing choice, you cannot override it at the organization level.
+
+   This choice applies to both manually requested and automatic code reviews, and changes billing only. It does not grant access to {% data variables.copilot.copilot_code-review_short %} or enable reviews for members without a license. To use **Organization**, {% data variables.product.prodname_ai_credits_short %} paid usage must be enabled for the organization. Setting a budget is optional. See [AUTOTITLE](/copilot/concepts/billing/organizations-and-enterprises/usage-based-billing#what-happens-if-i-exceed-my-included-ai-credits).
 1. To choose whether {% data variables.product.prodname_copilot_short %} can approve pull requests in your repositories, select an option under "Approvals," next to "Count {% data variables.product.prodname_copilot_short %} approvals toward merge requirements."
    * **Enabled everywhere**: {% data variables.product.prodname_copilot_short %} approvals can count toward merge requirements in every repository in the organization.
    * **Let repositories decide**: Repository admins can decide this in repository settings.
    * **Enable for selected repositories**: {% data variables.product.prodname_copilot_short %} approvals can count toward merge requirements only in the repositories you select. If you choose this option, also assign the repositories you want to enable this for.
    * **Disabled everywhere**: {% data variables.product.prodname_copilot_short %} approvals cannot count toward merge requirements in any repository in the organization.
 
-1. To prevent people from using an external {% data variables.product.prodname_copilot_short %} license to request reviews in your organization's repositories, enable **Block reviews requested with an external {% data variables.product.prodname_copilot_short %} license**. This setting applies to every repository in the organization, and repository administrators cannot turn it off.
+1. Optionally, to block reviews that people request with an external {% data variables.product.prodname_copilot_short %} license in your organization's repositories, enable **Block reviews requested with an external {% data variables.product.prodname_copilot_short %} license**. This setting does not stop automatic reviews from rulesets. It applies to every repository in the organization, and repository administrators cannot turn it off.
 
 ## Configuring automatic code review for an enterprise
 
@@ -156,18 +176,45 @@ You can configure how {% data variables.copilot.copilot_code-review_short %} com
 {% data reusables.enterprise-accounts.ai-controls-tab %}
 {% data reusables.enterprise-accounts.copilot-features-and-clients %}
 1. Next to "{% data variables.copilot.copilot_code-review_short %}", select a policy.
-1. To choose the depth of {% data variables.product.prodname_copilot_short %} code reviews, next to "Default review effort level," select the default effort level for your enterprise. Organizations and repositories can override this default.
-1. To limit the review effort available across the enterprise, next to "Maximum review effort," select **No limit**, **Lite**, **Balanced**, or **Max**. Organizations and repositories can choose the selected effort level or a lower level, but cannot exceed the maximum.
+1. To choose the depth of {% data variables.product.prodname_copilot_short %} code reviews, next to "Default review effort level," select the default effort level for your enterprise. Organizations and repositories can override this default. Alternatively, select **Adaptive** to let {% data variables.product.prodname_copilot_short %} choose the review effort level based on the risk and complexity of the pull request.
+1. To limit the review effort available across the enterprise, next to "Maximum review effort," select **No limit**, **Lite**, **Balanced**, or **Max**. Organizations and repositories can choose the selected effort level or a lower level, but cannot exceed the maximum. 
+
+   If Adaptive is the default, {% data variables.product.prodname_copilot_short %} won't select a review effort level above the configured maximum.
 1. To choose who is billed for {% data variables.copilot.copilot_code-review_short %} usage by members with a paid {% data variables.product.prodname_copilot_short %} license, next to "Choose how members with a {% data variables.product.prodname_copilot_short %} license are billed," select a policy.
+   * **Default**: Bill the organization that owns the repository. This option appears when an administrator has not saved a billing choice.
    * **Member**: Use the member's {% data variables.product.prodname_copilot_short %} entitlement for organizations in the enterprise.
    * **Organization**: Bill the organization that owns the repository.
    * **Let organizations decide**: Organization owners can choose how to bill usage associated with members who have paid {% data variables.product.prodname_copilot_short %} licenses.
+
+   This policy changes billing only and does not enable reviews for members without a license.
 
    Organizations billed must have {% data variables.product.prodname_ai_credits_short %} paid usage enabled. Setting a budget is optional.
 1. To choose whether {% data variables.product.prodname_copilot_short %} can approve pull requests in your organizations, next to "Allow {% data variables.product.prodname_copilot_short %} to approve pull requests," select a policy.
    * **Let organizations decide**: Organization owners can choose whether to enable {% data variables.product.prodname_copilot_short %} approvals.
    * **Enable for selected organizations**: {% data variables.product.prodname_copilot_short %} approvals are enabled only for the organizations you select.
    * **Disabled everywhere**: Organizations cannot enable {% data variables.product.prodname_copilot_short %} approvals. This is the default.
+
+## Configuring dependency scans
+
+Enable **Dependency vulnerabilities** or **License compliance** to include the respective scan in pull request reviews on {% data variables.product.prodname_dotcom_the_website %}. The scans are in preview and are off by default. If preview features are restricted, an organization or enterprise owner must enable them before you can change these settings.
+
+Organization settings provide the default for repositories in the organization. A repository administrator can override either setting for an individual repository. After a repository setting is changed, the repository keeps its own value.
+
+For information about what the scans check and their limits, see [AUTOTITLE](/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review#dependency-scans).
+
+### Set the organization defaults
+
+{% data reusables.profile.access_org %}
+{% data reusables.profile.org_settings %}
+1. {% data reusables.user-settings.code-planning-automation %} click **{% octicon "copilot" aria-hidden="true" aria-label="copilot" %} {% data variables.product.prodname_copilot_short %}**, then **Code review**.
+1. Under "Security," turn **Dependency vulnerabilities** or **License compliance** on or off.
+
+### Override a setting for a repository
+
+{% data reusables.repositories.navigate-to-repo %}
+{% data reusables.repositories.sidebar-settings %}
+1. {% data reusables.user-settings.code-planning-automation %} click **{% octicon "copilot" aria-hidden="true" aria-label="copilot" %} {% data variables.product.prodname_copilot_short %}**, then **Code review**.
+1. Under "Security," turn **Dependency vulnerabilities** or **License compliance** on or off.
 
 ## Configuring {% data variables.copilot.copilot_code-review_short %} with the API
 

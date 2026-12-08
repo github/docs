@@ -9,6 +9,8 @@ redirect_from:
   - /early-access/copilot-metrics/LoC
   - /early-access/copilot-metrics/LoC/about-the-copilot-metrics-LoC
 contentType: reference
+docsTeamMetrics:
+  - copilot-usage-metrics
 allowTitleToDifferFromFilename: true
 category:
   - Copilot usage metrics
@@ -23,10 +25,9 @@ Lines of Code (LoC) metrics provide a directional measure of {% data variables.p
 You may encounter LoC metrics in:
 
 * **Code generation dashboard (enterprise and organization level)** — visualizes LoC-based user and agent activity. See [AUTOTITLE](/copilot/how-tos/administer-copilot/view-code-generation).
-* **Exports and APIs (enterprise, organization, and user level)** — expose LoC fields such as `loc_suggested_to_add_sum`, `loc_added_sum`, and `loc_deleted_sum`. See [AUTOTITLE](/rest/copilot/copilot-usage-metrics).
-* **"Data available in {% data variables.product.prodname_copilot_short %} usage metrics" reference** — lists all dashboard and API fields derived from LoC. See [AUTOTITLE](/copilot/reference/copilot-usage-metrics/copilot-usage-metrics).
+* **Exports and APIs (enterprise, organization, and user level)** — expose LoC fields such as `loc_suggested_to_add_sum`, `loc_added_sum`, and `loc_deleted_sum`. For field definitions, see [AUTOTITLE](/copilot/reference/copilot-usage-metrics/metrics-api-fields).
 
-This article covers how LoC is measured and what affects its accuracy and coverage. For detailed definitions, refer to the reference article above.
+This article covers how LoC is measured and what affects its accuracy and coverage. For dashboard metric definitions, see [AUTOTITLE](/copilot/reference/copilot-usage-metrics/copilot-usage-metrics#code-generation-dashboard-metrics).
 
 ## Considerations for LoC metrics
 

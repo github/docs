@@ -253,7 +253,7 @@ Multiple workflow runs in a repository can share caches. A cache created for a b
 > [!NOTE]
 > As objects are retrieved from or put into the cache directly from runners, Actions runners must have direct connectivity to the Actions object storage configured in {% data variables.product.prodname_ghe_server %}, such as AWS S3 or Azure Blob Storage. Self-hosted runners authenticate with the blob storage provider using an access URL provided by the {% data variables.product.prodname_ghe_server %} instance. This URL supplies the blob storage provider with valid temporary authentication credentials. This process is initiated by the instance itself, which mediates all requests to the object storage.
 >
-> This means that `actions/cache` requires a HTTPS connection to the blob storage in order to work correctly.
+> This means that `actions/cache` requires an HTTPS connection to the blob storage in order to work correctly.
 >
 > All the metadata are managed by the artifact cache service, which is a microservice within {% data variables.product.prodname_actions %}.
 >
@@ -313,6 +313,9 @@ If you omit `cache-mode`, a `read` or `write` default is used based on the trigg
 For the trusted-versus-low-trust trigger breakdown, see [Cache access for low-trust workflow triggers](#cache-access-for-low-trust-workflow-triggers).
 
 The runner exposes the effective mode in the `ACTIONS_CACHE_MODE` environment variable, and the `actions/cache` action and the `@actions/cache` toolkit honor it. Restore is skipped when the mode does not allow reads (`none` or `write-only`), and save is skipped when the mode does not allow writes (`none` or `read`). When a cache operation is skipped because of the mode, the action logs an informational message and the step and run continue without failing. A skipped restore is treated as a cache miss; a skipped save is simply not performed.
+
+> [!NOTE]
+> `ACTIONS_CACHE_MODE` is only set in the environment of JavaScript and Docker container actions. It is not available to `run` steps, including `run` steps in composite actions.
 
 ### Cache access in reusable workflows
 

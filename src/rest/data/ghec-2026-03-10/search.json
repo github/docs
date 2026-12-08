@@ -2594,6 +2594,33 @@
                     "description": "Issue Search Result Item",
                     "type": "object",
                     "properties": {
+                      "status": {
+                        "description": "The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change.",
+                        "type": [
+                          "object",
+                          "null"
+                        ],
+                        "properties": {
+                          "id": {
+                            "description": "The stable identifier of the planning status.",
+                            "type": "integer",
+                            "format": "int64"
+                          },
+                          "name": {
+                            "description": "The display name of the planning status, which may change in the future.",
+                            "type": "string"
+                          },
+                          "category": {
+                            "description": "A stable identifier for the category, such as `backlog`, `planned`, `started`, `completed`, `not_planned` or `duplicate`. Clients should expect new keys to be added.",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "category"
+                        ]
+                      },
                       "url": {
                         "type": "string",
                         "format": "uri"
@@ -3053,6 +3080,14 @@
                           "completed",
                           "percent_completed"
                         ]
+                      },
+                      "parent_issue_url": {
+                        "description": "URL to get the parent issue of this issue, if it is a sub-issue",
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "format": "uri"
                       },
                       "issue_dependencies_summary": {
                         "title": "Issue Dependencies Summary",
@@ -5424,6 +5459,33 @@
                     "description": "Issue Search Result Item",
                     "type": "object",
                     "properties": {
+                      "status": {
+                        "description": "The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change.",
+                        "type": [
+                          "object",
+                          "null"
+                        ],
+                        "properties": {
+                          "id": {
+                            "description": "The stable identifier of the planning status.",
+                            "type": "integer",
+                            "format": "int64"
+                          },
+                          "name": {
+                            "description": "The display name of the planning status, which may change in the future.",
+                            "type": "string"
+                          },
+                          "category": {
+                            "description": "A stable identifier for the category, such as `backlog`, `planned`, `started`, `completed`, `not_planned` or `duplicate`. Clients should expect new keys to be added.",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "category"
+                        ]
+                      },
                       "url": {
                         "type": "string",
                         "format": "uri"
@@ -5883,6 +5945,14 @@
                           "completed",
                           "percent_completed"
                         ]
+                      },
+                      "parent_issue_url": {
+                        "description": "URL to get the parent issue of this issue, if it is a sub-issue",
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "format": "uri"
                       },
                       "issue_dependencies_summary": {
                         "title": "Issue Dependencies Summary",

@@ -10,7 +10,6 @@ redirect_from:
   - /organizations/managing-organization-settings/actions-policies/workflow-execution-protections
   - /admin/enforcing-policies/enforcing-policies-for-your-enterprise/actions-policies/workflow-execution-protections
 permissions: 'Repository administrators, organization owners, and enterprise owners'
-product: 'All public repositories, and private repositories on {% data variables.product.prodname_team %} or {% data variables.product.prodname_enterprise %}.'
 ---
 
 {% data reusables.actions.actions-policies-about-body %} For more information, see [AUTOTITLE](/actions/concepts/about-actions-policies).
@@ -35,7 +34,9 @@ For each policy you define, think about:
 
 1. **Which organizations or repositories** your protection will target. For example, open source repositories may need tighter restrictions on who can trigger workflows. You can target repositories by factors like visibility, deployment status, or custom property.
 
+   {% ifversion virtual-registry %}
    * Deployment status comes from an organization's {% data variables.product.virtual_registry %}. If this is an important factor, make sure you're uploading deployment records when an artifact is deployed. See [AUTOTITLE](/code-security/concepts/supply-chain-security/linked-artifacts).
+   {% endif %}
    * To create and assign custom properties, see [AUTOTITLE](/organizations/managing-organization-settings/managing-custom-properties-for-repositories-in-your-organization).
 
 1. **Which workflows** will be protected. For example, workflows that deploy production code might need a certain level of protection, but less sensitive automations may not need the same level of protection. You can scope policies to specific workflow paths or required workflows.
@@ -62,7 +63,7 @@ In an enterprise:
 Next, create a new policy.
 
 1. Choose a name for the policy.
-1. Choose an enforcement status. If you select **Evaluate** ({% data variables.product.prodname_ghe_cloud %} only), you will be able to monitor when users would hit the restriction in policy insights.
+1. Choose an enforcement status. If you select **Evaluate**, you will be able to monitor when users would hit the restriction in policy insights.
 1. Target your desired workflows, organizations, or repositories.
 1. Configure the following workflow execution protections.
 

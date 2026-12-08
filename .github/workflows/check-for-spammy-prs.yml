@@ -4,6 +4,7 @@ name: Check for Spammy PRs
 # Maintainers add the skip-spammy-check label to exempt a PR.
 
 on:
+  # Closed PRs still fire `edited`, so both jobs skip closed PRs before starting a runner.
   pull_request_target:
     types: [opened, edited, reopened, synchronize]
 
@@ -14,7 +15,7 @@ permissions:
 jobs:
   emoji-title-check:
     name: Close PRs with emoji titles
-    if: github.repository == 'github/docs'
+    if: github.repository == 'github/docs' && github.event.pull_request.state == 'open'
     concurrency:
       group: ${{ github.workflow }}-emoji-title-${{ github.event.pull_request.number }}
       cancel-in-progress: false
@@ -65,6 +66,7 @@ jobs:
     name: Label spammy PRs and reject non-main targets
     if: >
       github.repository == 'github/docs' && github.event_name == 'pull_request_target' &&
+      github.event.pull_request.state == 'open' &&
       github.event.pull_request.user.login != 'docs-bot' &&
       !contains(github.event.pull_request.labels.*.name, 'skip-spammy-check')
     runs-on: ubuntu-latest

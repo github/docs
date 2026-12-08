@@ -92,6 +92,10 @@ Stacks fully support merge queues. All pull requests in the stack are added to t
 > [!NOTE]
 > To keep a stack together, the merge queue allows the merge group to exceed its configured maximum size by up to 50 percent. If the stack is too large to fit within that buffer, it will automatically be put into the next merge group as a single unit.
 
+## Auto-merge
+
+Enabling auto-merge on a stacked pull request applies to the entire group below and including that pull request. For example, enabling auto-merge on the third pull request in a stack means the first, second, and third pull requests must all meet merge requirements before the group auto-merges.
+
 ## Linear history
 
 A fully linear history between every branch in the stack is a strict requirement for merging. A stack can lose its linear history when changes are pushed to a lower branch or when the trunk moves ahead.

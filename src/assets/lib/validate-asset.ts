@@ -1,3 +1,4 @@
+import { execFileSync } from 'child_process'
 import fs from 'fs/promises'
 import path from 'path'
 
@@ -51,11 +52,32 @@ export async function checkFile(filePath: string) {
     if (expect !== mime) {
       return [CRITICAL, filePath, `Expected mime type '${expect}' but was '${mime}'`]
     }
-  } else if (!ext) {
-    return [WARNING, filePath, 'Has no file extension']
   } else {
-    return [WARNING, filePath, `Don't know how to validate '${ext}'`]
+    return checkExtension(filePath)
   }
+}
+
+// Static file serving would send unknown types such as .html as-is from the docs origin.
+export function checkExtension(filePath: string) {
+  const ext = path.extname(filePath).toLowerCase()
+  if (!ext) {
+    return [CRITICAL, filePath, 'Has no file extension']
+  }
+  if (ext !== '.svg' && !EXPECT[ext]) {
+    return [CRITICAL, filePath, `Don't know how to validate '${ext}'`]
+  }
+}
+
+// Static file serving and the asset walk both follow symlinks, which can point outside assets/.
+export function listTrackedSymlinks(root: string, directory = 'assets') {
+  const output = execFileSync('git', ['ls-files', '--stage', '-z', '--', directory], {
+    cwd: root,
+    encoding: 'utf8',
+  })
+  return output
+    .split('\0')
+    .filter((entry) => entry.startsWith('120000 '))
+    .map((entry) => entry.slice(entry.indexOf('\t') + 1))
 }
 
 export function checkSVGContent(content: string) {

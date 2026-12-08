@@ -4,6 +4,107 @@
       {
         "title": "The GraphQL schema includes these changes:",
         "changes": [
+          "<p>Type <code>ArchivedEvent</code> was added</p>",
+          "<p><code>ArchivedEvent</code> object implements <code>Node</code> interface</p>",
+          "<p>Field <code>actor</code> was added to object type <code>ArchivedEvent</code></p>",
+          "<p>Field <code>createdAt</code> was added to object type <code>ArchivedEvent</code></p>",
+          "<p>Field <code>id</code> was added to object type <code>ArchivedEvent</code></p>",
+          "<p>Field <code>pullRequest</code> was added to object type <code>ArchivedEvent</code></p>",
+          "<p>Type <code>CopilotCodeReviewSourceScope</code> was added</p>",
+          "<p>Enum value <code>ENTERPRISE</code> was added to enum <code>CopilotCodeReviewSourceScope</code></p>",
+          "<p>Enum value <code>ORGANIZATION</code> was added to enum <code>CopilotCodeReviewSourceScope</code></p>",
+          "<p>Enum value <code>PLUGIN</code> was added to enum <code>CopilotCodeReviewSourceScope</code></p>",
+          "<p>Enum value <code>REPOSITORY</code> was added to enum <code>CopilotCodeReviewSourceScope</code></p>",
+          "<p>Type <code>UnarchivedEvent</code> was added</p>",
+          "<p><code>UnarchivedEvent</code> object implements <code>Node</code> interface</p>",
+          "<p>Field <code>actor</code> was added to object type <code>UnarchivedEvent</code></p>",
+          "<p>Field <code>createdAt</code> was added to object type <code>UnarchivedEvent</code></p>",
+          "<p>Field <code>id</code> was added to object type <code>UnarchivedEvent</code></p>",
+          "<p>Field <code>pullRequest</code> was added to object type <code>UnarchivedEvent</code></p>",
+          "<p>Field <code>contributorId</code> was added to object type <code>CopilotCodeReviewSource</code></p>",
+          "<p>Field <code>pluginName</code> was added to object type <code>CopilotCodeReviewSource</code></p>",
+          "<p>Field <code>scope</code> was added to object type <code>CopilotCodeReviewSource</code></p>",
+          "<p>Enum value <code>CUSTOM_AGENT</code> was added to enum <code>CopilotCodeReviewSourceKind</code></p>",
+          "<p>Field <code>isArchived</code> was added to object type <code>PullRequest</code></p>",
+          "<p>Member <code>ArchivedEvent</code> was added to Union type <code>PullRequestTimelineItems</code></p>",
+          "<p>Member <code>UnarchivedEvent</code> was added to Union type <code>PullRequestTimelineItems</code></p>"
+        ]
+      }
+    ],
+    "previewChanges": [],
+    "upcomingChanges": [],
+    "date": "2026-12-07"
+  },
+  {
+    "schemaChanges": [
+      {
+        "title": "The GraphQL schema includes these changes:",
+        "changes": [
+          "<p>Enum value <code>UNKNOWN</code> was added to enum <code>RepositoryRuleType</code></p>"
+        ]
+      }
+    ],
+    "previewChanges": [],
+    "upcomingChanges": [],
+    "date": "2026-11-25"
+  },
+  {
+    "schemaChanges": [
+      {
+        "title": "The GraphQL schema includes these changes:",
+        "changes": [
+          "<p>Type <code>CopilotCodeReviewSeverity</code> was added</p>",
+          "<p>Enum value <code>HIGH</code> was added to enum <code>CopilotCodeReviewSeverity</code></p>",
+          "<p>Enum value <code>LOW</code> was added to enum <code>CopilotCodeReviewSeverity</code></p>",
+          "<p>Enum value <code>MEDIUM</code> was added to enum <code>CopilotCodeReviewSeverity</code></p>",
+          "<p>Field <code>copilotCodeReviewSeverity</code> was added to object type <code>PullRequestReviewComment</code></p>"
+        ]
+      }
+    ],
+    "previewChanges": [],
+    "upcomingChanges": [],
+    "date": "2026-11-20"
+  },
+  {
+    "schemaChanges": [
+      {
+        "title": "The GraphQL schema includes these changes:",
+        "changes": [
+          "<p>Field <code>resolutionReason</code> was added to object type <code>PullRequestReviewThread</code></p>"
+        ]
+      }
+    ],
+    "previewChanges": [],
+    "upcomingChanges": [],
+    "date": "2026-11-19"
+  },
+  {
+    "schemaChanges": [
+      {
+        "title": "The GraphQL schema includes these changes:",
+        "changes": [
+          "<p>Enum value <code>DYNAMIC</code> was removed from enum <code>CopilotCodeReviewEffort</code></p>",
+          "<p>Enum value <code>ADAPTIVE</code> was added to enum <code>CopilotCodeReviewEffort</code></p>",
+          "<p>Enum value <code>DYNAMIC</code> was removed from enum <code>CopilotCodeReviewEffortLevel</code></p>",
+          "<p>Enum value <code>ADAPTIVE</code> was added to enum <code>CopilotCodeReviewEffortLevel</code></p>",
+          "<p>Enum value <code>DYNAMIC</code> was removed from enum <code>OrganizationCopilotCodeReviewEffortSetting</code></p>",
+          "<p>Enum value <code>ADAPTIVE</code> was added to enum <code>OrganizationCopilotCodeReviewEffortSetting</code></p>",
+          "<p>Enum value <code>DYNAMIC</code> was removed from enum <code>RepositoryCopilotCodeReviewEffortSetting</code></p>",
+          "<p>Enum value <code>ADAPTIVE</code> was added to enum <code>RepositoryCopilotCodeReviewEffortSetting</code></p>",
+          "<p>Field <code>crossRepoContextEnabled</code> was added to object type <code>RepositoryCopilotCodeReviewSettings</code></p>",
+          "<p>Input field <code>crossRepoContextEnabled</code> of type <code>Boolean</code> was added to input object type <code>UpdateRepositoryCopilotCodeReviewSettingsInput</code></p>"
+        ]
+      }
+    ],
+    "previewChanges": [],
+    "upcomingChanges": [],
+    "date": "2026-11-17"
+  },
+  {
+    "schemaChanges": [
+      {
+        "title": "The GraphQL schema includes these changes:",
+        "changes": [
           "<p>Type <code>PlanningStatus</code> was added</p>",
           "<p><code>PlanningStatus</code> object implements <code>Node</code> interface</p>",
           "<p>Field <code>category</code> was added to object type <code>PlanningStatus</code></p>",

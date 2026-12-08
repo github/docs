@@ -2,7 +2,7 @@ import walk from 'walk-sync'
 import { existsSync, lstatSync, unlinkSync } from 'fs'
 import path from 'path'
 import { mkdir, rm, readFile, writeFile, readdir } from 'fs/promises'
-import matter from '@gr2m/gray-matter'
+import matter from '@/frame/lib/gray-matter'
 import { difference, isEqual } from 'lodash-es'
 
 import { allVersions } from '@/versions/lib/all-versions'

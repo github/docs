@@ -931,7 +931,7 @@ describe('correctTranslatedContentStrings', () => {
 
     test('fixes октикона → octicon', () => {
       expect(fix('{% октикона "плюс" aria-label="plus" %}', 'ru')).toBe(
-        '{% octicon "плюс" aria-label="plus" %}',
+        '{% octicon "plus" aria-label="plus" %}',
       )
       expect(fix('{%- октикона "plus" %}', 'ru')).toBe('{%- octicon "plus" %}')
       expect(fix('{% octicon "plus" %}', 'ru')).toBe('{% octicon "plus" %}')
@@ -2832,6 +2832,33 @@ Para más información, consulta "[AUTOTITLE](/path)".
     })
   })
 
+  describe('technical-content#8326 per-file fixes', () => {
+    async function expectRenders(content: string) {
+      await render(content, 'free-pro-team@latest')
+      await render(content, ghesVersion)
+    }
+
+    test('fr: viewing-metrics-for-pull-request-alerts intro swaps endif and ifversion', async () => {
+      const broken =
+        'Surveillez les performances de {% data variables.product.prodname_ai_scan %}{% endif %} et de {% data variables.product.prodname_codeql %}{% ifversion ai-powered-security-detections %} dans les pull requests de vos organisations.'
+      const fixed =
+        'Surveillez les performances de {% data variables.product.prodname_codeql %}{% ifversion ai-powered-security-detections %} et de {% data variables.product.prodname_ai_scan %}{% endif %} dans les pull requests de vos organisations.'
+      expect(fix(broken, 'fr')).toBe(fixed)
+      expect(fix(fixed, 'fr')).toBe(fixed)
+      await expectRenders(fixed)
+    })
+
+    test('ko: code-scanning-on-pull-requests intro swaps endif and ifversion', async () => {
+      const broken =
+        '\n              {% data variables.product.prodname_ai_scan %}\n              {% endif %} 및 {% data variables.product.prodname_codeql %}{% ifversion ai-powered-security-detections %}가 조직 전체의 끌어오기 요청에서 취약성을 찾아내고 방지하는 데 어떻게 도움이 되는지 알아보세요.'
+      const fixed =
+        '{% data variables.product.prodname_codeql %}{% ifversion ai-powered-security-detections %} 및 {% data variables.product.prodname_ai_scan %}{% endif %}가 조직 전체의 끌어오기 요청에서 취약성을 찾아내고 방지하는 데 어떻게 도움이 되는지 알아보세요.'
+      expect(fix(broken, 'ko')).toBe(fixed)
+      expect(fix(fixed, 'ko')).toBe(fixed)
+      await expectRenders(fixed)
+    })
+  })
+
   describe('es: you-can-fork.md per-file fix', () => {
     test('replaces leading elsif with ifversion', () => {
       const broken = '{% elsif ghes or ghec %} Puedes bifurcar...'
@@ -3878,6 +3905,129 @@ Para más información, consulta "[AUTOTITLE](/path)".
     test('leaves already-correct tags unchanged', () => {
       const ok = 'x {% data variables.product.github %}'
       expect(fix(ok, 'fr')).toBe(ok)
+    })
+  })
+
+  describe('translated reusable names inside data tags', () => {
+    const cases: Array<[string, string, string]> = [
+      [
+        'ru',
+        '{% данных reusables.organizations.navigate-to-спонсирование %}',
+        '{% data reusables.organizations.navigate-to-sponsoring %}',
+      ],
+      [
+        'ru',
+        '{% данных reusables.release-notes.2024-06-possible-frontend-5-minute-outage-во время горячего обновления %}',
+        '{% data reusables.release-notes.2024-06-possible-frontend-5-minute-outage-during-hotpatch-upgrade %}',
+      ],
+      [
+        'ko',
+        '{% 데이터 재사용 가능 명령 줄.멀티 OS 터미널을 여세요 %}',
+        '{% data reusables.command_line.open_the_multi_os_terminal %}',
+      ],
+      [
+        'ko',
+        '{% 데이터 재사용가능.copilot.프롬프트-파일-미리보기-노트 %}',
+        '{% data reusables.copilot.prompt-files-preview-note %}',
+      ],
+      [
+        'ko',
+        '{% 데이터 재사용 가능.copilot.프롬프트-파일-추가-읽기 %}',
+        '{% data reusables.copilot.prompt-files-further-reading %}',
+      ],
+      [
+        'ko',
+        '{%- 데이터 재사용 가능.copilot.프롬프트-파일-추가-읽기 %}',
+        '{%- data reusables.copilot.prompt-files-further-reading %}',
+      ],
+      [
+        'ko',
+        '{% 데이터 재사용 가능한.copilot.코드-완성-가능-모델 %}',
+        '{% data reusables.copilot.code-completion-available-models %}',
+      ],
+      [
+        'ko',
+        '{% 데이터 재사용 가능.copilot.코드-완성-가능-모델 %}',
+        '{% data reusables.copilot.code-completion-available-models %}',
+      ],
+      [
+        'ko',
+        '{% 데이터 재사용 가능 항목.기업 계정.정책 탭 %}',
+        '{% data reusables.enterprise-accounts.policies-tab %}',
+      ],
+      [
+        'zh',
+        '{% data reusables.command_line.打开多操作系统终端 %}',
+        '{% data reusables.command_line.open_the_multi_os_terminal %}',
+      ],
+    ]
+    test.each(cases)('[%s] %s', (code, bad, good) => {
+      expect(fix(bad, code)).toBe(good)
+      expect(fix(good, code)).toBe(good)
+    })
+  })
+
+  describe('translated octicon names', () => {
+    test('translates icon names back to English', () => {
+      expect(fix('{% octicon "проверить" aria-label="Included" %}', 'ru')).toBe(
+        '{% octicon "check" aria-label="Included" %}',
+      )
+      expect(fix('{%- octicon "треугольник вниз" %}', 'ru')).toBe('{%- octicon "triangle-down" %}')
+      expect(fix('{% octicon "cartão de crédito" %}', 'pt')).toBe('{% octicon "credit-card" %}')
+      expect(fix('{% octicon "歯車" %}', 'ja')).toBe('{% octicon "gear" %}')
+      expect(fix('{% octicon "экран" aria-label="shield" %}', 'ru')).toBe(
+        '{% octicon "shield" aria-label="shield" %}',
+      )
+      expect(fix('{% octicon "проверено" aria-hidden="true" %}', 'ru')).toBe(
+        '{% octicon "verified" aria-hidden="true" %}',
+      )
+    })
+
+    test('leaves English octicon names unchanged', () => {
+      const good = '{% octicon "check" aria-label="Included" %}'
+      expect(fix(good, 'ru')).toBe(good)
+    })
+  })
+
+  describe('ru roleColumns assign with em dash trim hyphen', () => {
+    test('restores assign, trim hyphen, and the role list quoting', () => {
+      expect(
+        fix(
+          '{%— назначение roleColumns = "read,triage,moderate,write,maintain", admin" | split: "," -%}',
+          'ru',
+        ),
+      ).toBe(
+        '{%- assign roleColumns = "read,triage,moderate,write,maintain,admin" | split: "," -%}',
+      )
+    })
+
+    test('leaves correct assign unchanged', () => {
+      const good = '{%- assign roleColumns = "read,triage,write,maintain,admin" | split: "," -%}'
+      expect(fix(good, 'ru')).toBe(good)
+    })
+  })
+
+  describe('translated feature flag names in conditions', () => {
+    test('restores the fr management-console-manage-ghes-parity flag', () => {
+      expect(fix('{% ifversion management-console-manage-ghes-parité %}', 'fr')).toBe(
+        '{% ifversion management-console-manage-ghes-parity %}',
+      )
+    })
+
+    test('leaves the correct fr flag unchanged', () => {
+      const good = '{% ifversion management-console-manage-ghes-parity %}'
+      expect(fix(good, 'fr')).toBe(good)
+    })
+
+    test('restores the ru repository-collaborators flag', () => {
+      expect(fix('{% ifversion репозиторий-совместная работа %}', 'ru')).toBe(
+        '{% ifversion repository-collaborators %}',
+      )
+    })
+
+    test('leaves the correct ru flag unchanged', () => {
+      const good = '{% ifversion repository-collaborators %}'
+      expect(fix(good, 'ru')).toBe(good)
     })
   })
 })

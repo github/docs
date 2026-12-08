@@ -7,11 +7,14 @@ versions:
 children:
   - /copilot-usage-metrics
   - /usage-metrics-coverage
-  - /industry-comparisons
+  - /ai-adoption-phases
   - /interpret-copilot-metrics
-  - /reconciling-usage-metrics
+  - /repository-insights-metrics
+  - /industry-comparisons
   - /lines-of-code-metrics
+  - /reconciling-usage-metrics
   - /team-level-metrics
+  - /metrics-api-fields
   - /example-schema
 contentType: reference
 ---

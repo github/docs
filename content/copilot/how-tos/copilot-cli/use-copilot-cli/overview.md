@@ -63,11 +63,11 @@ Install {% data variables.copilot.copilot_cli_short %}. See [AUTOTITLE](/copilot
 
    Allow {% data variables.product.prodname_copilot_short %} to use this tool. The next time {% data variables.product.prodname_copilot_short %} wants to use this tool, it will ask you to approve it again.
 
-   **2. Yes, and approve TOOL for the rest of the running session**:
+   **2. Allow the tool for this location or session**:
 
-   Allow {% data variables.product.prodname_copilot_short %} to use this tool—with any options—without asking again, for the rest of the currently running session. Any pending parallel permission requests of the same type will be auto-approved. You will have to approve the command again in future sessions.
+   The wording and scope depend on the request. An option that says "don't ask again" in this repository or directory saves the approval for that location, including future sessions. An option that says "for the rest of the running session" applies only to the current session.
 
-   Choosing this option is useful for many tools—such as `chmod`—as it avoids you having to approve similar commands repeatedly in the same session. However, be aware of the security implications of this option. For example, choosing this option for the command `rm` would allow {% data variables.product.prodname_copilot_short %} to delete any file in the current directory or its subdirectories without asking for your approval.
+   Saving an approval is useful for many tools—such as `chmod`—as it avoids you having to approve similar commands repeatedly. However, be aware of the security implications of this option. For example, saving an approval for the command `rm` would allow {% data variables.product.prodname_copilot_short %} to delete any file in the current directory or its subdirectories without asking for your approval.
 
    **3. No, and tell Copilot what to do differently (Esc)**:
 
@@ -148,7 +148,7 @@ For more information, see [AUTOTITLE](/copilot/how-tos/copilot-cli/automate-copi
 You can use the `--resume` command-line option or the `/resume` slash command to select and resume an interactive CLI session, allowing you to pick up right where you left off, with the saved context. You can kick off a {% data variables.copilot.copilot_cloud_agent %} session on {% data variables.product.github %}, and then use {% data variables.copilot.copilot_cli %} to bring that session to your local environment.
 
 > [!TIP]
-> To quickly resume the most recently closed local session, enter this in your terminal:
+> To quickly resume your most recent local session, preferring one from the current repository or directory, enter this in your terminal:
 >
 > ```shell
 > copilot --continue
@@ -326,11 +326,13 @@ Press <kbd>Ctrl</kbd>+<kbd>T</kbd> to show or hide the model's thoughts as it wo
 
 ### Configure settings
 
-You can view and change your personal {% data variables.copilot.copilot_cli_short %} settings using the `/settings` slash command.
+You can view and change your {% data variables.copilot.copilot_cli_short %} settings using the `/settings` slash command.
 
-* Run `/settings` to open an interactive settings editor, where you can search for a setting by name and edit it. To restore a setting to its default value, highlight it in the list of settings and press <kbd>Ctrl</kbd>+<kbd>R</kbd>.
-* Run `/settings KEY VALUE` to change a setting directly in the CLI's prompt box. KEY is the name of the setting and VALUE is the value you want to set. This also works in scripts and in programmatic sessions started with `-p`.
+* Run `/settings` in a local session to open the configuration dashboard. Select an area from the sidebar, or press <kbd>/</kbd> while the sidebar has focus to search settings, areas, and local resources. In a settings list, press <kbd>Ctrl</kbd>+<kbd>R</kbd> to remove the selected setting's saved value from the current scope.
+* Run `/settings KEY VALUE` to change a setting directly in the CLI's prompt box. `KEY` is the name of the setting and `VALUE` is the value you want to set.
 * Run `/settings show KEY` to display a setting's current value as text, without opening the editor.
+
+For scripts outside an interactive session, use `copilot config`. See [AUTOTITLE](/copilot/reference/copilot-cli-reference/cli-command-reference#using-copilot-config).
 
 Most settings changes take effect immediately, without needing to restart {% data variables.copilot.copilot_cli_short %}.
 
