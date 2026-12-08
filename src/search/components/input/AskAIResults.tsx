@@ -3,7 +3,8 @@ import { uniqBy } from 'lodash-es'
 import { executeAISearch } from '../helpers/execute-search-actions'
 import { useRouter } from 'next/router'
 import { useTranslation } from '@/languages/components/useTranslation'
-import { IconButton, Spinner } from '@primer/react'
+import { Spinner } from '@primer/react'
+import { IconButton } from '@/frame/components/ui/IconButton'
 import {
   CheckIcon,
   CopilotIcon,
@@ -418,8 +419,9 @@ export function AskAIResults({
       {!responseLoading ? (
         <div className={styles.postAnswerWidgets}>
           <IconButton
+            variant="invisible"
             icon={ThumbsupIcon}
-            className={`btn-octicon ${styles.thumbsUpButton} ${feedbackSelected === 'up' ? styles.selected : ''}`}
+            className={`${styles.thumbsUpButton} ${feedbackSelected === 'up' ? styles.selected : ''}`}
             aria-label={t('ai.thumbs_up')}
             onClick={() => {
               setFeedbackSelected('up')
@@ -434,8 +436,9 @@ export function AskAIResults({
             }}
           ></IconButton>
           <IconButton
+            variant="invisible"
             icon={ThumbsdownIcon}
-            className={`btn-octicon ${styles.thumbsDownButton} ${feedbackSelected === 'down' ? styles.selected : ''}`}
+            className={`${styles.thumbsDownButton} ${feedbackSelected === 'down' ? styles.selected : ''}`}
             aria-label={t('ai.thumbs_down')}
             onClick={() => {
               setFeedbackSelected('down')
@@ -450,8 +453,9 @@ export function AskAIResults({
             }}
           ></IconButton>
           <IconButton
+            variant="invisible"
             icon={isCopied ? CheckIcon : ShareIcon}
-            className={`btn-octicon ${styles.shareButton} ${isCopied ? styles.copied : ''}`}
+            className={`${styles.shareButton} ${isCopied ? styles.copied : ''}`}
             aria-label={
               isCopied ? t('search.ai.share_copied_announcement') : t('search.ai.share_answer')
             }

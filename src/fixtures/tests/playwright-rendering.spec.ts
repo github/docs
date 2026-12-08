@@ -591,6 +591,35 @@ test.describe('search dialog', () => {
     await expect(page).not.toHaveURL(/search-overlay-open/)
   })
 
+  test('Escape on the focused close button closes its tooltip before the dialog', async ({
+    page,
+  }) => {
+    await page.goto('/get-started/foo/bar')
+    await turnOffExperimentsInPage(page)
+
+    await page.getByTestId('toggle-search').click()
+    const input = page.getByTestId('overlay-search-input')
+    await expect(input).toBeFocused()
+    const close = page.getByTestId('search-overlay-close')
+    await close.focus()
+
+    const box = await close.boundingBox()
+    expect(box?.width).toBe(40)
+    expect(box?.height).toBe(40)
+    const tooltip = page.locator(`[id="${await close.getAttribute('aria-labelledby')}"]`)
+    await expect(tooltip).toBeVisible()
+    await expect(tooltip).toHaveText('Close search')
+
+    await page.keyboard.press('Escape')
+    await expect(tooltip).toBeHidden()
+    await expect(input).toHaveCount(1)
+    await expect(close).toBeFocused()
+
+    await page.keyboard.press('Escape')
+    await expect(input).toHaveCount(0)
+    await expect(page.getByTestId('toggle-search')).toBeFocused()
+  })
+
   test('selecting a result straight after typing still navigates', async ({ page }) => {
     await mockSearch(page)
     await page.goto('/')
@@ -1164,7 +1193,7 @@ test.describe('search dialog', () => {
     )
   }
 
-  function sentCopilotResultStatuses(page: Page) {
+  function sentEventBodies(page: Page) {
     return page.evaluate(async () => {
       // Hiding the page flushes the queued events.
       Object.defineProperty(document, 'visibilityState', {
@@ -1176,11 +1205,14 @@ test.describe('search dialog', () => {
       document.dispatchEvent(new Event('visibilitychange'))
       const testWindow = window as unknown as { copilotBeacons: Promise<string>[] }
       const batches = await Promise.all(testWindow.copilotBeacons)
-      return batches
-        .flatMap((batch) => JSON.parse(batch))
-        .filter((eventBody) => eventBody.type === 'aiSearchResult')
-        .map((eventBody) => eventBody.ai_search_result_response_status as number)
+      return batches.flatMap((batch) => JSON.parse(batch)) as Record<string, unknown>[]
     })
+  }
+
+  async function sentCopilotResultStatuses(page: Page) {
+    return (await sentEventBodies(page))
+      .filter((eventBody) => eventBody.type === 'aiSearchResult')
+      .map((eventBody) => eventBody.ai_search_result_response_status as number)
   }
 
   test('a finished Copilot answer is cached and reported as a success', async ({ page }) => {
@@ -1190,6 +1222,27 @@ test.describe('search dialog', () => {
 
     await expect.poll(() => cachedCopilotAnswers(page)).toEqual(['Streamed answer'])
     expect(await sentCopilotResultStatuses(page)).toContain(200)
+  })
+
+  test('the answer feedback and share buttons send their events', async ({ page, context }) => {
+    test.skip(!ANALYTICS_ENABLED, 'Analytics are disabled')
+    await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+    await streamCopilotAnswer(page, 'close')
+    await askCopilotAndRelease(page)
+
+    await page.getByRole('button', { name: 'This answer was helpful' }).click()
+    await page.getByRole('button', { name: 'Copy answer URL' }).click()
+    await expect(page.getByRole('button', { name: 'Copied share URL!' })).toBeVisible()
+
+    const events = await sentEventBodies(page)
+    const askAI = (eventBody: Record<string, unknown>) =>
+      (eventBody.context as Record<string, unknown>).event_group_key === 'ask-ai'
+    expect(events.filter((e) => e.type === 'survey' && askAI(e))).toEqual([
+      expect.objectContaining({ survey_vote: true }),
+    ])
+    expect(events.filter((e) => e.type === 'clipboard' && askAI(e))).toEqual([
+      expect.objectContaining({ clipboard_operation: 'share' }),
+    ])
   })
 
   for (const [ending, cause] of [
@@ -1273,7 +1326,9 @@ test.describe('search dialog', () => {
     await input.fill('foo')
     await expect(page.locator('#search-option-general-0')).toBeVisible()
     await input.press('Enter') // nothing selected: ask Copilot
-    await expect(page.getByText('There was an error loading Copilot.')).toBeVisible()
+    const banner = page.getByRole('alert', { name: 'There was an error loading Copilot.' })
+    await expect(banner).toBeVisible()
+    await expect(banner).toContainText('You can still use this field to search our docs.')
 
     await input.fill('bar')
     await input.press('Enter')

@@ -309,22 +309,6 @@ export default [
     },
   },
 
-  // The search modal still uses Primer React IconButton and Banner until it moves to house components.
-  // Each file allows only the names it imports, and new search files get the full rule.
-  // Delete these blocks when the search modal stops importing them.
-  {
-    files: ['src/search/components/input/SearchOverlay.tsx'],
-    rules: {
-      'no-restricted-imports': restrictedImports(['IconButton', 'Banner']),
-    },
-  },
-  {
-    files: ['src/search/components/input/AskAIResults.tsx'],
-    rules: {
-      'no-restricted-imports': restrictedImports(['IconButton']),
-    },
-  },
-
   // The wrapper is the only file that may import gray-matter directly.
   {
     files: ['src/frame/lib/gray-matter.ts'],

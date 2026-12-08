@@ -28,6 +28,11 @@
   height: 32px;
 }
 
+:where(.iconButton[data-size="large"]) {
+  width: 40px;
+  height: 40px;
+}
+
 :where(.iconButton[data-variant="default"]) {
   color: var(--brand-color-text-default);
   background-color: var(--brand-button-secondary-bgColor-rest);
