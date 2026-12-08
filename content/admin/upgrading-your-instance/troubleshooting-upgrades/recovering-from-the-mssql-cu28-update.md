@@ -26,7 +26,7 @@ If you have not installed any of the withdrawn releases, install the correspondi
 
 ## Recovering an instance that installed a withdrawn release
 
-If you installed a withdrawn release, restore the previous MSSQL image before upgrading {% data variables.product.prodname_ghe_server %}. Restore the image as soon as possible.
+If you installed a withdrawn release, we recommend restoring to the previous MSSQL image before upgrading {% data variables.product.prodname_ghe_server %}. Restore the image as soon as possible.
 
 This requirement applies to both standalone instances and HA configurations. Restore the image even if a standalone instance appears to be operating normally.
 
