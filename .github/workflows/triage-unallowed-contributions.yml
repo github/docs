@@ -1,6 +1,6 @@
 name: Check unallowed file changes
 
-# Blocks public pull requests that change files managed only in docs-internal.
+# Blocks public pull requests that change files managed only in docs-internal or change content frontmatter.
 
 on:
   # pull_request_target lets PRs from forks receive unallowed-change comments.
@@ -9,6 +9,11 @@ on:
 permissions:
   contents: read
   pull-requests: write
+
+# Cancel runs for older pushes, so they can't close a PR the author already fixed.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 
 jobs:
   triage:
@@ -47,6 +52,8 @@ jobs:
         env:
           REPO_OWNER_AND_NAME: ${{ github.repository }}
           PR_NUMBER: ${{ github.event.number }}
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           FILE_PATHS_NOT_ALLOWED: ${{ steps.filter.outputs.notAllowed_files }}
           CHANGED_FILE_PATHS: ${{ steps.filter.outputs.contentTypes_files }}
           ADDED_CONTENT_FILES: ${{ steps.filter.outputs.added_files }}
