@@ -623,7 +623,7 @@ Approve one MCP tool, memory writes, and extension permission access:
 
 Contains session history data, organized by session ID in subdirectories. Each session directory stores an event log (`events.jsonl`) and workspace artifacts (plans, checkpoints, tracked files). This data enables session resume (`--resume` or `--continue`).
 
-Deleting files from this directory only removes local copies. If you have synced sessions to your {% data variables.product.github %} account, the synced data is stored separately and is not affected by local file deletion. You can delete or hide synced sessions from {% data variables.product.prodname_dotcom_the_website %}. For more information, see [AUTOTITLE](/copilot/concepts/security-governance-and-network-settings/session-data#deleting-session-data).
+Deleting files from this directory only removes local copies. If you have synced sessions to your {% data variables.product.github %} account, the synced data is stored separately and is not affected by local file deletion. To delete a local session and its synced copy, use `/session delete` in the CLI and choose **Delete local and synced data** when prompted. You can also delete synced sessions in the CLI's session picker or on {% data variables.product.prodname_dotcom_the_website %}. For instructions, see [AUTOTITLE](/copilot/how-tos/copilot-cli/use-copilot-cli/chronicle#deleting-sessions).
 
 ### `command-history-state/`
 
