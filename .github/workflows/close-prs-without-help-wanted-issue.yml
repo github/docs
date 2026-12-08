@@ -31,11 +31,16 @@ jobs:
                 repository(owner: $owner, name: $repo) {
                   pullRequest(number: $number) {
                     state
+                    body
                     author {
                       login
                     }
                     closingIssuesReferences(first: 100) {
                       nodes {
+                        number
+                        repository {
+                          nameWithOwner
+                        }
                         author {
                           login
                         }
@@ -61,18 +66,74 @@ jobs:
               return
             }
 
-            const closingIssues = pullRequest.closingIssuesReferences.nodes
-            if (!closingIssues.length) {
+            const closingIssues = pullRequest.closingIssuesReferences.nodes.map(issue => ({
+              number: issue.number,
+              repository: issue.repository.nameWithOwner,
+              author: issue.author?.login,
+              labels: issue.labels.nodes.map(label => label.name),
+            }))
+
+            // GitHub doesn't link issues when the keyword and reference are on separate lines
+            // (for example, "Closes:" followed by "#123" on the next line), so parse the body too.
+            const MAX_BODY_LOOKUPS = 10
+            const currentRepository = `${owner}/${repo}`.toLowerCase()
+            const linkedNumbers = new Set(
+              closingIssues
+                .filter(issue => issue.repository.toLowerCase() === currentRepository)
+                .map(issue => issue.number),
+            )
+            // Skip HTML comments, fenced code, and inline code, which GitHub also ignores.
+            const body = (pullRequest.body || '')
+              .replace(/<!--[\s\S]*?-->/g, '')
+              .replace(/^ {0,3}(`{3,}|~{3,})[\s\S]*?^ {0,3}\1/gm, '')
+              .replace(/`[^`\n]*`/g, '')
+            const keywordReference = new RegExp(
+              String.raw`\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\b\s*(?::\s*)?` +
+                String.raw`(?:#|https://github\.com/${owner}/${repo}/issues/)(\d+)`,
+              'gi',
+            )
+            let lookups = 0
+            let skippedLookups = 0
+            for (const [, number] of body.matchAll(keywordReference)) {
+              const issue_number = Number(number)
+              if (linkedNumbers.has(issue_number)) continue
+              linkedNumbers.add(issue_number)
+              if (lookups >= MAX_BODY_LOOKUPS) {
+                skippedLookups++
+                continue
+              }
+              lookups++
+              try {
+                const { data: issue } = await github.rest.issues.get({ owner, repo, issue_number })
+                if (issue.pull_request) continue
+                closingIssues.push({
+                  number: issue.number,
+                  author: issue.user?.login,
+                  labels: issue.labels.map(label => (typeof label === 'string' ? label : label.name)),
+                })
+              } catch (error) {
+                if (error.status !== 404 && error.status !== 410) throw error
+                console.log(`Issue #${issue_number} referenced in the body was not found`)
+              }
+            }
+
+            if (!closingIssues.length && !skippedLookups) {
               console.log(`Pull request #${pull_number} has no closing issue references`)
               return
             }
 
             const pullRequestAuthor = pullRequest.author?.login?.toLowerCase()
             const issuesWithoutHelpWanted = closingIssues.filter(issue =>
-              !issue.labels.nodes.some(label => label.name.toLowerCase() === 'help wanted') &&
-              (!pullRequestAuthor || issue.author?.login?.toLowerCase() !== pullRequestAuthor),
+              !issue.labels.some(label => label.toLowerCase() === 'help wanted') &&
+              (!pullRequestAuthor || issue.author?.toLowerCase() !== pullRequestAuthor),
             )
             if (!issuesWithoutHelpWanted.length) {
+              if (skippedLookups) {
+                core.setFailed(
+                  `Checked ${MAX_BODY_LOOKUPS} issue references from the pull request body but skipped ${skippedLookups} more. Review the linked issues manually.`,
+                )
+                return
+              }
               console.log('Every linked issue has the help wanted label or was opened by the pull request author')
               return
             }
