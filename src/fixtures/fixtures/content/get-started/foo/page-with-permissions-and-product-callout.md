@@ -23,7 +23,7 @@ Enterprise Server.
   variant puts the label on a coloured fill, where the override's link blue fell under
   4.5:1) and it has to be in the BODY, not in `product:` — the frontmatter callouts render
   outside `.markdown-body`, and a CTA there would also break the byte-for-byte assertions
-  in src/fixtures/tests/permissions-callout.ts.
+  in src/fixtures/tests/permissions-callout.test.ts.
 -->
 
 <a href="https://github.com/pricing" target="_blank" class="btn btn-primary mt-3 mr-3 no-underline"><span>Sign up for {% data variables.product.prodname_pages %}</span> {% octicon "link-external" %}</a>
