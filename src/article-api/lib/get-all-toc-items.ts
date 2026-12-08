@@ -1,10 +1,13 @@
 import type { Context, Page } from '@/types'
 import type { LinkData } from '@/article-api/transformers/types'
 import { resolvePath } from './resolve-path'
+import { renderLiquid } from '@/content-render/liquid/index'
 
 interface PageWithChildren extends Page {
   children?: string[]
   category?: string[]
+  rawTitle: string
+  rawIntro?: string
 }
 
 interface TocItem extends LinkData {
@@ -12,25 +15,16 @@ interface TocItem extends LinkData {
   childTocItems?: TocItem[]
 }
 
-/**
- * Recursively gathers all TOC items from a page and its descendants.
- * This mirrors the behavior of getTocItems() in the generic-toc middleware
- * but works with the page.children frontmatter property.
- *
- * @param page - The page to gather TOC items from
- * @param context - The rendering context
- * @param options - Configuration options
- * @returns Array of TocItems with nested childTocItems
- */
+// Mirrors getTocItems() in src/frame/middleware/context/generic-toc.ts for frontmatter children.
+// The site shows hidden children only in early access TOCs, so skip them here.
 export async function getAllTocItems(
   page: Page,
   context: Context,
   options: {
-    recurse?: boolean
-    renderIntros?: boolean
+    // Prevents cross-product traversal, such as /en/rest listing /enterprise-admin.
+    basePath?: string
   } = {},
 ): Promise<TocItem[]> {
-  const { recurse = true, renderIntros = true } = options
   const pageWithChildren = page as PageWithChildren
   const languageCode = page.languageCode || 'en'
 
@@ -38,65 +32,59 @@ export async function getAllTocItems(
     return []
   }
 
-  // Get the page's pathname for resolving children
   const pagePermalink = page.permalinks.find(
     (p) => p.languageCode === languageCode && p.pageVersion === context.currentVersion,
   )
   const pathname = pagePermalink ? pagePermalink.href : `/${languageCode}`
 
-  const items: TocItem[] = []
+  // Keeps recursive children within the first page's product section.
+  const basePath = options.basePath ?? pathname
 
-  for (const childHref of pageWithChildren.children) {
-    const childPage = resolvePath(childHref, languageCode, pathname, context) as
-      | PageWithChildren
-      | undefined
-
-    if (!childPage) continue
-
-    const title = await childPage.renderTitle(context, { unwrap: true })
-    const intro =
-      renderIntros && childPage.intro
-        ? await childPage.renderProp('intro', context, { textOnly: true })
-        : ''
-
-    const childPermalink = childPage.permalinks.find(
-      (p) => p.languageCode === languageCode && p.pageVersion === context.currentVersion,
+  const resolvedChildren = pageWithChildren.children
+    .map((childHref) => {
+      const childPage = resolvePath(childHref, languageCode, pathname, context) as
+        | PageWithChildren
+        | undefined
+      const childPermalink = childPage?.permalinks.find(
+        (p) => p.languageCode === languageCode && p.pageVersion === context.currentVersion,
+      )
+      return { href: childPermalink?.href, childPage }
+    })
+    // Frontmatter children live under the parent, so other matches are wrong-product fallbacks.
+    .filter(
+      (entry): entry is { href: string; childPage: PageWithChildren } =>
+        entry.childPage !== undefined &&
+        !!entry.href?.startsWith(`${pathname}/`) &&
+        !entry.childPage.hidden &&
+        // resolvePath can return a page from another version, which the website hides.
+        (!context.currentVersion ||
+          entry.childPage.applicableVersions.includes(context.currentVersion)),
     )
-    const href = childPermalink ? childPermalink.href : childHref
 
-    const category = childPage.category || []
+  const items = await Promise.all(
+    resolvedChildren.map(async ({ href, childPage }) => {
+      const title = await renderPropFast(childPage, 'title', context)
+      const intro = await renderPropFast(childPage, 'intro', context)
 
-    const item: TocItem = {
-      href,
-      title,
-      intro,
-      category,
-      childTocItems: [],
-    }
+      const category = childPage.category || []
 
-    // Recursively get children if enabled
-    if (recurse && childPage.children && childPage.children.length > 0) {
-      item.childTocItems = await getAllTocItems(childPage, context, options)
-    }
+      const withinSection = href.startsWith(basePath)
+      const childTocItems =
+        withinSection && childPage.children && childPage.children.length > 0
+          ? await getAllTocItems(childPage, context, { ...options, basePath })
+          : []
 
-    items.push(item)
-  }
+      return { href, title, intro, category, childTocItems } as TocItem
+    }),
+  )
 
   return items
 }
 
-/**
- * Flattens nested TOC items into a single array.
- * Only includes leaf nodes (items without children) or all items based on options.
- *
- * @param tocItems - The nested TOC items to flatten
- * @param options - Configuration options
- * @returns Flat array of LinkData items
- */
 export function flattenTocItems(
   tocItems: TocItem[],
   options: {
-    excludeParents?: boolean // If true, only include items without children
+    excludeParents?: boolean
   } = {},
 ): LinkData[] {
   const { excludeParents = true } = options
@@ -107,9 +95,7 @@ export function flattenTocItems(
     for (const item of items) {
       const hasChildren = item.childTocItems && item.childTocItems.length > 0
 
-      // Include this item if it's a leaf or if we're including parents
-      // Deduplicate by href - needed when a page lists both individual
-      // articles and their parent group as children (e.g., bespoke landing pages)
+      // Bespoke landing pages can list both articles and their parent group.
       if (!hasChildren || !excludeParents) {
         if (!seen.has(item.href)) {
           seen.add(item.href)
@@ -121,7 +107,6 @@ export function flattenTocItems(
         }
       }
 
-      // Recurse into children
       if (hasChildren) {
         recurse(item.childTocItems!)
       }
@@ -130,4 +115,29 @@ export function flattenTocItems(
 
   recurse(tocItems)
   return result
+}
+
+// Liquid-only properties can skip the full unified pipeline.
+function hasMarkdownLinks(text: string): boolean {
+  return text.includes('[') && text.includes('](/')
+}
+
+const RAW_PROP_MAP = {
+  title: 'rawTitle',
+  intro: 'rawIntro',
+} as const
+
+// Falls back to page.renderProp() when Liquid output still has markdown links.
+async function renderPropFast(
+  page: PageWithChildren,
+  prop: keyof typeof RAW_PROP_MAP,
+  context: Context,
+): Promise<string> {
+  const raw = page[RAW_PROP_MAP[prop]]
+  if (!raw) return ''
+  const rendered = await renderLiquid(raw, context)
+  if (hasMarkdownLinks(rendered)) {
+    return page.renderProp(prop, context, { textOnly: true })
+  }
+  return rendered.trim()
 }

@@ -1,6 +1,5 @@
 import { describe, expect, test, vi, beforeEach, afterEach } from 'vitest'
 import { mkdtemp, mkdir, writeFile, readFile, rm } from 'fs/promises'
-import { existsSync } from 'fs'
 import path from 'path'
 import os from 'os'
 
@@ -10,7 +9,6 @@ import {
   syncChangelogs,
 } from '../scripts/utils/sync-changelogs'
 
-// Suppress console.log output during tests
 beforeEach(() => {
   vi.spyOn(console, 'log').mockImplementation(() => {})
 })
@@ -18,9 +16,6 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
-// ---------------------------------------------------------------------------
-// parseVersionSections
-// ---------------------------------------------------------------------------
 describe('parseVersionSections', () => {
   test('parses a changelog with multiple version sections', () => {
     const markdown = `# REST API Breaking Changes for GitHub Free, Pro & Team
@@ -127,9 +122,6 @@ Just some intro text with no version headings.`
   })
 })
 
-// ---------------------------------------------------------------------------
-// getChangelogPath
-// ---------------------------------------------------------------------------
 describe('getChangelogPath', () => {
   test('returns descriptions-next path for rest-api-description source', () => {
     const result = getChangelogPath('rest-api-description', 'api.github.com')
@@ -169,9 +161,6 @@ describe('getChangelogPath', () => {
   })
 })
 
-// ---------------------------------------------------------------------------
-// syncChangelogs (integration tests using temp directories)
-// ---------------------------------------------------------------------------
 describe('syncChangelogs', () => {
   let tmpDir: string
   let outputPath: string
@@ -191,7 +180,7 @@ describe('syncChangelogs', () => {
     await rm(tmpDir, { recursive: true, force: true })
   })
 
-  // Helper to create a changelog file in the github repo layout:
+  // The github repo layout stores changelog files under:
   //   <githubDir>/app/api/description/changelogs/<releaseDir>/CHANGELOG.md
   async function createChangelog(githubDir: string, releaseDir: string, content: string) {
     const changelogDir = path.join(githubDir, 'app', 'api', 'description', 'changelogs', releaseDir)
@@ -219,21 +208,17 @@ No breaking changes.`,
 
     const output = await readFile(outputPath, 'utf-8')
 
-    // Should have ifversion fpt wrapping
     expect(output).toContain('{% ifversion fpt %}')
     expect(output).toContain('{% endif %}')
 
-    // Should have apiVersion filtering for each version section
     expect(output).toContain('{% if query.apiVersion == nil or "2026-03-10" <= query.apiVersion %}')
     expect(output).toContain('{% if query.apiVersion == nil or "2022-11-28" <= query.apiVersion %}')
 
-    // Should include the actual content
     expect(output).toContain('Breaking change A')
     expect(output).toContain('No breaking changes')
   })
 
   test('generates GHES sections with ghes = X.Y ifversion syntax', async () => {
-    // Find a real GHES version from allVersions to use
     const { allVersions } = await import('@/versions/lib/all-versions')
     const ghesVersion = Object.values(allVersions).find((v) => v.shortName === 'ghes')
     if (!ghesVersion) return
@@ -258,9 +243,8 @@ No breaking changes.`,
     expect(output).toContain(`{% ifversion ghes = ${release} %}`)
   })
 
-  test('skips release directories with no changelog file', async () => {
+  test('injects hardcoded initial version when no changelog file exists', async () => {
     const githubDir = path.join(tmpDir, 'github')
-    // Only create a changelog for fpt, not ghec or ghes
     await createChangelog(
       githubDir,
       'api.github.com',
@@ -275,13 +259,16 @@ No breaking changes.`,
 
     const output = await readFile(outputPath, 'utf-8')
     expect(output).toContain('{% ifversion fpt %}')
-    expect(output).not.toContain('{% ifversion ghec %}')
+    // ghec gets the hardcoded initial version even without a changelog file.
+    expect(output).toContain('{% ifversion ghec %}')
+    expect(output).toContain(
+      'first version of the GitHub Enterprise Cloud REST API after date-based versioning',
+    )
   })
 
-  test('skips changelog files with no version sections', async () => {
+  test('injects hardcoded initial version when changelog has no version sections', async () => {
     const githubDir = path.join(tmpDir, 'github')
 
-    // fpt has valid sections
     await createChangelog(
       githubDir,
       'api.github.com',
@@ -292,7 +279,7 @@ No breaking changes.`,
 Content.`,
     )
 
-    // ghec has a changelog but no version sections
+    // ghec still gets the hardcoded initial version when its changelog lacks sections.
     await createChangelog(
       githubDir,
       'ghec',
@@ -305,16 +292,92 @@ This file has no version headings yet.`,
 
     const output = await readFile(outputPath, 'utf-8')
     expect(output).toContain('{% ifversion fpt %}')
-    expect(output).not.toContain('{% ifversion ghec %}')
+    expect(output).toContain('{% ifversion ghec %}')
+    expect(output).toContain(
+      'first version of the GitHub Enterprise Cloud REST API after date-based versioning',
+    )
   })
 
-  test('does not write output when no changelogs are found', async () => {
+  test('writes hardcoded initial versions even when no changelog files exist', async () => {
     const githubDir = path.join(tmpDir, 'github')
     await mkdir(githubDir, { recursive: true })
 
     await syncChangelogs(githubDir, versionNames, outputPath)
 
-    expect(existsSync(outputPath)).toBe(false)
+    // Every product gets a hardcoded initial version entry even with no changelog files.
+    const output = await readFile(outputPath, 'utf-8')
+    expect(output).toContain('{% ifversion fpt %}')
+    expect(output).toContain('{% ifversion ghec %}')
+    expect(output).toContain(
+      'first version of the GitHub Free, Pro & Team REST API after date-based versioning',
+    )
+    expect(output).toContain(
+      'first version of the GitHub Enterprise Cloud REST API after date-based versioning',
+    )
+
+    const { allVersions } = await import('@/versions/lib/all-versions')
+    const ghesVersion = Object.values(allVersions).find((v) => v.shortName === 'ghes')
+    if (!ghesVersion) return
+    expect(output).toContain(`{% ifversion ghes = ${ghesVersion.currentRelease} %}`)
+    expect(output).toContain(
+      'first version of the {% data variables.product.prodname_ghe_server %} REST API after date-based versioning',
+    )
+  })
+
+  test('injects hardcoded initial version for GHES when changelog lacks it', async () => {
+    const { allVersions } = await import('@/versions/lib/all-versions')
+    const ghesVersion = Object.values(allVersions).find((v) => v.shortName === 'ghes')
+    if (!ghesVersion) return
+
+    const release = ghesVersion.currentRelease
+    const githubDir = path.join(tmpDir, 'github')
+    await createChangelog(
+      githubDir,
+      `ghes-${release}`,
+      `# REST API Breaking Changes for GHES ${release}
+
+## Version 2026-03-10
+
+- **GHES breaking change**`,
+    )
+
+    await syncChangelogs(githubDir, versionNames, outputPath)
+
+    const output = await readFile(outputPath, 'utf-8')
+    const ghesBlock = output.split(`{% ifversion ghes = ${release} %}`)[1].split('{% ifversion ')[0]
+    expect(ghesBlock).toContain('GHES breaking change')
+    expect(ghesBlock.match(/## Version 2022-11-28/g)).toHaveLength(1)
+    expect(ghesBlock).toContain(
+      'first version of the {% data variables.product.prodname_ghe_server %} REST API after date-based versioning',
+    )
+    expect(ghesBlock.indexOf('"2026-03-10"')).toBeLessThan(ghesBlock.indexOf('"2022-11-28"'))
+  })
+
+  test('does not duplicate initial version when changelog already includes it', async () => {
+    const githubDir = path.join(tmpDir, 'github')
+
+    await createChangelog(
+      githubDir,
+      'api.github.com',
+      `# Breaking Changes
+
+## Version 2026-03-10
+
+- **Breaking change**
+
+## Version 2022-11-28
+
+No breaking changes.`,
+    )
+
+    await syncChangelogs(githubDir, versionNames, outputPath)
+
+    const output = await readFile(outputPath, 'utf-8')
+
+    // Extract only the fpt ifversion block to avoid counting the hardcoded ghec entry.
+    const fptMatch = output.match(/\{%\s*ifversion fpt\s*%\}([\s\S]*?)\{%\s*ifversion /)?.[1] ?? ''
+    const matches = fptMatch.match(/## Version 2022-11-28/g)
+    expect(matches).toHaveLength(1)
   })
 
   test('combines multiple release changelogs into a single output', async () => {
@@ -348,13 +411,10 @@ No breaking changes.`,
 
     const output = await readFile(outputPath, 'utf-8')
 
-    // Both product versions should be present
     expect(output).toContain('{% ifversion fpt %}')
     expect(output).toContain('{% ifversion ghec %}')
 
-    // FPT should have two apiVersion blocks, GHEC should have one.
-    // Extract the fpt block: everything between {% ifversion fpt %} and the
-    // next {% ifversion (which starts the ghec block).
+    // Split out fpt before ghec; fpt has two apiVersion blocks and ghec has one.
     const afterFpt = output.split('{% ifversion fpt %}')[1]
     const fptBlock = afterFpt.split('{% ifversion ghec %}')[0]
     expect(fptBlock).toContain('"2026-03-10"')
@@ -387,7 +447,7 @@ Change A`,
 
     const output = await readFile(outputPath, 'utf-8')
 
-    // Versions should appear in the same order as the changelog (newest first)
+    // Versions appear in changelog order, newest first.
     const idx2026_06 = output.indexOf('"2026-06-10"')
     const idx2026_03 = output.indexOf('"2026-03-10"')
     const idx2022 = output.indexOf('"2022-11-28"')

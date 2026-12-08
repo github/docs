@@ -1,0 +1,47 @@
+name: Node set up with CFS
+
+description: Set up Node and install locked packages through CFS in private-only jobs.
+
+inputs:
+  registry:
+    description: CFS npm registry from the consuming workflow's Actions variables.
+    required: true
+  tenant-id:
+    description: CFS tenant ID from the consuming workflow's Actions variables.
+    required: true
+  reader-client-id:
+    description: CFS reader application ID from the consuming workflow's Actions variables.
+    required: true
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Cache node_modules
+      uses: actions/cache@v6
+      id: cache-node_modules
+      env:
+        # Cache restore failures are acceptable, so keep the segment timeout short.
+        SEGMENT_DOWNLOAD_TIMEOUT_MINS: '1'
+      with:
+        path: node_modules
+        key: ${{ runner.os }}-node_modules-cfs-${{ hashFiles('package*.json', '.npmrc') }}-${{ hashFiles('.github/actions/node-npm-setup-cfs/action.yml', '.workflow-actions/.github/actions/node-npm-setup-cfs/action.yml') }}
+
+    - name: Setup Node.js
+      uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      with:
+        node-version-file: 'package.json'
+        # Resolve from the Node manifest so CI uses the newest allowed version, not an older cached match.
+        check-latest: true
+        package-manager-cache: false
+
+    - name: Configure CFS for npm
+      uses: github/cfs-at-github/npm@8d8590c15c6a1bcdb77a4b980bcdd2c2fa8870f6
+      with:
+        registry: ${{ inputs.registry }}
+        tenant-id: ${{ inputs.tenant-id }}
+        reader-client-id: ${{ inputs.reader-client-id }}
+
+    - name: Install dependencies
+      if: ${{ steps.cache-node_modules.outputs.cache-hit != 'true' }}
+      shell: bash
+      run: npm ci

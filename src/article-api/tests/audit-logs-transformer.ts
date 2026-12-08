@@ -23,22 +23,16 @@ describe('Audit Logs transformer', () => {
     expect(res.statusCode).toBe(200)
     expect(res.headers['content-type']).toContain('text/markdown')
 
-    // Check for the main heading
     expect(res.body).toContain('# Security log events')
 
-    // Check for intro
     expect(res.body).toContain(
       'Learn about security log events recorded for your personal account.',
     )
 
-    // Check for manual content section heading
     expect(res.body).toContain('## About security log events')
 
-    // Check for new main heading
     expect(res.body).toContain('## Audit log events')
 
-    // Check for category heading
-    // The template renders "### Category"
     expect(res.body).toMatch(/### \w+/)
   })
 
@@ -72,14 +66,31 @@ describe('Audit Logs transformer', () => {
     )
     expect(res.statusCode).toBe(200)
 
-    // Check for event action header
-    // #### `action.name`
     expect(res.body).toMatch(/#### `[\w.]+`/)
 
-    // Check for fields section
-    expect(res.body).toContain('**Fields:**')
+    const body = res.body
+    const hasCommonFields = body.includes('### Common fields')
+    const hasAdditionalFields = body.includes('**Additional fields:**')
+    expect(hasCommonFields || hasAdditionalFields).toBe(true)
 
-    // Check for reference section
+    if (hasCommonFields) {
+      const commonFieldsIndex = body.indexOf('### Common fields')
+      const commonFieldsSection = body.slice(
+        commonFieldsIndex,
+        body.indexOf('\n###', commonFieldsIndex + 1),
+      )
+      expect(commonFieldsSection).toContain('`action`')
+    }
+
+    // Common fields render once in their own section, never repeated per event.
+    if (hasAdditionalFields) {
+      const additionalSections = body.split('**Additional fields:**').slice(1)
+      for (const section of additionalSections) {
+        const fieldsLine = section.split('\n')[0]
+        expect(fieldsLine).not.toContain('`action`')
+      }
+    }
+
     expect(res.body).toContain('**Reference:**')
   })
 
@@ -89,7 +100,6 @@ describe('Audit Logs transformer', () => {
     )
     expect(res.statusCode).toBe(200)
 
-    // The source file has manual content before the marker
     expect(res.body).toContain('## About security log events')
   })
 })

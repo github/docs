@@ -1,17 +1,13 @@
 ---
 title: Setting up external monitoring with OpenTelemetry
-intro: 'Configure external monitoring systems to collect and analyze OpenTelemetry metrics from your {% data variables.product.prodname_ghe_server %} instance.'
+intro: Configure external monitoring systems to collect and analyze OpenTelemetry metrics from your {% data variables.product.prodname_ghe_server %} instance.
 versions:
   feature: ghes-opentelemetry
-type: how_to
 shortTitle: External monitoring OpenTelemetry
+contentType: how-tos
+category:
+  - Monitor and audit your enterprise
 ---
-
-{% ifversion ghes = 3.18 %}
-
-{% data reusables.enterprise.opentelemetry-preview %}
-
-{% endif %}
 
 ## External monitoring approaches
 

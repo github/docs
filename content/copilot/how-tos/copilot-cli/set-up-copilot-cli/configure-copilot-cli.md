@@ -1,20 +1,22 @@
 ---
-title: Configure GitHub Copilot CLI
+title: Configuring GitHub Copilot CLI
 shortTitle: Configure Copilot CLI
-intro: Configure trusted directories, tool access, and path and URL permissions for {% data variables.copilot.copilot_cli_short %}
+intro: Configure trusted directories, tool access, path and URL permissions, and client-side telemetry for {% data variables.copilot.copilot_cli_short %}.
 versions:
   feature: copilot
 contentType: how-tos
 category:
   - Configure Copilot # Copilot discovery page
   - Configure Copilot CLI # Copilot CLI bespoke page
+docsTeamMetrics:
+  - copilot-cli
 ---
 
 ## Introduction
 
 {% data variables.copilot.copilot_cli_short %} has several configuration options that control what it can access and do on your behalf.
 
-This article shows you how to set trusted directories, configure access for tools, and grant permissions to file paths and URLs.
+This article shows you how to set trusted directories, configure access for tools, grant permissions to file paths and URLs, and disable client-side telemetry.
 
 ### Prerequisites
 
@@ -22,7 +24,7 @@ This article shows you how to set trusted directories, configure access for tool
 
 ## Setting trusted directories
 
-Trusted directories control where {% data variables.copilot.copilot_cli_short %} can read, modify, and execute files. Trusting a directory has security implications, see [Security considerations](/copilot/concepts/agents/about-copilot-cli#trusted-directories).
+Trusted directories control where {% data variables.copilot.copilot_cli_short %} can read, modify, and execute files. Trusting a directory has security implications, see [Security considerations](/copilot/concepts/copilot-surfaces/copilot-cli#security-considerations).
 
 ### Choosing to trust a directory
 
@@ -37,22 +39,22 @@ If you choose to trust the directory for future sessions, the trusted directory 
 
 ### Editing trusted directories
 
-You can edit the list of permanently trusted directories.
+You can edit the list of permanently trusted directories. Trusted directories are stored in the automatically managed `config.json` file.
 
-1. Open the CLI’s `config.json` file. By default, it’s stored in a `.copilot` folder under your home directory:
+1. Open the CLI's `config.json` file. By default, it's stored in a `.copilot` folder under your home directory:
 
    * **macOS/Linux**: `~/.copilot/config.json`
    * **Windows**: `$HOME\.copilot\config.json`
 
-  You can change the config location by setting the `COPILOT_HOME` environment variable.
+  You can change the config location by setting the `COPILOT_HOME` environment variable. This would change `~/.copilot/` and `$HOME\.copilot\` in the above paths.
 
-1. Edit the contents of the `trusted_folders` array.
+1. Edit the contents of the `trustedFolders` array.
 
 ## Setting allowed tools
 
-You can control which tools {% data variables.copilot.copilot_cli_short %} can use, either by responding to approval prompts when {% data variables.product.prodname_copilot_short %} attempts to use a tool, or by specifying permissions via command-line flags.
+You can control which tools {% data variables.copilot.copilot_cli_short %} can use, either by responding to approval prompts when {% data variables.product.prodname_copilot_short %} attempts to use a tool, or by specifying permissions via command-line options.
 
-Be aware that allowing tool access has security implications, see [Security considerations](/copilot/concepts/agents/about-copilot-cli#allowed-tools).
+Be aware that allowing tool access has security implications, see [Security considerations](/copilot/concepts/copilot-surfaces/copilot-cli#security-considerations).
 
 In this section, you can learn how to:
 
@@ -64,33 +66,36 @@ In this section, you can learn how to:
 
 ### Allowing a tool for the first time
 
-The first time that {% data variables.product.prodname_copilot_short %} needs to use a tool that may require approval—for example, {% data reusables.cli.tools-needing-approval %}—it will ask you whether you want to allow it to run. Whether you’re prompted can depend on the tool and how it’s being used (such as the arguments provided or whether the tool has been previously approved).
+In manual approval mode, {% data variables.product.prodname_copilot_short %} asks you to approve tool requests that aren't already allowed—{% data reusables.cli.tools-needing-approval %}. Whether you're prompted depends on the permissions in effect and how the tool is being used, such as its arguments or previous approvals.
 
+1. Start an interactive session by running `copilot`, then enter `/permissions manual`.
 1. Prompt {% data variables.product.prodname_copilot_short %} to perform a task that requires a tool. For example:
 
-   ```shell
-   copilot -p "Create a new file called README.md with a project description"
+   ```copilot
+   Create a new file called README.md with a project description
    ```
 
-1. Choose from one of the three options:
+1. If the tool is not already allowed, choose from the available approval options:
 
-   * `1. Yes`
+   * `Yes`
 
       Choose this option to allow {% data variables.product.prodname_copilot_short %} to run this particular command, this time only. The next time it needs to use this tool, it will ask you again.
 
-   * `2. Yes, and approve TOOL for the rest of the running session`
+   * `Yes, and don't ask again ...`
 
-      Choose this option to allow {% data variables.product.prodname_copilot_short %} to use this tool for the duration of the currently running session. It will ask for your approval again in new sessions, or if you resume the current session in the future. If you choose this option, you are allowing {% data variables.product.prodname_copilot_short %} to use this tool in any way it thinks is appropriate.
+      Choose this option to allow the specified commands, MCP tool, or file operations in the current repository or directory without asking again, including in future sessions. Depending on the request, you may instead see an option to approve the tool for the rest of the running session.
 
-      For example, if {% data variables.product.prodname_copilot_short %} asks you to allow it to run the command `rm ./this-file.txt`, and you choose option 2, then {% data variables.product.prodname_copilot_short %} can run any `rm` command (for example, `rm -rf ./*`) during the current run of this session, without asking for your approval.
+      For example, if {% data variables.product.prodname_copilot_short %} asks you to allow it to run the command `rm ./this-file.txt`, and you approve `rm` for the repository, then {% data variables.product.prodname_copilot_short %} can run any `rm` command (for example, `rm -rf ./*`) while working in that repository, without asking for your approval.
 
-   * `3. No, and tell Copilot what to do differently (Esc)`
+   * `No, and tell Copilot what to do differently (Esc)`
 
       Choose this option to cancel the proposed command and instruct {% data variables.product.prodname_copilot_short %} to try a different approach.
 
 ### Allowing tools to be used without manual approval
 
-You can use command-line flags to designate tools that {% data variables.product.prodname_copilot_short %} can use without asking for your approval.
+You can use command-line options to designate tools that {% data variables.product.prodname_copilot_short %} can use without asking for your approval.
+
+Alternatively, to reduce approval prompts without granting blanket permissions, enter `/permissions assisted` in an interactive session. With {% data variables.copilot.assisted_permissions %}, a large language model assesses eligible permission requests and automatically approves those it judges to be safe. Existing permissions and enterprise rules still apply, and requests that still need your approval are put to you. For more information, see [AUTOTITLE](/copilot/concepts/customizations/allowing-safe-commands).
 
 #### Allowing all tools
 
@@ -109,7 +114,7 @@ Use `--deny-tool` to prevent {% data variables.product.prodname_copilot_short %}
 * For example:
 
   ```shell
-  copilot --deny-tool 'shell(git push)'
+  copilot --deny-tool='shell(git push)'
   ```
 
 This option takes precedence over the `--allow-all-tools` and `--allow-tool` options.
@@ -121,7 +126,7 @@ Use `--allow-tool` to allow {% data variables.product.prodname_copilot_short %} 
 * For example:
 
   ```shell
-  copilot --allow-tool 'shell'
+  copilot --allow-tool='shell'
   ```
 
 ### Specifying which tool you want to allow or deny
@@ -139,7 +144,7 @@ Use `shell(COMMAND)` to allow or deny a specific shell command.
 * For example, to prevent {% data variables.product.prodname_copilot_short %} from using any `rm` command, use:
 
   ```shell
-  copilot --deny-tool 'shell(rm)'
+  copilot --deny-tool='shell(rm)'
   ```
 
 For `git` and `gh` commands, specify a particular first-level subcommand to allow or deny.
@@ -147,10 +152,10 @@ For `git` and `gh` commands, specify a particular first-level subcommand to allo
 * For example, to prevent {% data variables.product.prodname_copilot_short %} from using `git push`, use:
 
   ```shell
-  copilot --deny-tool 'shell(git push)'
+  copilot --deny-tool='shell(git push)'
   ```
 
-The tool specification is optional. For example, `copilot --allow-tool 'shell'` allows {% data variables.product.prodname_copilot_short %} to use any shell command without individual approval.
+The tool specification is optional. For example, `copilot --allow-tool='shell'` allows {% data variables.product.prodname_copilot_short %} to use any shell command without individual approval.
 
 #### Allowing or denying `'write'` tools
 
@@ -159,17 +164,17 @@ Use `'write'` to allow or deny tools—other than shell commands—permission to
 * For example, to allow {% data variables.product.prodname_copilot_short %} to edit files without your individual approval, use:
 
   ```shell
-  copilot --allow-tool 'write'
+  copilot --allow-tool='write'
   ```
 
 #### Allowing or denying MCP server tools
 
-Use `'MCP_SERVER_NAME'` to allow or deny a specific tool from the specified MCP server.
+Use `'MCP_SERVER_NAME(TOOL_NAME)'` to allow or deny a specific tool from the specified MCP server.
 
 * For example, to prevent {% data variables.product.prodname_copilot_short %} from using the tool called `tool_name` from the MCP server called `My-MCP-Server`, use:
 
   ```shell
-  copilot --deny-tool 'My-MCP-Server(tool_name)'
+  copilot --deny-tool='My-MCP-Server(tool_name)'
   ```
 
 `MCP_SERVER_NAME` is the name of an MCP server that you have configured.
@@ -187,13 +192,13 @@ To determine exactly which tools {% data variables.product.prodname_copilot_shor
 * To prevent {% data variables.product.prodname_copilot_short %} from using the `rm` and `git push` commands, but automatically allow all other tools, use:
 
   ```shell
-  copilot --allow-all-tools --deny-tool 'shell(rm)' --deny-tool 'shell(git push)'
+  copilot --allow-all-tools --deny-tool='shell(rm)' --deny-tool='shell(git push)'
   ```
 
 * To prevent {% data variables.product.prodname_copilot_short %} from using the tool `tool_name` from the MCP server named `My-MCP-Server`, but allow all other tools from that server to be used without individual approval, use:
 
   ```shell
-  copilot --allow-tool 'My-MCP-Server' --deny-tool 'My-MCP-Server(tool_name)'
+  copilot --allow-tool='My-MCP-Server' --deny-tool='My-MCP-Server(tool_name)'
   ```
 
 ### Limiting available tools
@@ -219,7 +224,7 @@ Path permissions apply to shell commands, file operations (create, edit, view), 
 
 ### Allowing access to all paths
 
-To disable path verification and allow access to any path, use the `--allow-all-paths` flag when starting {% data variables.copilot.copilot_cli_short %}.
+To disable path verification and allow access to any path, use the `--allow-all-paths` option when starting {% data variables.copilot.copilot_cli_short %}.
 
 ### Disallowing access to the temp directory
 
@@ -242,31 +247,55 @@ URL permissions can be persisted for the session or permanently.
 
 ### Disabling URL verification
 
-To disable URL verification, use the `--allow-all-urls` flag.
+To disable URL verification, use the `--allow-all-urls` option.
 
 ### Pre-approving specific domains
 
-To pre-approve specific domains, use `--allow-url <domain>`.
+To pre-approve specific domains, use `--allow-url=DOMAIN`.
 
-* For example, `--allow-url github.com`.
+* For example, `--allow-url=github.com`.
 
 ### Denying specific domains
 
-To deny specific domains, use `--deny-url <domain>`.
+To deny specific domains, use `--deny-url=DOMAIN`.
 
-* For example, `--deny-url github.com`.
+* For example, `--deny-url=github.com`.
 
 ## Allowing all tools, paths, and URLs
 
 To allow all tools, paths and URLs, use `--allow-all`, or its alias, `--yolo`.
 
-This flag combines:
+This option combines:
 * `--allow-all-tools` (skip tool approval).
 * `--allow-all-paths` (disable path verification).
 * `--allow-all-urls` (disables URL verification).
 
-> [!TIP] During an interactive session, you can also enable all permissions with the `/allow-all` or `/yolo` slash commands.
+During an interactive session, you can also enable all permissions with the `/permissions allow-all` slash command, or its aliases `/allow-all` and `/yolo`.
 
-## Next steps
+> [!NOTE] {% data reusables.copilot.disable-bypass %}
+
+## Restrict access to files
+
+The various `--allow-all...` options save you from having to decide whether to allow {% data variables.product.prodname_copilot_short %} to access individual tools, files, and URLs. However, using them widens the scope for {% data variables.product.prodname_copilot_short %} to perform actions that you might not want it to—for example, altering files outside of the repository you are working in.
+
+To mitigate this risk, you can instruct the CLI to sandbox its commands (local sandboxing), or you can run the entire {% data variables.copilot.copilot_cli_short %} session in a cloud sandbox. For more information, see [AUTOTITLE](/copilot/concepts/security-governance-and-network-settings/about-cloud-and-local-sandboxes) and [AUTOTITLE](/copilot/concepts/security-governance-and-network-settings/about-cloud-sandboxes).
+
+## Disabling client-side telemetry
+
+To disable first-party client-side telemetry for the current invocation, start {% data variables.copilot.copilot_cli_short %} with the `--disable-client-telemetry` option:
+
+```shell
+copilot --disable-client-telemetry
+```
+
+This option disables first-party telemetry sent by the CLI, including unrestricted and restricted telemetry. It is not saved in your configuration.
+
+The option does not disable {% data variables.product.github %}'s server-side collection of session data or telemetry. It also does not affect:
+
+* OpenTelemetry exports configured by you or your enterprise.
+* Telemetry sent to an application that uses the {% data variables.copilot.copilot_sdk_short %}, when that application explicitly enables telemetry forwarding as it connects to the CLI.
+
+## Further reading
 
 * [AUTOTITLE](/copilot/how-tos/copilot-cli/customize-copilot)
+* [AUTOTITLE](/copilot/reference/copilot-cli-reference/cli-config-dir-reference)

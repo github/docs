@@ -8,19 +8,24 @@ versions:
   ghec: '*'
 redirect_from:
   - /code-security/code-scanning/introduction-to-code-scanning
-topics:
-  - Code Security
-  - Code scanning
 contentType: concepts
 children:
-  - /about-code-scanning
-  - /about-code-scanning-alerts
-  - /copilot-autofix-for-code-scanning
+  - /code-scanning
+  - /code-scanning-alerts
+  - /risk-assessment
+  - /autofix-for-code-scanning
+  - /ai-scan
+  - /ai-powered-security-detections
+  - /ai-scan-for-repositories
+  - /ai-applications-scanning-for-pull-requests
   - /setup-types
-  - /about-integration-with-code-scanning
+  - /integration-with-code-scanning
   - /sarif-files
+  - /alert-tracking-with-issues
   - /merge-protection
   - /multi-repository-variant-analysis
   - /codeql
   - /tool-status-page
+  - /code-scanning-on-pull-requests
+  - /repository-properties
 ---

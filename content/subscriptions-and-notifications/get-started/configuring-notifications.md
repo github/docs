@@ -1,6 +1,6 @@
 ---
 title: Configuring notifications
-intro: 'Choose the type of activity on {% data variables.product.prodname_dotcom %} that you want to receive notifications for and how you want these updates delivered.'
+intro: Choose the type of activity on {% data variables.product.prodname_dotcom %} that you want to receive notifications for and how you want these updates delivered.
 redirect_from:
   - /articles/about-web-notifications
   - /format-of-notification-emails
@@ -17,10 +17,14 @@ redirect_from:
   - /github/managing-subscriptions-and-notifications-on-github/setting-up-notifications/configuring-notifications
   - /account-and-profile/managing-subscriptions-and-notifications-on-github/setting-up-notifications/configuring-notifications
   - /subscriptions-and-notifications/setting-up-notifications/configuring-notifications
+  - /repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/about-email-notifications-for-pushes-to-your-repository
 versions:
   fpt: '*'
   ghes: '*'
   ghec: '*'
+contentType: get-started
+category:
+  - Set up and customize delivery
 ---
 
 ## Notification delivery options
@@ -43,7 +47,7 @@ The notifications inbox includes triaging options designed specifically for your
 * Save a notification to review later. Saved notifications are flagged in your inbox and kept indefinitely. To view all of your saved notifications, use the `is:saved` query.
 * Unsubscribe and remove a notification from your inbox.
 * Preview the issue or pull request where the notification originates on {% data variables.product.prodname_dotcom %} from within the notifications inbox.
-* See one of the latest reasons you're receiving a notification from your inbox with a `reasons` label.
+* {% ifversion fpt or ghec %}See why you're receiving a notification with a `reason` label. When multiple reasons apply, the label is selected using a consistent priority order.{% else %}See one of the latest reasons you're receiving a notification from your inbox with a `reasons` label.{% endif %}
 * Create custom filters to focus on different notifications when you want.
 * Group notifications in your inbox by repository or date to get a quick overview with less context switching.
 
@@ -51,7 +55,7 @@ In addition, you can receive and triage notifications on your mobile device with
 
 ### Benefits of using an email client for notifications
 
-One benefit of using an email client is that all of your notifications can be kept indefinitely depending on your email client's storage capacity. Your inbox notifications are only kept for 5 months on {% data variables.product.prodname_dotcom %} unless you've marked them as **Saved**. **Saved** notifications are kept indefinitely. For more information about your inbox's retention policy, see [AUTOTITLE](/account-and-profile/managing-subscriptions-and-notifications-on-github/setting-up-notifications/about-notifications#notification-retention-policy).
+One benefit of using an email client is that all of your notifications can be kept indefinitely depending on your email client's storage capacity. Your inbox notifications are only kept for 3 months on {% data variables.product.prodname_dotcom %} unless you've marked them as **Saved**. **Saved** notifications are kept indefinitely. For more information about your inbox's retention policy, see [AUTOTITLE](/subscriptions-and-notifications/concepts/about-notifications#notification-retention-policy).
 
 Sending notifications to your email client also allows you to customize your inbox according to your email client's settings, which can include custom or color-coded labels.
 
@@ -61,7 +65,7 @@ Email notifications also allow flexibility with the types of notifications you r
 
 When you watch a repository, you're subscribing to updates for activity in that repository.
 
-To see repositories that you're watching, go to your [watching page](https://github.com/watching). For more information, see [AUTOTITLE](/account-and-profile/managing-subscriptions-and-notifications-on-github/managing-subscriptions-for-activity-on-github).
+To see repositories that you're watching, go to your [watching page](https://github.com/watching). For more information, see [AUTOTITLE](/subscriptions-and-notifications/how-tos/managing-subscriptions-for-activity-on-github).
 
 You can configure notifications for a repository on the repository page, or on your watching page.
 
@@ -78,13 +82,24 @@ You can customize notifications for a repository. For example, you can choose to
 
 ### Participating in conversations
 
-Anytime you comment in a conversation or when someone @mentions your username, you are participating in a conversation. By default, you are automatically subscribed to a conversation when you participate in it. You can unsubscribe from a conversation you've participated in manually by clicking **Unsubscribe** on the issue or pull request or through the **Unsubscribe** option in the notifications inbox.
+You can become a participant in a conversation in several ways, including:
+* Creating or commenting on a thread.
+* Being assigned to an issue or pull request.
+* Being requested to review a pull request.
+* Having your username or a team you're a member of @mentioned.
 
-{% ifversion update-notification-settings-22 %}For conversations you're watching or participating in, you can choose whether you want to receive notifications on {% data variables.product.company_short %} or by email in your notification settings. For more information, see [Choosing your notification settings](/account-and-profile/managing-subscriptions-and-notifications-on-github/setting-up-notifications/configuring-notifications#choosing-your-notification-settings).
+{% ifversion fpt or ghec %}By default, you receive notifications for conversations you participate in.{% else %}By default, you are automatically subscribed to a conversation when you participate in it.{% endif %} You can unsubscribe from a conversation by clicking **Unsubscribe** on the thread or through the **Unsubscribe** option in the notifications inbox.
+
+{% ifversion fpt or ghec %}
+Team mention notifications reflect current team membership and the mentions that remain in a conversation. If you join a team that is already @mentioned, you can receive notifications for future activity in that conversation. If you leave the team or the team mention is removed, you stop receiving notifications for that reason. You can still receive notifications if another reason applies, such as a manual subscription or your own participation.
+
+{% endif %}
+
+{% ifversion update-notification-settings-22 %}For conversations you're watching or participating in, you can choose whether you want to receive notifications on {% data variables.product.company_short %} or by email in your notification settings. For more information, see [Choosing your notification settings](/subscriptions-and-notifications/get-started/configuring-notifications#choosing-your-notification-settings).
 
 {% else %}
 
-For conversations you're watching or participating in, you can choose whether you want to receive notifications by email or through the notifications inbox. For more information, see [Choosing your notification settings](/account-and-profile/managing-subscriptions-and-notifications-on-github/setting-up-notifications/configuring-notifications#choosing-your-notification-settings).
+For conversations you're watching or participating in, you can choose whether you want to receive notifications by email or through the notifications inbox. For more information, see [Choosing your notification settings](/subscriptions-and-notifications/get-started/configuring-notifications#choosing-your-notification-settings).
 
 ![Screenshot of the "Notification settings" page. "Participating" and "Watching" each have two checkbox options: "Email" and "Web and Mobile".](/assets/images/help/notifications-v2/participating-and-watching-options.png){% endif %}
 
@@ -118,9 +133,7 @@ Choose a default email address where you want to send updates for conversations 
 * Pull request pushes
 * Your own updates, such as when you open, comment on, or close an issue or pull request
 
-Depending on the organization that owns the repository, you can also send notifications to different email addresses. Your organization may require the email address to be verified for a specific domain. For more information, see [AUTOTITLE](/account-and-profile/managing-subscriptions-and-notifications-on-github/setting-up-notifications/configuring-notifications#choosing-where-your-organizations-email-notifications-are-sent).
-
-You can also send notifications for a specific repository to an email address. For more information, see [AUTOTITLE](/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/about-email-notifications-for-pushes-to-your-repository).
+Depending on the organization that owns the repository, you can also send notifications to different email addresses. Your organization may require the email address to be verified for a specific domain. For more information, see [AUTOTITLE](/subscriptions-and-notifications/how-tos/managing-organization-notifications#choosing-where-your-organizations-email-notifications-are-sent).
 
 {% data reusables.notifications-v2.email-notification-caveats %}
 
@@ -145,28 +158,10 @@ The `reply-to` address on each email notification identifies the thread and the 
 {% data reusables.notifications.access_notifications %}
 {% data reusables.notifications-v2.manage-notifications %}
 1. On the notifications settings page, choose how you receive notifications when:
-    * There are updates in repositories you're watching or in a conversation you're participating in. For more information, see [About participating and watching notifications](#about-participating-and-watching-notifications).{% ifversion automatic-watching %}
-    * You gain access to a new repository or you've joined a new team. For more information, see [Automatic watching](#automatic-watching).{% endif %}
+    * There are updates in repositories you're watching or in a conversation you're participating in. For more information, see [About participating and watching notifications](#about-participating-and-watching-notifications).
     * There are new {% data variables.product.prodname_dependabot_alerts %} in your repository. For more information, see [AUTOTITLE](/subscriptions-and-notifications/how-tos/managing-security-notifications).  {% ifversion fpt or ghec %}
     * There are workflow runs updates on repositories set up with {% data variables.product.prodname_actions %}. For more information, see [AUTOTITLE](/subscriptions-and-notifications/how-tos/managing-github-actions-notifications).{% endif %}
     * There are new deploy keys added to repositories that belong to organizations that you're an owner of. For more information, see [AUTOTITLE](/subscriptions-and-notifications/how-tos/managing-organization-notifications).
-
-{% ifversion automatic-watching %}
-
-## Automatic watching
-
-By default, anytime you gain access to a new repository, you will automatically begin watching that repository. Anytime you join a new team, you will automatically be subscribed to updates and receive notifications when that team is @mentioned. If you don't want to automatically be subscribed, you can unselect the automatic watching options in your notification settings.
-
-{% ifversion update-notification-settings-22 %}
-![Screenshot of the toggles for "Automatically watch repositories" and "Automatically watch teams".](/assets/images/help/notifications-v2/automatically-watch-repos-and-teams.png)
-{% else %}
-![Screenshot of "Automatic watching" options for teams and repositories.](/assets/images/help/notifications-v2/automatic-watching-options.png){% endif %}
-
-If "Automatically watch repositories" is disabled, then you will not automatically watch your own repositories. You must navigate to your repository page and choose the watch option.
-
-For more information, see [AUTOTITLE](/account-and-profile/managing-subscriptions-and-notifications-on-github/setting-up-notifications/configuring-notifications#choosing-your-notification-settings).
-
-{% endif %}
 
 ## Configuring your watch settings for an individual repository
 
@@ -177,7 +172,11 @@ You can choose whether to watch or unwatch an individual repository. You can als
 
    If you want to further customize notifications, click **Custom**, then select specific events that you want to be notified of, such as Issues or Pull Requests, in addition to participating and @mentions.
 
+   {% ifversion fpt or ghec %}
+   For example, if you select "Issues", you will receive notifications for updates on every issue in the repository, including existing issues. If you're @mentioned in a pull request in the same repository, you can receive notifications for that conversation and any updates on that specific pull request.
+   {% else %}
    For example, if you select "Issues", you will be notified about, and subscribed to, updates on every issue (including those that existed prior to you selecting this option) in the repository. If you're @mentioned in a pull request in this repository, you'll receive notifications for that too, and you'll be subscribed to updates on that specific pull request, in addition to being notified about issues.
+   {% endif %}
 
 ## Managing your notification settings with {% data variables.product.prodname_mobile %}
 

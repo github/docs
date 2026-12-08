@@ -13,6 +13,8 @@ versions:
   ghes: '*'
   ghec: '*'
 shortTitle: Assign issues & PRs
+category:
+  - Create and work with issues
 ---
 
 ## About issue and pull request assignees
@@ -21,11 +23,17 @@ You can assign multiple people to each issue or pull request, including: yoursel
 
 {% ifversion copilot %}
 
-You may also be able to assign {% data variables.product.prodname_copilot_short %} to an issue, see [AUTOTITLE](/copilot/using-github-copilot/coding-agent/using-copilot-to-work-on-an-issue).
+You may also be able to assign {% data variables.product.prodname_copilot_short %} to an issue, see [AUTOTITLE](/copilot/how-tos/use-copilot-agents/cloud-agent/start-copilot-sessions).
 
 {% endif %}
 
 Both issues and pull requests support up to 10 assignees.
+
+{% ifversion issue-statuses %}
+
+Assigning someone to an issue can also change its status, for example from Backlog to Todo. For more information, see [AUTOTITLE](/issues/tracking-your-work-with-issues/learning-about-issues/about-issue-statuses#automatic-status-changes).
+
+{% endif %}
 
 ## Assigning an individual issue or pull request
 
@@ -51,10 +59,10 @@ Both issues and pull requests support up to 10 assignees.
 
 ## Assigning an issue to {% data variables.product.prodname_copilot_short %}
 
-If you assign an issue to {% data variables.product.prodname_copilot_short %}, {% data variables.product.prodname_copilot_short %} will work autonomously on the issue, creating a pull request and, when it has finished, requesting that you review the pull request. See [AUTOTITLE](/copilot/concepts/about-copilot-coding-agent).
+If you assign an issue to {% data variables.product.prodname_copilot_short %}, {% data variables.product.prodname_copilot_short %} will work autonomously on the issue, creating a pull request and, when it has finished, requesting that you review the pull request. See [AUTOTITLE](/copilot/concepts/agents/cloud-agent/about-cloud-agent).
 
 {% endif %}
 
 ## Further reading
 
-* [AUTOTITLE](/issues/tracking-your-work-with-issues/filtering-and-searching-issues-and-pull-requests)
+* [AUTOTITLE](/issues/tracking-your-work-with-issues/using-issues/filtering-and-searching-issues-and-pull-requests)

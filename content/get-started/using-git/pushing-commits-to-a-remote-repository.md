@@ -58,10 +58,31 @@ For more information on this error, see [AUTOTITLE](/get-started/using-git/deali
 To maintain the security of the repository you're pushing to, {% data variables.product.github %}'s push protection automatically protects you from accidentally committing secrets to public repositories on {% data variables.product.prodname_dotcom_the_website %}. Exposed secrets can pose serious security risks to your repository and your supply chain.
 If {% data variables.product.github %} detects that the commit you're attempting to push contains a supported secret, it blocks the push. In order to resolve the block, you should either:
 
-* **Remove the secret** from your commit(s). For more information, see [Resolving a blocked push](/code-security/secret-scanning/working-with-secret-scanning-and-push-protection/working-with-push-protection-from-the-command-line#resolving-a-blocked-push).
-* **Follow the provided URL** to see options to allow the push. For more information, see [Bypassing push protection](/code-security/secret-scanning/working-with-secret-scanning-and-push-protection/working-with-push-protection-from-the-command-line#bypassing-push-protection)
+* **Remove the secret** from your commit(s). For more information, see [Resolving a blocked push](/code-security/how-tos/secure-your-secrets/work-with-leak-prevention/push-protection-on-the-command-line#resolving-a-blocked-push).
+* **Follow the provided URL** to see options to allow the push. For more information, see [Bypassing push protection](/code-security/how-tos/secure-your-secrets/work-with-leak-prevention/push-protection-on-the-command-line#bypassing-push-protection).
 
-To learn more about push protection, see [AUTOTITLE](/code-security/secret-scanning/working-with-secret-scanning-and-push-protection/push-protection-for-users).
+To learn more about push protection, see [AUTOTITLE](/code-security/how-tos/secure-your-secrets/prevent-future-leaks/manage-user-push-protection).
+
+{% endif %}
+
+{% ifversion sha256-repositories %}
+
+## Dealing with hash algorithm mismatch errors
+
+Each repository uses either the SHA-1 or the SHA-256 hash algorithm. Git can't push or fetch between repositories that use different algorithms. If you try, you'll see one of these errors:
+
+* `fatal: the receiving end does not support this repository's hash algorithm`
+* `fatal: mismatched algorithms: client sha1; server sha256`
+
+You can't change a repository's hash algorithm. To fix the error, create a new repository that uses the matching algorithm:
+
+* If you're pushing a local repository to a new repository on {% data variables.product.github %}, check your local repository's algorithm before creating the new repository by running `git rev-parse --show-object-format`. Select the same algorithm when you create the new repository. Then add it as a remote and push your branch. Replace `NEW-REMOTE-NAME` and `NEW-REMOTE-URL` with the name and URL of the new remote, and replace `BRANCH-NAME` with your branch name:
+
+  
+* If you're fetching into a local repository that you created with `git init`, such as in a script, create the repository with the remote repository's algorithm instead. For example, to fetch from a SHA-256 repository, use `git init --object-format=sha256`.
+* If you cloned an empty SHA-256 repository with a version of Git older than 2.41, your local repository uses SHA-1. Upgrade Git, then clone the repository again into a new directory. If you already made commits, copy your files into the new clone and commit them again. This creates new commit history and doesn't preserve your original commits.
+
+For more information, see [AUTOTITLE](/repositories/creating-and-managing-repositories/about-repositories#about-sha-256-repositories).
 
 {% endif %}
 
@@ -122,9 +143,9 @@ git fetch upstream
 ```
 
 When you're done making local changes, you can push your local branch to GitHub
-and [initiate a pull request](/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests).
+and [initiate a pull request](/pull-requests/reference/pull-requests).
 
-For more information on working with forks, see [AUTOTITLE](/pull-requests/collaborating-with-pull-requests/working-with-forks/syncing-a-fork).
+For more information on working with forks, see [AUTOTITLE](/pull-requests/how-tos/work-with-forks/syncing-a-fork).
 
 ## Further reading
 

@@ -4,10 +4,11 @@ import type { Failbot } from '@github/failbot'
 import type enterpriseServerReleases from '@/versions/lib/enterprise-server-releases.d'
 import type { ValidOcticon } from '@/landings/types'
 import type { Language, Languages } from '@/languages/lib/languages-server'
+import type { JourneyContext } from '@/journeys/lib/journey-path-resolver'
 import type { MiniTocItem } from '@/frame/lib/get-mini-toc-items'
 import type { UIStrings } from '@/frame/components/context/MainContext'
 
-// Shared type for resolved article information used across landing pages and carousels
+// Shared by landing pages and carousels.
 export interface ResolvedArticle {
   title: string
   intro: string
@@ -15,10 +16,7 @@ export interface ResolvedArticle {
   category: string[]
 }
 
-// Throughout our codebase we "extend" the Request object by attaching
-// things to it. For example `req.context = { currentCategory: 'foo' }`.
-// This type aims to match all the custom things we do to requests
-// througout the codebase.
+// ExtendedRequest collects properties middleware attaches to Request, including req.context.
 export type ExtendedRequest = Request & {
   pagePath?: string
   context?: Context
@@ -28,12 +26,9 @@ export type ExtendedRequest = Request & {
   FailBot?: Failbot
 }
 
-// This type is manually maintained based on `schema` in frame/lib/frontmatter.ts
-// We're not auto-generating this from the AJV schema because:
-// 1. It would require significant build tooling (json-schema-to-typescript or similar)
-// 2. The schema is dynamically constructed with version-specific properties
-// 3. Manual maintenance provides better type control and documentation
-// 4. The effort/benefit tradeoff doesn't justify the complexity
+// Hand-maintained to match schema in frame/lib/frontmatter.ts.
+// Generating it from the AJV schema would need extra build tooling because
+// the schema is built dynamically with version-specific properties.
 export type PageFrontmatter = {
   title: string
   versions: FrontmatterVersions
@@ -46,6 +41,7 @@ export type PageFrontmatter = {
   subcategory?: boolean
   hidden?: boolean
   noEarlyAccessBanner?: boolean
+  hideSidebar?: boolean
   earlyAccessToc?: string
   layout?: string | boolean
   redirect_from?: string[]
@@ -56,14 +52,8 @@ export type PageFrontmatter = {
   effectiveDate?: string
   featuredLinks?: FeaturedLinks
   changelog?: ChangeLog
-  type?: string
   contentType?: string
-  topics?: string[]
-  includeGuides?: string[]
-  learningTracks?: string[]
   beta_product?: boolean
-  product_video?: boolean
-  product_video_transcript?: string
   interactive?: boolean
   communityRedirect?: {
     name: string
@@ -74,6 +64,7 @@ export type PageFrontmatter = {
   childGroups?: ChildGroup[]
   sidebarLink?: SidebarLink
   spotlight?: SpotlightItem[]
+  filters?: Array<'category' | 'surface' | 'complexity'>
 }
 
 type FeaturedLinks = {
@@ -82,11 +73,6 @@ type FeaturedLinks = {
   guideCards?: string[]
   popular?: string[]
   popularHeading?: string
-  videos?: {
-    title: string
-    href: string
-  }[]
-  videoHeadings?: string
 }
 
 export type ChildGroup = {
@@ -126,9 +112,10 @@ type Redirects = {
 }
 
 export type Context = {
-  // Allows dynamic properties like features & version shortnames as keys
+  // Context allows dynamic keys for features and version short names.
   [key: string]: unknown
   currentCategory?: string
+  currentJourneyTrack?: JourneyContext | null
   error?: Error
   siteTree?: SiteTree
   pages?: Record<string, Page>
@@ -158,6 +145,7 @@ export type Context = {
   getDottedData?: (dottedPath: string) => unknown
   initialRestVersioningReleaseDate?: string
   initialRestVersioningReleaseDateLong?: string
+  defaultRestApiVersion?: string
   nonEnterpriseDefaultVersion?: string
   enterpriseServerVersions?: string[]
   enterpriseServerReleases?: typeof enterpriseServerReleases
@@ -165,7 +153,6 @@ export type Context = {
   redirectNotFound?: string
   earlyAccessPageLinks?: string
   changelogUrl?: string
-  whatsNewChangelog?: ChangelogItem[]
   secretScanningData?: SecretScanningData[]
   ghesReleases?: GHESRelease[]
   ghesReleaseNotes?: GHESReleasePatch[]
@@ -183,48 +170,15 @@ export type Context = {
   breadcrumbs?: Breadcrumb[]
   glossaries?: Glossary[]
   currentProductName?: string
-  productCommunityExamples?: ProductExample[]
-  productUserExamples?: ProductExample[]
   productGroups?: ProductGroup[]
   featuredLinks?: FeaturedLinksExpanded
-  currentLearningTrack?: LearningTrack | null
+  carousels?: Record<string, ResolvedArticle[]>
   renderedPage?: string
+  renderedPageHast?: import('hast').Root
   miniTocItems?: MiniTocItem[]
   markdownRequested?: boolean
+  markdownViaUrl?: boolean
 }
-export type LearningTracks = {
-  [group: string]: {
-    [track: string]: {
-      title: string
-      description: string
-      versions?: FrontmatterVersions
-      guides: string[]
-    }
-  }
-}
-export type LearningTrack = {
-  trackName: string
-  trackProduct: string
-  trackTitle: string
-  numberOfGuides?: number
-  currentGuideIndex?: number
-  nextGuide?: {
-    href: string
-    title: string | undefined
-  }
-  prevGuide?: {
-    href: string
-    title: string | undefined
-  }
-}
-
-export type TrackGuide = {
-  href: string
-  page: Page
-  title: string
-  intro: string
-}
-
 export type FeaturedLinkExpanded = {
   href: string
   title: string
@@ -268,6 +222,7 @@ export type ToC = {
   octicon: ValidOcticon | null
   category: string[] | null
   complexity: string[] | null
+  surface: string[] | null
   industry: string[] | null
   childTocItems: ToC[]
 }
@@ -313,12 +268,6 @@ export type ReleaseNotes = {
   }
 }
 
-export type ChangelogItem = {
-  title: string
-  date: string
-  href: string
-}
-
 export type SecretScanningData = {
   provider: string
   supportedSecret: string
@@ -328,13 +277,11 @@ export type SecretScanningData = {
   isPrivateWithGhas: boolean
   hasPushProtection: boolean
   hasValidityCheck: boolean | string
-  hasExtendedMetadata?: boolean
-  ismultipart?: boolean
+  hasExtendedMetadata?: boolean | string
   base64Supported: boolean
   isduplicate: boolean
 }
 
-// Language and Languages types are imported at the top from languages-server
 export type { Language, Languages }
 
 export type Permalink = {
@@ -386,11 +333,19 @@ export type Page = {
   octicon?: string
   category?: string[]
   complexity?: string[]
+  surface?: string[]
   industry?: string[]
   sidebarLink?: SidebarLink
-  type?: string
   contentType?: string
+  docsTeamMetrics?: string[]
   children?: string[]
+  introPlainText?: string
+  noEarlyAccessBanner?: boolean
+  hideSidebar?: boolean
+  communityRedirect?: {
+    name: string
+    href: string
+  }
 }
 
 export type SidebarLink = {
@@ -475,17 +430,9 @@ export type AllVersions = {
   [name: string]: Version
 }
 
-// Use this when constructing a URLSearchParams object from a `req.query`.
-// E.g. `const sp = new URLSearchParams(req.query as URLSearchParamsTypes)`
-// It's useful because otherwise you might get a TypeScript error that
-// is not possible to happen at runtime.
+// Cast req.query to this type when building URLSearchParams.
+// TypeScript rejects values that are safe at runtime.
 export type URLSearchParamsTypes = string | string[][] | Record<string, string> | URLSearchParams
-
-export type ProductExample = {
-  repo?: string
-  user?: string
-  description: string
-}
 
 export type FeatureData = {
   [key: string]: Versions
@@ -494,8 +441,7 @@ export type Versions = {
   versions: FrontmatterVersions
 }
 
-// Used for parsing .md pages with YAML frontmatter
-// This is not the full list available in the frontmatter schema
+// Fields parsed from .md frontmatter; the full schema allows more fields.
 export type MarkdownFrontmatter = {
   title: string
   shortTitle?: string
@@ -504,6 +450,5 @@ export type MarkdownFrontmatter = {
   versions: FrontmatterVersions
   subcategory?: boolean
   hidden?: boolean
-  type?: string
   contentType?: string
 }

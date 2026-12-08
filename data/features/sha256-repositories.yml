@@ -1,0 +1,6 @@
+# Reference: #25272
+# SHA-256 repositories (public preview)
+# Not currently scheduled for GHES
+versions:
+  fpt: '*'
+  ghec: '*'

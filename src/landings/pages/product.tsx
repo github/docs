@@ -1,12 +1,13 @@
 import { useEffect } from 'react'
 import { GetServerSideProps } from 'next'
+import type { Response } from 'express'
 import { useRouter } from 'next/router'
 
-// "legacy" javascript needed to maintain existing functionality
-// typically operating on elements **within** an article.
-import copyCode from '@/frame/components/lib/copy-code'
+import type { ExtendedRequest } from '@/types'
+import type { JourneyTrack } from '@/journeys/lib/journey-path-resolver'
+
+// Article pages need this script for behavior inside rendered article content.
 import toggleAnnotation from '@/frame/components/lib/toggle-annotations'
-import wrapCodeTerms from '@/frame/components/lib/wrap-code-terms'
 
 import {
   MainContextT,
@@ -16,25 +17,12 @@ import {
 } from '@/frame/components/context/MainContext'
 
 import {
-  getProductLandingContextFromRequest,
-  ProductLandingContextT,
-  ProductLandingContext,
-} from '@/landings/components/ProductLandingContext'
-import {
-  getProductGuidesContextFromRequest,
-  ProductGuidesContextT,
-  ProductGuidesContext,
-} from '@/landings/components/ProductGuidesContext'
-
-import {
   getArticleContextFromRequest,
   ArticleContextT,
   ArticleContext,
 } from '@/frame/components/context/ArticleContext'
 import { ArticlePage } from '@/frame/components/article/ArticlePage'
 
-import { ProductLanding } from '@/landings/components/ProductLanding'
-import { ProductGuides } from '@/landings/components/ProductGuides'
 import { TocLanding } from '@/landings/components/TocLanding'
 import { CategoryLanding } from '@/landings/components/CategoryLanding'
 import {
@@ -57,15 +45,11 @@ import { DiscoveryLanding } from '@/landings/components/discovery/DiscoveryLandi
 import { JourneyLanding } from '@/landings/components/journey/JourneyLanding'
 
 function initiateArticleScripts() {
-  copyCode()
-  wrapCodeTerms()
   toggleAnnotation()
 }
 
 type Props = {
   mainContext: MainContextT
-  productLandingContext?: ProductLandingContextT
-  productGuidesContext?: ProductGuidesContextT
   tocLandingContext?: TocLandingContextT
   articleContext?: ArticleContextT
   categoryLandingContext?: CategoryLandingContextT
@@ -75,8 +59,6 @@ type Props = {
 }
 const GlobalPage = ({
   mainContext,
-  productLandingContext,
-  productGuidesContext,
   tocLandingContext,
   articleContext,
   categoryLandingContext,
@@ -87,9 +69,9 @@ const GlobalPage = ({
   const router = useRouter()
 
   useEffect(() => {
-    // https://stackoverflow.com/a/67063998
-    initiateArticleScripts() // on initiate page
-    router.events.on('routeChangeComplete', initiateArticleScripts) // on client side route
+    // Mount and route-change init; Next.js keeps this mounted: https://stackoverflow.com/a/67063998
+    initiateArticleScripts()
+    router.events.on('routeChangeComplete', initiateArticleScripts)
     return () => {
       router.events.off('routeChangeComplete', initiateArticleScripts)
     }
@@ -114,22 +96,11 @@ const GlobalPage = ({
         <JourneyLanding />
       </LandingContext.Provider>
     )
-  } else if (productLandingContext) {
-    content = (
-      <ProductLandingContext.Provider value={productLandingContext}>
-        <ProductLanding />
-      </ProductLandingContext.Provider>
-    )
-  } else if (productGuidesContext) {
-    content = (
-      <ProductGuidesContext.Provider value={productGuidesContext}>
-        <ProductGuides />
-      </ProductGuidesContext.Provider>
-    )
   } else if (categoryLandingContext) {
     content = (
       <CategoryLandingContext.Provider value={categoryLandingContext}>
-        <CategoryLanding />
+        {/* Remount per page so filter state does not carry over between category landings. */}
+        <CategoryLanding key={mainContext.relativePath || router.asPath} />
       </CategoryLandingContext.Provider>
     )
   } else if (tocLandingContext) {
@@ -145,9 +116,7 @@ const GlobalPage = ({
       </ArticleContext.Provider>
     )
   } else {
-    // In local dev, when Next.js needs the initial compiled version
-    // it will request `/_next/static/webpack/$HASH.webpack.hot-update.json`
-    // or `/_next/webpack-hmr` and then we just let the `content` be undefined.
+    // Let Next.js hot-reload probes render empty content during local development.
     if (
       !(router.asPath.startsWith('/_next/static/') || router.asPath.startsWith('/_next/webpack'))
     ) {
@@ -161,8 +130,8 @@ const GlobalPage = ({
 export default GlobalPage
 
 export const getServerSideProps: GetServerSideProps<Props> = async (context) => {
-  const req = context.req as any
-  const res = context.res as any
+  const req = context.req as unknown as ExtendedRequest
+  const res = context.res as unknown as Response
 
   const props: Props = {
     mainContext: await getMainContext(req, res),
@@ -171,49 +140,50 @@ export const getServerSideProps: GetServerSideProps<Props> = async (context) => 
 
   const additionalUINamespaces: string[] = []
 
-  // This looks a little funky, but it's so we only send one context's data to the client
+  // Send only the active page context to the client to avoid unused page data.
   if (currentLayoutName === 'bespoke-landing') {
     props.bespokeContext = await getLandingContextFromRequest(req, 'bespoke')
     additionalUINamespaces.push('product_landing', 'carousels')
   } else if (currentLayoutName === 'journey-landing') {
     props.journeyContext = await getLandingContextFromRequest(req, 'journey')
 
-    // journey tracks are resolved in middleware and added to the request
-    // so we need to add them to the journey context here
-    if ((req.context.page as any).resolvedJourneyTracks) {
-      props.journeyContext.journeyTracks = (req.context.page as any).resolvedJourneyTracks
+    // Middleware resolves journey tracks, so add them to the journey context before rendering.
+    const page = req.context?.page as { resolvedJourneyTracks?: JourneyTrack[] } | undefined
+    if (page?.resolvedJourneyTracks) {
+      props.journeyContext.journeyTracks = page.resolvedJourneyTracks
     }
 
     additionalUINamespaces.push('journey_landing', 'product_landing')
   } else if (currentLayoutName === 'discovery-landing') {
     props.discoveryContext = await getLandingContextFromRequest(req, 'discovery')
     additionalUINamespaces.push('product_landing', 'carousels')
-  } else if (currentLayoutName === 'product-landing') {
-    props.productLandingContext = await getProductLandingContextFromRequest(req)
-    additionalUINamespaces.push('product_landing')
-  } else if (currentLayoutName === 'product-guides') {
-    props.productGuidesContext = getProductGuidesContextFromRequest(req)
-    additionalUINamespaces.push('product_guides', 'product_landing')
   } else if (relativePath?.endsWith('index.md')) {
     if (currentLayoutName === 'category-landing') {
-      props.categoryLandingContext = getCategoryLandingContextFromRequest(req)
+      props.categoryLandingContext = getCategoryLandingContextFromRequest(
+        req as unknown as Parameters<typeof getCategoryLandingContextFromRequest>[0],
+      )
     } else {
-      props.tocLandingContext = getTocLandingContextFromRequest(req)
-      if (props.tocLandingContext.currentLearningTrack?.trackName) {
-        additionalUINamespaces.push('learning_track_nav')
-      }
+      props.tocLandingContext = getTocLandingContextFromRequest(
+        req as unknown as Parameters<typeof getTocLandingContextFromRequest>[0],
+      )
     }
   } else if (props.mainContext.page) {
-    // All articles that might have hover cards needs this
+    // Articles need the popovers namespace for hover cards.
     additionalUINamespaces.push('popovers')
 
-    props.articleContext = getArticleContextFromRequest(req)
-    if (props.articleContext.currentLearningTrack?.trackName) {
-      additionalUINamespaces.push('learning_track_nav')
-    }
+    props.articleContext = getArticleContextFromRequest(
+      req as unknown as Parameters<typeof getArticleContextFromRequest>[0],
+    )
     if (props.articleContext.currentJourneyTrack?.trackId) {
       additionalUINamespaces.push('journey_track_nav')
     }
+  }
+
+  // Filter per request because every version shares one Page instance.
+  const landingContext = props.bespokeContext ?? props.journeyContext ?? props.discoveryContext
+  if (landingContext?.introLinks && req.context) {
+    const { getIntroLinksForVersion } = await import('@/landings/lib/intro-links')
+    landingContext.introLinks = getIntroLinksForVersion(landingContext.introLinks, req.context)
   }
 
   addUINamespaces(req, props.mainContext.data.ui, additionalUINamespaces)

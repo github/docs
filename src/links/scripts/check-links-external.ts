@@ -1,25 +1,16 @@
-/**
- * External Link Checker
- *
- * Validates external URLs in content files.
- * Designed to run weekly with aggressive caching.
- *
- * Usage:
- *   npm run check-links-external
- *   npm run check-links-external -- --max 100
- *
- * Environment variables:
- *   GITHUB_TOKEN - For creating issue reports
- *   ACTION_RUN_URL - Link to the action run
- *   CREATE_REPORT - Whether to create an issue report (default: false)
- *   REPORT_REPOSITORY - Repository to create report issues in
- *   CACHE_MAX_AGE_DAYS - How long to cache URL check results (default: 7)
- */
+// Validates external URLs in content and reusable files with caching for weekly runs.
+// Usage: npm run check-links-external
+// Usage: npm run check-links-external -- --max 100
+// GITHUB_TOKEN creates issue reports and checks GitHub API repo URLs.
+// ACTION_RUN_URL links to the action run.
+// CREATE_REPORT creates an issue report when true, default false.
+// REPORT_REPOSITORY sets the repository for report issues.
+// CACHE_MAX_AGE_DAYS sets how long to cache URL results, default 7.
+// DOMAIN_CONCURRENCY sets how many domains run concurrently, default 10.
 
 import { program } from 'commander'
 import chalk from 'chalk'
 import fs from 'fs'
-import { glob } from 'glob'
 import { JSONFilePreset } from 'lowdb/node'
 
 import { extractLinksFromMarkdown } from '@/links/lib/extract-links'
@@ -34,25 +25,27 @@ import github from '@/workflows/github'
 import excludedLinks from '@/links/lib/excluded-links'
 import * as coreLib from '@actions/core'
 
-// Cache configuration
 const CACHE_FILE = process.env.EXTERNAL_LINK_CACHE_FILE || 'external-link-cache.json'
 const CACHE_MAX_AGE_DAYS = parseInt(process.env.CACHE_MAX_AGE_DAYS || '7', 10)
 const CACHE_MAX_AGE_MS = CACHE_MAX_AGE_DAYS * 24 * 60 * 60 * 1000
 
-// Request configuration
-const REQUEST_TIMEOUT_MS = 30000 // 30 seconds
-const REQUEST_DELAY_MS = 100 // 100ms between requests to avoid rate limiting
+const REQUEST_TIMEOUT_MS = 30000
+const REQUEST_DELAY_MS = 100 // Spaces requests to avoid rate limiting a single domain.
+const DEFAULT_DOMAIN_CONCURRENCY = 10
 
-// Create a set for fast lookups of excluded links
 const excludedLinksSet = new Set(excludedLinks.map(({ is }) => is).filter(Boolean))
 const excludedLinksPrefixes = excludedLinks.map(({ startsWith }) => startsWith).filter(Boolean)
+
+// The REST changelog sync overwrites this file with upstream absolute docs.github.com URLs, so editors cannot convert them.
+const SELF_REFERENTIAL_EXEMPT_FILES = new Set([
+  'data/reusables/rest-api/breaking-changes-changelog.md',
+])
 
 function isExcludedLink(href: string): boolean {
   if (excludedLinksSet.has(href)) return true
   return excludedLinksPrefixes.some((prefix) => prefix && href.startsWith(prefix))
 }
 
-// Cache type
 interface CacheEntry {
   timestamp: number
   ok: boolean
@@ -64,22 +57,43 @@ interface CacheData {
   urls: Record<string, CacheEntry>
 }
 
-/**
- * Sleep for a given number of milliseconds
- */
+interface LinkOccurrence {
+  file: string
+  line: number
+  href: string
+}
+
+// Normalizes URLs for deduplication by dropping fragments and root trailing slashes.
+// Example: https://www.githubstatus.com/ becomes https://www.githubstatus.com.
+function normalizeUrl(href: string): string {
+  const withoutFragment = href.split('#')[0]
+  try {
+    const parsed = new URL(withoutFragment)
+    if (parsed.pathname === '/' && !parsed.search) {
+      return parsed.origin
+    }
+  } catch {
+    // Malformed URLs stay unchanged so the checker can report them later.
+  }
+  return withoutFragment
+}
+
+function isDocsGithubUrl(url: string): boolean {
+  try {
+    return new URL(url).hostname === 'docs.github.com'
+  } catch {
+    return false
+  }
+}
+
 function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms))
 }
 
-/**
- * Check a single external URL
- * Uses HEAD first, falls back to GET if HEAD returns 4xx/5xx
- */
 async function checkUrl(
   url: string,
   cache: CacheData,
 ): Promise<{ ok: boolean; statusCode?: number; error?: string; cached: boolean }> {
-  // Check cache first
   const cached = cache.urls[url]
   if (cached) {
     const age = Date.now() - cached.timestamp
@@ -90,16 +104,15 @@ async function checkUrl(
 
   const headers = { 'User-Agent': 'GitHub-Docs-Link-Checker/1.0' }
 
-  // Try HEAD first (faster, less data)
+  // HEAD transfers less data, so try it before GET.
   let response = await fetchWithTimeout(url, 'HEAD', headers)
 
-  // Fall back to GET if HEAD fails (some servers don't support HEAD properly)
+  // Some servers reject HEAD, so retry failing HTTP responses with GET.
   if (response && !response.ok && response.status >= 400) {
     response = await fetchWithTimeout(url, 'GET', headers)
   }
 
   if (!response) {
-    // Timeout or network error
     return { ok: false, error: 'Request timed out or failed', cached: false }
   }
 
@@ -110,7 +123,6 @@ async function checkUrl(
     cached: false,
   }
 
-  // Update cache
   cache.urls[url] = {
     timestamp: Date.now(),
     ok: result.ok,
@@ -121,9 +133,6 @@ async function checkUrl(
   return result
 }
 
-/**
- * Fetch with timeout, returns null on error
- */
 async function fetchWithTimeout(
   url: string,
   method: 'HEAD' | 'GET',
@@ -147,14 +156,133 @@ async function fetchWithTimeout(
   }
 }
 
-/**
- * Extract all external links from content files
- */
-async function extractAllExternalLinks(): Promise<Map<string, { file: string; line: number }[]>> {
-  const links = new Map<string, { file: string; line: number }[]>()
+function isGithubRepoRootUrl(url: string): { owner: string; repo: string } | null {
+  try {
+    const parsed = new URL(url)
+    if (parsed.hostname !== 'github.com') return null
+    const segments = parsed.pathname.split('/').filter(Boolean)
+    if (segments.length === 2) return { owner: segments[0], repo: segments[1] }
+  } catch {
+    // Malformed URLs are not GitHub repo-root URLs.
+  }
+  return null
+}
 
-  // Find all Markdown files
-  const files = await glob('content/**/*.md')
+// GitHub repo-root URLs use the REST API to check that the repository exists and is public.
+async function checkGithubRepoUrl(
+  url: string,
+  owner: string,
+  repo: string,
+  cache: CacheData,
+): Promise<{
+  ok: boolean
+  statusCode?: number
+  error?: string
+  cached: boolean
+  fallbackAllowed?: boolean
+}> {
+  const cached = cache.urls[url]
+  if (cached) {
+    const age = Date.now() - cached.timestamp
+    if (age < CACHE_MAX_AGE_MS) {
+      return {
+        ok: cached.ok,
+        statusCode: cached.statusCode,
+        error: cached.error,
+        cached: true,
+      }
+    }
+  }
+
+  const apiUrl = `https://api.github.com/repos/${owner}/${repo}`
+  const headers: Record<string, string> = {
+    'User-Agent': 'GitHub-Docs-Link-Checker/1.0',
+    Accept: 'application/vnd.github+json',
+    'X-GitHub-Api-Version': '2022-11-28',
+  }
+  if (process.env.GITHUB_TOKEN) {
+    headers['Authorization'] = `Bearer ${process.env.GITHUB_TOKEN}`
+  }
+
+  const controller = new AbortController()
+  const timeoutHandle = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS)
+
+  try {
+    const response = await fetch(apiUrl, {
+      method: 'GET',
+      signal: controller.signal,
+      headers,
+    })
+    clearTimeout(timeoutHandle)
+
+    let result: {
+      ok: boolean
+      statusCode?: number
+      error?: string
+      cached: boolean
+      fallbackAllowed?: boolean
+    }
+
+    if (response.ok) {
+      const data = (await response.json()) as { html_url?: string; private?: boolean }
+
+      if (data.private) {
+        result = {
+          ok: false,
+          statusCode: response.status,
+          error: 'Repository is private',
+          cached: false,
+          fallbackAllowed: true,
+        }
+      } else {
+        result = {
+          ok: true,
+          statusCode: response.status,
+          cached: false,
+          fallbackAllowed: false,
+        }
+      }
+    } else {
+      result = {
+        ok: false,
+        statusCode: response.status,
+        error: `HTTP ${response.status}`,
+        cached: false,
+        fallbackAllowed: [401, 403, 404, 429].includes(response.status) || response.status >= 500,
+      }
+    }
+
+    // Cache only successful API repo checks; direct HTTP classifies non-repo URLs like github.com/settings/tokens.
+    if (result.ok) {
+      cache.urls[url] = {
+        timestamp: Date.now(),
+        ok: result.ok,
+        statusCode: result.statusCode,
+        error: result.error,
+      }
+    }
+
+    return result
+  } catch {
+    clearTimeout(timeoutHandle)
+    return {
+      ok: false,
+      error: 'Request timed out or failed',
+      cached: false,
+      fallbackAllowed: true,
+    }
+  }
+}
+
+async function extractAllExternalLinks(): Promise<Map<string, LinkOccurrence[]>> {
+  const links = new Map<string, LinkOccurrence[]>()
+
+  const files = await Array.fromAsync(
+    // Generated CodeQL query tables add hundreds of codeql.github.com URLs that editors cannot fix by hand.
+    fs.promises.glob(['content/**/*.md', 'data/reusables/**/*.md'], {
+      exclude: ['**/README.md', 'data/reusables/**/codeql-query-tables/**'],
+    }),
+  )
   console.log(`Found ${files.length} Markdown files to scan`)
 
   const extractStart = Date.now()
@@ -165,23 +293,21 @@ async function extractAllExternalLinks(): Promise<Map<string, { file: string; li
     const result = extractLinksFromMarkdown(content)
     const fileMs = Date.now() - fileStart
 
-    // Warn if a single file takes longer than 1 second (possible regex issue)
+    // A slow file may mean a pathological regex in the extractor.
     if (fileMs > 1000) {
       console.warn(`  ⚠️  Slow extraction: ${file} took ${(fileMs / 1000).toFixed(1)}s`)
     }
 
     for (const link of result.externalLinks) {
-      // Only check HTTPS links
       if (!link.href.startsWith('https://')) continue
       if (isExcludedLink(link.href)) continue
 
-      // Normalize URL (remove anchors for checking)
-      const url = link.href.split('#')[0]
+      const url = normalizeUrl(link.href)
 
       if (!links.has(url)) {
         links.set(url, [])
       }
-      links.get(url)!.push({ file, line: link.line })
+      links.get(url)!.push({ file, line: link.line, href: link.href })
     }
 
     if ((i + 1) % 500 === 0) {
@@ -196,14 +322,16 @@ async function extractAllExternalLinks(): Promise<Map<string, { file: string; li
   return links
 }
 
-/**
- * Main entry point
- */
 async function main() {
   program
     .name('check-links-external')
     .description('External link checker with caching')
     .option('--max <number>', 'Maximum number of URLs to check', parseInt)
+    .option(
+      '--domain-concurrency <number>',
+      'Number of domains to process concurrently',
+      String(DEFAULT_DOMAIN_CONCURRENCY),
+    )
     .option('--verbose', 'Verbose output')
     .option('--dry-run', "Extract links but don't check them")
     .parse()
@@ -214,12 +342,10 @@ async function main() {
   console.log(chalk.blue('🌐 External Link Checker'))
   console.log('')
 
-  // Load cache
   const defaultData: CacheData = { urls: {} }
   const db = await JSONFilePreset<CacheData>(CACHE_FILE, defaultData)
   await db.read()
 
-  // Report cache stats
   const now = Date.now()
   let freshCount = 0
   let staleCount = 0
@@ -233,15 +359,25 @@ async function main() {
   console.log(`Cache: ${freshCount} fresh, ${staleCount} stale entries`)
   console.log('')
 
-  // Extract all external links
-  console.log('Extracting external links from content files...')
+  console.log('Extracting external links from content and reusable files...')
   const allLinks = await extractAllExternalLinks()
+
+  // Report docs.github.com links separately because they can become internal links.
+  const selfReferentialLinks = new Map<string, LinkOccurrence[]>()
+  for (const [url, occurrences] of allLinks) {
+    if (isDocsGithubUrl(url)) {
+      const convertible = occurrences.filter((occ) => !SELF_REFERENTIAL_EXEMPT_FILES.has(occ.file))
+      if (convertible.length > 0) selfReferentialLinks.set(url, convertible)
+      allLinks.delete(url)
+    }
+  }
+
   console.log(`Found ${allLinks.size} unique external URLs`)
+  console.log(`Found ${selfReferentialLinks.size} self-referential docs.github.com URLs`)
   console.log('')
 
   if (options.dryRun) {
     console.log('Dry run mode - not checking URLs')
-    // Show sample of URLs
     const sample = Array.from(allLinks.keys()).slice(0, 20)
     for (const url of sample) {
       console.log(`  ${url}`)
@@ -252,106 +388,181 @@ async function main() {
     process.exit(0)
   }
 
-  // Check URLs
   const brokenLinks: BrokenLink[] = []
   let checkedCount = 0
   let cachedCount = 0
 
   const urls = Array.from(allLinks.keys())
   const maxUrls = options.max ? Math.min(options.max, urls.length) : urls.length
+  const domainConcurrency = Math.max(
+    1,
+    parseInt(process.env.DOMAIN_CONCURRENCY || options.domainConcurrency, 10),
+  )
+  let malformedCount = 0
 
-  console.log(`Checking ${maxUrls} URLs (may take a while)...`)
-
+  // Group by hostname to check domains in parallel without overlapping requests to one domain.
+  const urlsByDomain = new Map<string, string[]>()
   for (let i = 0; i < maxUrls; i++) {
     const url = urls[i]
-    const occurrences = allLinks.get(url)!
-
-    const result = await checkUrl(url, db.data)
-    checkedCount++
-
-    if (result.cached) {
-      cachedCount++
-    }
-
-    if (!result.ok) {
+    try {
+      const hostname = new URL(url).hostname
+      if (!urlsByDomain.has(hostname)) urlsByDomain.set(hostname, [])
+      urlsByDomain.get(hostname)!.push(url)
+    } catch {
+      malformedCount++
+      checkedCount++
+      const occurrences = allLinks.get(url)!
       for (const occ of occurrences) {
         brokenLinks.push({
-          href: url,
+          href: occ.href,
           file: occ.file,
           lines: [occ.line],
-          statusCode: result.statusCode,
-          errorMessage: result.error,
+          errorMessage: 'Malformed URL',
         })
       }
-
-      if (options.verbose) {
-        console.log(`  ❌ ${url} - ${result.error || `HTTP ${result.statusCode}`}`)
-      }
-    } else if (options.verbose && !result.cached) {
-      console.log(`  ✅ ${url}`)
-    }
-
-    // Progress update every 100 URLs
-    if (checkedCount % 100 === 0) {
-      const elapsed = ((Date.now() - startTime) / 1000).toFixed(0)
-      const rate = (checkedCount / (Date.now() - startTime)) * 1000 * 60
-      const remaining = maxUrls - checkedCount
-      const etaMin = (remaining / rate).toFixed(0)
-      console.log(
-        `  Checked ${checkedCount}/${maxUrls} URLs (${cachedCount} cached) — ${elapsed}s elapsed, ~${etaMin}m remaining`,
-      )
-    }
-
-    // Small delay between non-cached requests to avoid rate limiting
-    if (!result.cached) {
-      await sleep(REQUEST_DELAY_MS)
     }
   }
 
-  // Save cache
+  const queuedUrlCount = Array.from(urlsByDomain.values()).reduce(
+    (count, domainUrls) => count + domainUrls.length,
+    0,
+  )
+  const plannedTotal = queuedUrlCount + malformedCount
+
+  console.log(
+    `Checking ${plannedTotal} URLs across ${urlsByDomain.size} domains (up to ${domainConcurrency} domains at once)...`,
+  )
+
+  // One domain runs sequentially to respect REQUEST_DELAY_MS.
+  async function checkDomainUrls(domainUrls: string[]): Promise<void> {
+    for (const url of domainUrls) {
+      const occurrences = allLinks.get(url)!
+      const repoInfo = isGithubRepoRootUrl(url)
+      let result: {
+        ok: boolean
+        statusCode?: number
+        error?: string
+        cached: boolean
+        fallbackAllowed?: boolean
+      }
+
+      if (repoInfo && process.env.GITHUB_TOKEN) {
+        result = await checkGithubRepoUrl(url, repoInfo.owner, repoInfo.repo, db.data)
+        // Fall back to direct HTTP for API, network, or private-repo failures.
+        if (!result.ok && result.fallbackAllowed) {
+          result = await checkUrl(url, db.data)
+        }
+      } else {
+        result = await checkUrl(url, db.data)
+      }
+
+      checkedCount++
+
+      if (result.cached) cachedCount++
+
+      if (!result.ok) {
+        for (const occ of occurrences) {
+          brokenLinks.push({
+            href: url,
+            file: occ.file,
+            lines: [occ.line],
+            statusCode: result.statusCode,
+            errorMessage: result.error,
+          })
+        }
+        if (options.verbose) {
+          console.log(`  ❌ ${url} - ${result.error || `HTTP ${result.statusCode}`}`)
+        }
+      } else if (options.verbose && !result.cached) {
+        console.log(`  ✅ ${url}`)
+      }
+
+      if (checkedCount % 100 === 0) {
+        const elapsed = ((Date.now() - startTime) / 1000).toFixed(0)
+        const rate = (checkedCount / (Date.now() - startTime)) * 1000 * 60
+        const remaining = plannedTotal - checkedCount
+        const etaMin = (remaining / rate).toFixed(0)
+        console.log(
+          `  Checked ${checkedCount}/${plannedTotal} URLs (${cachedCount} cached) — ${elapsed}s elapsed, ~${etaMin}m remaining`,
+        )
+      }
+
+      if (!result.cached) {
+        await sleep(REQUEST_DELAY_MS)
+      }
+    }
+  }
+
+  // Round-robin domains across workers for parallelism without overlapping one domain.
+  const domainQueues = Array.from(urlsByDomain.values())
+  const workers: string[][][] = Array.from({ length: domainConcurrency }, () => [])
+  for (let i = 0; i < domainQueues.length; i++) {
+    workers[i % domainConcurrency].push(domainQueues[i])
+  }
+
+  async function runWorker(workerDomains: string[][]): Promise<void> {
+    for (const domainUrls of workerDomains) {
+      await checkDomainUrls(domainUrls)
+    }
+  }
+
+  await Promise.all(workers.map(runWorker))
+
   await db.write()
 
-  // Report results
   const duration = ((Date.now() - startTime) / 1000).toFixed(1)
   console.log('')
   console.log(
     chalk.blue(`Checked ${checkedCount} URLs in ${duration}s (${cachedCount} from cache)`),
   )
 
-  if (brokenLinks.length === 0) {
+  const selfReferentialBrokenLinks: BrokenLink[] = []
+  for (const occurrences of selfReferentialLinks.values()) {
+    for (const occ of occurrences) {
+      selfReferentialBrokenLinks.push({ href: occ.href, file: occ.file, lines: [occ.line] })
+    }
+  }
+
+  if (brokenLinks.length === 0 && selfReferentialBrokenLinks.length === 0) {
     console.log(chalk.green('✅ All external links valid!'))
     process.exit(0)
   }
 
-  // Generate report
   const report = generateExternalLinkReport(brokenLinks, {
     actionUrl: process.env.ACTION_RUN_URL,
+    selfReferentialLinks: selfReferentialBrokenLinks,
   })
 
-  console.log('')
-  console.log(chalk.red(`❌ ${report.uniqueTargets} domain(s) with broken links`))
-  console.log(chalk.red(`   ${report.totalOccurrences} total occurrence(s)`))
+  if (brokenLinks.length === 0) {
+    console.log(chalk.green('✅ All external links valid!'))
+    console.log(
+      chalk.blue(
+        `ℹ️  Found ${selfReferentialBrokenLinks.length} docs.github.com absolute link occurrence(s) to convert.`,
+      ),
+    )
+  } else {
+    console.log('')
+    console.log(chalk.red(`❌ ${report.uniqueTargets} domain(s) with broken links`))
+    console.log(chalk.red(`   ${report.totalOccurrences} total occurrence(s)`))
 
-  // Show summary by domain
-  console.log('')
-  console.log('Broken links by domain:')
-  for (const group of report.groups.slice(0, 10)) {
-    console.log(`  ${group.target}: ${group.occurrences.length} occurrence(s)`)
-  }
-  if (report.groups.length > 10) {
-    console.log(`  ... and ${report.groups.length - 10} more domains`)
+    console.log('')
+    console.log('Broken links by domain:')
+    for (const group of report.groups.slice(0, 10)) {
+      console.log(`  ${group.target}: ${group.occurrences.length} occurrence(s)`)
+    }
+    if (report.groups.length > 10) {
+      console.log(`  ... and ${report.groups.length - 10} more domains`)
+    }
   }
 
-  // Write artifact
   const markdown = reportToMarkdown(report, true)
   await uploadArtifact('external-link-report.md', markdown)
   await uploadArtifact('external-link-report.json', JSON.stringify(report, null, 2))
 
-  // Create issue report if configured
   const createReport = process.env.CREATE_REPORT === 'true'
   const reportRepository = process.env.REPORT_REPOSITORY || 'github/docs-content'
 
-  if (createReport && process.env.GITHUB_TOKEN) {
+  if (brokenLinks.length > 0 && createReport && process.env.GITHUB_TOKEN) {
     console.log('')
     console.log('Creating issue report...')
 
@@ -368,7 +579,6 @@ async function main() {
       reportLabel,
     })
 
-    // Link to previous reports
     await linkReports({
       core: coreLib,
       octokit,
@@ -382,7 +592,6 @@ async function main() {
   }
 }
 
-// Run if invoked directly
 ;(async () => {
   try {
     await main()

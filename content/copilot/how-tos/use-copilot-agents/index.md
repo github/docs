@@ -5,12 +5,11 @@ intro: Learn how to use {% data variables.product.prodname_copilot %} agents.
 versions:
   feature: copilot
 children:
-  - /manage-agents
-  - /coding-agent
-  - /request-a-code-review
+  - /cloud-agent
   - /copilot-memory
+  - /use-code-review
+  - /use-dynamic-workflows
 redirect_from:
   - /copilot/how-tos/agents
 contentType: how-tos
 ---
-

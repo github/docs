@@ -1,29 +1,65 @@
 ---
-title: Data available in Copilot usage metrics
+title: Copilot dashboard metrics
 allowTitleToDifferFromFilename: true
-shortTitle: Copilot usage metrics data
-intro: '{% data variables.product.prodname_copilot_short %} usage metrics data is available through the dashboard and APIs, using a consistent set of fields to represent adoption, usage, and code generation activity.'
+shortTitle: Dashboard metrics
+intro: 'Look up the metrics shown in the {% data variables.product.prodname_copilot_short %} usage, impact, and code generation dashboards.'
 permissions: '{% data reusables.copilot.usage-metrics-permissions %}'
 versions:
   fpt: '*'
   ghec: '*'
-type: reference
 category:
   - Copilot usage metrics
   - Understand available data
   - Track Copilot usage
+contentType: reference
+docsTeamMetrics:
+  - copilot-usage-metrics
 ---
 
-The {% data variables.product.prodname_copilot_short %} usage metrics dashboard and APIs display and export data using a consistent set of fields. This reference lists all available metrics and describes how to interpret their values in both dashboard visuals and NDJSON or API exports.
+The {% data variables.product.prodname_copilot_short %} usage metrics dashboards are available at the enterprise and organization level. This reference defines the metrics in each dashboard.
 
-* The {% data variables.product.prodname_copilot_short %} usage metrics dashboards are available at the **enterprise** and **organization** level.
-* The {% data variables.product.prodname_copilot_short %} usage metrics APIs support **enterprise-, organization-, and user-level** records.
+To access the dashboard and export NDJSON reports, see [AUTOTITLE](/copilot/how-tos/administer-copilot/view-usage-and-adoption).
 
-For guidance on how to read and interpret these metrics, see [AUTOTITLE](/copilot/concepts/copilot-metrics).
+<!-- Anchors preserve links to API field definitions previously included in this article. -->
+<a name="api-and-export-fields"></a>
+<a name="ai-adoption-phase-fields"></a>
+<a name="report-identification-fields"></a>
+<a name="per-user-report-fields"></a>
+<a name="aggregated-enterprise-and-organization-report-fields"></a>
+<a name="28-day-report-fields"></a>
+<a name="copilot-feature-engagement-fields"></a>
+<a name="user-teams-fields"></a>
+<a name="repository-level-fields"></a>
+<a name="repository-level-fields-api-only"></a>
+<a name="activity-breakdown-objects"></a>
+<a name="copilot-cli-metrics-fields"></a>
+<a name="customization-fields-api-only"></a>
+<a name="copilot-cli-customization-fields-api-only"></a>
+<a name="copilot-app-metrics-fields"></a>
+<a name="metrics-fields-for-the-copilot-app"></a>
+<a name="byok-metrics-fields"></a>
+<a name="comparing-byok-and-copilot-hosted-usage"></a>
+<a name="vs-code-agents-window-metrics-fields"></a>
+<a name="agent-apps-metrics-fields"></a>
+<a name="client-metrics-fields"></a>
+<a name="pull-request-activity-fields"></a>
+<a name="pull-request-review-time-fields"></a>
+<a name="copilot-code-review-outcome-fields"></a>
+<a name="how-comments-are-counted"></a>
+<a name="breakdown-arrays"></a>
+<a name="breakdown-dimension-values"></a>
+
+For related information, see:
+
+* Guidance on what the metrics suggest and how to act on them: [AUTOTITLE](/copilot/reference/copilot-usage-metrics/interpret-copilot-metrics).
+* Supported IDEs and data collection requirements: [AUTOTITLE](/copilot/reference/copilot-usage-metrics/usage-metrics-coverage).
+* Repository-level dashboard metrics, including pull request activity and {% data variables.copilot.copilot_code-review_short %} outcomes: [AUTOTITLE](/copilot/reference/copilot-usage-metrics/repository-insights-metrics).
+* AI adoption phase definitions and classification rules: [AUTOTITLE](/copilot/reference/copilot-usage-metrics/ai-adoption-phases).
+* API report and NDJSON export fields: [AUTOTITLE](/copilot/reference/copilot-usage-metrics/metrics-api-fields). Dashboard labels don't always match API field names, and some metrics are available only in one source.
 
 ## {% data variables.product.prodname_copilot_short %} usage dashboard metrics
 
-These metrics appear directly in the {% data variables.product.prodname_copilot_short %} usage dashboard. These charts do **not** include {% data variables.copilot.copilot_cli_short %} usage.
+These metrics appear in the {% data variables.product.prodname_copilot_short %} usage dashboard. These charts do **not** include {% data variables.copilot.copilot_cli_short %} usage.
 
 | Metric | Description |
 |:--|:--|
@@ -43,6 +79,29 @@ These metrics appear directly in the {% data variables.product.prodname_copilot_
 | Most used chat model | The most frequently used chat model in the last 28 days. |
 | Requests per chat mode | Number of chat requests by mode (ask, edit, plan, agent). |
 
+## Impact dashboard metrics
+
+These metrics appear in the impact dashboard, which groups users into adoption cohorts and connects that adoption to pull request output.
+
+| Metric | Description |
+|:--|:--|
+| Adoption cohort distribution | Share of licensed users grouped into each adoption phase (Chat-first users, Phase 1, Phase 2, Phase 3) for the period. Chat-first users correspond to the `No Cohort` value in the API. |
+| Feature engagement | Number of active users who engaged with each included {% data variables.product.prodname_copilot_short %} feature on at least two distinct days during the inclusive 28-day window. |
+| Adoption multiplier | Compares engaged users (Phase 1, 2, or 3) against chat-first users on code shipped (pull requests merged per user per month) and time to merge pull requests. The code-shipped multiplier divides the engaged group's merge rate by the chat-first group's merge rate. For example, 20 pull requests per user per month divided by 10 gives a 2x multiplier. |
+| Potential return on investment | Compares monthly {% data variables.product.prodname_copilot_short %} cost per developer, cost as a percentage of developer compensation, and average pull requests per developer per month between chat-first and code-first users (Phases 0-1) and agent-first users (Phases 2-3). Available only in the dashboard, not in the API or NDJSON exports. |
+| Engagement trends | How the organization's adoption cohort mix and pull request throughput (total pull requests merged per month) have changed over the last six months. |
+| Industry comparison | Compares agentic adoption and leverage with aggregated results from participating peers. For definitions, eligibility, and privacy protections, see [AUTOTITLE](/copilot/reference/copilot-usage-metrics/industry-comparisons). |
+| Recommendations | Suggested actions, such as configuring {% data variables.copilot.copilot_cloud_agent %} or enabling {% data variables.copilot.copilot_code-review_short %}, based on the organization's current cohort distribution. |
+
+Return-on-investment cost estimates are based on actual {% data variables.product.prodname_ai_credits_short %} consumption. Selecting a compensation band updates estimates that depend on developer compensation. Treat these figures as estimates, not exact financial results, and review them alongside the adoption multiplier's code-shipped and time-to-merge comparisons.
+
+<!-- Anchor preserves links to classification guidance previously included in this article. -->
+<a name="classification-logic"></a>
+
+### AI adoption phases
+
+Users are assigned the highest phase they qualify for, based on engagement on at least two distinct days within the trailing 28-day window. A user can be active and still appear as "Chat-first" if their activity doesn't qualify them for a phase.
+
 ## Code generation dashboard metrics
 
 These metrics appear in the code generation dashboard and provide a breakdown of how code is being generated across user-initiated and agent-initiated activity. All values are derived from lines of code (LoC) added or deleted in the IDE.
@@ -59,75 +118,3 @@ These metrics appear in the code generation dashboard and provide a breakdown of
 | Agent-initiated code changes per model | Agent-initiated lines of code, grouped by model performing the agent actions. |
 | User-initiated code changes per language | User-initiated lines of code, grouped by programming language. |
 | Agent-initiated code changes per language | Agent-initiated lines of code, grouped by programming language. |
-
-## API and export fields
-
-These fields appear in the exported NDJSON reports and in the {% data variables.product.prodname_copilot_short %} usage metrics APIs. They provide daily records at the enterprise, organization, or user scope, depending on the metric.
-
-| Field | Description |
-|:--|:--|
-| `agent_edit` | Captures lines added and deleted when {% data variables.product.prodname_copilot_short %} (in agent and edit mode) writes changes directly into your files in the IDE. `agent_edit` is not included in suggestion-based metrics and may not populate suggestion-style fields (for example, `user_initiated_interaction_count`). Counts edits from custom agents as well. |
-| `report_start_day` / `report_end_day` | Start and end dates for the 28-day reporting period. |
-| `day` | Calendar day this record represents. |
-| `enterprise_id` | Unique ID of the enterprise. |
-| `organization_id` (API only) | Unique ID of the organization. |
-| `user_id` / `user_login` | Unique identifier and {% data variables.product.github %} username for the user. |
-| `user_initiated_interaction_count` | Number of explicit prompts sent to {% data variables.product.prodname_copilot_short %}.<br><br> Only counts messages or prompts actively sent to the model. Does **not** include opening the chat panel, switching modes (for example, ask, edit, plan, or agent), using keyboard shortcuts to open the inline UI, or making configuration changes. |
-| `chat_panel_agent_mode` | Captures user-initiated interactions in the chat panel with agent mode selected. |
-| `chat_panel_ask_mode` | Captures user-initiated interactions in the chat panel with ask mode selected. |
-| `chat_panel_custom_mode` | Captures user-initiated interactions in the chat panel with a custom agent selected. |
-| `chat_panel_edit_mode` | Captures user-initiated interactions in the chat panel with edit mode selected. |
-| `chat_panel_unknown_mode` | Captures user-initiated interactions in the chat panel where the mode is unknown. |
-| `code_generation_activity_count` | Number of distinct {% data variables.product.prodname_copilot_short %} output events generated. <br><br> **Includes:** All generated content, including comments and docstrings. <br> **Multiple blocks:** Each distinct code block from a single user prompt counts as a separate generation. <br> **Note:** This metric is not directly comparable to `user_initiated_interaction_count`, since one prompt can produce multiple generations. |
-| `code_acceptance_activity_count` | Number of suggestions or code blocks accepted by users. <br><br> **Counts:** All built-in accept actions, such as “apply to file,” “insert at cursor,” “insert into terminal,” and use of the **Copy** button. <br> **Does not count:** Manual OS clipboard actions (for example, <kbd>Ctrl</kbd>+<kbd>C</kbd>). <br> **Granularity:** Each acceptance action increments the count once, regardless of how many code blocks were generated by the initial prompt. |
-| `loc_suggested_to_add_sum` | Lines of code {% data variables.product.prodname_copilot_short %} suggested to add (completions, inline chat, chat panel, etc.; **excludes** agent edits). |
-| `loc_suggested_to_delete_sum` | Lines of code {% data variables.product.prodname_copilot_short %} suggested to delete (future support planned). |
-| `loc_added_sum` | Lines of code actually added to the editor (accepted completions, applied code blocks, agent/edit mode). |
-| `loc_deleted_sum` | Lines of code deleted from the editor (currently from agent edits). |
-| `totals_by_ide` | Breakdown of metrics by IDE used. |
-| `totals_by_feature` | Breakdown of metrics by {% data variables.product.prodname_copilot_short %} feature (e.g., inline chat, chat panel). |
-| `totals_by_language_feature` | Breakdown combining language and feature dimensions. |
-| `totals_by_model_feature` / `totals_by_language_model` | Model-specific breakdowns for chat activity (not completions). |
-| `last_known_ide_version` / `last_known_plugin_version` | The most recent IDE and {% data variables.copilot.copilot_chat_short %} extension version detected for each user. |
-| `daily_active_cli_users` | Number of unique users in the enterprise who used {% data variables.product.prodname_copilot_short %} via the CLI on a given day. This field is **independent** of IDE active user counts and is **not** included in IDE-based active user definitions. Omitted for enterprises with no CLI usage on that day. |
-| `totals_by_cli` | Breakdown of CLI-specific metrics for the enterprise on a given day. Independent of IDE metrics—CLI usage is **not** reflected in other fields such as `totals_by_ide` or `totals_by_feature`. Omitted for enterprises with no CLI usage on that day. See [{% data variables.copilot.copilot_cli_short %} metrics fields](#copilot-cli-metrics-fields-api-only) below. |
-| `used_cli` | Captures whether the user has used {% data variables.copilot.copilot_cli_short %} that day. |
-| `used_agent` | Captures whether the user has used IDE agent mode that day. |
-| `used_chat` | Captures whether the user has used IDE chat that day. |
-
-
-### {% data variables.copilot.copilot_cli_short %} metrics fields (API only)
-
-The `totals_by_cli` object contains the following nested fields when CLI usage is present. These metrics are currently only available in the enterprise-level and user-level reports. 
-
-| Field | Description |
-|:--|:--|
-| `totals_by_cli.session_count` | Number of distinct CLI sessions initiated on this day. |
-| `totals_by_cli.request_count` | Total number of requests made to {% data variables.product.prodname_copilot_short %} via the CLI on this day, including both user-initiated prompts and automated agentic follow-up calls. |
-| `totals_by_cli.token_usage.output_tokens_sum` | Total number of output tokens generated across all CLI requests on this day. |
-| `totals_by_cli.token_usage.prompt_tokens_sum` | Total number of prompt tokens sent across all CLI requests on this day. |
-| `totals_by_cli.token_usage.avg_tokens_per_request` | Average number of **output** and **prompt** tokens per CLI request, computed as `(output_tokens_sum + prompt_tokens_sum) ÷ request_count`.|
-| `totals_by_cli.prompt_count` | Total number of user prompts, commands, or queries executed within a session. |
-| `totals_by_cli.last_known_cli_version` | Most recent Copilot CLI version detected for the user that day. |
-
-### Pull request activity fields (API only)
-
-> [!IMPORTANT]
-> Organization- and enterprise-level reports may show different totals due to differences in user deduplication and attribution timing. For guidance on interpreting pull request metrics across scopes, see [AUTOTITLE](/copilot/concepts/copilot-usage-metrics/copilot-metrics#interpreting-pull-request-lifecycle-metrics-across-scopes).
-
-These fields capture daily pull request creation, review, merge, and suggestion activity at the enterprise or organization scope, including activity performed by {% data variables.product.prodname_copilot_short %}.
-
-| Field | Description |
-|:--|:--|
-| `pull_requests.total_created` | Total number of pull requests created on this specific day. <br/><br/>Creation is a one-time event. Each pull request is counted only on the day it is created. |
-| `pull_requests.total_reviewed` | Total number of pull requests reviewed on this specific day. <br/><br/>The same pull request may be counted on multiple days if it receives reviews on multiple days. Within a single day, each pull request is counted once, even if multiple review actions occur. |
-| `pull_requests.total_merged` | Total number of pull requests merged on this specific day. <br/><br/>Merging is a one-time event. Each pull request is counted only on the day it is merged. |
-| `pull_requests.median_minutes_to_merge` | Median time, in minutes, between pull request creation and merge for pull requests merged on this specific day. <br/><br/>Median is used to reduce the impact of outliers from unusually long-running pull requests. |
-| `pull_requests.total_suggestions` | Total number of pull request review suggestions generated on this specific day, regardless of author. |
-| `pull_requests.total_applied_suggestions` | Total number of pull request review suggestions that were applied on this specific day, regardless of author. |
-| `pull_requests.total_created_by_copilot` | Number of pull requests created by {% data variables.product.prodname_copilot_short %} on this specific day. |
-| `pull_requests.total_reviewed_by_copilot` | Number of pull requests reviewed by {% data variables.product.prodname_copilot_short %} on this specific day. <br/><br/>A pull request may be counted on multiple days if {% data variables.product.prodname_copilot_short %} reviews it on multiple days. |
-| `pull_requests.total_merged_created_by_copilot` | Number of pull requests created by {% data variables.product.prodname_copilot_short %} that were merged on this specific day. Each pull request is counted only on the day it is merged. |
-| `pull_requests.median_minutes_to_merge_copilot_authored` | Median time, in minutes, between pull request creation and merge for pull requests created by {% data variables.product.prodname_copilot_short %} and merged on this specific day. |
-| `pull_requests.total_copilot_suggestions` | Number of pull request review suggestions generated by {% data variables.product.prodname_copilot_short %} on this specific day. |
-| `pull_requests.total_copilot_applied_suggestions` | Number of pull request review suggestions generated by {% data variables.product.prodname_copilot_short %} that were applied on this specific day. |

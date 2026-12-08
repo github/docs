@@ -13,6 +13,50 @@ import prettierPlugin from 'eslint-plugin-prettier'
 import prettier from 'eslint-config-prettier'
 import globals from 'globals'
 import customRules from 'eslint-plugin-custom-rules'
+import type { Linter } from 'eslint'
+
+// Primer React components that have a house replacement, so new code can't reintroduce them.
+const primerHouseComponents = [
+  { name: 'IconButton', replacement: '@/frame/components/ui/IconButton' },
+  { name: 'Banner', replacement: '@/frame/components/ui/Banner' },
+  { name: 'Flash', replacement: '@/frame/components/ui/Banner' },
+  { name: 'SegmentedControl', replacement: '@/frame/components/ui/SegmentedControl' },
+  { name: 'UnderlineNav', replacement: '@/frame/components/ui/UnderlineNav' },
+  { name: 'Link', replacement: '@/frame/components/Link' },
+]
+
+// Flat config replaces rule options per block instead of merging them,
+// so file overrides call this with an allow list to keep every other ban.
+function restrictedImports(allow: string[] = []): Linter.RuleEntry {
+  return [
+    'error',
+    {
+      paths: [
+        ...primerHouseComponents
+          .filter(({ name }) => !allow.includes(name))
+          .map(({ name, replacement }) => ({
+            name: '@primer/react',
+            importNames: [name],
+            message: `Use ${replacement} instead. Docs replaces Primer React with house and Primer Brand components.`,
+          })),
+        {
+          name: '@primer/react/experimental',
+          message:
+            'Do not use Primer React experimental components. Build a local component with Primer Brand tokens instead.',
+        },
+        ...(allow.includes('@gr2m/gray-matter')
+          ? []
+          : [
+              {
+                name: '@gr2m/gray-matter',
+                message:
+                  'Import from @/frame/lib/gray-matter instead. It stops frontmatter from running JavaScript.',
+              },
+            ]),
+      ],
+    },
+  ]
+}
 
 export default [
   {
@@ -46,6 +90,8 @@ export default [
         typescript: true,
         node: true,
       },
+      // Maps Primer components to DOM elements for the github and jsx-a11y rules
+      ...primerReact.configs.recommended.settings,
     },
     plugins: {
       github,
@@ -72,6 +118,10 @@ export default [
 
       // TypeScript ESLint recommended rules
       ...tseslint.configs.recommended.rules,
+
+      // Primer React recommended extends plugin:github/react, which flat config does not apply.
+      // Keep before jsx-a11y recommended so its jsx-a11y rule settings win, as in the eslintrc extends order.
+      ...github.getFlatConfigs().react.rules,
 
       // Primer React recommended rules
       ...primerReact.configs.recommended.rules,
@@ -100,8 +150,24 @@ export default [
       // Disabled rules to review
       'no-console': 'off', // 800+
 
-      // Custom rules (disabled by default for now)
-      'custom-rules/use-custom-logger': 'off',
+      // Custom rules
+      'custom-rules/use-custom-logger': 'error',
+
+      // Disallow dangerouslySetInnerHTML; render trusted HTML via RenderedHTML /
+      // renderHTMLString or a hast tree instead (github/docs-engineering#6619).
+      'custom-rules/no-dangerously-set-inner-html': 'error',
+
+      // Prevent direct res.redirect() usage — use res.safeRedirect() instead
+      // to avoid open redirect vulnerabilities via protocol-relative URLs.
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector: "CallExpression[callee.object.name='res'][callee.property.name='redirect']",
+          message: 'Use res.safeRedirect() instead of res.redirect() to prevent open redirects.',
+        },
+      ],
+
+      'no-restricted-imports': restrictedImports(),
     },
   },
 
@@ -151,9 +217,38 @@ export default [
     },
   },
 
+  // Client-side files that run in the browser where the server-only logger is unavailable
+  {
+    files: [
+      'src/search/components/hooks/useAISearchAutocomplete.ts',
+      'src/search/components/hooks/useAISearchLocalStorageCache.ts',
+    ],
+    rules: {
+      'custom-rules/use-custom-logger': 'off',
+    },
+  },
+
   // Disable custom logger rule for logger implementation itself
   {
     files: ['src/observability/logger/**/*.{ts,js}'],
+    rules: {
+      'custom-rules/use-custom-logger': 'off',
+    },
+  },
+
+  // Directories not yet migrated to structured logger (see github/docs-engineering#5639)
+  // Remove directories from this list as they are migrated
+  {
+    files: [
+      'src/article-api/**/*.{ts,js}',
+      'src/audit-logs/**/*.{ts,js}',
+      'src/color-schemes/**/*.{ts,js}',
+      'src/dev-toc/**/*.{ts,js}',
+      'src/events/components/**/*.{ts,js}',
+      'src/fixtures/**/*.{ts,js}',
+      'src/journeys/**/*.{ts,js}',
+      'src/observability/lib/handle-package-not-found.ts',
+    ],
     rules: {
       'custom-rules/use-custom-logger': 'off',
     },
@@ -167,6 +262,10 @@ export default [
       'src/workflows/**/*.{ts,js}',
       'src/content-linter/**/*.{ts,js}',
       '**/*.{tsx,jsx}',
+      // Client-side module that cannot use the server-only structured logger
+      'src/languages/lib/translation-utils.ts',
+      // CLI help script — chalk-colored terminal output, not application logging
+      'src/rest/docs.ts',
     ],
     rules: {
       'custom-rules/use-custom-logger': 'off',
@@ -186,134 +285,51 @@ export default [
     },
   },
 
-  // Legacy files with @typescript-eslint/no-explicit-any violations (see github/docs-engineering#5797)
+  // Allow role="list" on list-style:none <ul>/<ol> elements in these components.
+  // Chromium drops the implicit `list`/`listitem` roles from the accessibility tree
+  // when list-style:none is set, so NVDA/JAWS lose list semantics and the item count;
+  // role="list" on the <ul>/<ol> and role="listitem" on each <li> restore them and are not
+  // actually redundant here. See github/accessibility-audits#16815.
   {
     files: [
-      'src/article-api/liquid-renderers/rest-tags.ts',
-      'src/article-api/scripts/generate-api-docs.ts',
-      'src/article-api/transformers/audit-logs-transformer.ts',
-      'src/article-api/transformers/rest-transformer.ts',
-      'src/codeql-cli/scripts/convert-markdown-for-docs.ts',
-      'src/content-linter/lib/helpers/get-lintable-yml.ts',
-      'src/content-linter/lib/helpers/print-annotations.ts',
-      'src/content-linter/lib/helpers/utils.ts',
-      'src/content-linter/lib/init-test.ts',
-      'src/content-linter/lib/linting-rules/code-annotations.ts',
-      'src/content-linter/lib/linting-rules/index.ts',
-      'src/content-linter/lib/linting-rules/internal-links-no-lang.ts',
-      'src/content-linter/lib/linting-rules/journey-tracks-liquid.ts',
-      'src/content-linter/lib/linting-rules/liquid-ifversion-versions.ts',
-      'src/content-linter/lib/linting-rules/liquid-versioning.ts',
-      'src/content-linter/lib/linting-rules/third-party-action-pinning.ts',
-      'src/content-linter/scripts/lint-content.ts',
-      'src/content-linter/scripts/pretty-print-results.ts',
-      'src/content-linter/style/base.ts',
-      'src/content-linter/tests/integration/lint-cli.ts',
-      'src/content-linter/tests/learning-track-liquid.ts',
-      'src/content-linter/tests/lint-files.ts',
-      'src/content-linter/tests/lint-frontmatter-links.ts',
-      'src/content-linter/tests/unit/table-column-integrity-simple.ts',
-      'src/content-render/liquid/engine.ts',
-      'src/content-render/liquid/ifversion.ts',
-      'src/content-render/liquid/indented-data-reference.ts',
-      'src/content-render/liquid/index.ts',
-      'src/content-render/liquid/octicon.ts',
-      'src/content-render/scripts/add-content-type.ts',
-      'src/content-render/scripts/liquid-tags.ts',
-      'src/content-render/scripts/move-by-content-type.ts',
-      'src/content-render/scripts/move-content.ts',
-      'src/content-render/tests/data.ts',
-      'src/content-render/tests/link-error-line-numbers.ts',
-      'src/content-render/unified/annotate.ts',
-      'src/content-render/unified/index.ts',
-      'src/content-render/unified/module-types.d.ts',
-      'src/content-render/unified/rewrite-local-links.ts',
-      'src/data-directory/lib/get-data.ts',
-      'src/early-access/scripts/migrate-early-access-product.ts',
-      'src/early-access/scripts/what-docs-early-access-branch.ts',
-      'src/fixtures/tests/categories-and-subcategory.ts',
-      'src/fixtures/tests/guides.ts',
-      'src/fixtures/tests/translations.ts',
-      'src/frame/components/context/ArticleContext.tsx',
-      'src/frame/components/context/CategoryLandingContext.tsx',
-      'src/frame/components/context/MainContext.tsx',
-      'src/frame/components/context/TocLandingContext.tsx',
-      'src/frame/lib/create-tree.ts',
-      'src/frame/lib/frontmatter.ts',
-      'src/frame/lib/page-data.ts',
-      'src/frame/lib/page.ts',
-      'src/frame/lib/read-frontmatter.ts',
-      'src/frame/middleware/find-page.ts',
-      'src/frame/middleware/resolve-carousels.ts',
-      'src/frame/tests/page.ts',
-      'src/frame/tests/read-frontmatter.ts',
-      'src/frame/tests/server.ts',
-      'src/ghes-releases/scripts/deprecate/update-content.ts',
-      'src/github-apps/lib/index.ts',
-      'src/graphql/lib/index.ts',
-      'src/graphql/pages/reference.tsx',
-      'src/graphql/scripts/utils/process-schemas.ts',
-      'src/graphql/scripts/utils/schema-helpers.ts',
-      'src/graphql/tests/validate-schema.ts',
-      'src/journeys/lib/journey-path-resolver.ts',
-      'src/landings/components/CookBookFilter.tsx',
-      'src/landings/components/ProductGuidesContext.tsx',
-      'src/landings/components/ProductLandingContext.tsx',
-      'src/landings/components/SidebarProduct.tsx',
-      'src/landings/pages/home.tsx',
-      'src/landings/pages/product.tsx',
-      'src/languages/lib/correct-translation-content.ts',
-      'src/languages/lib/render-with-fallback.ts',
-      'src/languages/lib/translation-utils.ts',
-      'src/links/lib/update-internal-links.ts',
-      'src/links/scripts/check-github-github-links.ts',
-      'src/links/scripts/update-internal-links.ts',
-      'src/pages/_error.tsx',
-      'src/redirects/middleware/handle-redirects.ts',
-      'src/rest/components/get-rest-code-samples.ts',
-      'src/rest/lib/index.ts',
-      'src/rest/pages/category.tsx',
-      'src/rest/pages/subcategory.tsx',
-      'src/rest/scripts/utils/create-rest-examples.ts',
-      'src/rest/scripts/utils/get-operations.ts',
-      'src/rest/scripts/utils/inject-models-schema.ts',
-      'src/rest/scripts/utils/operation.ts',
-      'src/rest/scripts/utils/sync.ts',
-      'src/rest/scripts/utils/update-markdown.ts',
-      'src/rest/tests/get-rest-code-samples-2.ts',
-      'src/rest/tests/get-rest-code-samples.ts',
-      'src/rest/tests/openapi-schema.ts',
-      'src/rest/tests/rendering.ts',
-      'src/search/components/hooks/useAISearchAutocomplete.ts',
-      'src/search/components/hooks/useAISearchLocalStorageCache.ts',
-      'src/search/components/input/AskAIResults.tsx',
-      'src/search/components/input/SearchOverlay.tsx',
-      'src/search/lib/get-elasticsearch-results/ai-search-autocomplete.ts',
-      'src/search/lib/get-elasticsearch-results/general-search.ts',
-      'src/search/lib/routes/combined-search-route.ts',
-      'src/search/lib/search-request-params/get-search-from-request-params.ts',
-      'src/search/lib/search-request-params/search-params-objects.ts',
-      'src/search/lib/search-request-params/types.ts',
-      'src/search/middleware/search-routes.ts',
-      'src/search/scripts/index/index-cli.ts',
-      'src/search/scripts/index/utils/indexing-elasticsearch-utils.ts',
-      'src/search/scripts/scrape/lib/parse-page-sections-into-records.ts',
-      'src/tests/helpers/check-url.ts',
-      'src/tests/helpers/e2etest.ts',
-      'src/tests/scripts/copy-fixture-data.ts',
-      'src/tests/vitest.setup.ts',
-      'src/types/github__markdownlint-github.d.ts',
-      'src/types/markdownlint-lib-rules.d.ts',
-      'src/types/markdownlint-rule-helpers.d.ts',
-      'src/types/markdownlint-rule-search-replace.d.ts',
-      'src/types/primer__octicons.d.ts',
-      'src/versions/scripts/use-short-versions.ts',
-      'src/webhooks/lib/index.ts',
-      'src/workflows/projects.ts',
-      'src/workflows/tests/actions-workflows.ts',
+      'src/frame/components/ui/MiniTocs/MiniTocs.tsx',
+      'src/landings/components/TableOfContents.tsx',
+      'src/frame/components/GenericError.tsx',
+      'src/frame/components/page-footer/LegalFooter.tsx',
+      'src/landings/components/ProductSelectionCard.tsx',
+      'src/release-notes/components/GHESReleaseNotes.tsx',
+      'src/landings/components/journey/JourneyLearningTracks.tsx',
+      'src/frame/components/ui/UnderlineNav/UnderlineNav.tsx',
     ],
     rules: {
-      '@typescript-eslint/no-explicit-any': 'off',
+      'jsx-a11y/no-redundant-roles': [
+        'error',
+        { nav: ['navigation'], ul: ['list'], ol: ['list'], li: ['listitem'] },
+      ],
+    },
+  },
+
+  // The search modal still uses Primer React IconButton and Banner until it moves to house components.
+  // Each file allows only the names it imports, and new search files get the full rule.
+  // Delete these blocks when the search modal stops importing them.
+  {
+    files: ['src/search/components/input/SearchOverlay.tsx'],
+    rules: {
+      'no-restricted-imports': restrictedImports(['IconButton', 'Banner']),
+    },
+  },
+  {
+    files: ['src/search/components/input/AskAIResults.tsx'],
+    rules: {
+      'no-restricted-imports': restrictedImports(['IconButton']),
+    },
+  },
+
+  // The wrapper is the only file that may import gray-matter directly.
+  {
+    files: ['src/frame/lib/gray-matter.ts'],
+    rules: {
+      'no-restricted-imports': restrictedImports(['@gr2m/gray-matter']),
     },
   },
 

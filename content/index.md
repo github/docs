@@ -7,9 +7,9 @@ featuredLinks:
     - /repositories/creating-and-managing-repositories
     - /get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax
   popular:
-    - /pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests
+    - /pull-requests/reference/pull-requests
     - /authentication
-    - /copilot/how-tos/get-code-suggestions/get-ide-code-suggestions
+    - /copilot/how-tos/copilot-in-your-ide/copilot-for-common-tasks/get-ide-code-suggestions
     - /get-started/git-basics/managing-remote-repositories
     - /pages
 redirect_from:
@@ -17,6 +17,7 @@ redirect_from:
   - /articles
   - /common-issues-and-questions
   - /troubleshooting-common-issues
+  - /video-transcripts
   - /early-access/github/enforcing-best-practices-with-github-policies
   - /github/enforcing-best-practices-with-github-policies/index
   - /early-access/github/enforcing-best-practices-with-github-policies/about-github-policies
@@ -51,7 +52,6 @@ versions:
 children:
   - search
   - get-started
-  - enterprise-onboarding
   - account-and-profile
   - subscriptions-and-notifications
   - authentication
@@ -83,10 +83,11 @@ children:
   - desktop
   - early-access
   - support
-  - video-transcripts
   - contributing
   - github-models
   - nonprofit
+  - mos-diner
+  - ignite26
 childGroups:
   - name: Get started
     octicon: RocketIcon
@@ -111,9 +112,9 @@ childGroups:
     children:
       - copilot
       - copilot/get-started/plans
-      - copilot/how-tos/use-copilot-agents/coding-agent
+      - copilot/how-tos/use-copilot-agents/cloud-agent
       - copilot/tutorials
-      - copilot/tutorials/copilot-chat-cookbook
+      - copilot/tutorials/copilot-cookbook
       - copilot/tutorials/customization-library
       - copilot/how-tos/copilot-cli
   - name: CI/CD and DevOps
@@ -122,13 +123,15 @@ childGroups:
       - actions
       - packages
       - pages
-  - name: Security and quality
+  - name: Security and code quality
     octicon: ShieldLockIcon
     children:
+      - code-security
       - code-security/how-tos/secure-your-secrets
+      - code-security/how-tos/find-and-fix-code-vulnerabilities
       - code-security/how-tos/secure-your-supply-chain
-      - code-security/how-tos/scan-code-for-vulnerabilities
       - code-security/how-tos/maintain-quality-code
+      - code-security/how-tos/secure-at-scale
   - name: Client apps
     octicon: DeviceMobileIcon
     children:
@@ -146,7 +149,7 @@ childGroups:
     children:
       - organizations
       - code-security/how-tos/secure-at-scale
-      - enterprise-onboarding
+      - admin/enterprise-onboarding
       - admin
   - name: Developers
     octicon: CodeSquareIcon
@@ -155,7 +158,6 @@ childGroups:
       - rest
       - graphql
       - webhooks
-      - github-models
   - name: Community
     octicon: GlobeIcon
     children:
@@ -176,21 +178,21 @@ externalProducts:
   electron:
     id: electron
     name: Electron
-    href: 'https://electronjs.org/docs/latest'
+    href: https://electronjs.org/docs/latest
     external: true
   codeql:
     id: codeql
     name: CodeQL query writing
-    href: 'https://codeql.github.com/docs'
+    href: https://codeql.github.com/docs
     external: true
   npm:
     id: npm
     name: npm
-    href: 'https://docs.npmjs.com/'
+    href: https://docs.npmjs.com/
     external: true
   gh-wa:
     id: gh-wa
     name: GitHub Well-Architected
-    href: 'https://wellarchitected.github.com/'
+    href: https://wellarchitected.github.com/
     external: true
 ---

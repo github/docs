@@ -1,20 +1,17 @@
 ---
 title: Participating in a code security campaign
 shortTitle: Participate in campaigns
-intro: If you’ve been assigned alerts as part of a security campaign, this guide explains what campaigns are, what to expect, and how to resolve alerts effectively.
+intro: If you've been assigned alerts as part of a security campaign, this guide explains what campaigns are, what to expect, and how to resolve alerts effectively.
 allowTitleToDifferFromFilename: true
 permissions: '{% data reusables.permissions.code-scanning-all-alerts %}'
 product: '{% data reusables.gated-features.security-campaigns %}'
 contentType: tutorials
 versions:
   feature: security-campaigns
-topics:
-  - Code Security
-  - Code scanning
-  - Alerts
-  - Repositories
 redirect_from:
   - /code-security/code-scanning/managing-code-scanning-alerts/best-practices-for-participating-in-a-security-campaign
+category:
+  - Secure at scale
 ---
 
 ## What is a code security campaign?
@@ -29,8 +26,8 @@ In addition to reducing risk in your organization’s codebase, alerts in a secu
 
 * You have a campaign manager on the security team to collaborate with and a specific contact link for discussing campaign activities.
 * You know that you are fixing a security alert that is important to the company.
-* Potentially, you may have access to targeted training materials.{% ifversion security-campaigns-autofix %}
-* You don't need to request a {% data variables.copilot.copilot_autofix %} suggestion, it is already available as a starting point.{% endif %}{% ifversion copilot %}
+* Potentially, you may have access to targeted training materials.{% ifversion copilot %}
+* If {% data variables.copilot.agentic_autofix %} is enabled, you can assign alerts to {% data variables.product.prodname_copilot_short %}, which can resolve them in a pull request. Otherwise, you can use a {% data variables.copilot.copilot_autofix %} suggestion as a starting point where supported.
 * If you have access to {% data variables.copilot.copilot_chat %}, you can ask questions about the alert and the suggested fix.{% endif %}
 * You are improving and demonstrating your knowledge of secure coding.
 
@@ -48,7 +45,7 @@ You'll automatically receive email updates about security campaigns for any repo
 
 ### View campaign details
 
-When you open the **Security** tab for a repository with one or more campaign alerts, you can see the campaign name in the sidebar of the view. Click the campaign name to see the list of alerts included in the campaign and summary information on how the campaign is progressing.
+When you open the **{% data variables.product.prodname_security_and_quality_tab %}** tab for a repository with one or more campaign alerts, you can see the campaign name in the sidebar of the view. Click the campaign name to see the list of alerts included in the campaign and summary information on how the campaign is progressing.
 
 ### Campaign-generated {% data variables.product.prodname_github_issues %}
 
@@ -81,7 +78,7 @@ A security campaign will generally include a contact URL, which might link you t
 
 To find the contact URL:
 
-1. Open the **Security** tab for your repository.
+1. Open the **{% data variables.product.prodname_security_and_quality_tab %}** tab for your repository.
 1. On the left sidebar, click the name of the campaign you are participating in.
 1. On the campaign tracking page, to the right of the campaign manager's name, click **{% octicon "comment" aria-hidden="true" aria-label="comment" %}**.
 
@@ -97,21 +94,13 @@ You can leverage {% data variables.product.prodname_copilot_short %} to help res
 
 {% ifversion code-scanning-autofix %}
 
-### {% data variables.copilot.copilot_autofix_short %}
+### Autofix for {% data variables.product.prodname_code_scanning %} alerts
 
-{% data variables.copilot.copilot_autofix_short %} is automatically triggered for alerts that are included in a campaign, meaning that where possible, fixes are automatically generated for you. You can commit the suggested fix to resolve the alert and then verify that continuous integration testing (CI) for the codebase is still passing. See [AUTOTITLE](/code-security/code-scanning/managing-code-scanning-alerts/fixing-alerts-in-security-campaign).
+If {% data variables.copilot.agentic_autofix %} is enabled, you can assign up to 25 alerts from the campaign view to {% data variables.product.prodname_copilot_short %}. One assignment starts one agent session and opens one pull request for the selected alerts. See [AUTOTITLE](/code-security/how-tos/manage-security-alerts/remediate-alerts-at-scale/fixing-alerts-in-security-campaign#assigning-alerts-to-copilot).
 
-{% ifversion security-campaigns-assign-to-cca %}
-
-If {% data variables.copilot.copilot_coding_agent %} is enabled in the repository, you can also assign alerts to {% data variables.product.prodname_copilot_short %}. See [AUTOTITLE](/code-security/code-scanning/managing-code-scanning-alerts/fixing-alerts-in-security-campaign#assigning-alerts-to-copilot-coding-agent).
-
-By assigning multiple alerts, {% data variables.copilot.copilot_coding_agent %} will apply the fixes and iterate on the code to validate the changes, check for any new security issues, and ensure there are no merge conflicts.
-
-{% endif %}
+If {% data variables.copilot.agentic_autofix %} isn't enabled, use a {% data variables.copilot.copilot_autofix_short %} suggestion where available, or fix the alert manually. After you commit the fix, verify that continuous integration checks still pass. See [AUTOTITLE](/code-security/how-tos/manage-security-alerts/remediate-alerts-at-scale/fixing-alerts-in-security-campaign).{% endif %}
 
 ### {% data variables.copilot.copilot_chat_short %}
-
-{% endif %}
 
 You can ask {% data variables.copilot.copilot_chat_short %} for help in understanding the vulnerability, the suggested fix, and how to test that the fix is comprehensive. To access {% data variables.copilot.copilot_chat_short %}, navigate to [https://github.com/copilot](https://github.com/copilot?ref_product=copilot&ref_type=engagement&ref_style=text).
 
@@ -125,10 +114,10 @@ For example:
 
    ```
 
-If you don't already have access to {% data variables.copilot.copilot_chat_short %} through your organization{% ifversion ghec %} or enterprise{% endif %}, you can sign up to {% data variables.copilot.copilot_free %}. See [AUTOTITLE](/copilot/managing-copilot/managing-copilot-as-an-individual-subscriber/managing-copilot-free/accessing-github-copilot-free).
+If you don't already have access to {% data variables.copilot.copilot_chat_short %} through your organization{% ifversion ghec %} or enterprise{% endif %}, you can sign up to {% data variables.copilot.copilot_free %}. See [AUTOTITLE](/copilot/how-tos/manage-your-account/get-started-with-a-copilot-plan).
 
 {% endif %}
 
 ## Next steps
 
-* [AUTOTITLE](/code-security/code-scanning/managing-code-scanning-alerts/fixing-alerts-in-security-campaign)
+* [AUTOTITLE](/code-security/how-tos/manage-security-alerts/remediate-alerts-at-scale/fixing-alerts-in-security-campaign)

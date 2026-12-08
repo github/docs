@@ -1,10 +1,16 @@
 ---
 title: Automations in your enterprise
 shortTitle: Automations
-intro: 'Learn how {% data variables.product.prodname_github_apps %}, external services, and {% data variables.product.prodname_actions %} work together to automate processes in your enterprise.'
+intro: Learn how {% data variables.product.prodname_github_apps %}, external services, and {% data variables.product.prodname_actions %} work together to automate processes in your enterprise.
 versions:
   feature: enterprise-apps-public-beta
-type: overview
+contentType: concepts
+redirect_from:
+  - /enterprise-onboarding/github-apps/automations-in-your-enterprise
+category:
+  - Get started with GitHub Enterprise
+docsTeamMetrics:
+  - enterprise-onboarding
 ---
 
 Automation on {% data variables.product.github %} typically involves multiple components working together. The most important {% data variables.product.github %} native components are:
@@ -126,7 +132,3 @@ Use **{% data variables.product.prodname_github_apps %} and {% data variables.pr
 * A {% data variables.product.prodname_github_app %} needs to trigger a workflow
 * External logic orchestrates in-repo execution
 * Enterprise-wide policies or workflows require both identity and runtime
-
-## Next steps
-
-Learn how to design and manage {% data variables.product.prodname_github_apps %} at the enterprise level in [AUTOTITLE](/admin/managing-your-enterprise-account/creating-github-apps-for-your-enterprise).

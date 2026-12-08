@@ -1,7 +1,7 @@
 ---
 title: Migrating to GitHub Actions
 shortTitle: Migrate to GitHub Actions
-intro: 'Learn how to migrate your existing CI/CD workflows to {% data variables.product.prodname_actions %}.'
+intro: Learn how to migrate your existing CI/CD workflows to {% data variables.product.prodname_actions %}.
 versions:
   fpt: '*'
   ghes: '*'
@@ -12,7 +12,9 @@ redirect_from:
   - /actions/how-tos/migrating-to-github-actions
   - /actions/tutorials/migrating-to-github-actions
 children:
+  - /migrate-an-enterprise
   - /automated-migrations
   - /manual-migrations
+contentType: tutorials
 ---
 

@@ -10,12 +10,14 @@ versions:
   fpt: '*'
   ghes: '*'
   ghec: '*'
+category:
+  - Create and set up a repository
 ---
 ## About cloning a repository
 
 {% webui %}
 
-You can clone a repository from {% data variables.location.product_location %} to your local computer{% ifversion codespaces %}, or to a codespace,{% endif %} to make it easier to fix merge conflicts, add or remove files, and push larger commits. When you clone a repository, you copy the repository from {% data variables.location.product_location %} to your local machine{% ifversion codespaces %}, or to a remote virtual machine when you create a codespace. For more information about cloning to a codespace, see [AUTOTITLE](/codespaces/developing-in-codespaces/creating-a-codespace-for-a-repository).{% else %}.{% endif %}
+You can clone a repository from {% data variables.location.product_location %} to your local computer{% ifversion codespaces %}, or to a codespace,{% endif %} to make it easier to fix merge conflicts, add or remove files, and push larger commits. When you clone a repository, you copy the repository from {% data variables.location.product_location %} to your local machine{% ifversion codespaces %}, or to a remote virtual machine when you create a codespace. For more information about cloning to a codespace, see [AUTOTITLE](/codespaces/developing-in-a-codespace/creating-a-codespace-for-a-repository).{% else %}.{% endif %}
 
 {% endwebui %}
 
@@ -79,6 +81,10 @@ For more information, see [AUTOTITLE](/desktop/adding-and-cloning-repositories/c
 ## Cloning an empty repository
 
 An empty repository contains no files. It's often made if you don't initialize the repository with a README when creating it.
+
+{% ifversion sha256-repositories %}
+To clone an empty SHA-256 repository, use Git 2.41 or later. Git versions 2.30 to 2.40 will create a local repository that uses SHA-1, so your first push will fail. If you can't upgrade, add a file to the repository on {% data variables.product.github %}, such as a README, before you clone it. Then use the standard [cloning steps](#cloning-a-repository).
+{% endif %}
 
 {% data reusables.repositories.navigate-to-repo %}
 1. To clone your repository using the command line using HTTPS, under "Quick setup", click {% octicon "copy" aria-label="Copy to clipboard" %}. To clone the repository using an SSH key, including a certificate issued by your organization's SSH certificate authority, click **SSH**, then click {% octicon "copy" aria-label="Copy to clipboard" %}.

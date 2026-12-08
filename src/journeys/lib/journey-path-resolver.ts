@@ -4,6 +4,7 @@ import { executeWithFallback } from '@/languages/lib/render-with-fallback'
 import getApplicableVersions from '@/versions/lib/get-applicable-versions'
 import Permalink from '@/frame/lib/permalink'
 import getLinkData from './get-link-data'
+import type { Context, Page } from '@/types'
 
 export interface JourneyContext {
   trackId: string
@@ -32,7 +33,8 @@ export interface JourneyContext {
 export interface JourneyTrack {
   id: string
   title: string
-  description?: string
+  description: string | null
+  timeCommitment: string | null
   guides: Array<{
     href: string
     title: string
@@ -44,11 +46,12 @@ type JourneyPage = {
   title?: string
   permalink?: string
   relativePath?: string
-  versions?: any
+  versions?: Record<string, string>
   journeyTracks?: Array<{
     id: string
     title: string
     description?: string
+    timeCommitment?: string
     guides: Array<{
       href: string
       alternativeNextStep?: string
@@ -56,19 +59,9 @@ type JourneyPage = {
   }>
 }
 
-type Pages = Record<string, any>
-type ContentContext = {
-  currentProduct?: string
-  currentLanguage?: string
-  currentVersion?: string
-  pages?: Pages
-  redirects?: any
-  [key: string]: any
-}
-
-// Cache for journey pages so we only filter all pages once
+// Static guide paths cache on first use.
+// Rendered hrefs stay out of cachedGuidePaths and set hasDynamicGuides.
 let cachedJourneyPages: JourneyPage[] | null = null
-// Cache for guide paths to quickly check if a page is part of any journey
 let cachedGuidePaths: Set<string> | null = null
 let hasDynamicGuides = false
 
@@ -76,16 +69,30 @@ function needsRendering(str: string): boolean {
   return str.includes('{{') || str.includes('{%') || str.includes('[') || str.includes('<')
 }
 
-function getJourneyPages(pages: Pages): JourneyPage[] {
+async function renderTextField(value: string, context: Context): Promise<string> {
+  if (!needsRendering(value)) return value
+  try {
+    return await executeWithFallback(
+      context,
+      () => renderContent(value, context, { textOnly: true }),
+      (enContext: Context) => renderContent(value, enContext, { textOnly: true }),
+    )
+  } catch {
+    // executeWithFallback rethrows non-fallbackable errors and all English content errors.
+    return value
+  }
+}
+
+function getJourneyPages(pages: Record<string, Page>): JourneyPage[] {
   if (!cachedJourneyPages) {
-    cachedJourneyPages = Object.values(pages).filter(
-      (page: any) => page.journeyTracks && page.journeyTracks.length > 0,
-    ) as JourneyPage[]
+    cachedJourneyPages = (Object.values(pages) as JourneyPage[]).filter(
+      (page) => page.journeyTracks && page.journeyTracks.length > 0,
+    )
   }
   return cachedJourneyPages
 }
 
-function getGuidePaths(pages: Pages): Set<string> {
+function getGuidePaths(pages: Record<string, Page>): Set<string> {
   if (!cachedGuidePaths) {
     cachedGuidePaths = new Set()
     const journeyPages = getJourneyPages(pages)
@@ -107,25 +114,19 @@ function getGuidePaths(pages: Pages): Set<string> {
 }
 
 function normalizeGuidePath(path: string): string {
-  // First ensure we have a leading slash for consistent processing
   const pathWithSlash = path.startsWith('/') ? path : `/${path}`
 
-  // Use the same normalization pattern as learning tracks and other middleware
   const withoutVersion = getPathWithoutVersion(pathWithSlash)
   const withoutLanguage = getPathWithoutLanguage(withoutVersion)
 
-  // Ensure we always return a path with leading slash for consistent comparison
   return withoutLanguage && withoutLanguage.startsWith('/')
     ? withoutLanguage
     : `/${withoutLanguage || path}`
 }
 
-/**
- * Helper function to fetch guide data (href and title) for a given path
- */
 async function fetchGuideData(
   guidePath: string,
-  context: ContentContext,
+  context: Context,
 ): Promise<{ href: string; title: string } | null> {
   try {
     const resultData = await getLinkData(guidePath, context, {
@@ -146,47 +147,34 @@ async function fetchGuideData(
   return null
 }
 
-/**
- * Resolves the journey context for a given article path.
- *
- * The journey context includes information about the journey track, the current
- * guide's position within that track, and links to the previous and next
- * guides if they exist.
- */
+// Returns null when no journey track applies to the article and current version.
 export async function resolveJourneyContext(
   articlePath: string,
-  pages: Pages,
-  context: ContentContext,
+  pages: Record<string, Page>,
+  context: Context,
   currentJourneyPage?: JourneyPage,
 ): Promise<JourneyContext | null> {
   const normalizedPath = normalizeGuidePath(articlePath)
 
-  // Optimization: Fast path check
-  // If we are not forcing a specific journey page, check our global cache
   if (!currentJourneyPage) {
     const guidePaths = getGuidePaths(pages)
-    // If we have no dynamic guides and this path isn't in our known guides, return null early.
     if (!hasDynamicGuides && !guidePaths.has(normalizedPath)) {
       return null
     }
   }
 
-  // Use the current journey page if provided, otherwise find all journey pages
   const journeyPages = currentJourneyPage ? [currentJourneyPage] : getJourneyPages(pages)
 
   let result: JourneyContext | null = null
 
-  // Search through all journey pages
   for (const journeyPage of journeyPages) {
     if (!journeyPage.journeyTracks) continue
 
-    // Check version compatibility - only show journey navigation if the current version
-    // is compatible with the journey landing page's versions (journey track articles
-    // currently inherit the journey landing page's versions)
+    // Track articles inherit landing page versions, so unmatched versions show no navigation.
     if (journeyPage.versions) {
       const journeyVersions = getApplicableVersions(journeyPage.versions)
       if (!journeyVersions.includes(context.currentVersion || '')) {
-        continue // Skip this journey if current version is not supported
+        continue
       }
     }
 
@@ -195,14 +183,12 @@ export async function resolveJourneyContext(
     for (const track of journeyPage.journeyTracks) {
       if (!track.guides || !Array.isArray(track.guides)) continue
 
-      // Find if current article is in this track
       let guideIndex = -1
 
       for (let i = 0; i < track.guides.length; i++) {
         const guidePath = track.guides[i].href
         let renderedGuidePath = guidePath
 
-        // Handle Liquid conditionals in guide paths
         if (needsRendering(guidePath)) {
           try {
             renderedGuidePath = await executeWithFallback(
@@ -211,7 +197,7 @@ export async function resolveJourneyContext(
               () => guidePath,
             )
           } catch {
-            // If rendering fails, use the original path rather than erroring
+            // executeWithFallback rethrows non-fallbackable errors and all English content errors.
             renderedGuidePath = guidePath
           }
         }
@@ -228,7 +214,7 @@ export async function resolveJourneyContext(
         const alternativeNextStep = track.guides[guideIndex].alternativeNextStep || ''
         let renderedAlternativeNextStep = alternativeNextStep
 
-        // Handle Liquid conditionals in branching text which likely has links
+        // Render this with links intact, unlike the hrefs above that use textOnly.
         if (needsRendering(alternativeNextStep)) {
           try {
             renderedAlternativeNextStep = await executeWithFallback(
@@ -237,43 +223,46 @@ export async function resolveJourneyContext(
               () => alternativeNextStep,
             )
           } catch {
-            // If rendering fails, use the original branching text rather than erroring
             renderedAlternativeNextStep = alternativeNextStep
           }
         }
 
+        // Drop guides that fail lookup so counts and prev/next links use resolvable guides.
+        const availableGuides = (
+          await Promise.all(
+            track.guides.map(async (guide, i) => {
+              const guideData = await fetchGuideData(guide.href, context)
+              return guideData ? { rawIndex: i, ...guideData } : null
+            }),
+          )
+        ).filter((g): g is { rawIndex: number; href: string; title: string } => g !== null)
+
+        const filteredIndex = availableGuides.findIndex((g) => g.rawIndex === guideIndex)
+        const filteredCount = availableGuides.length
+
         result = {
           trackId: track.id,
           trackName: track.id,
-          trackTitle: track.title,
+          trackTitle: await renderTextField(track.title, context),
           journeyTitle: journeyPage.title || '',
           journeyPath:
             journeyPage.permalink || Permalink.relativePathToSuffix(journeyPage.relativePath || ''),
-          currentGuideIndex: guideIndex,
-          numberOfGuides: track.guides.length,
+          currentGuideIndex: filteredIndex >= 0 ? filteredIndex : guideIndex,
+          numberOfGuides: filteredCount,
           alternativeNextStep: renderedAlternativeNextStep,
         }
 
-        // Set up previous guide
-        if (guideIndex > 0) {
-          const prevGuidePath = track.guides[guideIndex - 1].href
-          const guideData = await fetchGuideData(prevGuidePath, context)
-          if (guideData) {
-            result.prevGuide = guideData
-          }
+        if (filteredIndex > 0) {
+          const prev = availableGuides[filteredIndex - 1]
+          result.prevGuide = { href: prev.href, title: prev.title }
         }
 
-        // Set up next guide
-        if (guideIndex < track.guides.length - 1) {
-          const nextGuidePath = track.guides[guideIndex + 1].href
-          const guideData = await fetchGuideData(nextGuidePath, context)
-          if (guideData) {
-            result.nextGuide = guideData
-          }
+        if (filteredIndex >= 0 && filteredIndex < filteredCount - 1) {
+          const next = availableGuides[filteredIndex + 1]
+          result.nextGuide = { href: next.href, title: next.title }
         }
 
-        // Only populate nextTrackFirstGuide when on the last guide of the track
-        if (guideIndex === track.guides.length - 1) {
+        if (filteredIndex === filteredCount - 1) {
           foundTrackIndex = trackIndex
 
           if (
@@ -286,32 +275,28 @@ export async function resolveJourneyContext(
             if (guideData) {
               result.nextTrackFirstGuide = {
                 ...guideData,
-                trackTitle: nextTrack.title,
+                trackTitle: await renderTextField(nextTrack.title, context),
               }
             }
           }
         }
 
-        break // Found the track, stop searching
+        break
       }
 
       trackIndex++
     }
 
-    if (result) break // Found the journey, stop searching
+    if (result) break
   }
 
   return result
 }
 
-/**
- * Resolves journey tracks data from frontmatter, including rendering any Liquid.
- *
- * Returns an array of JourneyTrack objects with titles, descriptions, and guide links.
- */
+// Journey track frontmatter may contain Liquid, so render it before components use it.
 export async function resolveJourneyTracks(
   journeyTracks: JourneyPage['journeyTracks'],
-  context: ContentContext,
+  context: Context,
 ): Promise<JourneyTrack[]> {
   if (!journeyTracks || journeyTracks.length === 0) {
     return []
@@ -319,7 +304,6 @@ export async function resolveJourneyTracks(
 
   const result = await Promise.all(
     journeyTracks.map(async (track) => {
-      // Render Liquid templates in title and description
       const renderedTitle = needsRendering(track.title)
         ? await renderContent(track.title, context, { textOnly: true })
         : track.title
@@ -329,21 +313,29 @@ export async function resolveJourneyTracks(
           ? await renderContent(track.description, context, { textOnly: true })
           : track.description
 
-      const guides = await Promise.all(
-        track.guides.map(async (guide: { href: string; alternativeNextStep?: string }) => {
-          const linkData = await getLinkData(guide.href, context, { title: true })
-          const baseHref = linkData?.[0]?.href || guide.href
-          return {
-            href: baseHref,
-            title: linkData?.[0]?.title || 'Untitled Guide',
-          }
-        }),
-      )
+      const renderedTimeCommitment =
+        track.timeCommitment && needsRendering(track.timeCommitment)
+          ? await renderContent(track.timeCommitment, context, { textOnly: true })
+          : track.timeCommitment
+
+      const guides = (
+        await Promise.all(
+          track.guides.map(async (guide: { href: string; alternativeNextStep?: string }) => {
+            const linkData = await getLinkData(guide.href, context, { title: true })
+            if (!linkData?.[0]) return null
+            return {
+              href: linkData[0].href,
+              title: linkData[0].title || '',
+            }
+          }),
+        )
+      ).filter((g): g is { href: string; title: string } => g !== null)
 
       return {
         id: track.id,
         title: renderedTitle,
-        description: renderedDescription,
+        description: renderedDescription || null,
+        timeCommitment: renderedTimeCommitment || null,
         guides,
       }
     }),

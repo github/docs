@@ -1,8 +1,21 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { createLogger } from '@/observability/logger'
 
-// Mock only the logger-context for most tests, but we'll test integration without mocks
+// Most tests mock logger context; integration coverage lives in logger-integration.ts.
 vi.mock('@/observability/logger/lib/logger-context')
+
+function stripAnsi(s: string): string {
+  // eslint-disable-next-line no-control-regex
+  return s.replace(/\u001B\[\d+m/g, '')
+}
+
+function expectDevLog(logs: string[], level: string, message: string): void {
+  const match = logs.find((log) => {
+    const clean = stripAnsi(log)
+    return clean.includes(level) && clean.includes(message)
+  })
+  expect(match, `Expected a log containing "${level}" and "${message}"`).toBeDefined()
+}
 
 describe('createLogger', () => {
   let originalEnv: typeof process.env
@@ -12,12 +25,10 @@ describe('createLogger', () => {
   const consoleErrors: unknown[] = []
 
   beforeEach(() => {
-    // Store original environment and console methods
     originalEnv = { ...process.env }
     originalConsoleLog = console.log
     originalConsoleError = console.error
 
-    // Mock console methods to capture output
     console.log = vi.fn((message: string) => {
       consoleLogs.push(message)
     })
@@ -25,17 +36,14 @@ describe('createLogger', () => {
       consoleErrors.push(error)
     })
 
-    // Clear captured output
     consoleLogs.length = 0
     consoleErrors.length = 0
 
-    // Set default environment
     vi.stubEnv('NODE_ENV', 'development')
     vi.stubEnv('LOG_LEVEL', 'debug')
   })
 
   afterEach(() => {
-    // Restore original environment and console methods
     process.env = originalEnv
     console.log = originalConsoleLog
     console.error = originalConsoleError
@@ -77,28 +85,31 @@ describe('createLogger', () => {
 
     it('should log simple messages (Pattern 1)', () => {
       logger.info('Hello world')
-      expect(consoleLogs).toContain('[INFO] Hello world')
+      expectDevLog(consoleLogs, 'INFO', 'Hello world')
     })
 
     it('should log messages with extra data (Pattern 2)', () => {
       logger.info('User logged in', { userId: 123, email: 'test@example.com' })
-      expect(consoleLogs).toContain('[INFO] User logged in')
+      expectDevLog(consoleLogs, 'INFO', 'User logged in')
+      const clean = stripAnsi(consoleLogs[0])
+      expect(clean).toContain('userId=')
+      expect(clean).toContain('email=')
     })
 
     it('should log multiple message parts (Pattern 3)', () => {
       logger.info('User', 'action', 123, true)
-      expect(consoleLogs).toContain('[INFO] User action 123 true')
+      expectDevLog(consoleLogs, 'INFO', 'User action 123 true')
     })
 
     it('should log multiple message parts with extra data (Pattern 4)', () => {
       logger.info('User', 'login', 'success', { userId: 123 })
-      expect(consoleLogs).toContain('[INFO] User login success')
+      expectDevLog(consoleLogs, 'INFO', 'User login success')
     })
 
     it('should log messages with Error objects (Pattern 5)', () => {
       const error = new Error('Database connection failed')
       logger.error('Database error', error)
-      expect(consoleLogs).toContain('[ERROR] Database error: Database connection failed')
+      expectDevLog(consoleLogs, 'ERROR', 'Database error: Database connection failed')
       expect(consoleErrors).toContain(error)
     })
 
@@ -106,7 +117,7 @@ describe('createLogger', () => {
       const error1 = new Error('First error')
       const error2 = new Error('Second error')
       logger.error('Multiple failures', error1, error2)
-      expect(consoleLogs).toContain('[ERROR] Multiple failures: First error, Second error')
+      expectDevLog(consoleLogs, 'ERROR', 'Multiple failures: First error, Second error')
       expect(consoleErrors).toContain(error1)
       expect(consoleErrors).toContain(error2)
     })
@@ -114,7 +125,7 @@ describe('createLogger', () => {
     it('should handle mixed arguments with errors and extra data', () => {
       const error = new Error('Test error')
       logger.error('Operation failed', 'with code', 500, error, { operation: 'delete' })
-      expect(consoleLogs).toContain('[ERROR] Operation failed with code 500: Test error')
+      expectDevLog(consoleLogs, 'ERROR', 'Operation failed with code 500: Test error')
       expect(consoleErrors).toContain(error)
     })
 
@@ -124,10 +135,38 @@ describe('createLogger', () => {
       logger.warn('Warning message')
       logger.error('Error message')
 
-      expect(consoleLogs).toContain('[DEBUG] Debug message')
-      expect(consoleLogs).toContain('[INFO] Info message')
-      expect(consoleLogs).toContain('[WARN] Warning message')
-      expect(consoleLogs).toContain('[ERROR] Error message')
+      expectDevLog(consoleLogs, 'DEBUG', 'Debug message')
+      expectDevLog(consoleLogs, 'INFO', 'Info message')
+      expectDevLog(consoleLogs, 'WARN', 'Warning message')
+      expectDevLog(consoleLogs, 'ERROR', 'Error message')
+    })
+  })
+
+  describe('dev-mode format includes timestamp, file, and context', () => {
+    let logger: ReturnType<typeof createLogger>
+
+    beforeEach(() => {
+      vi.stubEnv('NODE_ENV', 'development')
+      logger = createLogger('file:///path/to/test.js')
+    })
+
+    it('should include a timestamp in HH:MM:SS.mmm format', () => {
+      logger.info('Timestamp test')
+      const clean = stripAnsi(consoleLogs[0])
+      expect(clean).toMatch(/^\d{2}:\d{2}:\d{2}\.\d{3}/)
+    })
+
+    it('should include the file path', () => {
+      logger.info('File test')
+      const clean = stripAnsi(consoleLogs[0])
+      expect(clean).toContain('test.js')
+    })
+
+    it('should include structured context data inline', () => {
+      logger.info('Structured', { count: 42, name: 'widget' })
+      const clean = stripAnsi(consoleLogs[0])
+      expect(clean).toContain('count=42')
+      expect(clean).toContain('name=widget')
     })
   })
 
@@ -141,18 +180,17 @@ describe('createLogger', () => {
     it('should use development format when context is mocked', () => {
       logger.info('Test message')
 
-      // Check that a log was output in development format
       expect(consoleLogs).toHaveLength(1)
-      const logOutput = consoleLogs[0]
-      expect(logOutput).toBe('[INFO] Test message')
+      expectDevLog(consoleLogs, 'INFO', 'Test message')
     })
 
     it('should include extra data in development logs', () => {
       logger.info('User action', { userId: 123, action: 'login' })
 
       expect(consoleLogs).toHaveLength(1)
-      const logOutput = consoleLogs[0]
-      expect(logOutput).toBe('[INFO] User action')
+      const clean = stripAnsi(consoleLogs[0])
+      expect(clean).toContain('userId=123')
+      expect(clean).toContain('action=login')
     })
 
     it('should format errors properly in development logs', () => {
@@ -162,8 +200,7 @@ describe('createLogger', () => {
 
       expect(consoleLogs).toHaveLength(1)
       expect(consoleErrors).toHaveLength(1)
-      const logOutput = consoleLogs[0]
-      expect(logOutput).toBe('[ERROR] Something failed: Test error')
+      expectDevLog(consoleLogs, 'ERROR', 'Something failed: Test error')
       expect(consoleErrors[0]).toBe(error)
     })
 
@@ -175,13 +212,12 @@ describe('createLogger', () => {
 
       logger.error('Multiple errors', error1, error2)
 
-      // In development mode, each error triggers a separate console.log + console.error
+      // Development logging prints one console.log and one console.error per Error.
       expect(consoleLogs).toHaveLength(2)
       expect(consoleErrors).toHaveLength(2)
 
-      // Both log entries should have the same message
-      expect(consoleLogs[0]).toBe('[ERROR] Multiple errors: First error, Second error')
-      expect(consoleLogs[1]).toBe('[ERROR] Multiple errors: First error, Second error')
+      // Both Error entries share the combined message.
+      expectDevLog(consoleLogs, 'ERROR', 'Multiple errors: First error, Second error')
       expect(consoleErrors[0]).toBe(error1)
       expect(consoleErrors[1]).toBe(error2)
     })
@@ -191,13 +227,11 @@ describe('createLogger', () => {
     let logger: ReturnType<typeof createLogger>
 
     beforeEach(() => {
-      // Clear console logs before each test
       consoleLogs.length = 0
       consoleErrors.length = 0
     })
 
     it('should respect LOG_LEVEL=error setting', () => {
-      // Mock the function to return error level (0) and dynamically import logger
       vi.stubEnv('LOG_LEVEL', 'error')
 
       logger = createLogger('file:///path/to/test.js')
@@ -206,10 +240,11 @@ describe('createLogger', () => {
       logger.warn('Warn message')
       logger.error('Error message')
 
-      expect(consoleLogs).not.toContain('[DEBUG] Debug message')
-      expect(consoleLogs).not.toContain('[INFO] Info message')
-      expect(consoleLogs).not.toContain('[WARN] Warn message')
-      expect(consoleLogs).toContain('[ERROR] Error message')
+      const allClean = consoleLogs.map(stripAnsi).join('\n')
+      expect(allClean).not.toContain('Debug message')
+      expect(allClean).not.toContain('Info message')
+      expect(allClean).not.toContain('Warn message')
+      expectDevLog(consoleLogs, 'ERROR', 'Error message')
     })
 
     it('should respect LOG_LEVEL=warn setting', () => {
@@ -221,10 +256,11 @@ describe('createLogger', () => {
       logger.warn('Warn message')
       logger.error('Error message')
 
-      expect(consoleLogs).not.toContain('[DEBUG] Debug message')
-      expect(consoleLogs).not.toContain('[INFO] Info message')
-      expect(consoleLogs).toContain('[WARN] Warn message')
-      expect(consoleLogs).toContain('[ERROR] Error message')
+      const allClean = consoleLogs.map(stripAnsi).join('\n')
+      expect(allClean).not.toContain('Debug message')
+      expect(allClean).not.toContain('Info message')
+      expectDevLog(consoleLogs, 'WARN', 'Warn message')
+      expectDevLog(consoleLogs, 'ERROR', 'Error message')
     })
 
     it('should respect LOG_LEVEL=info setting', () => {
@@ -236,10 +272,11 @@ describe('createLogger', () => {
       logger.warn('Warn message')
       logger.error('Error message')
 
-      expect(consoleLogs).not.toContain('[DEBUG] Debug message')
-      expect(consoleLogs).toContain('[INFO] Info message')
-      expect(consoleLogs).toContain('[WARN] Warn message')
-      expect(consoleLogs).toContain('[ERROR] Error message')
+      const allClean = consoleLogs.map(stripAnsi).join('\n')
+      expect(allClean).not.toContain('Debug message')
+      expectDevLog(consoleLogs, 'INFO', 'Info message')
+      expectDevLog(consoleLogs, 'WARN', 'Warn message')
+      expectDevLog(consoleLogs, 'ERROR', 'Error message')
     })
   })
 
@@ -247,7 +284,6 @@ describe('createLogger', () => {
     let logger: ReturnType<typeof createLogger>
 
     beforeEach(() => {
-      // Clear console logs before each test
       consoleLogs.length = 0
       consoleErrors.length = 0
       logger = createLogger('file:///path/to/test.js')
@@ -255,18 +291,18 @@ describe('createLogger', () => {
 
     it('should handle null and undefined values in extra data', () => {
       logger.info('Test message', { nullValue: null, undefinedValue: undefined })
-      expect(consoleLogs).toContain('[INFO] Test message')
+      expectDevLog(consoleLogs, 'INFO', 'Test message')
     })
 
     it('should handle arrays in extra data', () => {
       logger.info('Test message', { items: [1, 2, 3] })
-      expect(consoleLogs).toContain('[INFO] Test message')
+      expectDevLog(consoleLogs, 'INFO', 'Test message')
     })
 
     it('should handle Date objects in extra data', () => {
       const date = new Date('2023-01-01T00:00:00.000Z')
       logger.info('Test message', { timestamp: date })
-      expect(consoleLogs).toContain('[INFO] Test message')
+      expectDevLog(consoleLogs, 'INFO', 'Test message')
     })
 
     it('should handle nested objects properly', () => {
@@ -276,7 +312,7 @@ describe('createLogger', () => {
           profile: { name: 'John', age: 30 },
         },
       })
-      expect(consoleLogs).toContain('[INFO] Test message')
+      expectDevLog(consoleLogs, 'INFO', 'Test message')
     })
 
     it('should distinguish between plain objects and class instances', () => {
@@ -286,37 +322,39 @@ describe('createLogger', () => {
       const instance = new CustomClass('test')
 
       logger.info('Custom object', instance)
-      expect(consoleLogs).toContain('[INFO] Custom object [object Object]')
+      expectDevLog(consoleLogs, 'INFO', 'Custom object [object Object]')
     })
 
     it('should handle empty arguments gracefully', () => {
       logger.info('Just a message')
-      expect(consoleLogs).toContain('[INFO] Just a message')
+      expectDevLog(consoleLogs, 'INFO', 'Just a message')
     })
 
     it('should handle boolean and number arguments', () => {
       logger.info('Values:', true, false, 42, 0, -1)
-      expect(consoleLogs).toContain('[INFO] Values: true false 42 0 -1')
+      expectDevLog(consoleLogs, 'INFO', 'Values: true false 42 0 -1')
     })
   })
 
   describe('file path handling in development', () => {
-    it('should log file paths in development format', () => {
+    it('should include file path in development format', () => {
       const logger = createLogger('file:///Users/test/project/src/test.js')
       logger.info('Test message')
 
       expect(consoleLogs).toHaveLength(1)
-      const logOutput = consoleLogs[0]
-      expect(logOutput).toBe('[INFO] Test message')
+      const clean = stripAnsi(consoleLogs[0])
+      expect(clean).toContain('test.js')
+      expect(clean).toContain('Test message')
     })
 
-    it('should handle relative paths in development logs', () => {
+    it('should include relative path in development logs', () => {
       const logger = createLogger('file:///absolute/path/to/src/component/test.ts')
       logger.info('Test message')
 
       expect(consoleLogs).toHaveLength(1)
-      const logOutput = consoleLogs[0]
-      expect(logOutput).toBe('[INFO] Test message')
+      const clean = stripAnsi(consoleLogs[0])
+      expect(clean).toContain('test.ts')
+      expect(clean).toContain('Test message')
     })
   })
 
@@ -331,8 +369,7 @@ describe('createLogger', () => {
       logger.info('No context test')
 
       expect(consoleLogs).toHaveLength(1)
-      const logOutput = consoleLogs[0]
-      expect(logOutput).toBe('[INFO] No context test')
+      expectDevLog(consoleLogs, 'INFO', 'No context test')
     })
   })
 
@@ -340,7 +377,6 @@ describe('createLogger', () => {
     let logger: ReturnType<typeof createLogger>
 
     beforeEach(() => {
-      // Clear console logs before each test
       consoleLogs.length = 0
       consoleErrors.length = 0
       logger = createLogger('file:///path/to/test.js')
@@ -350,7 +386,7 @@ describe('createLogger', () => {
       const error = new Error('First error')
       logger.error('Error occurred', error, 'additional', 'info', { extra: 'data' })
 
-      expect(consoleLogs).toContain('[ERROR] Error occurred additional info: First error')
+      expectDevLog(consoleLogs, 'ERROR', 'Error occurred additional info: First error')
       expect(consoleErrors).toContain(error)
     })
 
@@ -358,19 +394,18 @@ describe('createLogger', () => {
       const error = new Error('Middle error')
       logger.error('Error', 'in', error, 'middle', { context: 'test' })
 
-      expect(consoleLogs).toContain('[ERROR] Error in middle: Middle error')
+      expectDevLog(consoleLogs, 'ERROR', 'Error in middle: Middle error')
       expect(consoleErrors).toContain(error)
     })
 
     it('should handle multiple data types in arguments', () => {
       logger.info('Mixed', 123, true, 'string', { data: 'object' })
-      expect(consoleLogs).toContain('[INFO] Mixed 123 true string')
+      expectDevLog(consoleLogs, 'INFO', 'Mixed 123 true string')
     })
 
     it('should prioritize plain objects as extra data over other objects', () => {
       vi.stubEnv('LOG_LIKE_PRODUCTION', 'true')
 
-      // Create new logger instance
       logger = createLogger('file:///path/to/test.js')
 
       const date = new Date()
@@ -381,12 +416,144 @@ describe('createLogger', () => {
       expect(consoleLogs).toHaveLength(1)
       const logOutput = consoleLogs[0]
 
-      // The message should contain the full string with date converted to string
       expect(logOutput).toContain('message="Test')
       expect(logOutput).toContain('string"')
 
-      // The plain object should be in the included context
       expect(logOutput).toContain('included.key=value')
+    })
+  })
+
+  describe('pod identity fields in production logs', () => {
+    it('should include podName, podNamespace, nodeHostname in logfmt output when env vars are set', async () => {
+      vi.stubEnv('POD_NAME', 'webapp-abc123')
+      vi.stubEnv('POD_NAMESPACE', 'docs-internal-staging-cedar')
+      vi.stubEnv('KUBE_NODE_HOSTNAME', 'ghe-k8s-node-42')
+      vi.stubEnv('LOG_LIKE_PRODUCTION', 'true')
+
+      // Reset modules so pod-identity reads the stubbed environment.
+      vi.resetModules()
+      const { createLogger: freshCreateLogger } = await import('@/observability/logger')
+
+      const logger = freshCreateLogger('file:///path/to/test.js')
+      logger.info('Pod identity test')
+
+      expect(consoleLogs).toHaveLength(1)
+      const logOutput = consoleLogs[0]
+      expect(logOutput).toContain('podName=webapp-abc123')
+      expect(logOutput).toContain('podNamespace=docs-internal-staging-cedar')
+      expect(logOutput).toContain('nodeHostname=ghe-k8s-node-42')
+    })
+
+    it('should not include pod identity fields in logfmt output when env vars are absent', async () => {
+      vi.stubEnv('LOG_LIKE_PRODUCTION', 'true')
+      delete process.env.POD_NAME
+      delete process.env.POD_NAMESPACE
+      delete process.env.KUBE_NODE_HOSTNAME
+
+      vi.resetModules()
+      const { createLogger: freshCreateLogger } = await import('@/observability/logger')
+
+      const logger = freshCreateLogger('file:///path/to/test.js')
+      logger.info('No pod identity test')
+
+      expect(consoleLogs).toHaveLength(1)
+      const logOutput = consoleLogs[0]
+      expect(logOutput).not.toContain('podName=')
+      expect(logOutput).not.toContain('podNamespace=')
+      expect(logOutput).not.toContain('nodeHostname=')
+    })
+  })
+
+  describe('BUILD_SHA in production logs', () => {
+    it('should include build_sha in logfmt output when BUILD_SHA env var is set', async () => {
+      vi.stubEnv('BUILD_SHA', 'abc123def456')
+      vi.stubEnv('LOG_LIKE_PRODUCTION', 'true')
+
+      vi.resetModules()
+      const { createLogger: freshCreateLogger } = await import('@/observability/logger')
+
+      const logger = freshCreateLogger('file:///path/to/test.js')
+      logger.info('Build SHA test')
+
+      expect(consoleLogs).toHaveLength(1)
+      const logOutput = consoleLogs[0]
+      expect(logOutput).toContain('build_sha=abc123def456')
+    })
+
+    it('should not include build_sha in logfmt output when BUILD_SHA env var is absent', async () => {
+      vi.stubEnv('LOG_LIKE_PRODUCTION', 'true')
+      delete process.env.BUILD_SHA
+
+      vi.resetModules()
+      const { createLogger: freshCreateLogger } = await import('@/observability/logger')
+
+      const logger = freshCreateLogger('file:///path/to/test.js')
+      logger.info('No build SHA test')
+
+      expect(consoleLogs).toHaveLength(1)
+      const logOutput = consoleLogs[0]
+      expect(logOutput).not.toContain('build_sha=')
+    })
+  })
+
+  describe('error serialization in production logs', () => {
+    it('should include error_code and error_name when Error has a .code property', async () => {
+      vi.stubEnv('LOG_LIKE_PRODUCTION', 'true')
+
+      vi.resetModules()
+      const { createLogger: freshCreateLogger } = await import('@/observability/logger')
+
+      const logger = freshCreateLogger('file:///path/to/test.js')
+      const error = new Error('Connection reset') as NodeJS.ErrnoException
+      error.code = 'ECONNRESET'
+      logger.error('Network failure', error)
+
+      expect(consoleLogs).toHaveLength(1)
+      const logOutput = consoleLogs[0]
+      expect(logOutput).toContain('included.error="Connection reset"')
+      expect(logOutput).toContain('included.error_code=ECONNRESET')
+      expect(logOutput).toContain('included.error_name=Error')
+      expect(logOutput).toContain('included.error_stack=')
+    })
+
+    it('should include error_name even when .code is undefined', async () => {
+      vi.stubEnv('LOG_LIKE_PRODUCTION', 'true')
+
+      vi.resetModules()
+      const { createLogger: freshCreateLogger } = await import('@/observability/logger')
+
+      const logger = freshCreateLogger('file:///path/to/test.js')
+      const error = new TypeError('Cannot read property')
+      logger.error('Type error occurred', error)
+
+      expect(consoleLogs).toHaveLength(1)
+      const logOutput = consoleLogs[0]
+      expect(logOutput).toContain('included.error="Cannot read property"')
+      expect(logOutput).toContain('included.error_name=TypeError')
+      // Undefined error.code serializes as an empty error_code field.
+      expect(logOutput).toMatch(/included\.error_code= /)
+      expect(logOutput).toContain('included.error_stack=')
+    })
+
+    it('should serialize multiple errors with indexed keys', async () => {
+      vi.stubEnv('LOG_LIKE_PRODUCTION', 'true')
+
+      vi.resetModules()
+      const { createLogger: freshCreateLogger } = await import('@/observability/logger')
+
+      const logger = freshCreateLogger('file:///path/to/test.js')
+      const error1 = new Error('First') as NodeJS.ErrnoException
+      error1.code = 'ERR_FIRST'
+      const error2 = new Error('Second')
+      logger.error('Multiple errors', error1, error2)
+
+      expect(consoleLogs).toHaveLength(1)
+      const logOutput = consoleLogs[0]
+      expect(logOutput).toContain('included.error_1=First')
+      expect(logOutput).toContain('included.error_1_code=ERR_FIRST')
+      expect(logOutput).toContain('included.error_1_name=Error')
+      expect(logOutput).toContain('included.error_2=Second')
+      expect(logOutput).toContain('included.error_2_name=Error')
     })
   })
 })

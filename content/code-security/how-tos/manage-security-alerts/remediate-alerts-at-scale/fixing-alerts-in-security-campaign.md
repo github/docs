@@ -8,21 +8,18 @@ product: '{% data reusables.gated-features.security-campaigns %}'
 contentType: how-tos
 versions:
   feature: security-campaigns
-topics:
-  - Code Security
-  - Code scanning
-  - Alerts
-  - Repositories
 redirect_from:
   - /code-security/code-scanning/managing-code-scanning-alerts/fixing-alerts-in-security-campaign
+category:
+  - Secure at scale
 ---
 
 ## Viewing alerts in a security campaign
 
 When a campaign targets security alerts in a repository that you have write access to, you can navigate to the list of repository alerts in the campaign.
 
-* Display the **Security** tab for the repository and click one of the campaigns under "Campaigns" in the sidebar.
-* If you have write access to more than one repository in the organization, display the **Security** tab for the organization and click one of the campaigns under "Campaigns" in the sidebar.
+* Display the **{% data variables.product.prodname_security_and_quality_tab %}** tab for the repository and click one of the campaigns under "Campaigns" in the sidebar.
+* If you have write access to more than one repository in the organization, display the **{% data variables.product.prodname_security_and_quality_tab %}** tab for the organization and click one of the campaigns under "Campaigns" in the sidebar.
 * Alternatively, click **View security campaign** in the campaign's email notification.
 
 This view shows the alerts in the current repository for a campaign called "SQL injection (CWE-89)" (highlighted gray) that is managed by "octocat" (outlined in dark orange).
@@ -33,7 +30,9 @@ This view shows the alerts in the current repository for a campaign called "SQL 
 
 If you want to see the code that triggered the security alert and the suggested fix, click on the alert name to show the alert view.
 
-1. When you are ready to work on one or more security alerts, check that no one else is working on those alerts already. In the campaign view, git icons are displayed on alerts where a fix may already be in progress. Click an icon to display the linked work:
+{% ifversion copilot %}If {% data variables.copilot.agentic_autofix %} is enabled, the fastest way to resolve alerts is to assign them to {% data variables.product.prodname_copilot_short %}. {% data variables.copilot.agentic_autofix_caps %} explores the codebase, generates and validates a fix, and opens a pull request. See [Assigning alerts to {% data variables.product.prodname_copilot_short %}](#assigning-alerts-to-copilot) below. The following steps describe how to fix alerts yourself instead.{% endif %}
+
+1. When you are ready to work on one or more security alerts, check whether they are already assigned to {% data variables.product.prodname_copilot_short %} or whether someone else is working on them. Open any linked work to check whether a fix is already in progress:
    * {% octicon "git-pull-request-draft" aria-hidden="Draft pull request" aria-label="git-pull-request-draft" %} an open draft pull request may fix this alert.
    * {% octicon "git-pull-request" aria-label="Pull request" %} an open pull request may fix this alert.
    * {% octicon "git-branch" aria-label="Branch" %} a branch may contain changes to fix this alert.
@@ -47,20 +46,22 @@ If you want to see the code that triggered the security alert and the suggested 
 
 > [!TIP] If you have write permission for more than one repository in the campaign, click the link in the "Campaign progress" box in your repository to show the organization-level view of the campaign. When you open a repository from this view, the campaign alerts view is displayed.
 
-{% ifversion security-campaigns-assign-to-cca %}
+{% ifversion copilot %}
 
-## Assigning alerts to {% data variables.copilot.copilot_coding_agent %}
+## Assigning alerts to {% data variables.product.prodname_copilot_short %}
 
->[!NOTE] This option is currently in public preview and is subject to change. {% data variables.copilot.copilot_coding_agent %} must be available in the repository.
+Before you assign alerts, {% data variables.copilot.agentic_autofix %} must be enabled for the repository. See [AUTOTITLE](/code-security/how-tos/manage-security-alerts/manage-code-scanning-alerts/managing-access-to-agentic-autofix-for-code-scanning).
 
-If an autofix has been generated, you can assign one or more alerts to {% data variables.product.prodname_copilot_short %}. {% data variables.product.prodname_copilot_short %} will create pull requests, apply the autofixes, and add you as a requested reviewer.
+{% data variables.copilot.agentic_autofix_caps %} consumes {% data variables.product.prodname_ai_credits_short %} and {% data variables.product.prodname_actions %} minutes.
 
-By assigning multiple alerts, {% data variables.copilot.copilot_coding_agent %} will apply the fixes and iterate on the code to validate the changes, check for any new security issues, and ensure there are no merge conflicts.
+You can assign between 1 and 25 alerts from the campaign view. One assignment creates one agent session and one pull request for the selected alerts. It also adds you as a requested reviewer.
 
-1. In the campaign view for the repository, select the alerts that you want to assign.
-1. Above the list of alerts, click **{% octicon "copilot" aria-hidden="true" aria-label="copilot" %} Assign to Copilot**.
+1. In the repository's campaign view, select the alerts that you want to assign.
+1. Above the list of alerts, click **{% octicon "copilot" aria-hidden="true" aria-label="copilot" %} Assign to {% data variables.product.prodname_copilot_short %}**.
 
-Within 30 seconds, {% data variables.product.prodname_copilot_short %} will open a pull request to address the security vulnerabilities assigned to {% data variables.product.prodname_copilot_short %} and yourself. The pull request will include a summary of the fixes and details of the changes made. Once created, the pull request is shown next to the alert.
+Typically within a few minutes, {% data variables.product.prodname_copilot_short %} opens a pull request that addresses the assigned alerts. The pull request summarizes the fixes and changes, and appears next to each assigned alert.
+
+For more information about reviewing the session and pull request, see [AUTOTITLE](/code-security/how-tos/manage-security-alerts/manage-code-scanning-alerts/resolve-alerts#fixing-alerts-with-copilot).
 
 {% endif %}
 

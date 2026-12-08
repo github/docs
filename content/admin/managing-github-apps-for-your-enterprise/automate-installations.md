@@ -5,6 +5,8 @@ versions:
   feature: enterprise-installed-apps
 contentType: tutorials
 shortTitle: Automate installations
+category:
+  - Enable GitHub features for your enterprise
 ---
 
 ## Introduction
@@ -77,7 +79,7 @@ The "installer app" will be installed on the enterprise account, and will have p
 
    * Call the app `YOUR-HANDLE-installer-app`, replacing `YOUR-HANDLE` with your {% data variables.product.github %} username.
    * Set the "Homepage URL" to `https://github.com`.
-   * Deselect **Expire user authorization tokens** and, under "Webhook", deselect **Active**.
+   * Under "Webhook", deselect **Active**.
    * Under "Enterprise permissions", give the app read and write permissions for **Enterprise organization installations**.
 
 1. After creating the app, copy the **Client ID** and save it as a variable called `INSTALLER_APP_CLIENT_ID`. For example, on the command line:
@@ -108,7 +110,7 @@ The "automation app" will be installed in an organization, and will have permiss
 1. Create a new app under your enterprise account.
    * Call the app `YOUR-HANDLE-automation-app`, replacing `YOUR-HANDLE` with your {% data variables.product.github %} username.
    * Set the "Homepage URL" to `https://github.com`.
-   * Deselect **Expire user authorization tokens** and, under "Webhook", deselect **Active**.
+   * Under "Webhook", deselect **Active**.
    * Under "Repository permissions", give the app read and write permissions for **Administration**.
 1. After creating the app, copy the **Client ID** and save it as the `AUTOMATION_APP_CLIENT_ID` variable.
 
@@ -226,13 +228,13 @@ The installation token you just received gives you permission to create a reposi
 
 1. To check the repository was created successfully, go to `https://github.com/orgs/ORG/repositories`, replacing ORG with the name of your organization.
 
-{% note %}
+<div class="border rounded-2 p-3">
 
 Was the repository created successfully?
 
 <a href="https://docs.github.io/success-test/yes.html" target="_blank" class="btn btn-outline mt-3 mr-3 no-underline"><span>Yes</span></a>  <a href="https://docs.github.io/success-test/no.html" target="_blank" class="btn btn-outline mt-3 mr-3 no-underline"><span>No</span></a>
 
-{% endnote %}
+</div>
 
 ## 7. Uninstall the apps
 

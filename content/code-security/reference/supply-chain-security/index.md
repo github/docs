@@ -6,15 +6,6 @@ versions:
   fpt: '*'
   ghes: '*'
   ghec: '*'
-topics:
-  - Dependabot
-  - Version updates
-  - Repositories
-  - Dependencies
-  - Pull requests
-  - Dependency graph
-  - Alerts
-  - Vulnerabilities
 contentType: reference
 children:
   - /automatic-dependency-submission
@@ -28,6 +19,7 @@ children:
   - /dependabot-on-actions
   - /criteria-for-preset-rules
   - /troubleshoot-dependabot
+  - /troubleshooting-github-package-firewall
   - /java-package-metadata-dependabot
 
 redirect_from:

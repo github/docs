@@ -6,6 +6,8 @@ versions:
   ghec: '*'
   ghes: '*'
 shortTitle: Troubleshooting 2FA
+category:
+  - Troubleshoot authentication issues
 ---
 
 If you are receiving a "Two-factor authentication failed" error when authenticating with two-factor authentication (2FA), the authentication code you are entering is incorrect. You can try troubleshooting your configured authentication methods before attempting account recovery.
@@ -35,6 +37,14 @@ Many TOTP apps support cloud backup or key export. If you lose or reset your dev
 {% ifversion fpt or ghec %}
 
 ## Troubleshooting authentication using text messages
+
+### Resend an SMS code
+
+When signing in to {% data variables.product.prodname_dotcom_the_website %} in a browser, follow these steps if you see an SMS-related error:
+
+1. Open **More options** and select **Resend SMS**, if available.
+1. Try resending a couple of times. Delivery isn't guaranteed.
+1. If **Resend SMS** isn't available or you still don't receive a code, see [Recovering your account if troubleshooting doesn't help](#recovering-your-account-if-troubleshooting-doesnt-help).
 
 ### Confirm that you can receive text messages
 
