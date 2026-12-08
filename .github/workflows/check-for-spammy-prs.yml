@@ -2,7 +2,7 @@ name: Check for Spammy PRs
 
 # Flags low-value public PRs and closes PRs with non-main targets or emoji titles.
 # Maintainers add the skip-spammy-check label to exempt a PR.
-# PRs already labeled invalid are skipped so each PR gets at most one closing comment.
+# PRs already labeled invalid are skipped to avoid duplicate closing comments within each check.
 
 on:
   # Closed PRs still fire `edited`, so both jobs skip closed PRs before starting a runner.
