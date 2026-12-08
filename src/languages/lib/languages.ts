@@ -1,5 +1,5 @@
 // When adding a language, also update CDN accept-language handling.
-// src/languages/tests/files.ts validates each entry.
+// src/languages/tests/files.test.ts validates each entry.
 
 // Client-safe definitions avoid fs and path; server code that needs directories
 // imports languages-server.ts.
