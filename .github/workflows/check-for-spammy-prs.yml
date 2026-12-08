@@ -2,6 +2,7 @@ name: Check for Spammy PRs
 
 # Flags low-value public PRs and closes PRs with non-main targets or emoji titles.
 # Maintainers add the skip-spammy-check label to exempt a PR.
+# PRs already labeled invalid are skipped to avoid duplicate closing comments within each check.
 
 on:
   # Closed PRs still fire `edited`, so both jobs skip closed PRs before starting a runner.
@@ -44,6 +45,10 @@ jobs:
               core.info('Skipping because the pull request has the skip-spammy-check label.')
               return
             }
+            if (current.labels.some(label => label.name.toLowerCase() === 'invalid')) {
+              core.info('Skipping because the pull request is already labeled invalid.')
+              return
+            }
 
             // Mark automated closures so the skip label can trigger the existing recovery workflow.
             await github.rest.issues.addLabels({
@@ -68,7 +73,12 @@ jobs:
       github.repository == 'github/docs' && github.event_name == 'pull_request_target' &&
       github.event.pull_request.state == 'open' &&
       github.event.pull_request.user.login != 'docs-bot' &&
-      !contains(github.event.pull_request.labels.*.name, 'skip-spammy-check')
+      !contains(github.event.pull_request.labels.*.name, 'skip-spammy-check') &&
+      !contains(github.event.pull_request.labels.*.name, 'invalid')
+    # Serialize runs per PR so a later run sees the invalid label an earlier run added.
+    concurrency:
+      group: ${{ github.workflow }}-spammy-pr-${{ github.event.pull_request.number }}
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     steps:
       - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3
@@ -179,6 +189,10 @@ jobs:
               })
               if (currentLabels.some(label => label.name.toLowerCase() === 'skip-spammy-check')) {
                 core.info('Skipping because the pull request has the skip-spammy-check label.')
+                return
+              }
+              if (currentLabels.some(label => label.name.toLowerCase() === 'invalid')) {
+                core.info('Skipping because the pull request is already labeled invalid.')
                 return
               }
 
