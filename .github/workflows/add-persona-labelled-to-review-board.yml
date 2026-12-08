@@ -1,33 +1,61 @@
-name: Add persona-labeled issues and PRs to Docs Content Review Board
+name: Handle persona-labeled issues and PRs
 
 # When the builder persona or driver persona label is added to an issue or PR
-# in github/docs, add it to the Docs Content Review Board project and thank the contributor.
+# in github/docs, add it to the Docs Content Review Board project,
+# remove the triage label, and thank the author.
+# When the label is removed, or board routing fails, put the item back in triage.
+# Reopening a persona-labeled item retries board routing.
 
 on:
   issues:
-    types: [labeled]
+    types: [labeled, unlabeled, reopened]
   pull_request_target:
-    types: [labeled]
+    types: [labeled, unlabeled, reopened]
 
 permissions:
   contents: read
 
 jobs:
-  add-to-review-board:
-    name: Add to Docs Content Review Board
+  handle-persona-label:
+    name: Route persona-labeled item
     runs-on: ubuntu-latest
     if: >-
       github.repository == 'github/docs' &&
-      (github.event.label.name == 'builder persona' || github.event.label.name == 'driver persona')
+      (
+        (github.event.action != 'reopened' &&
+          (github.event.label.name == 'builder persona' || github.event.label.name == 'driver persona')) ||
+        (github.event.action == 'reopened' &&
+          (contains(github.event.issue.labels.*.name, 'builder persona') ||
+            contains(github.event.issue.labels.*.name, 'driver persona') ||
+            contains(github.event.pull_request.labels.*.name, 'builder persona') ||
+            contains(github.event.pull_request.labels.*.name, 'driver persona')))
+      )
+    # The triage workflows share this group, so every job for an item runs one at a time against live labels.
+    # queue: max keeps waiting jobs instead of canceling them.
+    concurrency:
+      group: triage-label-${{ github.event.issue.number || github.event.pull_request.number }}
+      cancel-in-progress: false
+      queue: max
     permissions:
       issues: write
       pull-requests: write
-    # Serialize runs per item so adding both persona labels posts only one comment.
-    concurrency:
-      group: persona-review-board-${{ github.event.issue.number || github.event.pull_request.number }}
-      cancel-in-progress: false
     steps:
+      - name: Read live labels
+        id: state
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const { data: item } = await github.rest.issues.get({
+              ...context.repo,
+              issue_number: context.issue.number,
+            })
+            const personaLabels = ['builder persona', 'driver persona']
+            core.setOutput('persona', item.labels.some((label) => personaLabels.includes(label.name)))
+            core.setOutput('open', item.state === 'open')
+
       - name: Add item to project
+        id: board
+        if: steps.state.outputs.persona == 'true'
         env:
           GITHUB_TOKEN: ${{ secrets.DOCS_BOT_PAT_BASE }}
           ITEM_URL: ${{ github.event.issue.html_url || github.event.pull_request.html_url }}
@@ -36,18 +64,49 @@ jobs:
           echo "Adding $ITEM_URL to project $PROJECT_NUMBER..."
           gh project item-add "$PROJECT_NUMBER" --owner github --url "$ITEM_URL"
 
-      - name: Thank the contributor
+      - name: Update triage label and comment
+        if: ${{ !cancelled() && steps.state.outcome == 'success' }}
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          REPO: ${{ github.repository }}
-          NUMBER: ${{ github.event.issue.number || github.event.pull_request.number }}
-          AUTHOR: ${{ github.event.issue.user.login || github.event.pull_request.user.login }}
-        run: |
-          existing=$(gh api --paginate "repos/$REPO/issues/$NUMBER/comments" \
-            --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("Thanks for your submission,"))) | .id')
-          if [ -n "$existing" ]; then
-            echo "Thank-you comment already posted, skipping."
-            exit 0
-          fi
-          gh api "repos/$REPO/issues/$NUMBER/comments" \
-            -f body="Thanks for your submission, @$AUTHOR! We've marked this for review by the appropriate team."
+          PERSONA: ${{ steps.state.outputs.persona }}
+          OPEN: ${{ steps.state.outputs.open }}
+          BOARD: ${{ steps.board.outcome }}
+        with:
+          script: |
+            const { owner, repo } = context.repo
+            const issue_number = context.issue.number
+            const author = (context.payload.issue || context.payload.pull_request).user.login
+            const previousBody = "Thank you for raising this! We've triaged this for review by the appropriate team."
+            const body = `Thanks for your submission, @${author}! We've marked this for review by the appropriate team.\n\n${previousBody}`
+
+            if (process.env.PERSONA !== 'true' || process.env.BOARD !== 'success') {
+              // Closed items stay out of the triage queue, matching the triage workflows.
+              if (process.env.OPEN !== 'true') {
+                core.info('The item is closed, so not adding triage.')
+                return
+              }
+              core.info('No persona label or no board routing, so keeping the item in triage.')
+              await github.rest.issues.addLabels({ owner, repo, issue_number, labels: ['triage'] })
+              return
+            }
+
+            try {
+              await github.rest.issues.removeLabel({ owner, repo, issue_number, name: 'triage' })
+            } catch (error) {
+              // The item may not have the triage label, or someone removed it already.
+              if (error.status !== 404) throw error
+            }
+
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner,
+              repo,
+              issue_number,
+              per_page: 100,
+            })
+            if (comments.some((comment) => comment.user?.login === 'github-actions[bot]' &&
+              (comment.body === previousBody || comment.body?.startsWith('Thanks for your submission,')))) {
+              core.info('The triaged comment already exists, so skipping.')
+              return
+            }
+
+            await github.rest.issues.createComment({ owner, repo, issue_number, body })
