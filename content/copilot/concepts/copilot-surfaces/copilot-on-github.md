@@ -82,7 +82,7 @@ Choose a cloud sandbox when you want to continue a session across supported {% d
 
 The environments available in {% data variables.copilot.copilot_in_the_cloud_short %} depend on the client and workflow. Where you can choose between **Cloud** (a cloud sandbox) and **Actions** (a {% data variables.product.prodname_actions %}-based environment), **Cloud** is the default. Assigning an issue to {% data variables.product.prodname_copilot_short %} or mentioning `@copilot` in a pull request still starts a {% data variables.product.prodname_actions %}-based session.
 
-You choose the environment when you start a session. To use a different environment, start a new session. For entry points and environment selection, see [AUTOTITLE](/copilot/how-tos/use-copilot-agents/cloud-agent/start-copilot-sessions).
+You choose the environment when you start a session. To use a different environment, start a new session. For help choosing between **Cloud** and **Actions**, see [Choosing where {% data variables.product.prodname_copilot_short %} runs](/copilot/concepts/security-governance-and-network-settings/about-cloud-sandboxes#choosing-where-copilot-runs).
 
 Some clients also offer **Remote**, a connection to a custom environment that you manage. See [AUTOTITLE](/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/create-a-custom-environment).
 
@@ -128,6 +128,8 @@ You can start working with {% data variables.product.prodname_copilot_short %} f
 * The **Agents** tab or panel within a repository
 
 In {% data variables.product.prodname_mobile %}, tap the **{% octicon "copilot" aria-hidden="true" aria-label="Copilot" %}** icon to start a conversation or return to your sessions. For setup and task entry points, see [AUTOTITLE](/copilot/how-tos/use-copilot-agents/cloud-agent/use-cloud-agent-on-mobile).
+
+For entry points in other clients, see [AUTOTITLE](/copilot/how-tos/use-copilot-agents/cloud-agent/start-copilot-sessions).
 
 ## Ways to work with {% data variables.product.prodname_copilot_short %}
 
