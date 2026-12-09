@@ -103,6 +103,10 @@ To discard a group of changed lines, right-click the vertical bar to the right o
 
 Once you're satisfied with the changes you've chosen to include in your commit, you need to describe your commit and push your changes. If you've collaborated on a commit, you can also attribute a commit to more than one author.
 
+{% ifversion copilot %}
+To let {% data variables.product.prodname_copilot_short %} create one or more commits from your selected changes, see [AUTOTITLE](/desktop/making-changes-in-a-branch/committing-changes-with-github-copilot-in-github-desktop).
+{% endif %}
+
 > [!NOTE]
 > {% data reusables.desktop.tags-push-with-commits %} For more information, see [AUTOTITLE](/desktop/managing-commits/managing-tags-in-github-desktop).
 
