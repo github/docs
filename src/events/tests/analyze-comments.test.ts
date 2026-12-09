@@ -225,7 +225,7 @@ describe('analyzeComment', () => {
 
   test('cuss-words-likely', async () => {
     // The first word mixes lowercase and uppercase letters.
-    const { signals, rating } = await analyzeComment('f*CK you'.replace('*', 'u'))
+    const { signals, rating } = await analyzeComment('f*CK you'.replaceAll('*', 'u'))
     expect(signals.includes('cuss-words-likely')).toBeTruthy()
     expect(rating).toBeLessThan(1.0)
   })
