@@ -14,7 +14,12 @@ import nonEnterpriseDefaultVersion from '@/versions/lib/non-enterprise-default-v
 import { allVersionShortnames } from '@/versions/lib/all-versions'
 import readFrontmatter from '@/frame/lib/read-frontmatter'
 import { expandReusableNeedles, inLiquid, reusableNeedle } from './lib/in-liquid'
-import { contentUrlPath } from './lib/content-url-path'
+import {
+  contentUrlPath,
+  escapeDocsUrlPath,
+  escapeMarkdownUrl,
+} from '@/workflows/lib/content-url-path'
+import { toCodeSpan } from '@/workflows/lib/format-file-list'
 
 const { GITHUB_TOKEN, APP_URL, BASE_SHA, HEAD_SHA } = process.env
 const context = github.context
@@ -170,7 +175,7 @@ type File = {
   blob_url: string
 }
 
-function makeRow({
+export function makeRow({
   file,
   fileUrl,
   fileName,
@@ -185,13 +190,16 @@ function makeRow({
   data: { versions?: Record<string, string | string[]> } | undefined
   fromReusable?: boolean
 }) {
+  const docsUrlPath = escapeDocsUrlPath(fileUrl)
   let contentCell = ''
   let reviewCell = ''
   let prodCell = ''
 
   if (file.status === 'added') contentCell = 'New file: '
   else if (file.status === 'removed') contentCell = 'Removed: '
-  contentCell += `[\`${fileName}\`](${sourceUrl})`
+  // Escape pipes so GFM keeps one cell; parsers disagree on a pipe after a backslash, so encode those.
+  const label = toCodeSpan(fileName.replace(/(?<=\\)\|/g, '%7C')).replace(/\|/g, '\\|')
+  contentCell += `[${label}](${escapeMarkdownUrl(sourceUrl)})`
 
   try {
     // getApplicableVersions throws for missing, invalid, or unsupported versions frontmatter.
@@ -207,13 +215,13 @@ function makeRow({
         if (versions.toString() === nonEnterpriseDefaultVersion) {
           // Default free-pro-team URLs omit the version segment.
 
-          reviewCell += `[${plan}](${APP_URL}/${fileUrl})<br>`
-          prodCell += `[${plan}](${PROD_URL}/${fileUrl})<br>`
+          reviewCell += `[${plan}](${APP_URL}/${docsUrlPath})<br>`
+          prodCell += `[${plan}](${PROD_URL}/${docsUrlPath})<br>`
         } else {
           // Other single-version releases use the full version URL.
 
-          reviewCell += `[${plan}](${APP_URL}/${versions}/${fileUrl})<br>`
-          prodCell += `[${plan}](${PROD_URL}/${versions}/${fileUrl})<br>`
+          reviewCell += `[${plan}](${APP_URL}/${versions}/${docsUrlPath})<br>`
+          prodCell += `[${plan}](${PROD_URL}/${versions}/${docsUrlPath})<br>`
         }
       } else if (versions.length) {
         // GHES releases link each matching version.
@@ -222,8 +230,8 @@ function makeRow({
         prodCell += `${plan}@ `
 
         for (const version of versions) {
-          reviewCell += `[${version.split('@')[1]}](${APP_URL}/${version}/${fileUrl}) `
-          prodCell += `[${version.split('@')[1]}](${PROD_URL}/${version}/${fileUrl}) `
+          reviewCell += `[${version.split('@')[1]}](${APP_URL}/${version}/${docsUrlPath}) `
+          prodCell += `[${version.split('@')[1]}](${PROD_URL}/${version}/${docsUrlPath}) `
         }
         reviewCell += '<br>'
         prodCell += '<br>'
