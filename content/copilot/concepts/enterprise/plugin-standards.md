@@ -32,7 +32,7 @@ For plugin standards, the `{% data variables.copilot.managed_setting_file %}` fi
 
 When a user authenticates to {% data variables.product.prodname_copilot_short %} in a supported client, the client queries the `{% data variables.copilot.managed_setting_file %}` file. The policies defined in the file are then applied to the user's session.
 
-Repositories can enable plugins by default, but managed plugin requirements and marketplace restrictions always win. Repository defaults cannot enable a blocked plugin or bypass a marketplace restriction.
+Organization teams and repositories can enable plugins by default, but managed plugin requirements and marketplace restrictions always win. Team and repository defaults cannot enable a blocked plugin or bypass a marketplace restriction.
 
 ## Why use enterprise-managed plugin standards
 
