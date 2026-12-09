@@ -19,7 +19,7 @@ function wrapInRaw(match: string): string {
   return `{% raw %}${match}{% endraw %}`
 }
 
-function escapeSpans(text: string): string {
+export function escapeSpans(text: string): string {
   return text.replace(LIQUID_SYNTAX, (match: string, offset: number) => {
     // A preceding { would join the raw tag's brace into an output delimiter.
     if (match.startsWith('$') && text[offset - 1] === '{') return `$${wrapInRaw(match.slice(1))}`

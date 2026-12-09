@@ -122,7 +122,7 @@ export const allVersionShortnames: Record<string, string> = Object.fromEntries(
 )
 
 export function isApiVersioned(version: string): boolean {
-  return allVersions[version] && allVersions[version].apiVersions.length > 0
+  return Object.hasOwn(allVersions, version) && allVersions[version].apiVersions.length > 0
 }
 
 // OpenAPI names do not match Docs version names, so this maps one to its Docs version.
@@ -139,7 +139,7 @@ export function getDocsVersion(openApiVersion: string): string {
 }
 
 export function getOpenApiVersion(version: string): string {
-  if (!(version in allVersions)) {
+  if (!Object.hasOwn(allVersions, version)) {
     throw new Error(`Unrecognized version '${version}'. Not found in ${Object.keys(allVersions)}`)
   }
   return allVersions[version].openApiVersionName

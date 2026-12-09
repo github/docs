@@ -98,7 +98,7 @@ All files in `data/` are generated and should not be manually edited:
 ### Editable files
 
 Human-editable configuration:
-- `lib/validator.ts` - TypeScript file for validating schema in `tests/graphql.ts`
+- `lib/validator.ts` - TypeScript file for validating schema in `tests/validate-schema.test.ts`
 - `lib/non-schema-scalars.json` - Scalar types from graphql-ruby (not in core spec)
 - `lib/types.json` - High-level GraphQL types and kinds
 

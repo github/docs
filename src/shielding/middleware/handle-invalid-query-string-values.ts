@@ -49,7 +49,7 @@ export default function handleInvalidQuerystringValues(
           if (sp.toString()) newURL += `?${sp}`
           res.safeRedirect(302, newURL)
 
-          const tags = ['response:302', `url:${req.url}`, `path:${req.path}`, `key:${key}`]
+          const tags = ['response:302', `key:${key}`]
           statsd.increment(STATSD_KEY, 1, tags)
 
           return
@@ -62,7 +62,7 @@ export default function handleInvalidQuerystringValues(
         defaultCacheControl(res)
         res.status(400).type('text').send(message)
 
-        const tags = ['response:400', `path:${req.path}`, `key:${key}`]
+        const tags = ['response:400']
         statsd.increment(STATSD_KEY, 1, tags)
         return
       }

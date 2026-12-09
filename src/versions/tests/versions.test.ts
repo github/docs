@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest'
 
 import { getJsonValidator } from '@/tests/lib/validate-json-schema'
-import { allVersions } from '@/versions/lib/all-versions'
+import { allVersions, getOpenApiVersion, isApiVersioned } from '@/versions/lib/all-versions'
 import { latest } from '@/versions/lib/enterprise-server-releases'
 import schema from '@/tests/helpers/schemas/versions-schema'
 import nonEnterpriseDefaultVersion from '@/versions/lib/non-enterprise-default-version'
@@ -42,5 +42,19 @@ describe('versions module', () => {
         }
       }
     }
+  })
+
+  test('getOpenApiVersion rejects inherited object keys', () => {
+    expect(getOpenApiVersion(nonEnterpriseDefaultVersion)).toBe(
+      allVersions[nonEnterpriseDefaultVersion].openApiVersionName,
+    )
+    expect(() => getOpenApiVersion('constructor')).toThrow('Unrecognized version')
+    expect(() => getOpenApiVersion('__proto__')).toThrow('Unrecognized version')
+  })
+
+  test('isApiVersioned is false for inherited object keys', () => {
+    expect(isApiVersioned(nonEnterpriseDefaultVersion)).toBe(true)
+    expect(isApiVersioned('constructor')).toBe(false)
+    expect(isApiVersioned('__proto__')).toBe(false)
   })
 })

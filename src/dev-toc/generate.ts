@@ -15,6 +15,7 @@ import type { ExtendedRequest, Context } from '@/types'
 import fpt from '@/versions/lib/non-enterprise-default-version'
 import { allVersionKeys } from '@/versions/lib/all-versions'
 import { liquid } from '@/content-render/index'
+import { renderTitle } from '@/dev-toc/render-title'
 import contextualize from '@/frame/middleware/context/context'
 
 interface CommandOptions {
@@ -67,9 +68,7 @@ async function main(): Promise<void> {
 
   async function recurse(tree: PageTreeNode): Promise<void> {
     const { page } = tree
-    tree.renderedFullTitle = page.rawTitle.includes('{')
-      ? await liquid.parseAndRender(page.rawTitle, req.context)
-      : page.rawTitle
+    tree.renderedFullTitle = await renderTitle(page.rawTitle, req.context)
     for (const node of tree.childPages || []) {
       await recurse(node)
     }

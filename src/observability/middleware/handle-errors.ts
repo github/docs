@@ -7,7 +7,7 @@ import {
   setFastlySurrogateKey,
   makeLanguageSurrogateKey,
 } from '@/frame/middleware/set-fastly-surrogate-key'
-import { errorCacheControl } from '@/frame/middleware/cache-control'
+import { errorCacheControl, noCacheControl } from '@/frame/middleware/cache-control'
 import { toError } from '@/observability/lib/to-error'
 import { ExtendedRequest } from '@/types'
 import { createLogger } from '@/observability/logger'
@@ -56,7 +56,13 @@ async function handleError(
 
   if (req.path.startsWith('/assets') || req.path.startsWith('/_next/static')) {
     if (!responseDone) {
-      errorCacheControl(res)
+      const status = typeof error === 'number' ? error : error.statusCode
+      // Only 4xx responses are stable enough to cache. 5xx errors are often transient.
+      if (status && status >= 400 && status < 500) {
+        errorCacheControl(res)
+      } else {
+        noCacheControl(res)
+      }
       // Clear any earlier manual surrogate key; pre-language errors fall back to no-language.
       setFastlySurrogateKey(res, makeLanguageSurrogateKey(req.language), true)
     }

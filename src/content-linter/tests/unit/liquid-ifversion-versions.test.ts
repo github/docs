@@ -629,6 +629,35 @@ describe(liquidIfversionVersions.names.join(' - '), () => {
     expect(errors.every((error) => error.lineNumber === 10)).toBe(true)
   })
 
+  test.each([
+    ['a stray else', 'A{% else %}B'],
+    ['a stray elsif', 'A{% elsif fpt %}B'],
+    ['an extra endif', '{% ifversion fpt %}A{% endif %}{% endif %}'],
+    ['an else inside a comment block', '{% comment %}{% else %}{% endcomment %}'],
+  ])('skips %s', async (_, line) => {
+    const markdown = [...placeholderAllVersionsFm, line].join('\n')
+
+    const result = await runRule(liquidIfversionVersions, {
+      strings: { markdown },
+    })
+    expect(result.markdown.length).toBe(0)
+  })
+
+  test('checks ifversion chains after an extra endif', async () => {
+    const markdown = [
+      ...placeholderAllVersionsFm,
+      '{% ifversion fpt %}A{% endif %}{% endif %}',
+      '{% ifversion ghes or ghec or fpt %}B{% endif %}',
+    ].join('\n')
+
+    const result = await runRule(liquidIfversionVersions, {
+      strings: { markdown },
+    })
+    const errors = result.markdown
+    expect(errors.length).toBe(2)
+    expect(errors.every((error) => error.lineNumber === 9)).toBe(true)
+  })
+
   describe('keeps GHES ranges when removing products not in frontmatter', () => {
     const oldest = supported.at(-1)
     const newest = supported[0]

@@ -1,6 +1,11 @@
 import { describe, expect, test } from 'vitest'
 
-import { flattenArticles, deriveStopWords, searchArticles } from '@/landings/lib/article-search'
+import {
+  flattenArticles,
+  deriveStopWords,
+  searchArticles,
+  MAX_QUERY_LENGTH,
+} from '@/landings/lib/article-search'
 import type { TocItem, ChildTocItem } from '@/landings/types'
 
 const makeArticle = (
@@ -184,5 +189,17 @@ describe('searchArticles', () => {
     const results = searchArticles(articles, 'agents', [])
     expect(results.length).toBeGreaterThan(0)
     expect(results.some((a) => a.title === 'Copilot agent features')).toBe(true)
+  })
+
+  test('ignores query text past the maximum length', () => {
+    const query = `${'billing'.padEnd(MAX_QUERY_LENGTH)}${'xyznonexistent '.repeat(1000)}`
+    const results = searchArticles(articles, query, [])
+    expect(results.map((a) => a.fullPath)).toEqual(['/billing'])
+  })
+
+  test('trims surrounding whitespace before applying the maximum length', () => {
+    const query = `${' '.repeat(MAX_QUERY_LENGTH)}billing`
+    const results = searchArticles(articles, query, [])
+    expect(results.map((a) => a.fullPath)).toEqual(['/billing'])
   })
 })
