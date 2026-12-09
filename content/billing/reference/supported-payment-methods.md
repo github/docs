@@ -16,7 +16,8 @@ redirect_from:
 ## Metered or usage-based billing options
 
 > [!NOTE]
-> Prepaid credit/debit cards are not accepted as a valid form of payment.
+> * Prepaid credit/debit cards are not accepted as a valid form of payment.
+> * PayPal is currently unavailable as a payment method for new signups.
 
 The supported payment methods for metered billing:
 
