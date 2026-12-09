@@ -199,7 +199,7 @@ The deprecation scripts only rewrite `content/` and `data/`, so version referenc
 npm test -- src/versions/tests src/redirects/tests src/content-linter/tests/unit
 ```
 
-Tests in other directories can also hardcode the version, so search the tests for `{{ release-number }}` and run any that reference it. Tests can also assume how many versions are supported. For example, `src/content-linter/tests/unit/liquid-ifversion-versions.ts` once used `supported[4]`, which is `undefined` while only four versions are supported, between a deprecation and the next release. Use `supported.at(-1)` for the oldest supported version instead of a fixed index.
+Tests in other directories can also hardcode the version, so search the tests for `{{ release-number }}` and run any that reference it. Tests can also assume how many versions are supported. For example, `src/content-linter/tests/unit/liquid-ifversion-versions.test.ts` once used `supported[4]`, which is `undefined` while only four versions are supported, between a deprecation and the next release. Use `supported.at(-1)` for the oldest supported version instead of a fixed index.
 
 Fix any failures. For example, when a deprecation fully removes content rather than just a version of it, redirect fixtures in `src/fixtures/fixtures/rest-redirects.json` may still point at the removed version; repoint them at the current location.
 

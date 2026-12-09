@@ -3927,7 +3927,7 @@ test.describe('Non-child page resolution', () => {
 })
 
 test.describe('copy as markdown button', () => {
-  // api-article-body.ts serves this fixture's article-body fetch, so the copy path succeeds.
+  // The /api/article/body endpoint serves this fixture; api-article-body.test.ts covers the same URL.
   const articlePath = '/en/get-started/start-your-journey/api-article-body-test-page'
 
   test('shows a checkmark after a successful copy', async ({ page, context }) => {

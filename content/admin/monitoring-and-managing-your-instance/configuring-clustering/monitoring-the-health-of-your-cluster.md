@@ -52,33 +52,33 @@ You can configure [Nagios](https://www.nagios.org/) to monitor {% data variables
 1. Generate an SSH key with a blank passphrase. Nagios uses this to authenticate to the {% data variables.product.prodname_ghe_server %} cluster.
 
    ```shell
-   nagiosuser@nagios:~$ ssh-keygen -t ed25519
-   > Generating public/private ed25519 key pair.
-   > Enter file in which to save the key (/home/nagiosuser/.ssh/id_ed25519):
+   nagiosuser@nagios:~$ ssh-keygen -t ecdsa -b 384
+   > Generating public/private ecdsa key pair.
+   > Enter file in which to save the key (/home/nagiosuser/.ssh/id_ecdsa):
    > Enter passphrase (empty for no passphrase): LEAVE BLANK BY PRESSING ENTER
    > Enter same passphrase again: PRESS ENTER AGAIN
-   > Your identification has been saved in /home/nagiosuser/.ssh/id_ed25519.
-   > Your public key has been saved in /home/nagiosuser/.ssh/id_ed25519.pub.
+   > Your identification has been saved in /home/nagiosuser/.ssh/id_ecdsa.
+   > Your public key has been saved in /home/nagiosuser/.ssh/id_ecdsa.pub.
    ```
 
    > [!CAUTION]
    > An SSH key without a passphrase can pose a security risk if authorized for full access to a host. Limit this key's authorization to a single read-only command.
 
    > [!NOTE]
-   > If you're using a distribution of Linux that doesn't support the Ed25519 algorithm, use the command:
+   > If your Linux distribution doesn't support ECDSA with P-384, use the following command. Replace `id_ecdsa` with `id_rsa` in the later commands.
    >
    > ```shell
    > nagiosuser@nagios:~$ ssh-keygen -t rsa -b 4096
    > ```
 
-1. Copy the private key (`id_ed25519`) to the `nagios` home folder and set the appropriate ownership.
+1. Copy the private key (`id_ecdsa`) to the `nagios` home folder and set the appropriate ownership.
 
    ```shell
-   nagiosuser@nagios:~$ sudo cp .ssh/id_ed25519 /var/lib/nagios/.ssh/
-   nagiosuser@nagios:~$ sudo chown nagios:nagios /var/lib/nagios/.ssh/id_ed25519
+   nagiosuser@nagios:~$ sudo cp .ssh/id_ecdsa /var/lib/nagios/.ssh/
+   nagiosuser@nagios:~$ sudo chown nagios:nagios /var/lib/nagios/.ssh/id_ecdsa
    ```
 
-1. To authorize the public key to run _only_ the `ghe-cluster-status -n` command, use a `command=` prefix in the `/data/user/common/authorized_keys` file. From the administrative shell on any node, modify this file to add the public key generated in step 1. For example: `command="/usr/local/bin/ghe-cluster-status -n" ssh-ed25519 AAAA....`
+1. To authorize the public key to run _only_ the `ghe-cluster-status -n` command, use a `command=` prefix in the `/data/user/common/authorized_keys` file. From the administrative shell on any node, modify this file to add the public key generated in step 1. For example: `command="/usr/local/bin/ghe-cluster-status -n" ecdsa-sha2-nistp384 AAAA....`
 
 1. Validate and copy the configuration to each node in the cluster by running `ghe-cluster-config-apply` on the node where you modified the `/data/user/common/authorized_keys` file.
 

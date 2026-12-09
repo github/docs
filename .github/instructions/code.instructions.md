@@ -26,7 +26,7 @@ For code reviews and for creating or updating pull requests, follow the guidelin
 
 ## Tests
 
-We use `vitest` to write unit tests. Tests live in their own files in the `tests` subdirectory of a source (src) directory, e.g. `src/search/tests/api-ai-search.ts`. For integration tests, we can use the mock server in `src/tests/mocks/start-mock-server.ts` to mock external requests. For UI rendering tests, we use `playwright` and write tests in `src/fixtures/tests/playwright-rendering.spec.ts`
+We use `vitest` to write unit tests. Tests live in their own files in the `tests` subdirectory of a source (src) directory, e.g. `src/search/tests/api-ai-search.test.ts`. Name test files `*.test.ts`: Vitest only runs `src/<area>/**/tests/**/*.test.{ts,tsx}`. A plain `.ts` file in `tests/` is a helper or fixture. For integration tests, we can use the mock server in `src/tests/mocks/start-mock-server.ts` to mock external requests. For UI rendering tests, we use `playwright` and write tests in `src/fixtures/tests/playwright-rendering.spec.ts`
 
 **Important: Do NOT run `npm test` without a path argument.** Tests must be run per-suite because different suites require different environment variables. Running all tests at once will produce many false failures.
 
@@ -42,7 +42,7 @@ npm test -- src/<suite-name>/tests/
 
 For example: `npm test -- src/search/tests/` or `npm test -- src/versions/tests/`
 
-You can also target a single file: `npm test -- src/search/tests/ai-search-proxy.ts`
+You can also target a single file: `npm test -- src/search/tests/ai-search-proxy.test.ts`
 
 Add `--silent=false` to include `console.log` debugging output.
 
