@@ -2,6 +2,7 @@ import dotenv from 'dotenv'
 import { test, expect, type Page } from '@playwright/test'
 import { turnOffExperimentsInPage } from '../helpers/turn-off-experiments'
 import { contrastRatio } from '@/fixtures/helpers/color-contrast'
+import { MAX_QUERY_LENGTH } from '@/landings/lib/article-search'
 import {
   HOVERCARDS_ENABLED,
   ANALYTICS_ENABLED,
@@ -3750,6 +3751,22 @@ test.describe('LandingArticleGridWithFilter component', () => {
     const noResultsMessage = page.getByTestId('no-articles-message')
     await expect(noResultsMessage).toBeVisible()
     await expect(noResultsMessage).toHaveText('No articles found matching your criteria.')
+  })
+
+  test('long filter in the URL shows the capped query in the search box', async ({ page }) => {
+    const searched = 'Grid'.padEnd(MAX_QUERY_LENGTH)
+    const query = new URLSearchParams({ 'articles-filter': `${searched}noSuchArticles` })
+    await page.goto(`/get-started/article-grid-discovery?${query}`)
+
+    await expect(page.getByPlaceholder('Search articles')).toHaveValue(searched)
+    await expect(page.getByTestId('article-grid').getByTestId('article-card')).toHaveCount(4)
+  })
+
+  test('leading whitespace in the URL filter does not count toward the cap', async ({ page }) => {
+    const query = new URLSearchParams({ 'articles-filter': `${' '.repeat(MAX_QUERY_LENGTH)}Grid` })
+    await page.goto(`/get-started/article-grid-discovery?${query}`)
+
+    await expect(page.getByPlaceholder('Search articles')).toHaveValue('Grid')
   })
 
   test('out-of-range or invalid page in the URL still shows articles', async ({ page }) => {
