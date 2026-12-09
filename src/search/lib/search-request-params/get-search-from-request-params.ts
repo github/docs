@@ -1,6 +1,7 @@
 import type { Request } from 'express'
 import { format } from 'node:util'
 
+import { MAX_QUERY_LENGTH } from '@/search/lib/ai-search-constants'
 import { getElasticSearchIndex } from '@/search/lib/elasticsearch-indexes'
 import {
   ValidationError,
@@ -70,6 +71,14 @@ export function getSearchFromRequestParams<Type extends SearchTypes>(
     }
 
     ;(searchParams[key] as unknown) = value
+  }
+
+  // Check after the loop so forced query values are capped too.
+  if (typeof searchParams.query === 'string' && searchParams.query.length > MAX_QUERY_LENGTH) {
+    validationErrors.push({
+      error: `Query exceeds maximum length of ${MAX_QUERY_LENGTH} characters`,
+      key: 'query',
+    })
   }
 
   let indexName = ''
