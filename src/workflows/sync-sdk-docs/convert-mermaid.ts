@@ -2,7 +2,8 @@
 
 // Renders each mermaid code block in the SDK docs to a PNG with
 // @mermaid-js/mermaid-cli (mmdc), saves it under the assets directory, and
-// replaces the source block with an image reference. Failed renders stay as source.
+// replaces the source block with an image reference. Failed renders stay as source,
+// with Liquid escaped because escape-liquid.ts skips mermaid blocks.
 //
 // Filenames come from the source file path and the block index, so re-running
 // produces stable results.
@@ -17,6 +18,7 @@ import { parseArgs } from 'node:util'
 import { execFileSync, execSync } from 'node:child_process'
 
 import { MERMAID_BLOCK } from '@/workflows/sync-sdk-docs/mermaid-blocks'
+import { escapeSpans } from '@/workflows/sync-sdk-docs/escape-liquid'
 
 const { values: args } = parseArgs({
   options: {
@@ -116,6 +118,12 @@ function processFile(
 
   let converted = 0
   let result = raw
+  const keepAsSource = (match: RegExpExecArray) => {
+    result =
+      result.slice(0, match.index) +
+      escapeSpans(match[0]) +
+      result.slice(match.index + match[0].length)
+  }
 
   // Process matches in reverse order to preserve string indices.
   for (let i = matches.length - 1; i >= 0; i--) {
@@ -148,17 +156,19 @@ function processFile(
         console.log(`  MERMAID: ${path.relative(SDK_DOCS_DIR, filePath)} → ${imageName}`)
       } else {
         console.log(`  WARN (no output): ${path.relative(SDK_DOCS_DIR, filePath)} block ${i}`)
+        keepAsSource(match)
       }
     } catch (err: unknown) {
       console.log(
         `  WARN (render failed): ${path.relative(SDK_DOCS_DIR, filePath)} block ${i}: ${(err as Error).message}`,
       )
+      keepAsSource(match)
     } finally {
       if (fs.existsSync(tmpFile)) fs.unlinkSync(tmpFile)
     }
   }
 
-  if (converted > 0) {
+  if (result !== raw) {
     fs.writeFileSync(filePath, result, 'utf8')
   }
 
