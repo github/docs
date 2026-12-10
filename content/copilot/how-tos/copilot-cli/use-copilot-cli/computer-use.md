@@ -20,7 +20,12 @@ docsTeamMetrics:
 
 {% data variables.product.prodname_copilot_short %} can interact with desktop applications on your behalf by reading accessible application content and visual context, clicking controls, entering and editing text, pressing keys, scrolling, dragging, and navigating workflows across applications.
 
-This capability is useful for workflows in legacy and GUI-only software that do not provide an API, command-line interface, or MCP integration. It is available for local sessions on macOS, Windows, and supported Linux desktops. It is not available on Linux distributions that use musl, such as Alpine Linux.
+This capability is useful for workflows in legacy and GUI-only software that do not provide an API, command-line interface, or MCP integration. It is available for local sessions on macOS, Windows, and Linux. It is not available on Linux distributions that use musl, such as Alpine Linux.
+
+{% data reusables.copilot.computer-use-linux %}
+
+> [!WARNING]
+> {% data reusables.copilot.computer-use-linux-browser-sandbox %}
 
 For information about its capabilities, controls, and limitations, see [AUTOTITLE](/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/computer-use).
 
@@ -68,6 +73,8 @@ Computer use follows the active {% data variables.copilot.copilot_cli_short %} p
 
 If you choose **Always allow** for an application, the saved approval also applies when you use computer use in the {% data variables.copilot.github_copilot_app %} on the same computer. When a prompt appears, confirm that the application and action match your request. Configured deny rules still take precedence.
 
+{% data reusables.copilot.computer-use-linux-gnome-permissions %}
+
 To interrupt an active operation, press <kbd>Esc</kbd> twice.
 
 For information about configuring tool permissions, see [AUTOTITLE](/copilot/how-tos/copilot-cli/use-copilot-cli/allowing-tools).
@@ -87,4 +94,6 @@ To confirm that the plugin and MCP server are disabled, use `/computer show`.
 * If `/computer show` reports that computer use is unavailable, confirm that the feature is available for your account and that you are using a local session on a supported operating system.
 * If computer use is enabled but does not work, use `/plugin` to check that the bundled `computer-use` plugin is enabled and `/mcp list` to check that its MCP server is connected.
 * On macOS, confirm that the computer-use helper has both Accessibility and Screen Recording permissions.
+* On Linux, computer use needs a graphical desktop session. It isn't available on musl-based distributions such as Alpine, and it can't act in a session without a display, such as over SSH.
 * On Linux in a Wayland session, computer use has limited control of applications that are already open in native Wayland windows. Close the application, then ask {% data variables.product.prodname_copilot_short %} to open it. Computer use starts applications on XWayland, where it can fully control them.
+

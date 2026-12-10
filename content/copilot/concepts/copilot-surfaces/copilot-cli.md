@@ -131,7 +131,7 @@ You can enable browser use to let {% data variables.product.prodname_copilot_sho
 
 ### Computer use
 
-In local sessions on macOS, Windows, and supported Linux desktops, you can enable computer use to let {% data variables.product.prodname_copilot_short %} interact with desktop applications. This capability is useful for workflows in legacy and GUI-only software that do not provide an API, command-line interface, or MCP integration. For more information, see [AUTOTITLE](/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/computer-use).
+In local sessions on macOS, Windows, and Linux, you can enable computer use to let {% data variables.product.prodname_copilot_short %} interact with desktop applications. This capability is useful for workflows in legacy and GUI-only software that do not provide an API, command-line interface, or MCP integration. For more information, see [AUTOTITLE](/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/computer-use).
 
 ### Tasks involving {% data variables.product.prodname_dotcom_the_website %}
 

@@ -1,0 +1,1 @@
+If computer use runs as root on Linux, it starts Chromium-based browsers, such as Chrome and Edge, without their sandbox. This reduces protection against malicious web content. For example, computer use can run as root when you run {% data variables.copilot.copilot_cli %} with `sudo` or run it as root in a container.

@@ -18,7 +18,7 @@ category:
 
 {% data variables.product.prodname_copilot_short %} can interact with desktop applications on your behalf by reading accessible application content and visual context, clicking controls, entering and editing text, pressing keys, scrolling, dragging, and navigating workflows across applications.
 
-Computer use is available in {% data variables.copilot.copilot_cli %} and the {% data variables.copilot.github_copilot_app %} on macOS, Windows, and supported Linux desktops. On Linux, computer use needs access to your desktop session. It is not available on Linux distributions that use musl, such as Alpine Linux.
+Computer use is available in {% data variables.copilot.copilot_cli %} and the {% data variables.copilot.github_copilot_app %} on macOS, Windows, and Linux. It is not available on Linux distributions that use musl, such as Alpine Linux.
 
 {% data variables.product.prodname_copilot_short %} interacts with applications in the background where possible, so you can continue working in other applications.
 
