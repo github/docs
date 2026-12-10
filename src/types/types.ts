@@ -157,6 +157,7 @@ export type Context = {
   ghesReleases?: GHESRelease[]
   ghesReleaseNotes?: GHESReleasePatch[]
   autotitleLanguage?: string
+  autotitleAncestors?: Page[]
   latestPatch?: string
   latestRelease?: string
   currentLayoutName?: string

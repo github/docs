@@ -17,9 +17,14 @@ category:
 
 {% data variables.product.prodname_copilot_short %} can interact with desktop applications on your behalf by reading accessible application content and visual context, clicking controls, entering and editing text, pressing keys, scrolling, dragging, and navigating workflows across applications.
 
-This capability is useful for workflows in legacy and GUI-only software that do not provide an API, command-line interface, or MCP integration. It is available for local sessions on macOS, Windows, and supported Linux desktops.
+This capability is useful for workflows in legacy and GUI-only software that do not provide an API, command-line interface, or MCP integration. It is available for local sessions on macOS, Windows, and Linux.
 
-{% data variables.product.prodname_copilot_short %} interacts with applications in the background so you can continue working in other applications. On Windows, it brings the target application into focus only when needed, then restores the previously active window.
+{% data variables.product.prodname_copilot_short %} interacts with applications in the background where possible, so you can continue working in other applications. On Windows, it brings the target application into focus only when needed, then restores the previously active window.
+
+{% data reusables.copilot.computer-use-linux %}
+
+> [!WARNING]
+> {% data reusables.copilot.computer-use-linux-browser-sandbox %}
 
 For information about its capabilities, controls, and limitations, see [AUTOTITLE](/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/computer-use).
 
@@ -49,6 +54,8 @@ main window. Do not change any values or submit any forms.
 Replace `APP_NAME` with the name of an application installed on your computer.
 
 Computer use follows the app's **Tool Permissions** setting. This setting determines whether {% data variables.product.prodname_copilot_short %} asks for approval before controlling an application. To review or change the setting, open the app settings and select **Sessions**. When approval is required, check that the requested application and action match your prompt. Then choose **Allow** to grant access for the current computer-use session, **Always allow** to save the approval for future sessions, or decline or cancel the request.
+
+{% data reusables.copilot.computer-use-linux-gnome-permissions %}
 
 To interrupt an active operation, click **Stop** or press <kbd>Esc</kbd>.
 

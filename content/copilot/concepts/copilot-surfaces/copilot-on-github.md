@@ -31,8 +31,6 @@ On the {% data variables.product.github %} website and {% data variables.product
 
 With the new **{% data variables.copilot.copilot_in_the_cloud_short %}** experience, you can move between web or mobile and local clients ({% data variables.copilot.github_copilot_app_short %}, {% data variables.product.prodname_vscode_shortname %}, or {% data variables.copilot.copilot_cli_short %}), working with and steering {% data variables.product.prodname_copilot_short %} in the same session.
 
-{% data reusables.copilot.copilot-cloud-on-github-note %}
-
 This article explains both the newer {% data variables.copilot.copilot_in_the_cloud_short %} experience and the older {% data variables.copilot.copilot_nonunified_experience_short %}. For a quick overview of what's changing, see [Comparison of the two experiences](#comparison-of-the-two-experiences).
 
 ## How {% data variables.product.prodname_copilot_short %} helps on {% data variables.product.prodname_dotcom_the_website %} and {% data variables.product.prodname_mobile %}

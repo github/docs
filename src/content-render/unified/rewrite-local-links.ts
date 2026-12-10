@@ -195,7 +195,20 @@ async function getNewTitle(href: string, context: Context, child: Text, original
     const line = child.position?.start.line || 1
     throw autotitleResolutionError(originalHref || href, line, context)
   }
-  return await page.renderProp('title', getTitleContext(page, href, context), { textOnly: true })
+  // A title with an AUTOTITLE link back to itself would otherwise render forever.
+  const titleAncestors = context.autotitleAncestors || []
+  if (titleAncestors.some((ancestor) => ancestor.fullPath === page.fullPath)) {
+    const loop = [...titleAncestors, page].map((ancestor) => ancestor.relativePath).join(' -> ')
+    throw new Error(
+      `AUTOTITLE link to '${href}' loops back to ${page.relativePath} through page titles (${loop}). ` +
+        'Remove the AUTOTITLE link from one of these titles.',
+    )
+  }
+  return await page.renderProp(
+    'title',
+    { ...getTitleContext(page, href, context), autotitleAncestors: [...titleAncestors, page] },
+    { textOnly: true },
+  )
 }
 
 // Translated title fallbacks need the linked page's English version, not the rendered page's.
