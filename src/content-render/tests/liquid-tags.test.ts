@@ -407,6 +407,36 @@ outer: '{% data variables.test.inner %}'
     })
   })
 
+  test('expand does not resolve inherited object members as variables', async () => {
+    const { fixtureRoot } = await writeNestedFixture()
+    const testFile = path.join(testContentDir, 'inherited-member.md')
+    const originalContent = 'Uses {% data variables.test.constructor %} here.\n'
+    await fs.writeFile(testFile, originalContent)
+
+    await runScript(`expand --paths "${testFile}"`, { ROOT: fixtureRoot })
+
+    expect(await fs.readFile(testFile, 'utf8')).toBe(originalContent)
+  })
+
+  test('restore does not write edits to inherited object members', async () => {
+    const { fixtureRoot, yamlFile, yamlContent } = await writeNestedFixture()
+    const testFile = path.join(testContentDir, 'proto-marker.md')
+    const marker = 'variables.test.__proto__.toString'
+    await fs.writeFile(
+      testFile,
+      `Uses <!-- begin ${marker} -->Edited<!-- end ${marker} --> here.\n`,
+    )
+
+    const { output, exitCode } = await runScript(`restore -v --paths "${testFile}"`, {
+      ROOT: fixtureRoot,
+    })
+
+    expect(exitCode, `Restore script failed with output: ${output}`).toBe(0)
+    expect(output).not.toContain('Content has been edited')
+    expect(output).not.toContain('Error updating')
+    expect(await fs.readFile(yamlFile, 'utf8')).toBe(yamlContent)
+  })
+
   test('restore --variables-only restores a variable inside a reusable and keeps its edit', async () => {
     const { fixtureRoot, yamlFile, reusableFile, reusableContent } = await writeNestedFixture()
     const testFile = path.join(testContentDir, 'variables-only-in-reusable.md')

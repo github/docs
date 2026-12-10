@@ -2,6 +2,7 @@ import type { NextFunction, Response } from 'express'
 import { afterEach, describe, expect, test, vi } from 'vitest'
 
 import { getSearchRequestParamsObject } from '@/search/lib/search-request-params/search-params-objects'
+import statsd from '@/observability/lib/statsd'
 import handleInvalidQuerystrings, {
   MAX_UNFAMILIAR_KEYS_REDIRECT,
 } from '@/shielding/middleware/handle-invalid-query-strings'
@@ -73,6 +74,15 @@ describe('handleInvalidQuerystrings middleware', () => {
 
     expect(next).not.toHaveBeenCalled()
     expect(res.redirect).toEqual({ status: 302, url: '/api/search/v1?query=foo' })
+  })
+
+  test('keeps request URLs and paths out of metric tags', () => {
+    runMiddleware('/en/some-random-path-123', { a: '1', b: '2', c: '3' })
+
+    expect(statsd.increment).toHaveBeenCalledWith('middleware.handle_invalid_querystrings', 1, [
+      'response:302',
+      'keys:3',
+    ])
   })
 })
 

@@ -168,6 +168,6 @@ describe('version cookie on article URLs', () => {
     )
   })
 
-  // Unit tests in src/redirects/tests/version-preference.ts cover staying in the
+  // Unit tests in src/redirects/tests/version-preference.test.ts cover staying in the
   // reader's language. This suite runs against real content, and only English is loaded.
 })

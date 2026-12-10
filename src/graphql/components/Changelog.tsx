@@ -14,6 +14,15 @@ type Props = {
   currentYear?: number
 }
 
+// Preview titles store Markdown links to a removed page, so show only the link text.
+// "The [Checks preview](/graphql/overview/schema-previews#checks-preview) includes these changes:"
+// becomes "The Checks preview includes these changes:".
+const MARKDOWN_LINK = /\[([^\]]+)\]\([^)\s]+\)/g
+
+function ChangeTitle({ title }: { title: string }) {
+  return <p>{title.replace(MARKDOWN_LINK, '$1')}</p>
+}
+
 function YearNav({ years, currentYear }: { years: number[]; currentYear: number }) {
   return (
     <nav aria-label="Changelog years" className="d-flex flex-wrap mb-4">
@@ -53,7 +62,7 @@ export function Changelog({ changelogItems, years, currentYear }: Props) {
           .filter((change) => change.changes.length > 0)
           .map((change, changeIndex) => (
             <React.Fragment key={changeIndex}>
-              <p>{change.title}</p>
+              <ChangeTitle title={change.title} />
               <ul>
                 {change.changes.map((changeItem) => (
                   <RenderedHTML as="li" key={changeItem} html={changeItem} />
@@ -63,7 +72,7 @@ export function Changelog({ changelogItems, years, currentYear }: Props) {
           ))}
         {(item.previewChanges || []).map((change, changeIndex) => (
           <React.Fragment key={changeIndex}>
-            <p>{change.title}</p>
+            <ChangeTitle title={change.title} />
             <ul>
               {change.changes.map((changeItem) => (
                 <RenderedHTML as="li" key={changeItem} html={changeItem} />
@@ -73,7 +82,7 @@ export function Changelog({ changelogItems, years, currentYear }: Props) {
         ))}
         {(item.upcomingChanges || []).map((change, changeIndex) => (
           <React.Fragment key={changeIndex}>
-            <p>{change.title}</p>
+            <ChangeTitle title={change.title} />
             <ul>
               {change.changes.map((changeItem) => (
                 <RenderedHTML as="li" key={changeItem} html={changeItem} />

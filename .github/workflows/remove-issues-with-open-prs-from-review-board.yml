@@ -1,0 +1,127 @@
+name: Remove issues with open PRs from the review board
+
+# github/docs issues on the Docs Content Review Board are removed once they have an
+# open linked PR, so reviewers see the PR and not the same work twice. The PR stays on the board.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '20 16 * * 1' # Mondays at 16:20 UTC.
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  remove-issues-with-open-prs:
+    name: Remove issues with open PRs
+    if: ${{ github.repository == 'github/docs-internal' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Remove issues with open linked PRs from the board
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          PROJECT_NUMBER: 2936
+        with:
+          github-token: ${{ secrets.DOCS_BOT_PAT_BASE }}
+          script: |
+            const projectNumber = Number(process.env.PROJECT_NUMBER)
+            core.info(`Reading items on project ${projectNumber}...`)
+
+            let projectId
+            const items = []
+            let cursor = null
+            do {
+              const { organization } = await github.graphql(
+                `query($number: Int!, $cursor: String) {
+                  organization(login: "github") {
+                    projectV2(number: $number) {
+                      id
+                      items(first: 100, after: $cursor) {
+                        pageInfo { hasNextPage endCursor }
+                        nodes {
+                          id
+                          content {
+                            __typename
+                            ... on Issue {
+                              url
+                              state
+                              repository { nameWithOwner }
+                              closedByPullRequestsReferences(first: 10, includeClosedPrs: true) {
+                                nodes { url state }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }`,
+                { number: projectNumber, cursor },
+              )
+              const project = organization.projectV2
+              projectId = project.id
+              items.push(...project.items.nodes)
+              const { hasNextPage, endCursor } = project.items.pageInfo
+              core.info(`Read ${items.length} items so far.`)
+              cursor = hasNextPage ? endCursor : null
+            } while (cursor)
+
+            const issues = items.filter(
+              (item) =>
+                item.content?.__typename === 'Issue' &&
+                item.content.repository.nameWithOwner === 'github/docs' &&
+                item.content.state === 'OPEN',
+            )
+            core.info(`${items.length} items on the board, ${issues.length} are open github/docs issues.`)
+
+            const toRemove = []
+            for (const item of issues) {
+              const { url, closedByPullRequestsReferences } = item.content
+              const linked = closedByPullRequestsReferences.nodes
+              if (linked.length === 0) continue
+              const openPrs = linked.filter((pr) => pr.state === 'OPEN').map((pr) => pr.url)
+              const linkedSummary = linked.map((pr) => `${pr.url} (${pr.state})`).join(', ')
+              if (openPrs.length === 0) {
+                core.info(`Keeping ${url}: no linked PR is open. Linked: ${linkedSummary}`)
+                continue
+              }
+              core.info(`Will remove ${url}: linked ${linkedSummary}`)
+              toRemove.push({ itemId: item.id, url, openPrs })
+            }
+
+            if (toRemove.length === 0) {
+              core.info('No github/docs issues on the board have an open linked PR.')
+              return
+            }
+
+            for (const { itemId, url, openPrs } of toRemove) {
+              core.info(`Removing ${url} (project item ${itemId}, open linked PR: ${openPrs.join(', ')})...`)
+              await github.graphql(
+                `mutation($project: ID!, $item: ID!) {
+                  deleteProjectV2Item(input: { projectId: $project, itemId: $item }) { deletedItemId }
+                }`,
+                { project: projectId, item: itemId },
+              )
+              core.info(`Removed ${url}.`)
+            }
+            core.info(`Removed ${toRemove.length} issue(s) from the board.`)
+
+      - name: Check out repo
+        if: ${{ failure() && github.event_name != 'workflow_dispatch' }}
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+
+      - uses: ./.github/actions/create-workflow-failure-issue
+        id: create-failure-issue
+        if: ${{ failure() && github.event_name != 'workflow_dispatch' }}
+        with:
+          token: ${{ secrets.DOCS_BOT_PAT_BASE }}
+
+      - uses: ./.github/actions/slack-alert
+        if: ${{ failure() && github.event_name != 'workflow_dispatch' }}
+        with:
+          slack_token: ${{ secrets.SLACK_DOCS_BOT_TOKEN }}
+          issue_url: ${{ steps.create-failure-issue.outputs.issue_url }}

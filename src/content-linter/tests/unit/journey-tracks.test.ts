@@ -172,6 +172,31 @@ journeyTracks:
     expect(result[landingPath][1].errorDetail).toContain('article-three (track 1, guide 3)')
   })
 
+  test('guide paths that resolve outside the content directory fail', async () => {
+    // Both resolve to src/fixtures/fixtures/index.md, which exists but sits outside content/.
+    const content = `---
+title: Journey with escaping paths
+layout: journey-landing
+versions:
+  fpt: '*'
+journeyTracks:
+  - id: track-1
+    title: "Track"
+    guides:
+      - href: /article-one
+      - href: /../index
+      - href: ..
+---
+`
+    const result = await runRule(journeyTracksGuidePathExists, {
+      strings: { 'escaping-paths.md': content },
+      ...fmOptions,
+    })
+    expect(result['escaping-paths.md']).toHaveLength(2)
+    expect(result['escaping-paths.md'][0].errorDetail).toContain('/../index (track 1, guide 2)')
+    expect(result['escaping-paths.md'][1].errorDetail).toContain('.. (track 1, guide 3)')
+  })
+
   test('pages without journey tracks pass', async () => {
     const result = await runRule(journeyTracksGuidePathExists, {
       files: [NO_JOURNEY_TRACKS],

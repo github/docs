@@ -13,7 +13,10 @@ import {
   mergeInternalLinkReports,
   mergeVersionedLinkFlaws,
   describeVersions,
+  inlineCode,
+  isLinkCheckerComment,
 } from '../lib/link-report'
+import { extractLinksFromMarkdown } from '@/links/lib/extract-links'
 
 describe('groupBrokenLinks', () => {
   test('groups links by target href', () => {
@@ -1293,5 +1296,110 @@ describe('replacement targets in the JSON report', () => {
   test('drops a locale prefix from the redirect target', () => {
     const [group] = roundTrip([redirectOccurrence('/actions/old', '/en/actions/new')])
     expect(group.replacementTarget).toBe('/actions/new')
+  })
+})
+
+describe('inlineCode', () => {
+  test('uses single backticks for plain text', () => {
+    expect(inlineCode('/actions/old')).toBe('`/actions/old`')
+  })
+
+  test('uses a longer padded fence when the text contains backticks', () => {
+    expect(inlineCode('/y`@github/docs-engineering')).toBe('`` /y`@github/docs-engineering ``')
+    expect(inlineCode('a``b`')).toBe('``` a``b` ```')
+  })
+})
+
+describe('backticks in link targets stay inside code spans', () => {
+  const href = '/y`@github/docs-engineering'
+
+  test('PR comment', () => {
+    const comment = generatePRComment([{ href, file: 'a`b.md', lines: [1] }], {
+      brokenAnchors: [{ href: `${href}#x`, file: 'c.md', lines: [2], versions: ['fpt'] }],
+    })
+    expect(comment).toContain('- `` /y`@github/docs-engineering ``\n  - `` a`b.md `` line 1')
+    expect(comment).toContain('- `` /y`@github/docs-engineering#x ``')
+  })
+
+  test('internal report heading and table rows', () => {
+    const markdown = reportToMarkdown(
+      generateInternalLinkReport([{ href, file: 'actions/a|b.md', lines: [4] }]),
+    )
+    expect(markdown).toContain('### ❌ `` /y`@github/docs-engineering ``')
+    expect(markdown).toContain('| `actions/a\\|b.md` | 4 |')
+  })
+
+  test('external report table rows keep pipe escaping', () => {
+    const markdown = reportToMarkdown(
+      generateExternalLinkReport([
+        { href: 'https://example.com/a`|b', file: 'x.md', lines: [1], statusCode: 404 },
+      ]),
+      true,
+    )
+    expect(markdown).toContain('| `x.md` | 1 | `` https://example.com/a`\\|b `` | HTTP 404 |')
+  })
+
+  test('a URL wrapped inside parentheses stays on one table row', () => {
+    const { externalLinks } = extractLinksFromMarkdown(
+      'See [the docs](https://example.com/a_(b\nc)) for more.',
+    )
+    expect(externalLinks).toHaveLength(1)
+    const markdown = reportToMarkdown(
+      generateExternalLinkReport(
+        externalLinks.map((link) => ({
+          href: link.href,
+          file: 'x.md',
+          lines: [link.line],
+          statusCode: 404,
+        })),
+      ),
+      true,
+    )
+    expect(markdown).toContain('| `x.md` | 1 | `https://example.com/a_(b c)` | HTTP 404 |')
+  })
+
+  test('inlineCode replaces line breaks with spaces', () => {
+    expect(inlineCode('/a(b\r\nc\nd\re)')).toBe('`/a(b c d e)`')
+  })
+
+  test('codemod table and redirect suggestion', () => {
+    const markdown = reportToMarkdown(
+      generateInternalLinkReport([
+        { href, file: 'actions/a.md', lines: [1], isRedirect: true, redirectTarget: '/new`x' },
+      ]),
+    )
+    expect(markdown).toContain('| `` /y`@github/docs-engineering `` | `` /new`x `` | 1 |')
+    const [group] = groupBrokenLinks([
+      { href: '/old', file: 'a.md', lines: [1], isRedirect: true, redirectTarget: '/new`x' },
+    ])
+    expect(group.suggestion).toContain('redirects to `` /new`x ``.')
+  })
+})
+
+describe('isLinkCheckerComment', () => {
+  const body = generatePRComment([{ href: '/broken', file: 'a.md', lines: [1] }])
+
+  test('matches the bot comment with the marker', () => {
+    expect(isLinkCheckerComment({ user: { login: 'github-actions[bot]' }, body })).toBe(true)
+  })
+
+  test('ignores marker comments from other users', () => {
+    expect(isLinkCheckerComment({ user: { login: 'octocat' }, body })).toBe(false)
+    expect(isLinkCheckerComment({ user: null, body })).toBe(false)
+  })
+
+  test('ignores bot comments that quote the marker before the end', () => {
+    const quoted = `Review table\n\n\`<!-- link-checker-pr-comment -->\`\n\nMore text`
+    expect(isLinkCheckerComment({ user: { login: 'github-actions[bot]' }, body: quoted })).toBe(
+      false,
+    )
+    const midBody = `Review table\n<!-- link-checker-pr-comment -->\nMore text`
+    expect(isLinkCheckerComment({ user: { login: 'github-actions[bot]' }, body: midBody })).toBe(
+      false,
+    )
+  })
+
+  test('ignores other bot comments', () => {
+    expect(isLinkCheckerComment({ user: { login: 'github-actions[bot]' }, body: 'Hi' })).toBe(false)
   })
 })

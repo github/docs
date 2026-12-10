@@ -91,4 +91,55 @@ describe('printAnnotationResults', () => {
     )
     expect(lines).toEqual([])
   })
+
+  test('escapes commas in the title so the runner keeps the whole title', () => {
+    const lines = captureAnnotations({
+      'content/foo.md': [
+        {
+          ruleNames: ['GHD022', 'liquid-ifversion-versions'],
+          severity: 'error',
+          lineNumber: 4,
+          ruleDescription: 'Liquid `ifversion`, `elsif`, and `else` tags should be valid.',
+          errorDetail: 'Detail',
+        },
+      ],
+    })
+    expect(lines).toEqual([
+      '::error file=content/foo.md,line=4,title=Liquid `ifversion`%2C `elsif`%2C and `else` tags should be valid.::Detail.',
+    ])
+  })
+
+  test('escapes commas and colons in the file name', () => {
+    const lines = captureAnnotations({
+      'content/a,title=Forged:x.md': [
+        {
+          ruleNames: ['GHD001', 'link-punctuation'],
+          severity: 'error',
+          lineNumber: 1,
+          ruleDescription: 'Desc',
+          errorDetail: 'Detail',
+        },
+      ],
+    })
+    expect(lines).toEqual([
+      '::error file=content/a%2Ctitle=Forged%3Ax.md,line=1,title=Desc::Detail.',
+    ])
+  })
+
+  test('escapes newlines and percent signs in the message so it stays one command', () => {
+    const lines = captureAnnotations({
+      'content/foo.md': [
+        {
+          ruleNames: ['GHD061', 'frontmatter-hero-image'],
+          severity: 'error',
+          lineNumber: 2,
+          ruleDescription: 'Desc',
+          errorDetail: 'Hero image 100%\n::add-mask::secret\r\n::error file=README.md::forged',
+        },
+      ],
+    })
+    expect(lines).toEqual([
+      '::error file=content/foo.md,line=2,title=Desc::Hero image 100%25%0A::add-mask::secret%0D%0A::error file=README.md::forged.',
+    ])
+  })
 })

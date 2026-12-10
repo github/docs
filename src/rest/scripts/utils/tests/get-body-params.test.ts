@@ -452,7 +452,7 @@ describe('getBodyParams — OAS 3.1 nullable handling', () => {
     }
     const params = await getBodyParams(schema, false)
     expect(params).toHaveLength(1)
-    expect(params[0].description).toContain('Supported values are: <code>a</code>, <code>b</code>')
+    expect(params[0].description).toContain('Supported values are: `a`, `b`')
   })
 
   it('adds supported values without a prefix when nullable enum items have no array description', async () => {
@@ -467,7 +467,7 @@ describe('getBodyParams — OAS 3.1 nullable handling', () => {
     }
     const params = await getBodyParams(schema, false)
     expect(params).toHaveLength(1)
-    expect(params[0].description).toBe('Supported values are: <code>a</code>, <code>b</code>')
+    expect(params[0].description).toBe('Supported values are: `a`, `b`')
   })
 
   it('recurses into top-level array items with type ["object", "null"]', async () => {
@@ -500,7 +500,7 @@ describe('getBodyParams enum notes on arrays of strings', () => {
     }
     const params = await getBodyParams(schema, false)
     expect(params[0].description).toBe(
-      'Supported values are: <code>urn:ietf:params:scim:api:messages:2.0:PatchOp</code>',
+      'Supported values are: `urn:ietf:params:scim:api:messages:2.0:PatchOp`',
     )
   })
 
@@ -516,8 +516,6 @@ describe('getBodyParams enum notes on arrays of strings', () => {
       },
     }
     const params = await getBodyParams(schema, false)
-    expect(params[0].description).toBe(
-      'Langs.\nSupported values are: <code>go</code>, <code>ruby</code>',
-    )
+    expect(params[0].description).toBe('Langs.\nSupported values are: `go`, `ruby`')
   })
 })

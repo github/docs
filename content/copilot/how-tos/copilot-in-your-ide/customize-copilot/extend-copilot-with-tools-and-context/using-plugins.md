@@ -37,13 +37,15 @@ You can install a plugin directly from a Git repository or local folder without 
 
 ## Turn off a plugin
 
-You can turn off an installed plugin, including one enabled by repository defaults.
+You can turn off an installed plugin, including one enabled by organization team or repository defaults.
 
 1. Open **Customize** from the Chat side panel or Agents window.
 1. Select **Plugins**.
 1. In the list of installed plugins, turn off the toggle next to the plugin. To turn the plugin back on, turn on the toggle.
 
 If the toggle is unavailable, enterprise managed settings require or block the plugin, and it appears as managed by policy. You cannot change it.
+
+Turning off a team plugin saves your choice in this client's settings. The team removing and adding the plugin again does not reset your choice. For team setup and membership requirements, see [AUTOTITLE](/copilot/how-tos/administer-copilot/manage-for-organization/configure-plugins-for-organization-teams).
 
 ## Further reading
 

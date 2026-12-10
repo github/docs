@@ -8,6 +8,7 @@ import { expect, test, vi } from 'vitest'
 
 import { describeIfElasticsearchURL } from '@/tests/helpers/conditional-runs'
 import { get } from '@/tests/helpers/e2etest'
+import { MAX_QUERY_LENGTH } from '@/search/lib/ai-search-constants'
 
 import type { AutocompleteSearchResponse } from '@/search/types'
 
@@ -104,6 +105,14 @@ describeIfElasticsearchURL('search/ai-search-autocomplete v1 middleware', () => 
     const res = await get(getSearchEndpointWithParams(sp))
     expect(res.statusCode).toBe(400)
     expect(JSON.parse(res.body).error).toBeTruthy()
+  })
+
+  test('query too long', async () => {
+    const sp = new URLSearchParams()
+    sp.set('query', 'a'.repeat(MAX_QUERY_LENGTH + 1))
+    const res = await get(getSearchEndpointWithParams(sp))
+    expect(res.statusCode).toBe(400)
+    expect(JSON.parse(res.body).error).toMatch('Query exceeds maximum length')
   })
 
   test('prefix autocomplete search for a two-character query', async () => {

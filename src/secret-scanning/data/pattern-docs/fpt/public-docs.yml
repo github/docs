@@ -3114,6 +3114,16 @@
   hasExtendedMetadata: false
   base64Supported: false
   isduplicate: false
+- provider: LogicMonitor
+  supportedSecret: LogicMonitor SCIM Token
+  secretType: logicmonitor_scim_token
+  isPublic: true
+  isPrivateWithGhas: false
+  hasPushProtection: false
+  hasValidityCheck: false
+  hasExtendedMetadata: false
+  base64Supported: false
+  isduplicate: false
 - provider: Login with Amazon
   supportedSecret: Login with Amazon OAuth Client ID
   secretType: amazon_oauth_client_id, </br>amazon_oauth_client_secret

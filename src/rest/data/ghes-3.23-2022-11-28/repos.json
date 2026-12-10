@@ -35672,6 +35672,9 @@
         "permissions": [
           {
             "\"Administration\" repository permissions": "read"
+          },
+          {
+            "\"Rulesets\" repository permissions": "read"
           }
         ]
       }
@@ -35929,6 +35932,9 @@
         "permissions": [
           {
             "\"Administration\" repository permissions": "read"
+          },
+          {
+            "\"Rulesets\" repository permissions": "read"
           }
         ]
       }

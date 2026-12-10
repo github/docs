@@ -259,6 +259,11 @@ describe('sanitizeSecretScanningSearchQuery', () => {
     ['0123456789abcdef0123456789abcdef', '-us15'],
     ['abc8Q~', 'xyz.abcdEFGH_1234-ijklmnopqrstuvwx'],
     ['sT3u+', 'AbCd12Ef'.repeat(10), '/sT3uQ=='],
+    ['q1w2e3r4t5y6u7i8', 'o9p0asdfghjklz'],
+    ['k8x2m9q4w7', 'e1r5t3y6u0'],
+    ['h7kq2mzp9xw4vt8r', 'n3ys6jl1gb5dc0fu'],
+    ['xoxp-1234-5678-', 'abcdefghijkl'],
+    ['abcdefghijklm', '123'],
   ].map((parts) => parts.join(''))
 
   test.each(secrets)('redacts secret %#', (secret) => {
@@ -279,6 +284,8 @@ describe('sanitizeSecretScanningSearchQuery', () => {
     'aws_secret_access_key',
     '1password_service_account_token',
     'salesforce_oauth2_consumer_secret',
+    'gitlab_feed_token_v2',
+    'starlink_public_api_v2_secret',
     'Amazon AWS Access Key ID',
     'Azure Storage',
     'push protection',
