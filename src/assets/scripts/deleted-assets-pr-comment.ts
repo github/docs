@@ -42,16 +42,15 @@ async function main({ owner, repo, baseSHA, headSHA }: MainArgs) {
   // Sync pipelines delete and recreate these auto-generated asset directories.
   const AUTO_GENERATED_ASSET_DIRS = ['assets/images/help/copilot/copilot-sdk/']
 
-  const oldFilenames = []
+  const oldFilenames: string[] = []
   for (const file of files) {
     const { filename, status } = file
     if (!filename.startsWith('assets')) continue
     if (AUTO_GENERATED_ASSET_DIRS.some((dir) => filename.startsWith(dir))) continue
     if (status === 'removed') {
       oldFilenames.push(filename)
-    } else if (status === 'renamed') {
-      const previousFilename = file.previous_filename
-      oldFilenames.push(previousFilename)
+    } else if (status === 'renamed' && file.previous_filename) {
+      oldFilenames.push(file.previous_filename)
     }
   }
 
@@ -68,11 +67,16 @@ async function main({ owner, repo, baseSHA, headSHA }: MainArgs) {
   markdown += '**To *undo* these removals run this command:**\n\n'
   markdown += `
 \`\`\`sh
-git checkout origin/main -- ${oldFilenames.join(' ')}
+git checkout origin/main -- ${oldFilenames.map(shellQuote).join(' ')}
 \`\`\`
 `
 
   return markdown
+}
+
+// Asset names can contain shell syntax, such as github-privacy-statement(07.22.20)(fr).pdf.
+function shellQuote(value: string): string {
+  return `'${value.replaceAll("'", "'\\''")}'`
 }
 
 export default main

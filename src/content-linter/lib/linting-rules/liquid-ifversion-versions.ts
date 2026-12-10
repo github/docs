@@ -124,12 +124,15 @@ export const liquidIfversionVersions = {
         const condTagItem = await initTagObject(token, defaultProps)
         condStmtStack.push([condTagItem])
       } else if (token.name === 'elsif') {
-        const condTagItems = condStmtStack.pop()!
+        const condTagItems = condStmtStack.pop()
+        // GHD018 reports unmatched tags.
+        if (!condTagItems) continue
         const condTagItem = await initTagObject(token, defaultProps)
         condTagItems.push(condTagItem)
         condStmtStack.push(condTagItems)
       } else if (token.name === 'else') {
-        const condTagItems = condStmtStack.pop()!
+        const condTagItems = condStmtStack.pop()
+        if (!condTagItems) continue
         const condTagItem = await initTagObject(token, defaultProps)
         // else covers file versions excluded by previous ifversion and elsif tags.
         const siblingVersions = condTagItems
@@ -141,7 +144,8 @@ export const liquidIfversionVersions = {
         condStmtStack.push(condTagItems)
       } else if (token.name === 'endif') {
         defaultProps.parent = undefined
-        const condTagItems = condStmtStack.pop()!
+        const condTagItems = condStmtStack.pop()
+        if (!condTagItems) continue
         const condTagItem = await initTagObject(token, defaultProps)
         condTagItems.push(condTagItem)
         decorateCondTagItems(condTagItems)

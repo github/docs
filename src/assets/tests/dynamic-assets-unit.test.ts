@@ -86,4 +86,23 @@ describe('dynamic assets middleware', () => {
     expect(res.statusCode).toBe(404)
     expect(res.body).toBe('Asset not found')
   })
+
+  test.each(['?', '?&', '?&&'])('redirects empty query string %p', async (qs) => {
+    const requestPath = '/assets/images/_fixtures/electrocat.webp'
+    const req = Object.assign(mockRequest(requestPath), { url: `${requestPath}${qs}` })
+    const res = Object.assign(mockResponse(), { safeRedirect: vi.fn() })
+    await dynamicAssets(req, res as unknown as Response, vi.fn())
+    expect(res.safeRedirect).toHaveBeenCalledWith(302, requestPath)
+    expect(res.contentType).not.toBe('image/webp')
+  })
+
+  test('does not redirect a missing PNG with an empty query string', async () => {
+    const requestPath = '/assets/images/_fixtures/neverheardof.png'
+    const req = Object.assign(mockRequest(requestPath), { url: `${requestPath}?&` })
+    const res = Object.assign(mockResponse(), { safeRedirect: vi.fn() })
+    await dynamicAssets(req, res as unknown as Response, vi.fn())
+    expect(res.safeRedirect).not.toHaveBeenCalled()
+    expect(res.statusCode).toBe(404)
+    expect(res.body).toBe('Asset not found')
+  })
 })

@@ -623,6 +623,10 @@ export function checkAssetLink(href: string): boolean {
     return false
   }
   const assetPath = path.resolve(href.slice(1))
+  // Browsers normalize /assets/../package.json to /package.json, which the site doesn't serve.
+  if (!assetPath.startsWith(path.resolve('assets') + path.sep)) {
+    return false
+  }
   return fs.existsSync(assetPath)
 }
 

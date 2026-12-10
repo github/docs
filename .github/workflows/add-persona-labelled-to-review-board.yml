@@ -107,7 +107,7 @@ jobs:
             const issue_number = context.issue.number
             const author = (context.payload.issue || context.payload.pull_request).user.login
             const previousBody = "Thank you for raising this! We've triaged this for review by the appropriate team."
-            const body = `Thanks for your submission, @${author}! We've marked this for review by the appropriate team.\n\n${previousBody}`
+            const body = `Thanks for your submission, @${author}! We've marked this for review by the appropriate team.`
 
             if (process.env.PERSONA !== 'true' || process.env.BOARD !== 'success') {
               // Closed items stay out of the triage queue, matching the triage workflows.

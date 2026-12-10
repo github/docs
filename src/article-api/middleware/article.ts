@@ -16,6 +16,7 @@ import {
   setFastlySurrogateKey,
 } from '@/frame/middleware/set-fastly-surrogate-key'
 import statsd from '@/observability/lib/statsd'
+import { getRequestSource } from '@/article-api/lib/get-request-source'
 
 const router = express.Router()
 
@@ -163,32 +164,18 @@ function setArticleSurrogateKeys(req: ExtendedRequestWithPageInfo, res: Response
 }
 
 // Keep Datadog metric tags consistent across Article API endpoints.
-// Datadog tags max at 200 characters, so path and source tags are truncated.
+// Datadog tags max at 200 characters, so path tags are truncated.
 // See https://docs.datadoghq.com/getting_started/tagging/#define-tags
 function incrementArticleLookup(req: ExtendedRequestWithPageInfo, type: 'full' | 'body' | 'meta') {
   const pathname = req.pageinfo.pathname
   const language = req.pageinfo.page?.languageCode || 'en'
-
-  // Hovercards set X-Request-Source; src/links/components/LinkPreviewPopover.tsx sends the header.
-  let source = req.get('X-Request-Source')
-  if (!source) {
-    const referer = req.get('Referer')
-    if (referer) {
-      try {
-        source = `external-${new URL(referer).hostname || 'unknown'}`
-      } catch {
-        source = 'external'
-      }
-    } else {
-      source = 'external'
-    }
-  }
+  const source = getRequestSource(req)
 
   const tags = [
     `pathname:${pathname}`.slice(0, 200),
     `language:${language}`,
     `type:${type}`,
-    `source:${source}`.slice(0, 200),
+    `source:${source}`,
   ]
 
   statsd.increment('api.article.lookup', 1, tags)

@@ -1,3 +1,5 @@
+import { escapeData, escapeProperty } from '@/workflows/lib/escape-workflow-command'
+
 // GitHub Actions workflows parse these strings into pull request annotations.
 
 interface LintFlaw {
@@ -29,13 +31,13 @@ export function printAnnotationResults(
       }
 
       let annotation = `::${flaw.severity === 'error' ? 'error' : 'warning'} `
-      const bits = [`file=${file}`]
+      const bits = [`file=${escapeProperty(file)}`]
       if (flaw.lineNumber) {
         bits.push(`line=${flaw.lineNumber}`)
       }
 
       if (flaw.ruleDescription) {
-        bits.push(`title=${flaw.ruleDescription}`)
+        bits.push(`title=${escapeProperty(flaw.ruleDescription)}`)
       }
 
       annotation += `${bits.join(',')}`
@@ -47,7 +49,7 @@ export function printAnnotationResults(
       const message = [detail, flaw.context].filter(Boolean).join(' ') || flaw.ruleDescription || ''
 
       // The runner ignores the whole command unless a second '::' precedes the message.
-      annotation += `::${message}`
+      annotation += `::${escapeData(message)}`
 
       // Logging the annotation string keeps local debugging independent of @actions/core.
       console.log(annotation)

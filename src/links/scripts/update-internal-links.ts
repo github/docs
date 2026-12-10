@@ -6,6 +6,7 @@ import path from 'path'
 
 import { program } from 'commander'
 import chalk from 'chalk'
+import { escapeRegExp } from 'lodash-es'
 
 import {
   updateInternalLinks,
@@ -251,7 +252,7 @@ function printObjectDifference(
             }
             console.log(chalk.red(`- ${entry}`))
             console.log(chalk.green(`+ ${otherEntry}`))
-            const needle = new RegExp(`- ${entry}\\b`)
+            const needle = new RegExp(`- ${escapeRegExp(String(entry))}\\b`)
             const index = rawContent.split(/\n/g).findIndex((line) => needle.test(line))
             console.log('  ', chalk.dim(`line ${(index && index + 1) || 'unknown'}`))
           }

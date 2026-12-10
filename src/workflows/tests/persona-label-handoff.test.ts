@@ -68,7 +68,7 @@ describe('persona label handoff', () => {
     expect(github.rest.issues.removeLabel).toHaveBeenCalledOnce()
     expect(github.rest.issues.createComment).toHaveBeenCalledWith(
       expect.objectContaining({
-        body: "Thanks for your submission, @contributor! We've marked this for review by the appropriate team.\n\nThank you for raising this! We've triaged this for review by the appropriate team.",
+        body: "Thanks for your submission, @contributor! We've marked this for review by the appropriate team.",
       }),
     )
   })

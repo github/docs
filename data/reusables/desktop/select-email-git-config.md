@@ -1,1 +1,1 @@
-1. In the "Email" dropdown menu, select the email address you would like to use for your commits. You can select an email address associated with your {% data variables.product.prodname_dotcom %} account, or select "Other" and enter another email address.
+1. Select or type the email address you want to use for your commits. If the "Email" dropdown menu is shown, you can select an address from your signed-in accounts, or select **Other** and type a different address.

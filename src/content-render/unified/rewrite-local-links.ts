@@ -15,6 +15,7 @@ import { allVersions } from '@/versions/lib/all-versions'
 import removeFPTFromPath from '@/versions/lib/remove-fpt-from-path'
 import readJsonFile from '@/frame/lib/read-json-file'
 import findPage from '@/frame/lib/find-page'
+import { escapeData, escapeProperty } from '@/workflows/lib/escape-workflow-command'
 import type { Context, Page } from '@/types'
 
 const logger = createLogger(import.meta.url)
@@ -41,11 +42,8 @@ function logError(file: string, line: number, message: string, title = 'Error') 
     const hash = `${file}:${line}:${message}`
     if (_logged.has(hash)) return
     _logged.add(hash)
-    message = stripAnsi(
-      // Escape like Actions core: https://github.com/actions/toolkit/blob/main/packages/core/src/command.ts
-      message.replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A'),
-    )
-    const error = `::error file=${file},line=${line},title=${title}::${message}`
+    message = escapeData(stripAnsi(message))
+    const error = `::error file=${escapeProperty(file)},line=${line},title=${escapeProperty(title)}::${message}`
     process.stdout.write(`${error}\n`)
     logger.info('GitHub Actions error annotation', { annotation: error })
   }
