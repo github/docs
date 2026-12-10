@@ -1,5 +1,6 @@
 import type { TagToken, Context as LiquidContext, Liquid, Emitter, TopLevelToken } from 'liquidjs'
 import { fastTextOnly } from '@/content-render/unified/text-only'
+import { toCodeSpan } from '@/content-render/lib/to-code-span'
 import { renderContent } from '@/content-render/index'
 import type { Context } from '@/types'
 import type { Parameter, BodyParameter, ChildParameter, StatusCode } from '@/rest/components/types'
@@ -190,12 +191,26 @@ function indentLines(text: string, indent: string): string {
     .join('\n')
 }
 
+// Tag stripping drops inline code formatting, and Markdown renderers then hide
+// decoded text such as <branch name> as an HTML tag. Keep it as a code span.
+// <code>refs/heads/&#x3C;branch name></code> becomes `refs/heads/&#x3C;branch name>`.
+// Matching whole <pre> elements first leaves code blocks unchanged.
+const PRE_OR_INLINE_CODE_RE = /<pre[\s>][\s\S]*?<\/pre>|<code>([^<\n]+)<\/code>/g
+
+function htmlToText(html: string): string {
+  return fastTextOnly(
+    html.replace(PRE_OR_INLINE_CODE_RE, (match, code?: string) =>
+      code === undefined ? match : toCodeSpan(code),
+    ),
+  )
+}
+
 async function htmlToMarkdown(html: string, context: Context): Promise<string> {
   if (!html) return ''
 
   try {
     const rendered = await renderContent(html, context, { textOnly: false })
-    return fastTextOnly(rendered)
+    return htmlToText(rendered)
   } catch (error) {
     logger.error('Failed to render HTML content to markdown in REST tag', {
       error,
@@ -206,7 +221,7 @@ async function htmlToMarkdown(html: string, context: Context): Promise<string> {
     if (process.env.NODE_ENV !== 'production') {
       throw error
     }
-    return fastTextOnly(html)
+    return htmlToText(html)
   }
 }
 

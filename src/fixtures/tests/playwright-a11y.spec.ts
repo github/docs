@@ -80,6 +80,32 @@ test.describe('search filters (narrow viewport)', () => {
   })
 })
 
+// The page scans above leave the REST API version menu closed, so they never see its
+// menuitemradio rows or the info row that opts out of aria-checked.
+test.describe('REST API version picker', () => {
+  test('open menu passes axe', async ({ page }) => {
+    await page.goto('/rest/actions/artifacts')
+    await turnOffExperimentsInPage(page)
+
+    await page.getByRole('button', { name: 'Select API Version' }).click()
+    await expect(page.getByRole('menu', { name: 'API Version' })).toBeVisible()
+    // Brand fades in the menu and trigger, and axe reports mid-animation text as low contrast.
+    await page
+      .getByTestId('api-version-picker')
+      .evaluate((element) =>
+        Promise.all(
+          element.getAnimations({ subtree: true }).map((animation) => animation.finished),
+        ),
+      )
+
+    const accessibilityScanResults = await new AxeBuilder({ page })
+      .include('[data-testid="api-version-picker"]')
+      .analyze()
+
+    expect(accessibilityScanResults.violations).toEqual([])
+  })
+})
+
 // The search overlay has never been axe-scanned: the `search` entry above covers the
 // results page, and nothing opened the dialog. It is now a hand-rolled listbox with
 // virtual focus, so its ARIA is worth asserting rather than assuming.

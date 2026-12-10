@@ -15,8 +15,11 @@ import globals from 'globals'
 import customRules from 'eslint-plugin-custom-rules'
 import type { Linter } from 'eslint'
 
-// Primer React components that have a house replacement, so new code can't reintroduce them.
+// Primer React components that have a house or Brand replacement, so new code can't reintroduce them.
 const primerHouseComponents = [
+  { name: 'ActionMenu', replacement: 'ActionMenu from @primer/react-brand' },
+  { name: 'ActionList', replacement: 'ActionMenu from @primer/react-brand' },
+  { name: 'VisuallyHidden', replacement: 'the visually-hidden class' },
   { name: 'IconButton', replacement: '@/frame/components/ui/IconButton' },
   { name: 'Banner', replacement: '@/frame/components/ui/Banner' },
   { name: 'Flash', replacement: '@/frame/components/ui/Banner' },
@@ -24,6 +27,10 @@ const primerHouseComponents = [
   { name: 'UnderlineNav', replacement: '@/frame/components/ui/UnderlineNav' },
   { name: 'Link', replacement: '@/frame/components/Link' },
 ]
+
+// Vitest only runs `src/<area>/**/tests/**/*.test.{ts,tsx}`, so test calls anywhere else are skipped silently.
+const vitestTestFileMessage =
+  'Vitest only runs src/<area>/**/tests/**/*.test.{ts,tsx} files, so tests anywhere else never run. Rename or move this file.'
 
 // Flat config replaces rule options per block instead of merging them,
 // so file overrides call this with an allow list to keep every other ban.
@@ -53,7 +60,26 @@ function restrictedImports(allow: string[] = []): Linter.RuleEntry {
                   'Import from @/frame/lib/gray-matter instead. It stops frontmatter from running JavaScript.',
               },
             ]),
+        ...(allow.includes('vitest')
+          ? []
+          : [
+              {
+                name: 'vitest',
+                importNames: ['describe', 'it', 'test', 'suite'],
+                allowTypeImports: true,
+                message: vitestTestFileMessage,
+              },
+            ]),
       ],
+      patterns: allow.includes('vitest')
+        ? []
+        : [
+            {
+              regex: '(^|/)conditional-runs(\\.[jt]s)?$',
+              allowTypeImports: true,
+              message: vitestTestFileMessage,
+            },
+          ],
     },
   ]
 }
@@ -309,27 +335,19 @@ export default [
     },
   },
 
-  // The search modal still uses Primer React IconButton and Banner until it moves to house components.
-  // Each file allows only the names it imports, and new search files get the full rule.
-  // Delete these blocks when the search modal stops importing them.
-  {
-    files: ['src/search/components/input/SearchOverlay.tsx'],
-    rules: {
-      'no-restricted-imports': restrictedImports(['IconButton', 'Banner']),
-    },
-  },
-  {
-    files: ['src/search/components/input/AskAIResults.tsx'],
-    rules: {
-      'no-restricted-imports': restrictedImports(['IconButton']),
-    },
-  },
-
   // The wrapper is the only file that may import gray-matter directly.
   {
     files: ['src/frame/lib/gray-matter.ts'],
     rules: {
       'no-restricted-imports': restrictedImports(['@gr2m/gray-matter']),
+    },
+  },
+
+  // Only files Vitest runs may define tests. conditional-runs.ts wraps describe and test for them.
+  {
+    files: ['src/*/**/tests/**/*.test.{ts,tsx}', 'src/tests/helpers/conditional-runs.ts'],
+    rules: {
+      'no-restricted-imports': restrictedImports(['vitest']),
     },
   },
 

@@ -13,6 +13,15 @@ type Props = {
   children: React.ReactNode
 }
 
+// Browsers without popover support throw on :popover-open.
+function hasOpenPopover(container: HTMLElement | null) {
+  try {
+    return Boolean(container?.querySelector('[popover]:popover-open'))
+  } catch {
+    return false
+  }
+}
+
 // @primer/react-brand has no Dialog, Overlay, or Portal, so this hand-builds the portal,
 // focus trap, Escape, click-outside, and return focus.
 // Portals to `document.body`: dialog-overrides.scss forces `z-index: 3` inside
@@ -80,6 +89,11 @@ export function SearchDialog({
       }
       // The input closes on Escape and prevents default, so this catches Escape elsewhere.
       if (event.key === 'Escape' && !event.defaultPrevented) {
+        // Close only the open tooltip: stop the header's window listener, keep the native dismiss.
+        if (hasOpenPopover(dialogRef.current)) {
+          event.stopPropagation()
+          return
+        }
         onClose()
       }
     }

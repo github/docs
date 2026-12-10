@@ -131,17 +131,3 @@ function textWithAlertMarkers(
     return state.safe(node.value, info)
   return marker + state.safe(node.value.slice(marker.length), { ...info, before: ']' })
 }
-
-export function createMinimalProcessor(context: Context): UnifiedProcessor {
-  return (
-    unified()
-      .use(remarkParse)
-      .use(gfm)
-      // TypeScript's unified plugin types do not model context-bound transformer factories.
-      .use(rewriteLocalLinks as unknown as (ctx: Context) => void, context)
-      .use(remark2rehype, { allowDangerousHtml: true })
-      .use(slug)
-      .use(raw)
-      .use(html) as unknown as UnifiedProcessor
-  )
-}

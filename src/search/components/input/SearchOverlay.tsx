@@ -1,10 +1,12 @@
-import React, { useState, useRef, RefObject, useEffect, useMemo, useCallback } from 'react'
+import React, { useState, useRef, RefObject, useEffect, useMemo, useCallback, useId } from 'react'
 import { useRouter } from 'next/router'
-import { IconButton, TextInput, Banner } from '@primer/react'
+import { TextInput } from '@primer/react'
 import { Link as BrandLink, Stack } from '@primer/react-brand'
 import { SearchIcon, XCircleFillIcon, XIcon, ArrowLeftIcon } from '@primer/octicons-react'
 
 import { useTranslation } from '@/languages/components/useTranslation'
+import { IconButton } from '@/frame/components/ui/IconButton'
+import { Banner } from '@/frame/components/ui/Banner'
 import { useVersion } from '@/versions/components/useVersion'
 import {
   AI_SEARCH_CONTEXT,
@@ -62,6 +64,7 @@ export function SearchOverlay({
   updateParams,
 }: Props) {
   const { t } = useTranslation('search')
+  const errorTitleId = useId()
   const { currentVersion } = useVersion()
   const router = useRouter()
 
@@ -514,14 +517,17 @@ export function SearchOverlay({
               </div>
               <div className={styles.overlayPadding}>
                 <Banner
-                  tabIndex={0}
+                  variant="default"
                   className={styles.errorBanner}
-                  title={t('search.failure.ai_title')}
-                  description={t('search.failure.description')}
-                  variant="info"
-                  aria-live="assertive"
                   role="alert"
-                />
+                  aria-live="assertive"
+                  aria-labelledby={errorTitleId}
+                >
+                  <h2 id={errorTitleId} className={styles.errorBannerTitle}>
+                    {t('search.failure.ai_title')}
+                  </h2>
+                  <p>{t('search.failure.description')}</p>
+                </Banner>
               </div>
             </div>
           )}

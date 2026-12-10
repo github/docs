@@ -22,6 +22,7 @@ const EXPECT_TIMEOUT = process.env.PLAYWRIGHT_EXPECT_TIMEOUT
 // See https://playwright.dev/docs/test-configuration.
 export default defineConfig({
   testDir: './tests',
+  testMatch: '**/*.spec.ts',
   timeout: TIMEOUT,
   expect: {
     // EXPECT_TIMEOUT controls waits such as await expect(locator).toHaveText().

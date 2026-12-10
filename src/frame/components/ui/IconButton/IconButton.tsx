@@ -11,7 +11,7 @@ export type IconButtonProps = Omit<
   icon: ElementType
   'aria-label': string
   variant?: 'default' | 'invisible'
-  size?: 'small' | 'medium'
+  size?: 'small' | 'medium' | 'large'
   tooltip?: boolean
   tooltipDirection?: 'n' | 'e' | 's' | 'w'
 }

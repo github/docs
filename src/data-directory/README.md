@@ -28,7 +28,7 @@ Purpose-built utilities, schemas, and workflows that power our Liquid `{% data %
 
 ## Schemas and validation
 - Schema registry: `lib/data-schemas/index.ts` maps data paths to schema modules; auto-registers any `data/tables/*.yml` that has a matching `data-schemas/tables/{name}.ts`.
-- Tests: `src/data-directory/tests/data-schemas.ts` loads schemas via AJV and asserts every registered file validates.
+- Tests: `src/data-directory/tests/data-schemas.test.ts` loads schemas via AJV and asserts every registered file validates.
 - Adding a schema:
   1. Create `src/data-directory/lib/data-schemas/<name>.ts` (or `tables/<table>.ts`).
   2. If non-table or nested under `data/tables/<subdir>/`, add to `manualSchemas` in `data-schemas/index.ts`. Only top-level `data/tables/*.yml` schemas are auto-detected.
@@ -48,9 +48,9 @@ Purpose-built utilities, schemas, and workflows that power our Liquid `{% data %
 ## Testing
 - All tests: `npm test -- src/data-directory/tests`
 - Targeted:
-  - Schemas: `npm test -- src/data-directory/tests/data-schemas.ts`
-  - Orphans: `npm test -- src/data-directory/tests/orphaned-features.ts`
-  - Loader basics: `npm test -- src/data-directory/tests/get-data.ts`
+  - Schemas: `npm test -- src/data-directory/tests/data-schemas.test.ts`
+  - Orphans: `npm test -- src/data-directory/tests/orphaned-features.test.ts`
+  - Loader basics: `npm test -- src/data-directory/tests/get-data.test.ts`
 
 ## Data conventions and consumers
 - File locations: Everything under `data/` (English and localized mirrors). Reusables/variables/ui are read via dotted paths (`reusables.foo.bar`, `variables.product.prodname_ghe_server`, `ui.pages.home`).
@@ -59,7 +59,7 @@ Purpose-built utilities, schemas, and workflows that power our Liquid `{% data %
   - Liquid tags: `content-render/liquid/data.ts`, `indented-data-reference.ts`
   - Content linter: `content-linter/lib/linting-rules/liquid-data-tags.ts`, `frontmatter-intro-links.ts`
   - Server: `app/lib/app-router-context.ts`, `app/lib/server-context-utils.ts`
-  - Metrics/tests: `content-render/tests`, `content-linter/tests/site-data-references.ts`
+  - Metrics/tests: `content-render/tests`, `content-linter/tests/site-data-references.test.ts`
 - Translation notes:
   - Fallbacks ensure missing localized YAML/MD reads from English.
   - Specific files are forced-English to avoid corrupt translations (see constants in `get-data.ts`).

@@ -54,6 +54,7 @@ const LAST_PRIMARY_HEADING = 'Primary options'
 const HEADING_BEGIN = '::: {.option}\n'
 const END_SECTION = '\n:::'
 const PROGRAM_SECTION = '::: {.program}\n'
+const AKA_MS = 'https://aka.ms'
 
 export async function convertContentToDocs(
   content: string,
@@ -195,7 +196,7 @@ export async function convertContentToDocs(
       }
 
       // Resolve aka.ms redirects after the tree walk, because visit callbacks cannot await.
-      if (node.type === 'link' && node.url.includes('aka.ms')) {
+      if (node.type === 'link' && URL.canParse(node.url) && new URL(node.url).origin === AKA_MS) {
         akaMsLinkMatches.push(node)
       }
 
@@ -235,6 +236,7 @@ export async function convertContentToDocs(
   await Promise.all(
     akaMsLinkMatches.map(async (node: MdNode) => {
       const url = await getRedirect(node.url)
+      if (!url) return
       // Existing Markdown links only need AUTOTITLE text and the resolved URL.
       if (node.children[0]) {
         node.children[0].value = 'AUTOTITLE'
@@ -259,7 +261,7 @@ export async function convertContentToDocs(
   }
 }
 
-async function getRedirect(url: string): Promise<string> {
+async function getRedirect(url: string): Promise<string | null> {
   let response: Response
   try {
     response = await fetch(url, { redirect: 'manual' })
@@ -277,7 +279,15 @@ async function getRedirect(url: string): Promise<string> {
     throw new Error(`No redirect location found for ${url}`)
   }
 
-  const redirect = new URL(redirectLocation).pathname
+  const target = new URL(redirectLocation, url)
+  // AUTOTITLE and relative links only work for docs.github.com pages.
+  if (target.hostname !== 'docs.github.com') {
+    console.warn(
+      `Keeping ${url} as is because it redirects to ${target.href}, not docs.github.com.`,
+    )
+    return null
+  }
+  const redirect = target.pathname
 
   // Some aka.ms links redirect to a URL with a language prefix such as /en.
   const parts = redirect.split('/')

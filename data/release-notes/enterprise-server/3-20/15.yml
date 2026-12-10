@@ -8,7 +8,7 @@ sections:
     - |
       **HIGH**: An authenticated attacker could exploit a path traversal vulnerability in Git LFS object verification to direct internally authenticated requests to attacker-selected services, potentially enabling root code execution on the GitHub Enterprise Server appliance through a downstream service. GitHub has requested CVE ID [CVE-2026-135458](https://www.cve.org/cverecord?id=CVE-2026-135458) for this vulnerability, which was reported via the [GitHub Bug Bounty program](https://bounty.github.com/). 
     - |
-      **HIGH**: Bundled components that included a vulnerable version of the Brotli compression library have been updated to address [CVE-2026-111497](https://www.cve.org/cverecord?id=CVE-2026-111497), which is listed in CISA's Known Exploited Vulnerabilities catalog. GitHub Actions services now use libbrotli1 1.0.7-6ubuntu0.1+esm1, Grafana has been updated to 12.4.15.
+      **HIGH**: Targeted bundled components that included a vulnerable version of the Brotli compression library have been updated to address [CVE-2026-111497](https://www.cve.org/cverecord?id=CVE-2026-111497), which is listed in CISA's Known Exploited Vulnerabilities catalog. GitHub Actions services now use libbrotli1 1.0.7-6ubuntu0.1+esm1, Grafana has been updated to 12.4.15. [Updated: 2026-12-07]
     - |
       **Medium**: GitHub Enterprise Server has mitigated [CVE-2026-111943](https://www.cve.org/cverecord?id=CVE-2026-111943), an eMudhra emSign certificate-trust issue that could allow an attacker outside the GHES instance to intercept TLS connections. Remaining exposure is limited to non-default configurations that enable SQL Server Launchpad.
     - |
@@ -46,3 +46,6 @@ sections:
       After a restart, an instance can remain unavailable with "Starting..." displayed in the web interface. To recover, an administrator can connect using administrative SSH and rerun `ghe-config-apply`. This provides temporary recovery but does not prevent the issue from recurring. This issue is resolved in {% data variables.product.prodname_ghe_server %} 3.21.0 and later.
     - |
       `ghe-storage-extend` will fail for disks with a sector size greater than 1KiB, most notably with Azure Premium SSD v2 disks. This is due to an upstream bug with `resize2fs` when resizing a mounted disk.
+  errata:
+    - |
+      The security fixes for {% data variables.product.prodname_ghe_server %} 3.20.14 previously included a statement about updating the MSSQL image to `2022-CU28-ubuntu-22.04` to address [CVE-2026-111497](https://www.cve.org/cverecord?id=CVE-2026-111497). This statement was removed after 3.20.14 was pulled due to upgrade failures caused by the MSSQL update. Version 3.20.15 replaces 3.20.14. If you installed the withdrawn release, see [AUTOTITLE](/admin/upgrading-your-instance/troubleshooting-upgrades/recovering-from-the-mssql-cu28-update). [Updated: 2026-12-07]

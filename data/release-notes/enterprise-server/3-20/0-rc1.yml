@@ -51,7 +51,7 @@ sections:
             * Users can now analyze Rust projects using CodeQL, with Rust support now generally available. Developers working on Rust libraries and apps can benefit from code security analysis covering all OWASP Top 10 categories (except A06:2021-Vulnerable and Outdated Components). 
             * Users can enable CodeQL on C/C++ repositories more easily, as scanning C/C++ projects without builds is now generally available. Default setup uses build-mode none for all newly configured repositories, significantly helping improve ease of adoption.
             * CodeQL now supports incremental analysis of all supported languages, helping improve analysis performance.
-            * Users of code scanning advanced setup need to update their workflow files to use CodeQL Action v4, which runs on the Node.js 24 runtime. Users of default setup will automatically move to v4 without taking action. CodeQL Action v3 will be closing down in December 2026.  [Read more on the GitHub blog](https://github.blog/changelog/2025-10-28-upcoming-deprecation-of-codeql-action-v3/).
+            * Users of code scanning advanced setup need to update their workflow files to use CodeQL Action v4, which runs on the Node.js 24 runtime. Users of default setup will automatically move to v4 without taking action. CodeQL Action v3 will be closing down in December 2026.  [Read more on the GitHub blog](https://blog.github.com/changelog/2025-10-28-upcoming-deprecation-of-codeql-action-v3/).
             * Users working with Swift can analyze projects using Swift 6.2 and 6.2.1, with CodeQL now supporting these versions.
             * Users analyzing Kotlin codebases can scan projects built with Kotlin 2.2.0x and 2.2.2x, as CodeQL adds support for these new releases. Support for Kotlin 1.6 and 1.7 has been closed down and will be removed in CodeQL 2.24.1.
             * There have also been a variety of improvements and changes to CodeQL queries across all languages
@@ -63,7 +63,7 @@ sections:
               * [CodeQL 2.23.4](https://codeql.github.com/docs/codeql-overview/codeql-changelog/codeql-cli-2.23.4/)
               * [CodeQL 2.23.5](https://codeql.github.com/docs/codeql-overview/codeql-changelog/codeql-cli-2.23.5/)
               * [CodeQL 2.23.6](https://codeql.github.com/docs/codeql-overview/codeql-changelog/codeql-cli-2.23.6/)
-              * [CodeQL 2.23.7 and 2.23.8](https://github.blog/changelog/2025-12-18-codeql-2-23-7-and-2-23-8-add-security-queries-for-go-and-rust)
+              * [CodeQL 2.23.7 and 2.23.8](https://blog.github.com/changelog/2025-12-18-codeql-2-23-7-and-2-23-8-add-security-queries-for-go-and-rust)
 
     - heading: Secret scanning
       notes:
@@ -119,7 +119,7 @@ sections:
 
         # https://github.com/github/releases/issues/4950
         - |
-          Site administrators can enhance security for public repositories using self-hosted runners. GitHub Actions validates both the pull request author and the event Actor before determining whether workflows should run for pull request events originating from forked repositories. For more information, see the [GitHub blog](https://github.blog/changelog/2024-11-05-notice-of-breaking-changes-for-github-actions/#changes-to-workflow-validation-for-pull-requests-originating-from-forked-repositories) and [AUTOTITLE](/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository#controlling-changes-from-forks-to-workflows-in-public-repositories).
+          Site administrators can enhance security for public repositories using self-hosted runners. GitHub Actions validates both the pull request author and the event Actor before determining whether workflows should run for pull request events originating from forked repositories. For more information, see the [GitHub blog](https://blog.github.com/changelog/2024-11-05-notice-of-breaking-changes-for-github-actions/#changes-to-workflow-validation-for-pull-requests-originating-from-forked-repositories) and [AUTOTITLE](/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository#controlling-changes-from-forks-to-workflows-in-public-repositories).
 
         # https://github.com/github/releases/issues/6639
         - |
@@ -145,7 +145,7 @@ sections:
       notes:
         # https://github.com/github/releases/issues/6815
         - |
-          You can use the Projects GraphQL API to track additional events, such as status changes, when items are added or removed from a project, and conversions from drafts to issues. Filtering project items using a project filter is also now available. For more information, see the [GitHub blog](https://github.blog/changelog/2025-11-06-improved-onboarding-flow-for-github-projects/#%f0%9f%a4%96-api-improvements).
+          You can use the Projects GraphQL API to track additional events, such as status changes, when items are added or removed from a project, and conversions from drafts to issues. Filtering project items using a project filter is also now available. For more information, see the [GitHub blog](https://blog.github.com/changelog/2025-11-06-improved-onboarding-flow-for-github-projects/#%f0%9f%a4%96-api-improvements).
 
         # https://github.com/github/releases/issues/6740
         - |

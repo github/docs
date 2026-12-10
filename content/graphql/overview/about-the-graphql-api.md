@@ -39,7 +39,7 @@ The [GraphQL](https://graphql.org/) data query language is:
 
 GitHub chose GraphQL because it offers significantly more flexibility for our integrators. The ability to define precisely the data you want&mdash;and _only_ the data you want&mdash;is a powerful advantage over traditional REST API endpoints. GraphQL lets you replace multiple REST requests with _a single call_ to fetch the data you specify.
 
-For more details about why GitHub invested in GraphQL, see the original [announcement blog post](https://github.blog/2016-09-14-the-github-graphql-api/).
+For more details about why GitHub invested in GraphQL, see the original [announcement blog post](https://blog.github.com/2016-09-14-the-github-graphql-api/).
 
 ## About the GraphQL schema reference
 

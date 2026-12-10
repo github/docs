@@ -11,7 +11,13 @@ interface Frontmatter {
   [key: string]: unknown
 }
 
+function isInsideDir(dir: string, file: string): boolean {
+  const rel = path.relative(dir, file)
+  return !rel.startsWith('..') && !path.isAbsolute(rel)
+}
+
 // Try content-root paths before paths relative to the current file.
+// The site can't serve a file outside content/, so a path like /../README must fail here.
 function isValidArticlePath(articlePath: string, currentFilePath: string): boolean {
   const ROOT = process.env.ROOT || '.'
 
@@ -19,13 +25,21 @@ function isValidArticlePath(articlePath: string, currentFilePath: string): boole
   const normalizedPath = articlePath.startsWith('/') ? articlePath.substring(1) : articlePath
 
   const absolutePath: string = path.join(contentDir, `${normalizedPath}.md`)
-  if (fs.existsSync(absolutePath) && fs.statSync(absolutePath).isFile()) {
+  if (
+    isInsideDir(contentDir, absolutePath) &&
+    fs.existsSync(absolutePath) &&
+    fs.statSync(absolutePath).isFile()
+  ) {
     return true
   }
 
   // A directory with an index.md in it is a landing page.
   const indexPath: string = path.join(contentDir, normalizedPath, 'index.md')
-  if (fs.existsSync(indexPath) && fs.statSync(indexPath).isFile()) {
+  if (
+    isInsideDir(contentDir, indexPath) &&
+    fs.existsSync(indexPath) &&
+    fs.statSync(indexPath).isFile()
+  ) {
     return true
   }
 
@@ -33,7 +47,11 @@ function isValidArticlePath(articlePath: string, currentFilePath: string): boole
 
   const relativePath: string = path.join(currentDir, `${normalizedPath}.md`)
   try {
-    if (fs.existsSync(relativePath) && fs.statSync(relativePath).isFile()) {
+    if (
+      isInsideDir(contentDir, relativePath) &&
+      fs.existsSync(relativePath) &&
+      fs.statSync(relativePath).isFile()
+    ) {
       return true
     }
   } catch {
@@ -42,7 +60,11 @@ function isValidArticlePath(articlePath: string, currentFilePath: string): boole
 
   const relativeIndexPath: string = path.join(currentDir, normalizedPath, 'index.md')
   try {
-    return fs.existsSync(relativeIndexPath) && fs.statSync(relativeIndexPath).isFile()
+    return (
+      isInsideDir(contentDir, relativeIndexPath) &&
+      fs.existsSync(relativeIndexPath) &&
+      fs.statSync(relativeIndexPath).isFile()
+    )
   } catch {
     return false
   }

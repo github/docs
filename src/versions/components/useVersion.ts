@@ -9,7 +9,12 @@ type VersionInfo = {
 export const DEFAULT_VERSION = 'free-pro-team@latest'
 export const useVersion = (): VersionInfo => {
   const router = useRouter()
-  const currentVersion = (router.query.versionId as string) || DEFAULT_VERSION
+  const { versionId } = router.query
+  // Next.js puts query string values in router.query, so trust versionId only from the route path.
+  const currentVersion =
+    router.pathname?.includes('[versionId]') && typeof versionId === 'string' && versionId
+      ? versionId
+      : DEFAULT_VERSION
   return {
     currentVersion,
     isEnterprise: currentVersion.includes('enterprise'),
