@@ -43,9 +43,9 @@ Starring a repository is a simple two-step process.
 
 ## Viewing who has starred a repository
 
-You can view everyone who has starred a public repository or a private repository you have access to.
+If you have admin or collaborator access to a repository, you can view everyone who has starred it. To view the list, add `/stargazers` to the end of the repository's URL.
 
-To view everyone who has starred a repository, add `/stargazers` to the end of the URL of a repository. For example, to view stargazers for the github/docs repository, visit https://github.com/github/docs/stargazers.
+Anyone who can view a repository can see its total number of stars on the repository's main page.
 
 ## Organizing starred repositories with lists
 
