@@ -42,7 +42,7 @@ To start an interactive session, enter `copilot`. Within an interactive session,
 
   ![Screenshot of the Welcome message in the interactive interface of {% data variables.product.prodname_copilot_short %}.](/assets/images/help/copilot/copilot-cli-welcome.png)
 
-  The interactive interface has two modes. In addition to the default ask/execute mode there is also a **plan mode** in which {% data variables.product.prodname_copilot_short %} will build a structured implementation plan for a task you want to complete.
+  The interactive interface has three modes: the default ask/execute mode, **plan mode** for building a structured implementation plan, and **Autopilot mode** for working through a task autonomously.
 
   Press <kbd>Shift</kbd>+<kbd>Tab</kbd> to cycle between modes. In plan mode, {% data variables.product.prodname_copilot_short %} analyzes your request, asks clarifying questions to understand scope and requirements, and builds a plan before writing any code. This helps you catch misunderstandings before any code is written, and stay in control of complex, multi-step tasks.
 
@@ -53,13 +53,14 @@ You can also pass the CLI a single prompt directly on the command line. The CLI 
 To use the CLI programmatically, include the `-p` or `--prompt` command-line option in your command. To allow {% data variables.product.prodname_copilot_short %} to modify and execute files you should also use one of the approval options described later in this article—see [Allowing tools to be used without manual approval](#allowing-tools-to-be-used-without-manual-approval) ). For example:
 
   ```bash copy
-  copilot -p "Show me this week's commits and summarize them" --allow-tool='shell(git)'
+  copilot -p "Show me this week's commits and summarize them" --allow-tool='shell(git log)'
   ```
 
-  Alternatively, you can use a script to output command-line options and pipe this to `copilot`. For example:
+  Alternatively, you can pipe a prompt to `copilot`. Pass command-line options as arguments to `copilot`, not as part of the piped input. For example:
 
   ```bash copy
-  ./script-outputting-options.sh | copilot
+  echo "Show me this week's commits and summarize them" \
+    | copilot --allow-tool='shell(git log)'
   ```
 
 > [!CAUTION]
@@ -130,7 +131,7 @@ You can enable browser use to let {% data variables.product.prodname_copilot_sho
 
 ### Computer use
 
-In local sessions on macOS and Windows, you can enable computer use to let {% data variables.product.prodname_copilot_short %} interact with desktop applications. This capability is useful for workflows in legacy and GUI-only software that do not provide an API, command-line interface, or MCP integration. For more information, see [AUTOTITLE](/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/computer-use).
+In local sessions on macOS, Windows, and supported Linux desktops, you can enable computer use to let {% data variables.product.prodname_copilot_short %} interact with desktop applications. This capability is useful for workflows in legacy and GUI-only software that do not provide an API, command-line interface, or MCP integration. For more information, see [AUTOTITLE](/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/computer-use).
 
 ### Tasks involving {% data variables.product.prodname_dotcom_the_website %}
 
@@ -196,7 +197,7 @@ You can interact with {% data variables.product.prodname_copilot_short %} while 
 
 {% data variables.copilot.copilot_cli %} automatically manages your conversation context:
 
-* **Auto-compaction**: When your conversation approaches 95% of the token limit, {% data variables.product.prodname_copilot_short %} automatically compresses your history in the background without interrupting your workflow. This enables virtually infinite sessions.
+* **Auto-compaction**: As your conversation approaches the model's context limit, {% data variables.product.prodname_copilot_short %} can automatically compress your history in the background. This lets you continue longer sessions.
 * **Manual control**: Use `/compact` to manually compress context anytime. Press <kbd>Esc</kbd> to cancel if you change your mind.
 * **Visualize usage**: The `/context` command shows a detailed token usage breakdown so you can understand how your context window is being used.
 
@@ -223,13 +224,13 @@ For {% data variables.copilot.copilot_business_short %} and {% data variables.co
 
 ### Trusted directories
 
-Trusted directories control where {% data variables.copilot.copilot_cli_short %} can read, modify, and execute files.
+Trusting a directory lets {% data variables.copilot.copilot_cli_short %} load project configuration, such as project MCP server settings. Folder trust is separate from path permissions and sandboxing.
 
 You should only launch {% data variables.copilot.copilot_cli_short %} from directories that you trust. You should not use {% data variables.copilot.copilot_cli_short %} in directories that may contain executable files you can't be sure you trust. Similarly, if you launch the CLI from a directory that contains sensitive or confidential data, or files that you don't want to be changed, you could inadvertently expose those files to risk. Typically, you should not launch {% data variables.copilot.copilot_cli_short %} from your home directory.
 
-Scoping of permissions is heuristic and {% data variables.product.company_short %} does not guarantee that all files outside trusted directories will be protected. See [Risk mitigation](#risk-mitigation).
+Path-permission checks for shell commands are heuristic, so {% data variables.product.company_short %} does not guarantee that files outside allowed paths are protected. See [Risk mitigation](#risk-mitigation).
 
-When you start a {% data variables.copilot.copilot_cli %} session, you'll be asked to confirm that you trust the files in, and below, the directory from which you launched the CLI. See [AUTOTITLE](/copilot/how-tos/copilot-cli/set-up-copilot-cli/configure-copilot-cli#setting-trusted-directories).
+When you start an interactive {% data variables.copilot.copilot_cli %} session in a directory that isn't already trusted, you'll be asked to confirm that you trust the files in, and below, that directory. See [AUTOTITLE](/copilot/how-tos/copilot-cli/set-up-copilot-cli/configure-copilot-cli#setting-trusted-directories).
 
 ### Allowed tools
 

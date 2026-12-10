@@ -1,7 +1,7 @@
 ---
 title: Working with canvas extensions in the GitHub Copilot app
 shortTitle: Canvas extensions
-intro: 'Use canvases in the {% data variables.copilot.github_copilot_app %} to build shared, agent-driven artifacts and interfaces for human-agent collaboration.'
+intro: 'Find or create a canvas for working with an agent in the {% data variables.copilot.github_copilot_app %}.'
 allowTitleToDifferFromFilename: true
 product: '{% data reusables.gated-features.github-app %}<br>{% data reusables.copilot.github-app-download-button %}'
 versions:
@@ -14,51 +14,47 @@ category:
 
 ## About canvas extensions
 
-A canvas extension is a shared, interactive surface for a work artifact, such as a plan, triage board, browser session, release checklist, dashboard, incident, or spreadsheet.
+A canvas is an interactive surface where you and an agent can work together in the {% data variables.copilot.github_copilot_app %}. For example, you can use a canvas to manage a triage board or review a plan. Canvases open in the app's right side panel.
 
-A canvas extension can be included in a plugin alongside other capabilities, such as skills or MCP servers.
+While chat is useful for defining intent and discussing tasks, most work happens in work surfaces such as a terminal, a browser, a document, or a dashboard. Canvases allow you to collaborate with the agent directly in those work surfaces. Canvases are bidirectional: the agent can update the canvas while it works, and you can edit on that same surface.
 
-While chat is useful for defining intent and discussing tasks, most work happens in work surfaces such as a terminal, a browser, a document, or a dashboard. Canvases allow you to collaborate with the agent directly in those work surfaces.
+Some canvases are built into the app. You can also find canvas extensions for specific workflows or create your own. A canvas extension can be included in a plugin alongside other capabilities, such as skills or MCP servers.
 
-Canvases are bidirectional: the agent can update the canvas while it works, and you can edit on that same surface. When you create a canvas, the agent generates capabilities based on your prompt and workflow. As you iterate, you can ask it to add, remove, or revise those capabilities. Once created, canvases open in the app's right side panel.
+When you create a custom canvas, the agent builds its capabilities based on your prompt. You can ask the agent to add, remove, or revise those capabilities as your workflow changes.
 
 For example, you can create an agentic kanban canvas where people use UI controls to create or move cards, and ask the agent to add agent-callable capabilities such as `get_board`, `add_card`, and `move_card`. This lets people and agents coordinate work from one shared board.
 
 ## Why use a canvas
 
-Canvases are helpful when a task or workflow needs structure, iteration, and verification, and a chat is not enough. You can use chat to instruct the agent and reason through ambiguity, then use the canvas to inspect, steer, and verify visible work directly without needing to rely on prompts only.
+Canvases give you and an agent a shared place to work beyond chat. You can use a canvas to:
 
-Canvases provide two kinds of value: they improve the human-agent partnership by giving both sides a shared surface to work in, and they let you customize that surface to match your workflow.
-
-Canvases are useful when you need to:
-
-* Ground agent work in an actual artifact or environment that fits your workflow.
-* Steer or correct work directly on the shared surface, then let the agent continue from those changes.
-* Inspect progress and outcomes as visible changes to a shared artifact, not just chat responses.
-* Keep work continuous across turns, sessions, and handoffs.
+* Ground the agent's work in a file or environment that fits your workflow.
+* Steer or correct work directly on the surface, then continue with the agent.
+* Inspect progress and results as visible changes, rather than relying only on chat responses.
 
 ## Example use cases
 
-Canvas extensions can be customized to fit your needs or your team's needs across a range of scenarios. For example:
+You can use built-in canvases or find or create canvas extensions for your needs or your team's needs. For example:
 
+* **Office canvases:** Open and edit Word documents, Excel workbooks, and PowerPoint presentations yourself or with an agent. See [AUTOTITLE](/copilot/how-tos/github-copilot-app/working-with-office-files).
 * **Agentic kanban boards:** Let humans and agents add cards, move work, and kick off tasks.
 * **Issue triage boards:** Summarize top issues, recurring themes, and user pain points for a repository.
 * **Markdown canvases:** Build a persistent markdown file for planning your day, prioritizing issues and pull requests, launching and monitoring agent sessions, and keeping related work in one editable surface.
-* **Document canvases:** Open, edit, and collaborate on documents, spreadsheets, slide decks, and other artifacts directly in the app.
 
 ## Discovering canvases
 
-The **Canvas** view provides a curated list of featured canvases. Some canvases are delivered through plugins, which you must install before you can use the canvas in a session.
+You can browse built-in and personal canvases alongside canvases available to install. Some canvas extensions are delivered through plugins. If a canvas requires a plugin that is not already available, install the plugin before you use the canvas in a session.
 
 The {% data variables.product.github %} security extension provides a canvas for viewing and fixing {% data variables.product.prodname_code_scanning %} alerts alongside your session. See [AUTOTITLE](/copilot/how-tos/github-copilot-app/view-and-fix-security-alerts).
 
 1. In the app sidebar, click **Customize**.
-1. Click **Canvas**.
-1. Browse the featured canvases.
-1. If a canvas requires a plugin, click **Install plugin**.
-1. Click **New session** to open a session with the canvas.
+1. Click **Browse**.
+1. In the dropdown next to the search field, select **Canvas**.
+1. Browse or search for a canvas.
+1. If the canvas requires a plugin, click **Install** and follow the prompts.
+1. Next to the canvas, click **New session** to open it.
 
-You can also click **Installed** to view all installed customizations, including the canvases available for you to use.
+You can also click **Installed** to view your installed customizations.
 
 ## Creating a canvas
 
@@ -90,7 +86,7 @@ When a canvas opens in the app side panel, both people and agents interact with 
 
 ## Working in a canvas
 
-Once a canvas is open, you can iterate quickly with the agent.
+Once a custom canvas is open, you can iterate quickly with the agent.
 
 * Add or revise the capabilities of the canvas.
 * Use canvas controls (such as buttons, cards, or filters) to update the surface directly.

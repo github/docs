@@ -10,4 +10,5 @@ contentType: tutorials
 children:
   - prioritizing-dependabot-alerts-using-metrics
   - best-practices-for-participating-in-a-security-campaign
+  - reviewing-agentic-autofix-pull-requests
 ---

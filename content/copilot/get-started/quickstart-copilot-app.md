@@ -105,6 +105,7 @@ The sidebar gives you access to the main areas of the app:
 Find out more about using the {% data variables.copilot.github_copilot_app %}:
 
 * [AUTOTITLE](/copilot/how-tos/github-copilot-app/agent-sessions)
+* [AUTOTITLE](/copilot/how-tos/github-copilot-app/working-with-office-files)
 * [AUTOTITLE](/copilot/how-tos/github-copilot-app/working-with-canvas-extensions)
 * [AUTOTITLE](/copilot/how-tos/github-copilot-app/managing-issues-and-pull-requests)
 * [AUTOTITLE](/copilot/how-tos/github-copilot-app/using-automations)

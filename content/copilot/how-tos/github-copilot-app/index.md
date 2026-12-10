@@ -20,6 +20,7 @@ children:
   - /agent-sessions
   - /choose-a-model
   - /working-with-projects
+  - /working-with-office-files
   - /browser-use
   - /computer-use
   - /working-with-canvas-extensions
