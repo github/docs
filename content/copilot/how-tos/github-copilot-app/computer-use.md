@@ -17,7 +17,7 @@ category:
 
 {% data variables.product.prodname_copilot_short %} can interact with desktop applications on your behalf by reading accessible application content and visual context, clicking controls, entering and editing text, pressing keys, scrolling, dragging, and navigating workflows across applications.
 
-This capability is useful for workflows in legacy and GUI-only software that do not provide an API, command-line interface, or MCP integration. It is available for local sessions on macOS and Windows.
+This capability is useful for workflows in legacy and GUI-only software that do not provide an API, command-line interface, or MCP integration. It is available for local sessions on macOS, Windows, and supported Linux desktops.
 
 {% data variables.product.prodname_copilot_short %} interacts with applications in the background so you can continue working in other applications. On Windows, it brings the target application into focus only when needed, then restores the previously active window.
 

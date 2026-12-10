@@ -56,14 +56,12 @@ Use one of these commands:
    copilot
    ```
 
-1. In the CLI interface, enter `/login` and follow the on-screen prompts to authenticate with your {% data variables.product.github %} account.
-
-   You'll only have to do this the first time you use the CLI.
-
 1. When prompted, confirm that you trust that the files in the current directory are suitable for use with an AI tool.
 
    > [!NOTE]
-   > {% data variables.product.prodname_copilot_short %} won't make changes to your files without your explicit approval.
+   > Whether {% data variables.product.prodname_copilot_short %} asks for approval before changing files depends on your permission settings. See [AUTOTITLE](/copilot/how-tos/copilot-cli/set-up-copilot-cli/configure-copilot-cli#setting-allowed-tools).
+
+1. If you aren't already signed in, enter `/login` and follow the on-screen prompts to authenticate with your {% data variables.product.github %} account.
 
 1. Try asking {% data variables.product.prodname_copilot_short %} a question, for example:
 
@@ -82,7 +80,7 @@ Use one of these commands:
 | <kbd>Ctrl</kbd>+<kbd>L</kbd>  | Clear the screen |
 | `@`                           | Mention files to include in context |
 | `/`                           | Show slash commands |
-| `?`                           | Show tabbed help |
+| `?`                           | Show quick help when the prompt is empty |
 | <kbd>↑</kbd> and <kbd>↓</kbd> | Navigate the command history |
 
 For a full list of shortcuts and available commands, enter:

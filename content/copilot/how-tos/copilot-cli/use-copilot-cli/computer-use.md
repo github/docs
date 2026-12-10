@@ -20,7 +20,7 @@ docsTeamMetrics:
 
 {% data variables.product.prodname_copilot_short %} can interact with desktop applications on your behalf by reading accessible application content and visual context, clicking controls, entering and editing text, pressing keys, scrolling, dragging, and navigating workflows across applications.
 
-This capability is useful for workflows in legacy and GUI-only software that do not provide an API, command-line interface, or MCP integration. It is available for local sessions on macOS and Windows.
+This capability is useful for workflows in legacy and GUI-only software that do not provide an API, command-line interface, or MCP integration. It is available for local sessions on macOS, Windows, and supported Linux desktops. It is not available on Linux distributions that use musl, such as Alpine Linux.
 
 For information about its capabilities, controls, and limitations, see [AUTOTITLE](/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/computer-use).
 
@@ -45,6 +45,11 @@ In an interactive session, enter:
 {% data variables.copilot.copilot_cli_short %} saves your preference and enables the bundled computer-use plugin. If your organization has disabled computer use, the CLI reports that it is blocked by managed settings. Your local preference cannot override the policy.
 
 On macOS, computer use guides you through granting Accessibility and Screen Recording permissions.
+
+On Linux, start {% data variables.copilot.copilot_cli_short %} from a terminal in your desktop session. Computer use needs access to your desktop, which is usually not available over SSH or when the CLI runs as a service. Computer use also turns on your desktop's accessibility setting so that it can read and interact with applications. It does not turn the setting back off.
+
+> [!WARNING]
+> On Linux, if you run {% data variables.copilot.copilot_cli_short %} as the root user, computer use starts Chromium-based browsers, such as Google Chrome and Microsoft Edge, without their sandbox. The sandbox helps protect your computer from harmful web content. Avoid running {% data variables.copilot.copilot_cli_short %} as root when you use computer use.
 
 ## Using computer use
 
@@ -82,3 +87,4 @@ To confirm that the plugin and MCP server are disabled, use `/computer show`.
 * If `/computer show` reports that computer use is unavailable, confirm that the feature is available for your account and that you are using a local session on a supported operating system.
 * If computer use is enabled but does not work, use `/plugin` to check that the bundled `computer-use` plugin is enabled and `/mcp list` to check that its MCP server is connected.
 * On macOS, confirm that the computer-use helper has both Accessibility and Screen Recording permissions.
+* On Linux in a Wayland session, computer use has limited control of applications that are already open in native Wayland windows. Close the application, then ask {% data variables.product.prodname_copilot_short %} to open it. Computer use starts applications on XWayland, where it can fully control them.

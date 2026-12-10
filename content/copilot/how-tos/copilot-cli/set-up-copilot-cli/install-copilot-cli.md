@@ -29,6 +29,8 @@ To find out about {% data variables.copilot.copilot_cli_short %} before you inst
 
 * **An active {% data variables.product.prodname_copilot %} subscription**, unless you use your own model provider or sign in with an eligible Microsoft Entra account. Your model provider may charge separately for usage. Microsoft Entra sign-in is currently supported only on Windows and macOS. For account requirements, see [AUTOTITLE](/copilot/how-tos/copilot-cli/set-up-copilot-cli/authenticate-copilot-cli).
 * (On Windows) **PowerShell**. {% data variables.copilot.copilot_cli_short %} can also use Windows PowerShell 5.1.
+* (On macOS) **macOS 14 or later**. Startup on macOS Ventura 13.5 and later Ventura releases is best effort. The CLI doesn't start on versions earlier than 13.5.
+* (On Linux) **OpenSSL runtime libraries**. Install the `libssl` and `libcrypto` libraries for OpenSSL 3, or use a matching OpenSSL 1.1.1 pair maintained by your distribution.
 
 If you have access to {% data variables.product.prodname_copilot %} via your organization or enterprise, you cannot use {% data variables.copilot.copilot_cli_short %} if your organization owner or enterprise administrator has disabled it in the organization or enterprise settings. See [AUTOTITLE](/copilot/how-tos/administer-copilot/manage-for-organization/manage-policies).
 

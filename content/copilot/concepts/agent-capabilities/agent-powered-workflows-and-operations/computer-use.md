@@ -18,7 +18,7 @@ category:
 
 {% data variables.product.prodname_copilot_short %} can interact with desktop applications on your behalf by reading accessible application content and visual context, clicking controls, entering and editing text, pressing keys, scrolling, dragging, and navigating workflows across applications.
 
-Computer use is available in {% data variables.copilot.copilot_cli %} and the {% data variables.copilot.github_copilot_app %} on macOS and Windows.
+Computer use is available in {% data variables.copilot.copilot_cli %} and the {% data variables.copilot.github_copilot_app %} on macOS, Windows, and supported Linux desktops. On Linux, computer use needs access to your desktop session. It is not available on Linux distributions that use musl, such as Alpine Linux.
 
 {% data variables.product.prodname_copilot_short %} interacts with applications in the background where possible, so you can continue working in other applications.
 
@@ -67,9 +67,13 @@ On macOS, computer use guides you through granting:
 * **Accessibility** permission to interact with application controls.
 * **Screen Recording** permission to inspect application windows when visual context is needed.
 
+On Linux, computer use turns on your desktop's accessibility setting so that it can read and interact with applications. Computer use does not turn the setting back off.
+
 ## Limitations and risks
 
 Computer use interprets interfaces that can change between application versions, operating systems, and window states. It can select the wrong control, enter text in the wrong location, or have difficulty with non-standard or dynamic controls and complex workflows. Changes in timing or window state can produce different results, cause computer use to repeat an action, or prevent it from continuing.
+
+On Linux in a Wayland session, computer use starts applications on XWayland so that it can fully control them. It has limited control of applications that are already open in native Wayland windows.
 
 > [!WARNING]
 > Computer use can automate interactions across desktop applications, but it also introduces security risks. Ambiguous instructions or unexpected on-screen content may cause unintended actions that affect your device, data, or connected accounts, including access to personal, financial, or enterprise systems. Computer use is not a substitute for human judgment. Review the target application, requested permissions, and result, particularly before allowing actions that modify data or affect other people.
@@ -77,6 +81,8 @@ Computer use interprets interfaces that can change between application versions,
 Application windows may display sensitive information, including information about other people. Only use computer use with applications and tasks whose visible content you are comfortable providing as context to {% data variables.product.prodname_copilot_short %}.
 
 If you choose **Always allow** for an application, later computer-use actions can control it without asking again. Avoid choosing **Always allow** for applications that contain sensitive information or support high-impact actions.
+
+On Linux, if you run {% data variables.copilot.copilot_cli %} or the {% data variables.copilot.github_copilot_app %} as the root user, computer use starts Chromium-based browsers, such as Google Chrome and Microsoft Edge, without their sandbox. The sandbox helps protect your computer from harmful web content. Avoid using computer use as the root user.
 
 For comprehensive information about responsible use, see [AUTOTITLE](/copilot/responsible-use/agents).
 
