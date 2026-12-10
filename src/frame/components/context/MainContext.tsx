@@ -164,6 +164,23 @@ export function addUINamespaces(req: ExtendedRequest, ui: UIStrings, namespaces:
   }
 }
 
+// Fastly sets X-Host to the public hostname, such as docs.github.com.
+// In production req.hostname is the origin hostname, which must not appear in page URLs.
+// DefaultLayout parses fullUrl with new URL(), so accept only a plain host and optional port.
+function getPublicHost(req: ExtendedRequest): string | null {
+  const xHost = req.get('x-host')
+  if (!xHost || !/^[a-z0-9.-]+(?::\d+)?$/i.test(xHost)) return null
+  if (!URL.canParse(`https://${xHost}`)) return null
+  return xHost
+}
+
+// req.hostname does not include the localhost port.
+// Express reads it from proxy headers, so fall back to the public origin if it does not parse.
+function getRequestOrigin(req: ExtendedRequest): string {
+  const origin = `${req.protocol}://${req.hostname}`
+  return URL.canParse(origin) ? origin : 'https://docs.github.com'
+}
+
 // Translations add unused ms.* properties such as ms.openlocfilehash and
 // ms.sourcegitcommit, so remove them before building UI namespaces.
 export const getMainContext = async (
@@ -237,6 +254,9 @@ export const getMainContext = async (
   const currentProduct = (context.productMap?.[context.currentProduct || ''] || null) as ProductT
   const currentProductName: string = context.currentProductName || ''
 
+  const publicHost = getPublicHost(req)
+  const origin = publicHost ? `https://${publicHost}` : getRequestOrigin(req)
+
   const props: MainContextT = {
     allVersions: minimalAllVersions(context.allVersions!),
     breadcrumbs: (context.breadcrumbs || {}) as MainContextT['breadcrumbs'],
@@ -269,8 +289,7 @@ export const getMainContext = async (
     enterpriseServerVersions: context.enterpriseServerVersions!,
     error: context.error ? context.error.toString() : '',
     featureFlags: {},
-    // req.hostname does not include the localhost port.
-    fullUrl: `${req.protocol}://${req.hostname}${req.originalUrl}`,
+    fullUrl: `${origin}${req.originalUrl}`,
     isHomepageVersion: context.page?.documentType === 'homepage',
     nonEnterpriseDefaultVersion: context.nonEnterpriseDefaultVersion!,
     page: pageInfo as MainContextT['page'],
@@ -278,7 +297,7 @@ export const getMainContext = async (
     // Sidebar and REST pages need the minimal product tree.
     sidebarTree: (includeSidebarTree && context.sidebarTree) || null,
     status: res.statusCode,
-    xHost: req.get('x-host') || '',
+    xHost: publicHost || '',
   }
 
   return props
