@@ -1714,7 +1714,7 @@
   supportedSecret: Datadog Application Key
   secretType: datadog_app_key
   isPublic: true
-  isPrivateWithGhas: false
+  isPrivateWithGhas: true
   hasPushProtection: false
   hasValidityCheck: false
   hasExtendedMetadata: false
@@ -4548,7 +4548,7 @@
   supportedSecret: Siemens Code Token
   secretType: siemens_code_token
   isPublic: true
-  isPrivateWithGhas: false
+  isPrivateWithGhas: true
   hasPushProtection: false
   hasValidityCheck: false
   hasExtendedMetadata: false
