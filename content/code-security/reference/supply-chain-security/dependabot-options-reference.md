@@ -425,6 +425,8 @@ Use to ignore specific versions or ranges of versions. If you want to define a r
 * NuGet: use `7.*`
 * Maven: use `[1.4,)`
 
+For NuGet, Dependabot reads a single-character wildcard segment as `0` and applies an implicit `=` operator, so `7.*` ignores only version 7.0.0. To ignore every 7.x version, use a range instead, for example `>= 7.0.0, < 8.0.0`.
+
 For examples, see [AUTOTITLE](/code-security/how-tos/secure-your-supply-chain/manage-your-dependency-security/controlling-dependencies-updated#ignoring-specific-versions-or-ranges-of-versions).
 
 ### `update-types` (`ignore`)
