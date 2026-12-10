@@ -1,19 +1,21 @@
 name: Open Enterprise release or deprecation issue
 
-# **What it does**: Checks if there is an Enterprise release or deprecation upcoming, and if so, opens an issue with the tasks to be completed.
-# **Why we have it**: GHES releases and deprecations run on a predictable schedule, so we can automate some of the project management aspects.
-# **Who does it impact**: Docs engineering, docs content.
+# GHES releases and deprecations follow a predictable schedule, so this workflow opens
+# their planning issues automatically.
 
 on:
   workflow_dispatch:
   schedule:
-    - cron: '20 16 * * 1' # Run every Monday at 16:20 UTC / 8:20 PST
+    - cron: '20 16 * * 1'
 
 permissions:
   contents: read
 
 jobs:
   open_enterprise_issue:
+    permissions:
+      contents: read
+      id-token: write
     name: Open Enterprise issue
     if: github.repository == 'github/docs-internal'
     runs-on: ubuntu-latest
@@ -21,7 +23,11 @@ jobs:
       - name: Checkout repository code
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
 
-      - uses: ./.github/actions/node-npm-setup
+      - uses: ./.github/actions/node-npm-setup-cfs
+        with:
+          registry: ${{ vars.CFS_NPM_REGISTRY }}
+          tenant-id: ${{ vars.CFS_GITHUBAZURE_TENANT_ID }}
+          reader-client-id: ${{ vars.CFS_GITHUBAZURE_READER_CLIENT_ID }}
 
       - name: Create an enterprise release issue
         run: npm run create-enterprise-issue -- release

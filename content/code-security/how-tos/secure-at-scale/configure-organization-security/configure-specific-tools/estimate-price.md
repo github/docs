@@ -4,9 +4,13 @@ shortTitle: Estimate price
 intro: Learn how to use the {% data variables.secret-scanning.pricing-calculator %} to estimate the monthly cost of {% data variables.product.prodname_GH_secret_protection %} for your repositories.
 product: '{% data reusables.gated-features.secret-risk-assessment-calculators %}'
 versions:
-  feature: secret-risk-assessment
+  fpt: '*'
+  ghec: '*'
+  ghes: '*'
 permissions: '{% data reusables.permissions.push-protection-roi-calculator %}'
 contentType: how-tos
+docsTeamMetrics:
+  - secret-protection
 redirect_from:
   - /code-security/securing-your-organization/understanding-your-organizations-exposure-to-leaked-secrets/estimating-the-price-of-secret-protection
   - /code-security/how-tos/secure-at-scale/configure-organization-security/configure-specific-tools/estimating-the-price-of-secret-protection

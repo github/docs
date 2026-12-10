@@ -13,6 +13,76 @@ import prettierPlugin from 'eslint-plugin-prettier'
 import prettier from 'eslint-config-prettier'
 import globals from 'globals'
 import customRules from 'eslint-plugin-custom-rules'
+import type { Linter } from 'eslint'
+
+// Primer React components that have a house or Brand replacement, so new code can't reintroduce them.
+const primerHouseComponents = [
+  { name: 'ActionMenu', replacement: 'ActionMenu from @primer/react-brand' },
+  { name: 'ActionList', replacement: 'ActionMenu from @primer/react-brand' },
+  { name: 'VisuallyHidden', replacement: 'the visually-hidden class' },
+  { name: 'IconButton', replacement: '@/frame/components/ui/IconButton' },
+  { name: 'Banner', replacement: '@/frame/components/ui/Banner' },
+  { name: 'Flash', replacement: '@/frame/components/ui/Banner' },
+  { name: 'SegmentedControl', replacement: '@/frame/components/ui/SegmentedControl' },
+  { name: 'UnderlineNav', replacement: '@/frame/components/ui/UnderlineNav' },
+  { name: 'Link', replacement: '@/frame/components/Link' },
+]
+
+// Vitest only runs `src/<area>/**/tests/**/*.test.{ts,tsx}`, so test calls anywhere else are skipped silently.
+const vitestTestFileMessage =
+  'Vitest only runs src/<area>/**/tests/**/*.test.{ts,tsx} files, so tests anywhere else never run. Rename or move this file.'
+
+// Flat config replaces rule options per block instead of merging them,
+// so file overrides call this with an allow list to keep every other ban.
+function restrictedImports(allow: string[] = []): Linter.RuleEntry {
+  return [
+    'error',
+    {
+      paths: [
+        ...primerHouseComponents
+          .filter(({ name }) => !allow.includes(name))
+          .map(({ name, replacement }) => ({
+            name: '@primer/react',
+            importNames: [name],
+            message: `Use ${replacement} instead. Docs replaces Primer React with house and Primer Brand components.`,
+          })),
+        {
+          name: '@primer/react/experimental',
+          message:
+            'Do not use Primer React experimental components. Build a local component with Primer Brand tokens instead.',
+        },
+        ...(allow.includes('@gr2m/gray-matter')
+          ? []
+          : [
+              {
+                name: '@gr2m/gray-matter',
+                message:
+                  'Import from @/frame/lib/gray-matter instead. It stops frontmatter from running JavaScript.',
+              },
+            ]),
+        ...(allow.includes('vitest')
+          ? []
+          : [
+              {
+                name: 'vitest',
+                importNames: ['describe', 'it', 'test', 'suite'],
+                allowTypeImports: true,
+                message: vitestTestFileMessage,
+              },
+            ]),
+      ],
+      patterns: allow.includes('vitest')
+        ? []
+        : [
+            {
+              regex: '(^|/)conditional-runs(\\.[jt]s)?$',
+              allowTypeImports: true,
+              message: vitestTestFileMessage,
+            },
+          ],
+    },
+  ]
+}
 
 export default [
   {
@@ -46,6 +116,8 @@ export default [
         typescript: true,
         node: true,
       },
+      // Maps Primer components to DOM elements for the github and jsx-a11y rules
+      ...primerReact.configs.recommended.settings,
     },
     plugins: {
       github,
@@ -72,6 +144,10 @@ export default [
 
       // TypeScript ESLint recommended rules
       ...tseslint.configs.recommended.rules,
+
+      // Primer React recommended extends plugin:github/react, which flat config does not apply.
+      // Keep before jsx-a11y recommended so its jsx-a11y rule settings win, as in the eslintrc extends order.
+      ...github.getFlatConfigs().react.rules,
 
       // Primer React recommended rules
       ...primerReact.configs.recommended.rules,
@@ -116,6 +192,8 @@ export default [
           message: 'Use res.safeRedirect() instead of res.redirect() to prevent open redirects.',
         },
       ],
+
+      'no-restricted-imports': restrictedImports(),
     },
   },
 
@@ -188,7 +266,6 @@ export default [
   // Remove directories from this list as they are migrated
   {
     files: [
-      'src/ai-tools/**/*.{ts,js}',
       'src/article-api/**/*.{ts,js}',
       'src/audit-logs/**/*.{ts,js}',
       'src/color-schemes/**/*.{ts,js}',
@@ -196,7 +273,6 @@ export default [
       'src/events/components/**/*.{ts,js}',
       'src/fixtures/**/*.{ts,js}',
       'src/journeys/**/*.{ts,js}',
-      'src/metrics/**/*.{ts,js}',
       'src/observability/lib/handle-package-not-found.ts',
     ],
     rules: {
@@ -249,12 +325,29 @@ export default [
       'src/landings/components/ProductSelectionCard.tsx',
       'src/release-notes/components/GHESReleaseNotes.tsx',
       'src/landings/components/journey/JourneyLearningTracks.tsx',
+      'src/frame/components/ui/UnderlineNav/UnderlineNav.tsx',
     ],
     rules: {
       'jsx-a11y/no-redundant-roles': [
         'error',
         { nav: ['navigation'], ul: ['list'], ol: ['list'], li: ['listitem'] },
       ],
+    },
+  },
+
+  // The wrapper is the only file that may import gray-matter directly.
+  {
+    files: ['src/frame/lib/gray-matter.ts'],
+    rules: {
+      'no-restricted-imports': restrictedImports(['@gr2m/gray-matter']),
+    },
+  },
+
+  // Only files Vitest runs may define tests. conditional-runs.ts wraps describe and test for them.
+  {
+    files: ['src/*/**/tests/**/*.test.{ts,tsx}', 'src/tests/helpers/conditional-runs.ts'],
+    rules: {
+      'no-restricted-imports': restrictedImports(['vitest']),
     },
   },
 

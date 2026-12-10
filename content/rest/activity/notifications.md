@@ -48,6 +48,9 @@ There are a few potential `reason`s for receiving a notification.
 
 Reason Name | Description
 ------------|------------
+| {% ifversion fpt or ghec %} |
+`agent_session_finished` | A {% data variables.copilot.copilot_cloud_agent %} session finished.
+| {% endif %} |
 `approval_requested` | You were requested to review and approve a deployment. For more information, see [AUTOTITLE](/actions/how-tos/deploy/configure-and-manage-deployments/review-deployments).
 `assign` | You were assigned to the issue.
 `author` | You created the thread.
@@ -62,10 +65,18 @@ Reason Name | Description
 `security_alert` | {% data variables.product.prodname_dotcom %} discovered a [security vulnerability](/code-security/concepts/supply-chain-security/dependabot-alerts) in your repository.{% endif %}
 `state_change` | You changed the thread state (for example, closing an issue or merging a pull request).
 `subscribed` | You're watching the repository.
-`team_mention` | You were on a team that was mentioned.
+`team_mention` | {% ifversion fpt or ghec %}You belong to a team that is mentioned in the thread.{% else %}You were on a team that was mentioned.{% endif %}
 
+{% ifversion fpt or ghec %}
+The activity that triggers a notification determines which reasons apply. When multiple reasons apply, the `reason` is selected using a consistent priority order.
+
+### About thread subscriptions
+
+The [Get a thread subscription for the authenticated user](#get-a-thread-subscription-for-the-authenticated-user) endpoint returns your subscription status for a thread, including whether you are subscribed to or ignoring it. Unlike the subscriptions page, this endpoint is not limited to manual thread subscriptions: it can also reflect participation in the conversation.
+{% else %}
 Note that the `reason` is modified on a per-thread basis, and can change, if the `reason` on a later notification is different.
 
 For example, if you are the author of an issue, subsequent notifications on that issue will have a `reason` of `author`. If you're then **@mentioned** on the same issue, the notifications you fetch thereafter will have a `reason` of `mention`. The `reason` remains as `mention`, regardless of whether you're ever mentioned again.
+{% endif %}
 
 <!-- Content after this section is automatically generated -->

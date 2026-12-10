@@ -122,7 +122,7 @@ You can use the `comments` qualifier along with greater than, less than, and ran
 
 ## Search by when a discussion was created or last updated
 
-You can filter discussions based on times of creation, or when the discussion was last updated. For discussion creation, you can use the `created` qualifier; to find out when an discussion was last updated, use the `updated` qualifier.
+You can filter discussions based on times of creation, or when the discussion was last updated. For discussion creation, you can use the `created` qualifier; to find out when a discussion was last updated, use the `updated` qualifier.
 
 Both qualifiers take a date as a parameter. {% data reusables.time_date.date_format %} {% data reusables.time_date.time_format %}
 

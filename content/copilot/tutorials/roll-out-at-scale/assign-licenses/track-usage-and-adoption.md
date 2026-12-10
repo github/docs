@@ -6,6 +6,8 @@ permissions: '{% data reusables.copilot.usage-metrics-permissions %}'
 versions:
   feature: copilot
 contentType: tutorials
+docsTeamMetrics:
+  - copilot-usage-metrics
 redirect_from:
   - /copilot/tutorials/roll-out-at-scale/measure-adoption/analyze-usage-over-time
   - /copilot/managing-copilot/managing-github-copilot-in-your-organization/reviewing-activity-related-to-github-copilot-in-your-organization/analyzing-usage-over-time-with-the-copilot-metrics-api
@@ -35,7 +37,7 @@ To get a wider view of adoption, you can combine dashboard insights with qualita
 
 {% data reusables.copilot.access-copilot-metrics-dashboard %}
 
-The dashboard displays aggregated telemetry from developer IDEs and updates daily, though data may be up to 3 days behind UTC.
+The dashboard displays aggregated telemetry from developer IDEs and updates daily. Data for a given day is available within two full UTC days after that day closes.
 
 ## Step 2: Track license activation
 

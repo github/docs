@@ -16,7 +16,7 @@ docsTeamMetrics:
   - copilot-cli
 ---
 
-The command-line interface (CLI) for {% data variables.product.prodname_copilot %} allows you to use {% data variables.product.prodname_copilot_short %} directly from your terminal. For more information, see [AUTOTITLE](/copilot/concepts/agents/copilot-cli/about-copilot-cli).
+The command-line interface (CLI) for {% data variables.product.prodname_copilot %} allows you to use {% data variables.product.prodname_copilot_short %} directly from your terminal. For more information, see [AUTOTITLE](/copilot/concepts/copilot-surfaces/copilot-cli).
 
 ## Prerequisite
 
@@ -30,11 +30,11 @@ Install {% data variables.copilot.copilot_cli_short %}. See [AUTOTITLE](/copilot
    {% data variables.product.prodname_copilot_short %} will ask you to confirm that you trust the files in this folder.
 
    > [!IMPORTANT]
-   > During this {% data variables.copilot.copilot_cli %} session, {% data variables.product.prodname_copilot_short %} may attempt to read, modify, and execute files in and below this folder. You should only proceed if you trust the files in this location. For more information about trusted directories, see [AUTOTITLE](/copilot/concepts/agents/copilot-cli/about-copilot-cli#trusted-directories).
+   > During this {% data variables.copilot.copilot_cli %} session, {% data variables.product.prodname_copilot_short %} may attempt to read, modify, and execute files in and below this folder. You should only proceed if you trust the files in this location. For more information about trusted directories, see [AUTOTITLE](/copilot/concepts/copilot-surfaces/copilot-cli#trusted-directories).
 
 1. Choose one of the options:
 
-   **1. Yes, proceed**:
+   **1. Yes**:
 
    {% data variables.product.prodname_copilot_short %} can work with the files in this location for this session only.
 
@@ -42,7 +42,7 @@ Install {% data variables.copilot.copilot_cli_short %}. See [AUTOTITLE](/copilot
 
    You trust the files in this folder for this and future sessions. You won't be asked again when you start {% data variables.copilot.copilot_cli_short %} from this folder. Only choose this option if you are sure that it will always be safe for {% data variables.product.prodname_copilot_short %} to work with files in this location.
 
-   **3. No, exit (Esc)**:
+   **3. No (Esc)**:
 
    End your {% data variables.copilot.copilot_cli_short %} session.
 
@@ -53,9 +53,9 @@ Install {% data variables.copilot.copilot_cli_short %}. See [AUTOTITLE](/copilot
 
    As an alternative to typing, you can speak your prompt. See [AUTOTITLE](/copilot/how-tos/copilot-cli/use-copilot-cli/voice-input).
 
-   For some examples of prompts, see [AUTOTITLE](/copilot/concepts/agents/copilot-cli/about-copilot-cli).
+   For some examples of prompts, see [AUTOTITLE](/copilot/concepts/copilot-surfaces/copilot-cli).
 
-1. When {% data variables.product.prodname_copilot_short %} wants to use a tool that could modify or execute files—{% data reusables.cli.tools-needing-approval %}—it will ask you to approve the use of the tool.
+1. Review any permission prompts that {% data variables.product.prodname_copilot_short %} displays. Tools that modify or execute files—{% data reusables.cli.tools-needing-approval %}—can require approval, depending on your existing permissions and permission mode.
 
    Choose one of the options:
 
@@ -63,11 +63,11 @@ Install {% data variables.copilot.copilot_cli_short %}. See [AUTOTITLE](/copilot
 
    Allow {% data variables.product.prodname_copilot_short %} to use this tool. The next time {% data variables.product.prodname_copilot_short %} wants to use this tool, it will ask you to approve it again.
 
-   **2. Yes, and approve TOOL for the rest of the running session**:
+   **2. Allow the tool for this location or session**:
 
-   Allow {% data variables.product.prodname_copilot_short %} to use this tool—with any options—without asking again, for the rest of the currently running session. Any pending parallel permission requests of the same type will be auto-approved. You will have to approve the command again in future sessions.
+   The wording and scope depend on the request. An option that says "don't ask again" in this repository or directory saves the approval for that location, including future sessions. An option that says "for the rest of the running session" applies only to the current session.
 
-   Choosing this option is useful for many tools—such as `chmod`—as it avoids you having to approve similar commands repeatedly in the same session. However, be aware of the security implications of this option. For example, choosing this option for the command `rm` would allow {% data variables.product.prodname_copilot_short %} to delete any file in the current directory or its subdirectories without asking for your approval.
+   Saving an approval is useful for many tools—such as `chmod`—as it avoids you having to approve similar commands repeatedly. However, be aware of the security implications of this option. For example, saving an approval for the command `rm` would allow {% data variables.product.prodname_copilot_short %} to delete any file in the current directory or its subdirectories without asking for your approval.
 
    **3. No, and tell Copilot what to do differently (Esc)**:
 
@@ -135,7 +135,7 @@ You can prepend your input with `!` to directly run shell commands, without maki
 
 ### Schedule prompts to run later
 
-You can schedule prompts to run in the future using the `/every` and `/after` slash commands. The `/every` command schedules a prompt to run repeatedly at a specified interval, while the `/after` command schedules a one-shot prompt to run once after a specified delay. For example:
+You can schedule prompts to run in the future using the `/every` and `/after` slash commands. The `/every` command schedules a prompt to run repeatedly, while the `/after` command schedules a one-shot prompt to run once after a specified delay. For example:
 
 ```shell
 /every 1h Run frontend tests and report any failures
@@ -148,7 +148,7 @@ For more information, see [AUTOTITLE](/copilot/how-tos/copilot-cli/automate-copi
 You can use the `--resume` command-line option or the `/resume` slash command to select and resume an interactive CLI session, allowing you to pick up right where you left off, with the saved context. You can kick off a {% data variables.copilot.copilot_cloud_agent %} session on {% data variables.product.github %}, and then use {% data variables.copilot.copilot_cli %} to bring that session to your local environment.
 
 > [!TIP]
-> To quickly resume the most recently closed local session, enter this in your terminal:
+> To quickly resume your most recent local session, preferring one from the current repository or directory, enter this in your terminal:
 >
 > ```shell
 > copilot --continue
@@ -307,27 +307,32 @@ Details of your configured MCP servers are stored in the `mcp-config.json` file,
 
 {% data variables.copilot.copilot_cli %} automatically starts compressing your history in the background when your conversation approaches 80% of the token limit. This starting point is dynamic: when static context—your system messages and tool definitions—already uses a large share of the limit (roughly 75% or more), {% data variables.product.prodname_copilot_short %} waits until usage is closer to 90% before compacting, because compressing the conversation reclaims less space in that situation. If usage reaches approximately 95% before background compaction has finished, the CLI waits for it to complete before continuing.
 
-### Enable all permissions
+### Enable {% data variables.copilot.assisted_permissions %}
 
-For situations where you trust {% data variables.product.prodname_copilot_short %} to run freely, you can use the `--allow-all` or `--yolo` flags to enable all permissions at once.
+{% data variables.copilot.assisted_permissions_caps %} reduces approval prompts without granting blanket permissions. A large language model assesses eligible permission requests and automatically approves those it judges to be safe. Existing permissions and enterprise rules still apply, and requests that still need your approval are put to you. To turn it on during an interactive session, enter `/permissions assisted`. For more information, see [AUTOTITLE](/copilot/concepts/customizations/allowing-safe-commands).
+
+> [!NOTE]
+> To grant broad permissions without a model safety review, use the `--allow-all` or `--yolo` command line options (or the `/permissions allow-all` or `/yolo` slash commands within an interactive session). These options can allow destructive commands to run without individual approval, so only use them in a sandboxed or otherwise isolated environment. Deny rules and enterprise restrictions still apply.
 
 ### Use sandboxing
 
 You can use sandboxing to restrict what {% data variables.product.prodname_copilot_short %} can access. Local sandboxing does not run the CLI itself in a sandbox; instead, the commands and tools that {% data variables.copilot.copilot_cli_short %} runs on your behalf are restricted, limiting their access to your filesystem, network, and system capabilities. To enable local sandboxing, enter `/sandbox enable` inside a session.
 
-Alternatively, with cloud sandboxing, the entire {% data variables.copilot.copilot_cli_short %} session runs remotely in an isolated environment. To start a {% data variables.copilot.copilot_cli_short %} session in the cloud, run `copilot ‑‑cloud`. For more information, see [AUTOTITLE](/copilot/concepts/about-cloud-and-local-sandboxes).
+Alternatively, you can run the entire {% data variables.copilot.copilot_cli_short %} session in a cloud sandbox. To start a {% data variables.copilot.copilot_cli_short %} session in a cloud sandbox, run `copilot --cloud`. For more information, see [AUTOTITLE](/copilot/concepts/security-governance-and-network-settings/about-cloud-sandboxes).
 
-### Toggle reasoning visibility
+### Toggle model thinking visibility
 
-Press <kbd>Ctrl</kbd>+<kbd>T</kbd> to show or hide the model's reasoning process while it generates a response. This setting persists across sessions, allowing you to observe how {% data variables.product.prodname_copilot_short %} works through complex problems.
+Press <kbd>Ctrl</kbd>+<kbd>T</kbd> to show or hide the model's thoughts as it works on a task. This expands/collapses text in the model output in the conversation in your interactive session. This setting persists across sessions, allowing you to observe how {% data variables.product.prodname_copilot_short %} works through complex problems.
 
 ### Configure settings
 
-You can view and change your personal {% data variables.copilot.copilot_cli_short %} settings using the `/settings` slash command.
+You can view and change your {% data variables.copilot.copilot_cli_short %} settings using the `/settings` slash command.
 
-* Run `/settings` to open an interactive settings editor, where you can search for a setting by name and edit it. To restore a setting to its default value, highlight it in the list of settings and press <kbd>Ctrl</kbd>+<kbd>R</kbd>.
-* Run `/settings KEY VALUE` to change a setting directly in the CLI's prompt box. KEY is the name of the setting and VALUE is the value you want to set. This also works in scripts and in programmatic sessions started with `-p`.
+* Run `/settings` in a local session to open the configuration dashboard. Select an area from the sidebar, or press <kbd>/</kbd> while the sidebar has focus to search settings, areas, and local resources. In a settings list, press <kbd>Ctrl</kbd>+<kbd>R</kbd> to remove the selected setting's saved value from the current scope.
+* Run `/settings KEY VALUE` to change a setting directly in the CLI's prompt box. `KEY` is the name of the setting and `VALUE` is the value you want to set.
 * Run `/settings show KEY` to display a setting's current value as text, without opening the editor.
+
+For scripts outside an interactive session, use `copilot config`. See [AUTOTITLE](/copilot/reference/copilot-cli-reference/cli-command-reference#using-copilot-config).
 
 Most settings changes take effect immediately, without needing to restart {% data variables.copilot.copilot_cli_short %}.
 

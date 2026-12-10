@@ -39,7 +39,7 @@ For more information, see [AUTOTITLE](/copilot/how-tos/copilot-cli/customize-cop
 
 ## Custom agents
 
-Custom agents let you define specific expertise and behavior for the CLI when it works on a particular type of task. Custom agents are run as subagents—separately to the main agent that responds to a prompt—with their own context window. This allows {% data variables.product.prodname_copilot_short %} to offload work to custom agents without cluttering the main agent's context window, and to use the expertise of a custom agent when it's a good fit for the task at hand.
+Custom agents let you define specific expertise and behavior for the CLI when it works on a particular type of task. Custom agents can run as the main agent for a session or as subagents—separately to the main agent that responds to a prompt—with their own context window. Running them as subagents allows {% data variables.product.prodname_copilot_short %} to offload work to custom agents without cluttering the main agent's context window, and to use the expertise of a custom agent when it's a good fit for the task at hand.
 
 You can define the toolset available to a custom agent, so that the tools the agent can use are appropriate to its role. For example, a custom agent that works as a reviewer would typically not be permitted to make changes to code files.
 
@@ -57,7 +57,13 @@ The Model Context Protocol (MCP) allows you to add external tools and data sourc
 * Book tickets online
 * Integrate with a calendar application
 
-For more information, see [AUTOTITLE](/copilot/concepts/context/mcp).
+For more information, see [AUTOTITLE](/copilot/concepts/customizations/mcp).
+
+## {% data variables.product.github %}-verified MCP servers
+
+{% data variables.product.github %}-verified MCP servers (connectors) give {% data variables.copilot.copilot_cli_short %} access to tools and context from external services. Connect a service once, then use the connection across supported {% data variables.product.prodname_copilot_short %} surfaces without repeating setup or signing in separately in each one. {% data variables.product.github %} handles MCP server configuration and authentication for you.
+
+For more information, see [AUTOTITLE](/copilot/concepts/customizations/copilot-connectors).
 
 ## Plugins
 
@@ -67,8 +73,8 @@ They bundle multiple customization components together into a single installable
 
 For more information, see [AUTOTITLE](/copilot/concepts/agents/about-plugins).
 
-## Personal CLI settings
+## CLI settings
 
-The `/settings` slash command allows you to view and change your {% data variables.copilot.copilot_cli %} settings from within an interactive session. It controls user-level settings such as whether {% data variables.product.prodname_copilot_short %} updates itself automatically, which color palette the interface uses, what appears in the footer, and many other options.
+The `/settings` slash command opens a configuration dashboard in a local interactive session. Browse grouped areas or search for a setting to customize the CLI's interface and behavior. You can change personal defaults and, where supported, repository settings.
 
 For more information, see [AUTOTITLE](/copilot/how-tos/copilot-cli/customize-copilot/change-settings).

@@ -9,7 +9,11 @@ redirect_from:
 children:
   - /overview
   - /allowing-tools
+  - /use-autopilot-mode
   - /voice-input
+  - /choose-a-model
+  - /browser-use
+  - /computer-use
   - /connecting-vs-code
   - /delegate-tasks-to-cca
   - /browse-issues-prs-gists
@@ -17,6 +21,7 @@ children:
   - /roll-back-changes
   - /work-with-multiple-sessions
   - /invoke-custom-agents
+  - /research-with-copilot-cli
   - /steer-agents
   - /steer-remotely
   - /set-session-limit

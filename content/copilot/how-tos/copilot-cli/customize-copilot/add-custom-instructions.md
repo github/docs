@@ -54,7 +54,7 @@ Path-specific instructions are included only when their `applyTo` value matches 
 
    Whitespace between instructions is ignored, so the instructions can be written as a single paragraph, each on a new line, or separated by blank lines for legibility.
 
-   For help on writing effective custom instructions, see [AUTOTITLE](/copilot/concepts/prompting/response-customization#writing-effective-custom-instructions).
+   For help on writing effective custom instructions, see [AUTOTITLE](/copilot/concepts/prompting-and-context/custom-instructions#writing-effective-custom-instructions).
 
 ### Referencing other files
 
@@ -65,6 +65,9 @@ Referenced files must remain within the repository, or within the custom instruc
 ## Creating path-specific custom instructions
 
 {% data reusables.copilot.custom-instructions-path %}
+
+> [!NOTE]
+> Path-specific instruction files with `excludeAgent: "cloud-agent"` are also ignored by {% data variables.copilot.copilot_cli_short %}.
 
 ## Custom instructions in use
 

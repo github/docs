@@ -62,19 +62,9 @@ If you're using a dedicated block device as your backup target, you need to init
 
     >[!WARNING] This command will permanently erase all data on the specified device. Double-check the device name and back up any important data before proceeding.
 
-    {% ifversion ghes > 3.17 %}
-
     ```shell
     ghe-storage-init-backup /dev/YOUR_DEVICE_NAME
     ```
-
-    {% else %}
-
-    ```shell
-    /usr/local/share/enterprise/ghe-storage-init-backup /dev/YOUR_DEVICE_NAME
-    ```
-
-    {% endif %}
 
     This command:
     * Formats the device (erases all data).
@@ -82,10 +72,73 @@ If you're using a dedicated block device as your backup target, you need to init
     * Sets it to mount automatically at `/data/backup` on boot.{% ifversion ghes > 3.19 %}
     * If in a clustered environment, configures the node in `cluster.conf` with the `backup-server` role.{% endif %}
 
-    {% ifversion ghes = 3.17 %}
-    From {% data variables.product.prodname_ghe_server %} 3.17.4 onward, the script is installed in PATH so you can run it directly using: `ghe-storage-init-backup /dev/YOUR_DEVICE_NAME`.
-    {% endif %}
+#### Increasing the data partition size
 
+1. Resize the existing backup disk volume mounted at `/data/backup` using your virtualization platform's tools.
+1. Connect via SSH as the `admin` user to the node where the backup disk is mounted. See [AUTOTITLE](/admin/administering-your-instance/administering-your-instance-from-the-command-line/accessing-the-administrative-shell-ssh).
+1. Put the appliance in maintenance mode. For more information, see [AUTOTITLE](/admin/administering-your-instance/configuring-maintenance-mode/enabling-and-scheduling-maintenance-mode).
+1. Reboot the appliance to detect the new storage allocation:
+
+   ```shell
+   sudo reboot
+   ```
+
+1. Run the `ghe-backup-disk-extend` command to expand the `/data/backup` filesystem:
+
+   ```shell
+   ghe-backup-disk-extend
+   ```
+
+1. Ensure system services are functioning correctly, then release maintenance mode. For more information, see [AUTOTITLE](/admin/administering-your-instance/configuring-maintenance-mode/enabling-and-scheduling-maintenance-mode).
+
+> [!WARNING]
+> If the `ghe-backup-disk-extend` command (or a prior automatic check) reports: `ghe_backup_data contains a file system with errors`, you must repair the filesystem before retrying the resize. Do not rerun `ghe-backup-disk-extend` until the check completes cleanly. For recovery instructions, see below.
+
+
+#### Repairing filesystem errors
+
+If the filesystem check fails during `ghe-backup-disk-extend`, follow these steps to repair it.
+
+1. Ensure the appliance is in maintenance mode and no background jobs are running:
+
+   ```shell copy
+   ghe-maintenance -s
+   ghe-resque-info
+   ```
+
+1. Stop and activate the user volume, then run a forced filesystem check (auto‑answer yes):
+
+   ```shell copy
+   sudo systemctl stop ghe-backup-disk
+   VGNAME=$(sudo lvs --noheadings -o vg_name | grep ghe_backup_ | awk '{ print $1 }')
+   sudo vgchange -ay "$VGNAME"
+   sudo vgscan --mknodes
+   sudo fsck -fy /dev/mapper/${VGNAME}-ghe_backup_data
+   ```
+
+1. Retry the resize:
+
+   ```shell copy
+   ghe-backup-disk-extend
+   ```
+
+1. Remount and verify new size:
+
+   ```shell copy
+   sudo systemctl start ghe-backup-disk
+   df -h /data/backup
+   ```
+
+1. Reboot and verify the new size.
+
+   
+
+1. After the appliance restarts, reconnect via SSH to the node on which the backup disk is mounted, then verify the new size:
+
+   ```shell copy
+   df -h /data/backup
+   ```
+   
 #### Detach a backup disk
 
 > [!WARNING]
@@ -135,6 +188,22 @@ If the device was already initialized using `ghe-storage-init-backup`, you can r
 
    This will mount the device at `/data/backup` and ensures it's mounted automatically in the future.
 
+{% ifversion backup-service-cluster-ha %}
+{% # Pre-GA, backup-service was only supported on standalone topologies making this step irrelevant %}
+
+1. If using a cluster or high availability (HA) configuration, set the `backup-server` role for the node on which the disk is mounted and apply the configuration.
+
+   This is also required when you add a replica to a standalone instance that already uses the backup service, even if the disk remains mounted. Keep the initialized disk and do not run `ghe-storage-init-backup` again. Only one node can have the `backup-server` role.
+
+   Replace `HOSTNAME` with the hostname of the node on which the disk is mounted, as listed in `cluster.conf`.
+
+   ```shell
+   ghe-config cluster.HOSTNAME.backup-server true
+   ghe-config-apply
+   ```
+
+{% endif %}
+
 ### Configuring backup settings
 
 After the backup target is mounted, the Backup Service page will become available in the {% data variables.enterprise.management_console %} in the "Backup" section. {% ifversion ghes > 3.19 %} If your instance is part of a clustered environment, the Backup Service page will be available after `ghe-config-apply`. {% endif %}
@@ -179,3 +248,13 @@ Once the service is configured, you can define a backup schedule.
 {% endif %}
 
 The first run will be a full backup. Future runs will be incremental. If a new backup attempt starts while a previous one is still running, it may be skipped or fail. In that case, adjust the schedule to avoid overlap.
+
+{% ifversion ghes > 3.19 %}
+
+<!-- The linked article is versioned `ghes: '>=3.20'`, so this whole section must stay gated to matching versions. Without the gate, the link is unresolvable in 3.19 and earlier and rendering fails. -->
+
+## Using Elasticsearch snapshots for search index data
+
+By default, search index data is backed up by copying files directly from disk. You can optionally configure {% data variables.location.product_location %} to use Elasticsearch's native, incremental snapshot functionality with a customer-managed cloud storage provider instead. For more information, see [AUTOTITLE](/admin/backing-up-and-restoring-your-instance/configuring-elasticsearch-snapshots).
+
+{% endif %}

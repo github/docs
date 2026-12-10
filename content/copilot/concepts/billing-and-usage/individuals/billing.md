@@ -82,11 +82,18 @@ More complex interactions consume more of your usage allowance. The main factors
 * **Agentic features**: Features like agent mode and {% data variables.copilot.copilot_cloud_agent %} can involve multiple model calls within a single task. A complex agentic session working across a large codebase will consume significantly more usage than a quick question in chat.
 * **Model choice**: Different models have different costs per token. More capable models designed for complex reasoning cost more than lighter models suited to quick tasks. Switching to a less expensive model is one way to extend your usage allowance.
 
+<!-- expires 2026-12-31 -->
+{% data reusables.copilot.fusion-promotional-discount %}
+<!-- end expires 2026-12-31 -->
+
 > [!NOTE] {% data reusables.copilot.auto-model-discount %}
 
 For guidance on how to optimize your usage and reduce spend, including how to set session limits to cap spend for agent tasks, see [AUTOTITLE](/copilot/tutorials/optimize-ai-usage).
 
 ## What happens if I exceed my included {% data variables.product.prodname_ai_credits_short %}?
+
+> [!NOTE]
+> This section applies to users who are on a {% data variables.copilot.copilot_individuals_short %} plan. {% data reusables.copilot.request-ai-credit-allocation-increase %}
 
 When your {% data variables.product.prodname_ai_credits_short %} are exhausted, you can:
 
@@ -103,6 +110,10 @@ To set up a budget for {% data variables.product.prodname_ai_credits %}, see [AU
 {% data reusables.copilot.copilot-one-account %}
 
 You can cancel your {% data variables.product.prodname_copilot_short %} plan at any time. The cancellation will take effect at the end of your current billing cycle. See [AUTOTITLE](/copilot/how-tos/manage-your-account/view-and-change-your-copilot-plan).
+
+{% data variables.product.prodname_ai_credits_short %} usage beyond your plan’s included amount is billed after it occurs, separately from your subscription renewal. You must pay for usage you incurred before you canceled, downgraded to {% data variables.copilot.copilot_free_short %}, or reduced your additional usage budget to $0. Usage from your final days on the plan might not appear on your last invoice, so you might receive a charge after you cancel.
+
+To investigate a charge, review the payment history section in [AUTOTITLE](/billing/how-tos/set-up-payment/manage-payment-info#viewing-payment-history) and compare the invoice or receipt with the usage dates in the usage reports section of [AUTOTITLE](/billing/how-tos/products/view-productlicense-use#downloading-usage-reports). Your current plan, budget, or payment date alone does not show when the usage occurred.
 
 ## Determining your billing date
 
@@ -129,10 +140,9 @@ For the best experience with usage-based billing, update your IDE, client, and {
 | Xcode (extension) | 0.50.0 |
 | {% data variables.copilot.copilot_cli_short %} | 1.0.48 |
 
-We recommend keeping your IDE, client, and {% data variables.product.prodname_copilot_short %} extensions on the latest available stable version. For information on configuring automatic updates, see [AUTOTITLE](/copilot/how-tos/configure-personal-settings/configure-in-ide). To update {% data variables.copilot.copilot_cli_short %}, see [AUTOTITLE](/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli).
+We recommend keeping your IDE, client, and {% data variables.product.prodname_copilot_short %} extensions on the latest available stable version. For information on configuring automatic updates, see [AUTOTITLE](/copilot/how-tos/copilot-in-your-ide/set-up-copilot/configure-in-ide). To update {% data variables.copilot.copilot_cli_short %}, see [AUTOTITLE](/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli).
 
 ## Further reading
 
 * [AUTOTITLE](/copilot/get-started/plans)
 * [AUTOTITLE](/copilot/how-tos/manage-your-account)
-* [AUTOTITLE](/billing/how-tos/set-up-payment/manage-payment-info)

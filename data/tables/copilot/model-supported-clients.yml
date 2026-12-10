@@ -23,7 +23,7 @@
   xcode: true
   jetbrains: true
 
-- name: Claude Opus 4.7
+- name: Claude Haiku 5.5
   dotcom: true
   cli: true
   vscode: true
@@ -41,16 +41,7 @@
   xcode: true
   jetbrains: true
 
-- name: Claude Opus 4.8 (fast mode) (preview)
-  dotcom: false
-  cli: true
-  vscode: true
-  vs: true
-  eclipse: true
-  xcode: true
-  jetbrains: true
-
-- name: Claude Opus 5
+- name: Claude Opus 5.5
   dotcom: true
   cli: true
   vscode: true
@@ -77,6 +68,15 @@
   xcode: true
   jetbrains: true
 
+- name: Claude Fable 5.2
+  dotcom: true
+  cli: true
+  vscode: true
+  vs: true
+  eclipse: true
+  xcode: true
+  jetbrains: true
+
 - name: Claude Sonnet 4.6
   dotcom: true
   cli: true
@@ -95,26 +95,8 @@
   xcode: true
   jetbrains: true
 
-- name: Gemini 3.5 Flash
-  dotcom: false
-  cli: true
-  vscode: true
-  vs: true
-  eclipse: true
-  xcode: true
-  jetbrains: true
-
-- name: Gemini 3.6 Flash
-  dotcom: false
-  cli: true
-  vscode: true
-  vs: true
-  eclipse: true
-  xcode: true
-  jetbrains: true
-
-- name: Gemini 3.7 Flash
-  dotcom: false
+- name: Claude Sonnet 5.5
+  dotcom: true
   cli: true
   vscode: true
   vs: true
@@ -131,6 +113,42 @@
   xcode: true
   jetbrains: true
 
+- name: Gemini 4 Argon
+  dotcom: false
+  cli: true
+  vscode: true
+  vs: true
+  eclipse: true
+  xcode: true
+  jetbrains: true
+
+- name: Gemini 4 Carbon
+  dotcom: false
+  cli: true
+  vscode: true
+  vs: true
+  eclipse: true
+  xcode: true
+  jetbrains: true
+
+- name: Gemini 4 Hydrogen
+  dotcom: true
+  cli: true
+  vscode: true
+  vs: true
+  eclipse: true
+  xcode: true
+  jetbrains: true
+
+- name: Gemini 4 Neon
+  dotcom: true
+  cli: true
+  vscode: true
+  vs: true
+  eclipse: true
+  xcode: true
+  jetbrains: true
+
 - name: MAI-Code-1.1-Flash
   dotcom: true
   cli: true
@@ -140,8 +158,17 @@
   xcode: true
   jetbrains: true
 
-- name: GPT-5 mini
-  dotcom: false
+- name: MAI Code 2
+  dotcom: true
+  cli: true
+  vscode: true
+  vs: true
+  eclipse: true
+  xcode: true
+  jetbrains: true
+
+- name: MAI Code 2 Flash
+  dotcom: true
   cli: true
   vscode: true
   vs: true
@@ -158,24 +185,6 @@
   xcode: true
   jetbrains: true
 
-- name: GPT-5.4
-  dotcom: true
-  cli: true
-  vscode: true
-  vs: true
-  eclipse: true
-  xcode: true
-  jetbrains: true
-
-- name: GPT-5.4 mini
-  dotcom: true
-  cli: true
-  vscode: true
-  vs: true
-  eclipse: true
-  xcode: true
-  jetbrains: true
-
 - name: GPT-5.4 nano
   dotcom: false
   cli: false
@@ -184,15 +193,6 @@
   eclipse: false
   xcode: false
   jetbrains: false
-
-- name: GPT-5.5
-  dotcom: true
-  cli: true
-  vscode: true
-  vs: true
-  eclipse: true
-  xcode: true
-  jetbrains: true
 
 - name: GPT-5.6 Luna
   dotcom: true
@@ -212,16 +212,52 @@
   xcode: false
   jetbrains: false
 
-- name: GPT-5.6 Terra
+- name: GPT-6 Astra
   dotcom: true
   cli: true
   vscode: true
   vs: true
-  eclipse: false
-  xcode: false
-  jetbrains: false
+  eclipse: true
+  xcode: true
+  jetbrains: true
 
-- name: GPT-6 Astra
+- name: GPT-6 Luna
+  dotcom: true
+  cli: true
+  vscode: true
+  vs: true
+  eclipse: true
+  xcode: true
+  jetbrains: true
+
+- name: GPT-6 Sol
+  dotcom: true
+  cli: true
+  vscode: true
+  vs: true
+  eclipse: true
+  xcode: true
+  jetbrains: true
+
+- name: GPT-6.1 Terra
+  dotcom: true
+  cli: true
+  vscode: true
+  vs: true
+  eclipse: true
+  xcode: true
+  jetbrains: true
+
+- name: GPT-6.2 Astra
+  dotcom: true
+  cli: true
+  vscode: true
+  vs: true
+  eclipse: true
+  xcode: true
+  jetbrains: true
+
+- name: GPT-6.2 Sol
   dotcom: true
   cli: true
   vscode: true
@@ -248,13 +284,13 @@
   xcode: true
   jetbrains: true
 
-- name: Kimi K2.7 Code
-  dotcom: true
+- name: Grok 4.7
+  dotcom: false
   cli: true
   vscode: true
   vs: true
-  eclipse: false
-  xcode: false
+  eclipse: true
+  xcode: true
   jetbrains: true
 
 - name: Kimi K3

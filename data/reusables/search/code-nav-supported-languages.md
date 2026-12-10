@@ -18,4 +18,4 @@
 * Scala
 * Starlark
 * Swift
-* Typescript
+* TypeScript

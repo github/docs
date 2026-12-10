@@ -16,6 +16,12 @@ redirect_from:
   - /copilot/tutorials/copilot-chat-cookbook/refactoring-code/translating-code-to-a-different-programming-language
   - /copilot/tutorials/copilot-chat-cookbook/refactoring-code/translate-code
   - /copilot/tutorials/copilot-chat-cookbook/refactor-code/translate-code
+  - /copilot/tutorials/modernize-legacy-code
+  - /copilot/using-github-copilot/guides-on-using-github-copilot/modernizing-legacy-code-with-github-copilot
+  - /copilot/tutorials/modernizing-legacy-code-with-github-copilot
+  - /copilot/tutorials/migrate-a-project
+  - /copilot/using-github-copilot/guides-on-using-github-copilot/using-copilot-to-migrate-a-project
+  - /copilot/tutorials/using-copilot-to-migrate-a-project
 contentType: tutorials
 ---
 
@@ -24,8 +30,6 @@ There are many reasons why you might want to move code from one programming lang
 For ease of maintaining code, you might want to move code to a language that is more widely used in your organization. For example, if few people in your organization know an older language such as Perl, you might want to move any Perl code that's still in use to a more commonly used language such as Python or JavaScript.
 
 {% data variables.product.prodname_copilot_short %} can help you translate code from one language to another. Translating a standalone file, such as a script, is straightforward. This process is described in this article.
-
-Translating a project containing multiple files is a more complex process, and is described in [AUTOTITLE](/copilot/tutorials/migrate-a-project).
 
 ## Example scenario
 
@@ -76,12 +80,12 @@ print "The file '$file_path' contains $word_count words and $char_count characte
 ## Example prompt
 
 ```copilot copy prompt ref=perl-script
-Tell me how I can convert this Perl script to Typescript. The functionality and output of the new script should be exactly the same as the existing one. Also tell me how to run the new file using Node.
+Tell me how I can convert this Perl script to TypeScript. The functionality and output of the new script should be exactly the same as the existing one. Also tell me how to run the new file using Node.
 ```
 
 ## Example response
 
-{% data variables.product.prodname_copilot_short %} generates the following Typescript code.
+{% data variables.product.prodname_copilot_short %} generates the following TypeScript code.
 
 > [!NOTE] {% data variables.copilot.copilot_chat_short %} responses are non-deterministic, so you may get a different response from the one shown here.
 

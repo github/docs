@@ -19,7 +19,7 @@
         },
         {
           "name": "type",
-          "description": "<p>Specifies the types of repositories you want returned.</p>",
+          "description": "<p>Specifies the types of repositories you want returned.</p>\n<ul>\n<li><code>all</code>: All repositories the caller can access in the organization.</li>\n<li><code>public</code>: Public repositories.</li>\n<li><code>private</code>: Private repositories.</li>\n<li><code>forks</code>: Repositories that are forks of another repository.</li>\n<li><code>sources</code>: Repositories that are not forks.</li>\n<li><code>member</code>: Repositories that the authenticated user has access to through direct collaboration or organization permissions, such as team membership or organization ownership.</li>\n</ul>\n<p>These filters can overlap. For example, a fork can be public or private, and either a fork or a source repository can be returned by <code>member</code>. Only one <code>type</code> value can be specified per request. All results are subject to the caller's access permissions.</p>\n<p>For more information, see \"<a href=\"https://docs.github.com/repositories/creating-and-managing-repositories/about-repositories#repository-terminology\">Repository terminology</a>.\"</p>",
           "in": "query",
           "required": false,
           "schema": {
@@ -631,6 +631,7 @@
                     "type": "string"
                   },
                   "temp_clone_token": {
+                    "description": "When present and non-empty, a temporary credential for read-only Git access to this repository.\nIt expires five minutes after generation and cannot be used to push changes.\nTreat this value as sensitive and avoid recording it in logs.",
                     "type": "string"
                   },
                   "delete_branch_on_merge": {
@@ -1086,7 +1087,7 @@
         {
           "type": "boolean",
           "name": "use_squash_pr_title_as_default",
-          "description": "<p>Either <code>true</code> to allow squash-merge commits to use pull request title, or <code>false</code> to use commit message. **This property is closing down. Please use <code>squash_merge_commit_title</code> instead.</p>",
+          "description": "<p>Either <code>true</code> to allow squash-merge commits to use pull request title, or <code>false</code> to use commit message. <strong>This property is closing down. Please use <code>squash_merge_commit_title</code> instead.</strong></p>",
           "default": false
         },
         {
@@ -1125,6 +1126,15 @@
             "PR_BODY",
             "PR_TITLE",
             "BLANK"
+          ]
+        },
+        {
+          "type": "string",
+          "name": "hash_algorithm",
+          "description": "<p>The hash algorithm to be used for this repository.  This value cannot be changed after repository creation.</p>\n<ul>\n<li><code>sha1</code> - Use the SHA-1 hash algorithm.</li>\n<li><code>sha256</code> - Use the SHA-256 hash algorithm, which requires Git 2.30 or newer.</li>\n</ul>\n<div class=\"ghd-alert ghd-alert-accent\" data-container=\"alert\"><p class=\"ghd-alert-title\"><svg version=\"1.1\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" class=\"octicon mr-2\" aria-hidden><path d=\"M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z\"></path></svg>Note</p>\n<p>\nRepositories with the SHA-256 hash algorithm are in preview and subject to change.</p>\n</div>",
+          "enum": [
+            "sha1",
+            "sha256"
           ]
         },
         {
@@ -2569,6 +2579,7 @@
                           "type": "boolean"
                         },
                         "temp_clone_token": {
+                          "description": "When present and non-empty, a temporary credential for read-only Git access to this repository.\nIt expires five minutes after generation and cannot be used to push changes.\nTreat this value as sensitive and avoid recording it in logs.",
                           "type": "string"
                         },
                         "allow_squash_merge": {
@@ -2743,6 +2754,7 @@
                   ]
                 },
                 "temp_clone_token": {
+                  "description": "When present and non-empty, a temporary credential for read-only Git access to this repository.\nIt expires five minutes after generation and cannot be used to push changes.\nTreat this value as sensitive and avoid recording it in logs.",
                   "type": [
                     "string",
                     "null"
@@ -3464,6 +3476,7 @@
                       "type": "boolean"
                     },
                     "temp_clone_token": {
+                      "description": "When present and non-empty, a temporary credential for read-only Git access to this repository.\nIt expires five minutes after generation and cannot be used to push changes.\nTreat this value as sensitive and avoid recording it in logs.",
                       "type": "string"
                     },
                     "allow_squash_merge": {
@@ -4125,6 +4138,7 @@
                       "type": "boolean"
                     },
                     "temp_clone_token": {
+                      "description": "When present and non-empty, a temporary credential for read-only Git access to this repository.\nIt expires five minutes after generation and cannot be used to push changes.\nTreat this value as sensitive and avoid recording it in logs.",
                       "type": "string"
                     },
                     "allow_squash_merge": {
@@ -4614,6 +4628,9 @@
         "permissions": [
           {
             "\"Administration\" repository permissions": "write"
+          },
+          {
+            "\"Repository creation\" repository permissions": "write"
           }
         ]
       }
@@ -4646,7 +4663,7 @@
         }
       ],
       "bodyParameters": [],
-      "descriptionHTML": "<p>The <code>parent</code> and <code>source</code> objects are present when the repository is a fork. <code>parent</code> is the repository this repository was forked from, <code>source</code> is the ultimate source for the network.</p>\n<div class=\"ghd-alert ghd-alert-accent\" data-container=\"alert\"><p class=\"ghd-alert-title\"><svg version=\"1.1\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" class=\"octicon mr-2\" aria-hidden><path d=\"M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z\"></path></svg>Note</p>\n<p></p>\n<ul>\n<li>In order to see the <code>security_and_analysis</code> block for a repository you must have admin permissions for the repository or be an owner or security manager for the organization that owns the repository. For more information, see \"<a href=\"https://docs.github.com/organizations/managing-peoples-access-to-your-organization-with-roles/managing-security-managers-in-your-organization\">Managing security managers in your organization</a>.\"</li>\n<li>To view merge-related settings, you must have the <code>contents:read</code> and <code>contents:write</code> permissions.</li>\n</ul>\n</div>",
+      "descriptionHTML": "<p>The <code>parent</code> and <code>source</code> objects are present when the repository is a fork. <code>parent</code> is the repository this repository was forked from, <code>source</code> is the ultimate source for the network.</p>\n<p>When present and non-empty, <code>temp_clone_token</code> is a temporary credential for read-only Git access to this repository. It expires five minutes after generation and cannot be used to push changes. Treat this value as sensitive and avoid recording it in logs.</p>\n<div class=\"ghd-alert ghd-alert-accent\" data-container=\"alert\"><p class=\"ghd-alert-title\"><svg version=\"1.1\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" class=\"octicon mr-2\" aria-hidden><path d=\"M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z\"></path></svg>Note</p>\n<p></p>\n<ul>\n<li>In order to see the <code>security_and_analysis</code> block for a repository you must have admin permissions for the repository or be an owner or security manager for the organization that owns the repository. For more information, see \"<a href=\"https://docs.github.com/organizations/managing-peoples-access-to-your-organization-with-roles/managing-security-managers-in-your-organization\">Managing security managers in your organization</a>.\"</li>\n<li>To view merge-related settings, you must have the <code>contents:read</code> and <code>contents:write</code> permissions.</li>\n</ul>\n</div>",
       "codeExamples": [
         {
           "request": {
@@ -6090,6 +6107,7 @@
                           "type": "boolean"
                         },
                         "temp_clone_token": {
+                          "description": "When present and non-empty, a temporary credential for read-only Git access to this repository.\nIt expires five minutes after generation and cannot be used to push changes.\nTreat this value as sensitive and avoid recording it in logs.",
                           "type": "string"
                         },
                         "allow_squash_merge": {
@@ -6264,6 +6282,7 @@
                   ]
                 },
                 "temp_clone_token": {
+                  "description": "When present and non-empty, a temporary credential for read-only Git access to this repository.\nIt expires five minutes after generation and cannot be used to push changes.\nTreat this value as sensitive and avoid recording it in logs.",
                   "type": [
                     "string",
                     "null"
@@ -6985,6 +7004,7 @@
                       "type": "boolean"
                     },
                     "temp_clone_token": {
+                      "description": "When present and non-empty, a temporary credential for read-only Git access to this repository.\nIt expires five minutes after generation and cannot be used to push changes.\nTreat this value as sensitive and avoid recording it in logs.",
                       "type": "string"
                     },
                     "allow_squash_merge": {
@@ -7646,6 +7666,7 @@
                       "type": "boolean"
                     },
                     "temp_clone_token": {
+                      "description": "When present and non-empty, a temporary credential for read-only Git access to this repository.\nIt expires five minutes after generation and cannot be used to push changes.\nTreat this value as sensitive and avoid recording it in logs.",
                       "type": "string"
                     },
                     "allow_squash_merge": {
@@ -8424,7 +8445,7 @@
         {
           "type": "boolean",
           "name": "use_squash_pr_title_as_default",
-          "description": "<p>Either <code>true</code> to allow squash-merge commits to use pull request title, or <code>false</code> to use commit message. **This property is closing down. Please use <code>squash_merge_commit_title</code> instead.</p>",
+          "description": "<p>Either <code>true</code> to allow squash-merge commits to use pull request title, or <code>false</code> to use commit message. <strong>This property is closing down. Please use <code>squash_merge_commit_title</code> instead.</strong></p>",
           "default": false
         },
         {
@@ -9921,6 +9942,7 @@
                           "type": "boolean"
                         },
                         "temp_clone_token": {
+                          "description": "When present and non-empty, a temporary credential for read-only Git access to this repository.\nIt expires five minutes after generation and cannot be used to push changes.\nTreat this value as sensitive and avoid recording it in logs.",
                           "type": "string"
                         },
                         "allow_squash_merge": {
@@ -10095,6 +10117,7 @@
                   ]
                 },
                 "temp_clone_token": {
+                  "description": "When present and non-empty, a temporary credential for read-only Git access to this repository.\nIt expires five minutes after generation and cannot be used to push changes.\nTreat this value as sensitive and avoid recording it in logs.",
                   "type": [
                     "string",
                     "null"
@@ -10816,6 +10839,7 @@
                       "type": "boolean"
                     },
                     "temp_clone_token": {
+                      "description": "When present and non-empty, a temporary credential for read-only Git access to this repository.\nIt expires five minutes after generation and cannot be used to push changes.\nTreat this value as sensitive and avoid recording it in logs.",
                       "type": "string"
                     },
                     "allow_squash_merge": {
@@ -11477,6 +11501,7 @@
                       "type": "boolean"
                     },
                     "temp_clone_token": {
+                      "description": "When present and non-empty, a temporary credential for read-only Git access to this repository.\nIt expires five minutes after generation and cannot be used to push changes.\nTreat this value as sensitive and avoid recording it in logs.",
                       "type": "string"
                     },
                     "allow_squash_merge": {
@@ -15098,6 +15123,7 @@
                   "type": "string"
                 },
                 "temp_clone_token": {
+                  "description": "When present and non-empty, a temporary credential for read-only Git access to this repository.\nIt expires five minutes after generation and cannot be used to push changes.\nTreat this value as sensitive and avoid recording it in logs.",
                   "type": "string"
                 },
                 "delete_branch_on_merge": {
@@ -15516,7 +15542,21 @@
       "codeExamples": [
         {
           "request": {
-            "description": "Example",
+            "description": "Example 1: Status Code 202",
+            "acceptHeader": "application/vnd.github.v3+json",
+            "parameters": {
+              "owner": "OWNER",
+              "repo": "REPO"
+            }
+          },
+          "response": {
+            "statusCode": "202",
+            "description": "<p>Accepted. Dependabot alerts are being restored asynchronously.</p>"
+          }
+        },
+        {
+          "request": {
+            "description": "Example 2: Status Code 204",
             "acceptHeader": "application/vnd.github.v3+json",
             "parameters": {
               "owner": "OWNER",
@@ -15530,6 +15570,10 @@
         }
       ],
       "statusCodes": [
+        {
+          "httpStatusCode": "202",
+          "description": "<p>Accepted. Dependabot alerts are being restored asynchronously.</p>"
+        },
         {
           "httpStatusCode": "204",
           "description": "<p>No Content</p>"
@@ -15665,6 +15709,11 @@
           "name": "private",
           "description": "<p>Either <code>true</code> to create a new private repository or <code>false</code> to create a new public one.</p>",
           "default": false
+        },
+        {
+          "type": "object",
+          "name": "custom_properties",
+          "description": "<p>The custom properties for the new repository. The keys are the custom property names, and the values are the corresponding custom property values.\nThis parameter is only supported for organization-owned repositories. Providing it when the owner is a user returns HTTP 422.</p>"
         }
       ],
       "descriptionHTML": "<p>Creates a new repository using a repository template. Use the <code>template_owner</code> and <code>template_repo</code> route parameters to specify the repository to use as the template. If the repository is not public, the authenticated user must own or be a member of an organization that owns the repository. To check if a repository is available to use as a template, get the repository's information using the <a href=\"https://docs.github.com/rest/repos/repos#get-a-repository\">Get a repository</a> endpoint and check that the <code>is_template</code> key is <code>true</code>.</p>\n<p>OAuth app tokens and personal access tokens (classic) need the <code>public_repo</code> or <code>repo</code> scope to create a public repository, and <code>repo</code> scope to create a private repository.</p>",
@@ -17102,6 +17151,7 @@
                           "type": "boolean"
                         },
                         "temp_clone_token": {
+                          "description": "When present and non-empty, a temporary credential for read-only Git access to this repository.\nIt expires five minutes after generation and cannot be used to push changes.\nTreat this value as sensitive and avoid recording it in logs.",
                           "type": "string"
                         },
                         "allow_squash_merge": {
@@ -17276,6 +17326,7 @@
                   ]
                 },
                 "temp_clone_token": {
+                  "description": "When present and non-empty, a temporary credential for read-only Git access to this repository.\nIt expires five minutes after generation and cannot be used to push changes.\nTreat this value as sensitive and avoid recording it in logs.",
                   "type": [
                     "string",
                     "null"
@@ -17997,6 +18048,7 @@
                       "type": "boolean"
                     },
                     "temp_clone_token": {
+                      "description": "When present and non-empty, a temporary credential for read-only Git access to this repository.\nIt expires five minutes after generation and cannot be used to push changes.\nTreat this value as sensitive and avoid recording it in logs.",
                       "type": "string"
                     },
                     "allow_squash_merge": {
@@ -18658,6 +18710,7 @@
                       "type": "boolean"
                     },
                     "temp_clone_token": {
+                      "description": "When present and non-empty, a temporary credential for read-only Git access to this repository.\nIt expires five minutes after generation and cannot be used to push changes.\nTreat this value as sensitive and avoid recording it in logs.",
                       "type": "string"
                     },
                     "allow_squash_merge": {
@@ -19136,6 +19189,10 @@
           {
             "\"Administration\" repository permissions": "write",
             "\"Contents\" repository permissions": "read"
+          },
+          {
+            "\"Contents\" repository permissions": "read",
+            "\"Repository creation\" repository permissions": "write"
           }
         ]
       }
@@ -19651,6 +19708,7 @@
                     "type": "string"
                   },
                   "temp_clone_token": {
+                    "description": "When present and non-empty, a temporary credential for read-only Git access to this repository.\nIt expires five minutes after generation and cannot be used to push changes.\nTreat this value as sensitive and avoid recording it in logs.",
                     "type": "string"
                   },
                   "delete_branch_on_merge": {
@@ -20725,6 +20783,7 @@
                     "type": "boolean"
                   },
                   "temp_clone_token": {
+                    "description": "When present and non-empty, a temporary credential for read-only Git access to this repository.\nIt expires five minutes after generation and cannot be used to push changes.\nTreat this value as sensitive and avoid recording it in logs.",
                     "type": "string"
                   },
                   "allow_squash_merge": {
@@ -21090,6 +21149,15 @@
           "name": "is_template",
           "description": "<p>Whether this repository acts as a template that can be used to generate new repositories.</p>",
           "default": false
+        },
+        {
+          "type": "string",
+          "name": "hash_algorithm",
+          "description": "<p>The hash algorithm to be used for this repository.  This value cannot be changed after repository creation.</p>\n<ul>\n<li><code>sha1</code> - Use the SHA-1 hash algorithm.</li>\n<li><code>sha256</code> - Use the SHA-256 hash algorithm, which requires Git 2.30 or newer.</li>\n</ul>\n<div class=\"ghd-alert ghd-alert-accent\" data-container=\"alert\"><p class=\"ghd-alert-title\"><svg version=\"1.1\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" class=\"octicon mr-2\" aria-hidden><path d=\"M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z\"></path></svg>Note</p>\n<p>\nRepositories with the SHA-256 hash algorithm are in preview and subject to change.</p>\n</div>",
+          "enum": [
+            "sha1",
+            "sha256"
+          ]
         }
       ],
       "descriptionHTML": "<p>Creates a new repository for the authenticated user.</p>\n<p>OAuth app tokens and personal access tokens (classic) need the <code>public_repo</code> or <code>repo</code> scope to create a public repository, and <code>repo</code> scope to create a private repository.</p>",
@@ -22523,6 +22591,7 @@
                           "type": "boolean"
                         },
                         "temp_clone_token": {
+                          "description": "When present and non-empty, a temporary credential for read-only Git access to this repository.\nIt expires five minutes after generation and cannot be used to push changes.\nTreat this value as sensitive and avoid recording it in logs.",
                           "type": "string"
                         },
                         "allow_squash_merge": {
@@ -22697,6 +22766,7 @@
                   ]
                 },
                 "temp_clone_token": {
+                  "description": "When present and non-empty, a temporary credential for read-only Git access to this repository.\nIt expires five minutes after generation and cannot be used to push changes.\nTreat this value as sensitive and avoid recording it in logs.",
                   "type": [
                     "string",
                     "null"
@@ -23418,6 +23488,7 @@
                       "type": "boolean"
                     },
                     "temp_clone_token": {
+                      "description": "When present and non-empty, a temporary credential for read-only Git access to this repository.\nIt expires five minutes after generation and cannot be used to push changes.\nTreat this value as sensitive and avoid recording it in logs.",
                       "type": "string"
                     },
                     "allow_squash_merge": {
@@ -24079,6 +24150,7 @@
                       "type": "boolean"
                     },
                     "temp_clone_token": {
+                      "description": "When present and non-empty, a temporary credential for read-only Git access to this repository.\nIt expires five minutes after generation and cannot be used to push changes.\nTreat this value as sensitive and avoid recording it in logs.",
                       "type": "string"
                     },
                     "allow_squash_merge": {
@@ -24579,11 +24651,14 @@
       "previews": [],
       "progAccess": {
         "userToServerRest": true,
-        "serverToServer": false,
+        "serverToServer": true,
         "fineGrainedPat": true,
         "permissions": [
           {
             "\"Administration\" repository permissions": "write"
+          },
+          {
+            "\"Repository creation\" repository permissions": "write"
           }
         ]
       }
@@ -25216,6 +25291,7 @@
                     "type": "string"
                   },
                   "temp_clone_token": {
+                    "description": "When present and non-empty, a temporary credential for read-only Git access to this repository.\nIt expires five minutes after generation and cannot be used to push changes.\nTreat this value as sensitive and avoid recording it in logs.",
                     "type": "string"
                   },
                   "delete_branch_on_merge": {
@@ -25801,12 +25877,12 @@
               "attestations": [
                 {
                   "repository_id": 1,
-                  "bundle_url": "https://tmastaging.blob.core.windows.net/attestations/1/2024/11/08/4.json.sn?se=2024-11-09T17%3A13%3A43Z&sig=jPSbbJnIEshUyCjBLU5Ykq0uuGc5UYxTZE1%2FhdBNMXk%3D&sp=r&spr=https%2Chttp&sr=b&st=2024-11-08T17%3A13%3A43Z&sv=2024-08-04",
+                  "bundle_url": "https://www.example.com/attestations/1/2024/11/08/4.json.sn?se=2024-11-09T17%3A13%3A43Z&sig=jPSbbJnIEshUyCjBLU5Ykq0uuGc5UYxTZE1%2FhdBNMXk%3D&sp=r&spr=https%2Chttp&sr=b&st=2024-11-08T17%3A13%3A43Z&sv=2024-08-04",
                   "initiator": "user"
                 },
                 {
                   "repository_id": 1,
-                  "bundle_url": "https://tmastaging.blob.core.windows.net/attestations/1/2024/11/08/5.json.sn?se=2024-11-09T17%3A13%3A43Z&sig=jPSbbJnIEshUyCjBLU5Ykq0uuGc5UYxTZE1%2FhdBNMXk%3D&sp=r&spr=https%2Chttp&sr=b&st=2024-11-08T17%3A13%3A43Z&sv=2024-08-04",
+                  "bundle_url": "https://www.example.com/attestations/1/2024/11/08/5.json.sn?se=2024-11-09T17%3A13%3A43Z&sig=jPSbbJnIEshUyCjBLU5Ykq0uuGc5UYxTZE1%2FhdBNMXk%3D&sp=r&spr=https%2Chttp&sr=b&st=2024-11-08T17%3A13%3A43Z&sv=2024-08-04",
                   "initiator": "user"
                 }
               ]
@@ -30996,6 +31072,7 @@
                     "type": "string"
                   },
                   "temp_clone_token": {
+                    "description": "When present and non-empty, a temporary credential for read-only Git access to this repository.\nIt expires five minutes after generation and cannot be used to push changes.\nTreat this value as sensitive and avoid recording it in logs.",
                     "type": "string"
                   },
                   "delete_branch_on_merge": {
@@ -32798,6 +32875,7 @@
                           "type": "boolean"
                         },
                         "temp_clone_token": {
+                          "description": "When present and non-empty, a temporary credential for read-only Git access to this repository.\nIt expires five minutes after generation and cannot be used to push changes.\nTreat this value as sensitive and avoid recording it in logs.",
                           "type": "string"
                         },
                         "allow_squash_merge": {
@@ -32972,6 +33050,7 @@
                   ]
                 },
                 "temp_clone_token": {
+                  "description": "When present and non-empty, a temporary credential for read-only Git access to this repository.\nIt expires five minutes after generation and cannot be used to push changes.\nTreat this value as sensitive and avoid recording it in logs.",
                   "type": [
                     "string",
                     "null"
@@ -33693,6 +33772,7 @@
                       "type": "boolean"
                     },
                     "temp_clone_token": {
+                      "description": "When present and non-empty, a temporary credential for read-only Git access to this repository.\nIt expires five minutes after generation and cannot be used to push changes.\nTreat this value as sensitive and avoid recording it in logs.",
                       "type": "string"
                     },
                     "allow_squash_merge": {
@@ -34354,6 +34434,7 @@
                       "type": "boolean"
                     },
                     "temp_clone_token": {
+                      "description": "When present and non-empty, a temporary credential for read-only Git access to this repository.\nIt expires five minutes after generation and cannot be used to push changes.\nTreat this value as sensitive and avoid recording it in logs.",
                       "type": "string"
                     },
                     "allow_squash_merge": {
@@ -34848,6 +34929,10 @@
           {
             "\"Administration\" repository permissions": "write",
             "\"Contents\" repository permissions": "read"
+          },
+          {
+            "\"Contents\" repository permissions": "read",
+            "\"Repository creation\" repository permissions": "write"
           }
         ]
       }
@@ -34882,7 +34967,7 @@
         }
       ],
       "bodyParameters": [],
-      "descriptionHTML": "<p>Lists issue types available for a repository (inherited from its organization owner, with any per-repository overrides applied).\nOAuth app tokens and personal access tokens (classic) need the <code>repo</code> scope to use this endpoint.\nFine-grained access tokens require the \"Metadata\" repository permission (read).</p>",
+      "descriptionHTML": "<p>Lists enabled issue types inherited from the repository owner.\nOAuth app tokens and personal access tokens (classic) need the <code>repo</code> scope to use this endpoint.\nFine-grained access tokens require the \"Metadata\" repository permission (read).</p>",
       "codeExamples": [
         {
           "request": {
@@ -34903,16 +34988,20 @@
                 "node_id": "IT_kwDNAd3NAZo",
                 "name": "Task",
                 "description": "A specific piece of work",
+                "color": "gray",
                 "created_at": "2024-12-11T14:39:09Z",
-                "updated_at": "2024-12-11T14:39:09Z"
+                "updated_at": "2024-12-11T14:39:09Z",
+                "is_enabled": true
               },
               {
                 "id": 411,
                 "node_id": "IT_kwDNAd3NAZs",
                 "name": "Bug",
                 "description": "An unexpected problem or behavior",
+                "color": "red",
                 "created_at": "2024-12-11T14:39:09Z",
-                "updated_at": "2024-12-11T14:39:09Z"
+                "updated_at": "2024-12-11T14:39:09Z",
+                "is_enabled": true
               }
             ],
             "schema": {
@@ -35006,6 +35095,142 @@
         "permissions": [
           {
             "\"Metadata\" repository permissions": "read"
+          }
+        ],
+        "allowsPublicRead": true
+      }
+    }
+  ],
+  "planning-statuses": [
+    {
+      "serverUrl": "https://api.github.com",
+      "verb": "get",
+      "requestPath": "/repos/{owner}/{repo}/planning-statuses",
+      "title": "List planning statuses for a repository",
+      "category": "repos",
+      "subcategory": "planning-statuses",
+      "parameters": [
+        {
+          "name": "owner",
+          "description": "<p>The account owner of the repository. The name is not case sensitive.</p>",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "repo",
+          "description": "<p>The name of the repository without the <code>.git</code> extension. The name is not case sensitive.</p>",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "bodyParameters": [],
+      "descriptionHTML": "<p>Lists the selectable planning statuses available.\nPlanning statuses are returned in deterministic display order:\nBacklog, Todo, In progress, In review, Done, Not planned, and Duplicate.\nClients should expect new keys to be added.\nReturns <code>404 Not Found</code> when issue statuses aren't available in the repository.</p>\n<div class=\"ghd-alert ghd-alert-accent\" data-container=\"alert\"><p class=\"ghd-alert-title\"><svg version=\"1.1\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" class=\"octicon mr-2\" aria-hidden><path d=\"M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z\"></path></svg>Note</p>\n<p>\nIssue statuses are in public preview and subject to change.</p>\n</div>\n<p>You need read access to the repository's issues to use this endpoint.</p>\n<p>OAuth app tokens and personal access tokens (classic) need the <code>repo</code> scope\nto use this endpoint with a private repository.</p>\n<p>Fine-grained access tokens require the \"Issues\" repository permission (read).</p>",
+      "codeExamples": [
+        {
+          "request": {
+            "description": "Example",
+            "acceptHeader": "application/vnd.github.v3+json",
+            "parameters": {
+              "owner": "OWNER",
+              "repo": "REPO"
+            }
+          },
+          "response": {
+            "statusCode": "200",
+            "contentType": "application/json",
+            "description": "<p>Available planning statuses in display order</p>",
+            "example": [
+              {
+                "id": 2,
+                "name": "Backlog",
+                "category": "backlog"
+              },
+              {
+                "id": 3,
+                "name": "Todo",
+                "category": "planned"
+              },
+              {
+                "id": 4,
+                "name": "In progress",
+                "category": "started"
+              },
+              {
+                "id": 8,
+                "name": "In review",
+                "category": "started"
+              },
+              {
+                "id": 5,
+                "name": "Done",
+                "category": "completed"
+              },
+              {
+                "id": 6,
+                "name": "Not planned",
+                "category": "not_planned"
+              },
+              {
+                "id": 7,
+                "name": "Duplicate",
+                "category": "duplicate"
+              }
+            ],
+            "schema": {
+              "type": "array",
+              "items": {
+                "title": "Planning status",
+                "description": "A planning status and its lifecycle category.",
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "format": "int64",
+                    "description": "The stable identifier of the planning status."
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "The display name of the planning status, which may change in the future."
+                  },
+                  "category": {
+                    "type": "string",
+                    "description": "A stable identifier for the category, such as `backlog`, `planned`, `started`, `completed`, `not_planned` or `duplicate`. Clients should expect new keys to be added."
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "category"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "statusCodes": [
+        {
+          "httpStatusCode": "200",
+          "description": "<p>Available planning statuses in display order</p>"
+        },
+        {
+          "httpStatusCode": "404",
+          "description": "<p>Resource not found</p>"
+        }
+      ],
+      "previews": [],
+      "progAccess": {
+        "userToServerRest": true,
+        "serverToServer": true,
+        "fineGrainedPat": true,
+        "permissions": [
+          {
+            "\"Issues\" repository permissions": "read"
           }
         ],
         "allowsPublicRead": true
@@ -35252,6 +35477,9 @@
         "permissions": [
           {
             "\"Administration\" repository permissions": "read"
+          },
+          {
+            "\"Rulesets\" repository permissions": "read"
           }
         ]
       }
@@ -35289,6 +35517,16 @@
           "required": true,
           "schema": {
             "type": "integer"
+          }
+        },
+        {
+          "name": "include_metadata",
+          "description": "<p>When set to <code>true</code>, the response will include additional metadata for pull request and required status check rule evaluation.\nResults are capped at 50 entries.</p>",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "boolean",
+            "default": false
           }
         }
       ],
@@ -35472,6 +35710,200 @@
                         "type": "string",
                         "description": "The type of rule."
                       },
+                      "metadata": {
+                        "type": [
+                          "object",
+                          "null"
+                        ],
+                        "oneOf": [
+                          {
+                            "title": "Pull request rule suite metadata",
+                            "description": "Metadata for a pull request rule evaluation result.",
+                            "type": "object",
+                            "properties": {
+                              "pull_request": {
+                                "type": "object",
+                                "description": "The pull request associated with the rule evaluation.",
+                                "properties": {
+                                  "id": {
+                                    "type": "integer",
+                                    "description": "The unique identifier of the pull request."
+                                  },
+                                  "number": {
+                                    "type": "integer",
+                                    "description": "The number of the pull request."
+                                  },
+                                  "user": {
+                                    "type": "object",
+                                    "description": "The user who created the pull request.",
+                                    "properties": {
+                                      "id": {
+                                        "type": "integer",
+                                        "description": "The unique identifier of the user."
+                                      },
+                                      "login": {
+                                        "type": "string",
+                                        "description": "The handle for the GitHub user account."
+                                      },
+                                      "type": {
+                                        "type": "string",
+                                        "description": "The type of the user."
+                                      }
+                                    }
+                                  },
+                                  "reviews": {
+                                    "type": "array",
+                                    "description": "The reviews associated with the pull request.",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "id": {
+                                          "type": "integer",
+                                          "description": "The unique identifier of the review."
+                                        },
+                                        "user": {
+                                          "type": "object",
+                                          "description": "The user who submitted the review.",
+                                          "properties": {
+                                            "id": {
+                                              "type": "integer",
+                                              "description": "The unique identifier of the user."
+                                            },
+                                            "login": {
+                                              "type": "string",
+                                              "description": "The handle for the GitHub user account."
+                                            },
+                                            "type": {
+                                              "type": "string",
+                                              "description": "The type of the user."
+                                            }
+                                          }
+                                        },
+                                        "state": {
+                                          "type": "string",
+                                          "description": "The state of the review."
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "proof_of_presence": {
+                                    "type": [
+                                      "object",
+                                      "null"
+                                    ],
+                                    "description": "The proof of presence evaluation for the pull request. Null if proof of presence was not evaluated.",
+                                    "properties": {
+                                      "state": {
+                                        "type": "string",
+                                        "description": "The state of the proof of presence evaluation."
+                                      },
+                                      "code": {
+                                        "type": "string",
+                                        "description": "A code describing the reason for the proof of presence state."
+                                      },
+                                      "base_sha": {
+                                        "type": "string",
+                                        "description": "The base commit SHA the proof of presence evaluation applies to. Empty if unavailable."
+                                      },
+                                      "head_sha": {
+                                        "type": "string",
+                                        "description": "The head commit SHA the proof of presence evaluation applies to. Empty if unavailable."
+                                      },
+                                      "required_level": {
+                                        "type": "string",
+                                        "description": "The authentication level required by the rule. Empty if unavailable."
+                                      },
+                                      "verified_level": {
+                                        "type": "string",
+                                        "description": "The authentication level that was verified. Empty if proof of presence has not been completed."
+                                      },
+                                      "verified_at": {
+                                        "type": "string",
+                                        "description": "The time proof of presence was verified, in ISO 8601 format. Empty if proof of presence has not been completed."
+                                      },
+                                      "verifier": {
+                                        "type": [
+                                          "object",
+                                          "null"
+                                        ],
+                                        "description": "The user who provided proof of presence. Null if no proof of presence was recorded.",
+                                        "properties": {
+                                          "id": {
+                                            "type": "integer",
+                                            "description": "The unique identifier of the user."
+                                          },
+                                          "login": {
+                                            "type": "string",
+                                            "description": "The handle for the GitHub user account."
+                                          },
+                                          "type": {
+                                            "type": "string",
+                                            "description": "The type of the user."
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "title": "Required status checks rule suite metadata",
+                            "description": "Metadata for a required status checks rule evaluation result.",
+                            "type": "object",
+                            "properties": {
+                              "checks": {
+                                "type": "array",
+                                "description": "The status checks associated with the rule evaluation.",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "integer",
+                                      "description": "The unique identifier of the status check."
+                                    },
+                                    "context": {
+                                      "type": "string",
+                                      "description": "The context name of the status check."
+                                    },
+                                    "state": {
+                                      "type": "string",
+                                      "description": "The state of the status check."
+                                    },
+                                    "type": {
+                                      "type": "string",
+                                      "description": "The type of the status check."
+                                    },
+                                    "app": {
+                                      "type": [
+                                        "object",
+                                        "null"
+                                      ],
+                                      "description": "The GitHub App associated with the status check.",
+                                      "properties": {
+                                        "id": {
+                                          "type": "integer",
+                                          "description": "The unique identifier of the GitHub App."
+                                        },
+                                        "slug": {
+                                          "type": "string",
+                                          "description": "The slug of the GitHub App."
+                                        },
+                                        "name": {
+                                          "type": "string",
+                                          "description": "The name of the GitHub App."
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        ],
+                        "description": "Additional metadata about the rule evaluation."
+                      },
                       "details": {
                         "type": [
                           "string",
@@ -35509,6 +35941,9 @@
         "permissions": [
           {
             "\"Administration\" repository permissions": "read"
+          },
+          {
+            "\"Rulesets\" repository permissions": "read"
           }
         ]
       }
@@ -36079,6 +36514,10 @@
                                 "type": "boolean",
                                 "description": "Require an approving review in pull requests that modify files that have a designated code owner."
                               },
+                              "require_extra_approval_for_unattributed_changes": {
+                                "type": "boolean",
+                                "description": "When Copilot opens a pull request without a human collaborator, require one more approving review if a non-zero approval count is required."
+                              },
                               "require_last_push_approval": {
                                 "type": "boolean",
                                 "description": "Whether the most recent reviewable push must be approved by someone other than the person who pushed it."
@@ -36095,7 +36534,7 @@
                               },
                               "required_reviewers": {
                                 "type": "array",
-                                "description": "> [!NOTE]\n> `required_reviewers` is in beta and subject to change.\n\nA collection of reviewers and associated file patterns. Each reviewer has a list of file patterns which determine the files that reviewer is required to review.",
+                                "description": "A collection of reviewers and associated file patterns. Each reviewer has a list of file patterns which determine the files that reviewer is required to review.",
                                 "items": {
                                   "title": "RequiredReviewerConfiguration",
                                   "description": "A reviewing team, and file patterns describing which files they must approve changes to.",
@@ -36844,8 +37283,129 @@
                   {
                     "allOf": [
                       {
+                        "title": "code_quality",
+                        "description": "Choose which severity levels of code quality results should block pull request merges. When configured, a code quality analysis must be done on the pull request before the changes can be merged.",
+                        "type": "object",
+                        "required": [
+                          "type"
+                        ],
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "code_quality"
+                            ]
+                          },
+                          "parameters": {
+                            "type": "object",
+                            "properties": {
+                              "severity": {
+                                "type": "string",
+                                "description": "The lowest severity level at which code quality reviews need to be resolved before commits can be merged.",
+                                "enum": [
+                                  "errors",
+                                  "warnings",
+                                  "notes",
+                                  "all"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "severity"
+                            ]
+                          }
+                        }
+                      },
+                      {
+                        "title": "repository ruleset data for rule",
+                        "description": "User-defined metadata to store domain-specific information limited to 8 keys with scalar values.",
+                        "properties": {
+                          "ruleset_source_type": {
+                            "type": "string",
+                            "description": "The type of source for the ruleset that includes this rule.",
+                            "enum": [
+                              "Repository",
+                              "Organization"
+                            ]
+                          },
+                          "ruleset_source": {
+                            "type": "string",
+                            "description": "The name of the source of the ruleset that includes this rule."
+                          },
+                          "ruleset_id": {
+                            "type": "integer",
+                            "description": "The ID of the ruleset that includes this rule."
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "allOf": [
+                      {
+                        "title": "code_coverage",
+                        "description": "Enforce minimum line coverage thresholds on pull requests. This rule evaluates uploaded coverage data but does not wait for coverage uploads. To ensure coverage is evaluated before merging, make each status check associated with a coverage upload a required status check.",
+                        "type": "object",
+                        "required": [
+                          "type"
+                        ],
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "code_coverage"
+                            ]
+                          },
+                          "parameters": {
+                            "type": "object",
+                            "properties": {
+                              "max_coverage_drop": {
+                                "type": "number",
+                                "format": "float",
+                                "description": "The maximum percentage points that line coverage may drop relative to the default branch. Pull requests that reduce line coverage by more than this amount will be blocked.",
+                                "minimum": 0,
+                                "maximum": 100
+                              },
+                              "minimum_coverage": {
+                                "type": "number",
+                                "format": "float",
+                                "description": "The absolute minimum line coverage percentage required. Pull requests with line coverage below this threshold will be blocked.",
+                                "minimum": 0,
+                                "maximum": 100
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "title": "repository ruleset data for rule",
+                        "description": "User-defined metadata to store domain-specific information limited to 8 keys with scalar values.",
+                        "properties": {
+                          "ruleset_source_type": {
+                            "type": "string",
+                            "description": "The type of source for the ruleset that includes this rule.",
+                            "enum": [
+                              "Repository",
+                              "Organization"
+                            ]
+                          },
+                          "ruleset_source": {
+                            "type": "string",
+                            "description": "The name of the source of the ruleset that includes this rule."
+                          },
+                          "ruleset_id": {
+                            "type": "integer",
+                            "description": "The ID of the ruleset that includes this rule."
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "allOf": [
+                      {
                         "title": "copilot_code_review",
-                        "description": "Request Copilot code review for new pull requests automatically if the author has access to Copilot code review and their premium requests quota has not reached the limit.",
+                        "description": "Request Copilot code review for new pull requests automatically if the author has access to Copilot code review and AI credits.",
                         "type": "object",
                         "required": [
                           "type"
@@ -36957,6 +37517,13 @@
                           "parameters": {
                             "type": "object",
                             "properties": {
+                              "ignored_file_paths": {
+                                "type": "array",
+                                "description": "Files matching these patterns are allowed even when they also match a restricted path.",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
                               "restricted_file_paths": {
                                 "type": "array",
                                 "description": "The file paths that are restricted from being pushed to the commit graph.",
@@ -37127,6 +37694,13 @@
                           "parameters": {
                             "type": "object",
                             "properties": {
+                              "ignored_file_paths": {
+                                "type": "array",
+                                "description": "Files matching these patterns may exceed the maximum size.",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
                               "max_file_size": {
                                 "type": "integer",
                                 "description": "The maximum file size allowed in megabytes. This limit does not apply to Git Large File Storage (Git LFS).",
@@ -38007,6 +38581,10 @@
                                   "type": "boolean",
                                   "description": "Require an approving review in pull requests that modify files that have a designated code owner."
                                 },
+                                "require_extra_approval_for_unattributed_changes": {
+                                  "type": "boolean",
+                                  "description": "When Copilot opens a pull request without a human collaborator, require one more approving review if a non-zero approval count is required."
+                                },
                                 "require_last_push_approval": {
                                   "type": "boolean",
                                   "description": "Whether the most recent reviewable push must be approved by someone other than the person who pushed it."
@@ -38023,7 +38601,7 @@
                                 },
                                 "required_reviewers": {
                                   "type": "array",
-                                  "description": "> [!NOTE]\n> `required_reviewers` is in beta and subject to change.\n\nA collection of reviewers and associated file patterns. Each reviewer has a list of file patterns which determine the files that reviewer is required to review.",
+                                  "description": "A collection of reviewers and associated file patterns. Each reviewer has a list of file patterns which determine the files that reviewer is required to review.",
                                   "items": {
                                     "title": "RequiredReviewerConfiguration",
                                     "description": "A reviewing team, and file patterns describing which files they must approve changes to.",
@@ -38512,8 +39090,77 @@
                           }
                         },
                         {
+                          "title": "code_quality",
+                          "description": "Choose which severity levels of code quality results should block pull request merges. When configured, a code quality analysis must be done on the pull request before the changes can be merged.",
+                          "type": "object",
+                          "required": [
+                            "type"
+                          ],
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "code_quality"
+                              ]
+                            },
+                            "parameters": {
+                              "type": "object",
+                              "properties": {
+                                "severity": {
+                                  "type": "string",
+                                  "description": "The lowest severity level at which code quality reviews need to be resolved before commits can be merged.",
+                                  "enum": [
+                                    "errors",
+                                    "warnings",
+                                    "notes",
+                                    "all"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "severity"
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "title": "code_coverage",
+                          "description": "Enforce minimum line coverage thresholds on pull requests. This rule evaluates uploaded coverage data but does not wait for coverage uploads. To ensure coverage is evaluated before merging, make each status check associated with a coverage upload a required status check.",
+                          "type": "object",
+                          "required": [
+                            "type"
+                          ],
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "code_coverage"
+                              ]
+                            },
+                            "parameters": {
+                              "type": "object",
+                              "properties": {
+                                "max_coverage_drop": {
+                                  "type": "number",
+                                  "format": "float",
+                                  "description": "The maximum percentage points that line coverage may drop relative to the default branch. Pull requests that reduce line coverage by more than this amount will be blocked.",
+                                  "minimum": 0,
+                                  "maximum": 100
+                                },
+                                "minimum_coverage": {
+                                  "type": "number",
+                                  "format": "float",
+                                  "description": "The absolute minimum line coverage percentage required. Pull requests with line coverage below this threshold will be blocked.",
+                                  "minimum": 0,
+                                  "maximum": 100
+                                }
+                              }
+                            }
+                          }
+                        },
+                        {
                           "title": "copilot_code_review",
-                          "description": "Request Copilot code review for new pull requests automatically if the author has access to Copilot code review and their premium requests quota has not reached the limit.",
+                          "description": "Request Copilot code review for new pull requests automatically if the author has access to Copilot code review and AI credits.",
                           "type": "object",
                           "required": [
                             "type"
@@ -38573,6 +39220,13 @@
                             "parameters": {
                               "type": "object",
                               "properties": {
+                                "ignored_file_paths": {
+                                  "type": "array",
+                                  "description": "Files matching these patterns are allowed even when they also match a restricted path.",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
                                 "restricted_file_paths": {
                                   "type": "array",
                                   "description": "The file paths that are restricted from being pushed to the commit graph.",
@@ -38665,6 +39319,13 @@
                             "parameters": {
                               "type": "object",
                               "properties": {
+                                "ignored_file_paths": {
+                                  "type": "array",
+                                  "description": "Files matching these patterns may exceed the maximum size.",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
                                 "max_file_size": {
                                   "type": "integer",
                                   "description": "The maximum file size allowed in megabytes. This limit does not apply to Git Large File Storage (Git LFS).",
@@ -39116,6 +39777,11 @@
                     },
                     {
                       "type": "boolean",
+                      "name": "require_extra_approval_for_unattributed_changes",
+                      "description": "<p>When Copilot opens a pull request without a human collaborator, require one more approving review if a non-zero approval count is required.</p>"
+                    },
+                    {
+                      "type": "boolean",
                       "name": "require_last_push_approval",
                       "description": "<p>Whether the most recent reviewable push must be approved by someone other than the person who pushed it.</p>",
                       "isRequired": true
@@ -39135,7 +39801,7 @@
                     {
                       "type": "array of objects",
                       "name": "required_reviewers",
-                      "description": "<div class=\"ghd-alert ghd-alert-accent\" data-container=\"alert\"><p class=\"ghd-alert-title\"><svg version=\"1.1\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" class=\"octicon mr-2\" aria-hidden><path d=\"M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z\"></path></svg>Note</p>\n<p>\n<code>required_reviewers</code> is in beta and subject to change.</p>\n</div>\n<p>A collection of reviewers and associated file patterns. Each reviewer has a list of file patterns which determine the files that reviewer is required to review.</p>",
+                      "description": "<p>A collection of reviewers and associated file patterns. Each reviewer has a list of file patterns which determine the files that reviewer is required to review.</p>",
                       "childParamsGroups": [
                         {
                           "type": "array of strings",
@@ -39624,8 +40290,76 @@
             },
             {
               "type": "object",
+              "name": "code_quality",
+              "description": "<p>Choose which severity levels of code quality results should block pull request merges. When configured, a code quality analysis must be done on the pull request before the changes can be merged.</p>",
+              "childParamsGroups": [
+                {
+                  "type": "string",
+                  "name": "type",
+                  "description": "",
+                  "isRequired": true,
+                  "enum": [
+                    "code_quality"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "name": "parameters",
+                  "description": "",
+                  "childParamsGroups": [
+                    {
+                      "type": "string",
+                      "name": "severity",
+                      "description": "<p>The lowest severity level at which code quality reviews need to be resolved before commits can be merged.</p>",
+                      "isRequired": true,
+                      "enum": [
+                        "errors",
+                        "warnings",
+                        "notes",
+                        "all"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "name": "code_coverage",
+              "description": "<p>Enforce minimum line coverage thresholds on pull requests. This rule evaluates uploaded coverage data but does not wait for coverage uploads. To ensure coverage is evaluated before merging, make each status check associated with a coverage upload a required status check.</p>",
+              "childParamsGroups": [
+                {
+                  "type": "string",
+                  "name": "type",
+                  "description": "",
+                  "isRequired": true,
+                  "enum": [
+                    "code_coverage"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "name": "parameters",
+                  "description": "",
+                  "childParamsGroups": [
+                    {
+                      "type": "number",
+                      "name": "max_coverage_drop",
+                      "description": "<p>The maximum percentage points that line coverage may drop relative to the default branch. Pull requests that reduce line coverage by more than this amount will be blocked.</p>"
+                    },
+                    {
+                      "type": "number",
+                      "name": "minimum_coverage",
+                      "description": "<p>The absolute minimum line coverage percentage required. Pull requests with line coverage below this threshold will be blocked.</p>"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "object",
               "name": "copilot_code_review",
-              "description": "<p>Request Copilot code review for new pull requests automatically if the author has access to Copilot code review and their premium requests quota has not reached the limit.</p>",
+              "description": "<p>Request Copilot code review for new pull requests automatically if the author has access to Copilot code review and AI credits.</p>",
               "childParamsGroups": [
                 {
                   "type": "string",
@@ -39690,6 +40424,11 @@
                   "name": "parameters",
                   "description": "",
                   "childParamsGroups": [
+                    {
+                      "type": "array of strings",
+                      "name": "ignored_file_paths",
+                      "description": "<p>Files matching these patterns are allowed even when they also match a restricted path.</p>"
+                    },
                     {
                       "type": "array of strings",
                       "name": "restricted_file_paths",
@@ -39777,6 +40516,11 @@
                   "name": "parameters",
                   "description": "",
                   "childParamsGroups": [
+                    {
+                      "type": "array of strings",
+                      "name": "ignored_file_paths",
+                      "description": "<p>Files matching these patterns may exceed the maximum size.</p>"
+                    },
                     {
                       "type": "integer",
                       "name": "max_file_size",
@@ -40583,6 +41327,10 @@
                                 "type": "boolean",
                                 "description": "Require an approving review in pull requests that modify files that have a designated code owner."
                               },
+                              "require_extra_approval_for_unattributed_changes": {
+                                "type": "boolean",
+                                "description": "When Copilot opens a pull request without a human collaborator, require one more approving review if a non-zero approval count is required."
+                              },
                               "require_last_push_approval": {
                                 "type": "boolean",
                                 "description": "Whether the most recent reviewable push must be approved by someone other than the person who pushed it."
@@ -40599,7 +41347,7 @@
                               },
                               "required_reviewers": {
                                 "type": "array",
-                                "description": "> [!NOTE]\n> `required_reviewers` is in beta and subject to change.\n\nA collection of reviewers and associated file patterns. Each reviewer has a list of file patterns which determine the files that reviewer is required to review.",
+                                "description": "A collection of reviewers and associated file patterns. Each reviewer has a list of file patterns which determine the files that reviewer is required to review.",
                                 "items": {
                                   "title": "RequiredReviewerConfiguration",
                                   "description": "A reviewing team, and file patterns describing which files they must approve changes to.",
@@ -41088,8 +41836,77 @@
                         }
                       },
                       {
+                        "title": "code_quality",
+                        "description": "Choose which severity levels of code quality results should block pull request merges. When configured, a code quality analysis must be done on the pull request before the changes can be merged.",
+                        "type": "object",
+                        "required": [
+                          "type"
+                        ],
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "code_quality"
+                            ]
+                          },
+                          "parameters": {
+                            "type": "object",
+                            "properties": {
+                              "severity": {
+                                "type": "string",
+                                "description": "The lowest severity level at which code quality reviews need to be resolved before commits can be merged.",
+                                "enum": [
+                                  "errors",
+                                  "warnings",
+                                  "notes",
+                                  "all"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "severity"
+                            ]
+                          }
+                        }
+                      },
+                      {
+                        "title": "code_coverage",
+                        "description": "Enforce minimum line coverage thresholds on pull requests. This rule evaluates uploaded coverage data but does not wait for coverage uploads. To ensure coverage is evaluated before merging, make each status check associated with a coverage upload a required status check.",
+                        "type": "object",
+                        "required": [
+                          "type"
+                        ],
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "code_coverage"
+                            ]
+                          },
+                          "parameters": {
+                            "type": "object",
+                            "properties": {
+                              "max_coverage_drop": {
+                                "type": "number",
+                                "format": "float",
+                                "description": "The maximum percentage points that line coverage may drop relative to the default branch. Pull requests that reduce line coverage by more than this amount will be blocked.",
+                                "minimum": 0,
+                                "maximum": 100
+                              },
+                              "minimum_coverage": {
+                                "type": "number",
+                                "format": "float",
+                                "description": "The absolute minimum line coverage percentage required. Pull requests with line coverage below this threshold will be blocked.",
+                                "minimum": 0,
+                                "maximum": 100
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
                         "title": "copilot_code_review",
-                        "description": "Request Copilot code review for new pull requests automatically if the author has access to Copilot code review and their premium requests quota has not reached the limit.",
+                        "description": "Request Copilot code review for new pull requests automatically if the author has access to Copilot code review and AI credits.",
                         "type": "object",
                         "required": [
                           "type"
@@ -41149,6 +41966,13 @@
                           "parameters": {
                             "type": "object",
                             "properties": {
+                              "ignored_file_paths": {
+                                "type": "array",
+                                "description": "Files matching these patterns are allowed even when they also match a restricted path.",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
                               "restricted_file_paths": {
                                 "type": "array",
                                 "description": "The file paths that are restricted from being pushed to the commit graph.",
@@ -41241,6 +42065,13 @@
                           "parameters": {
                             "type": "object",
                             "properties": {
+                              "ignored_file_paths": {
+                                "type": "array",
+                                "description": "Files matching these patterns may exceed the maximum size.",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
                               "max_file_size": {
                                 "type": "integer",
                                 "description": "The maximum file size allowed in megabytes. This limit does not apply to Git Large File Storage (Git LFS).",
@@ -42107,6 +42938,10 @@
                                 "type": "boolean",
                                 "description": "Require an approving review in pull requests that modify files that have a designated code owner."
                               },
+                              "require_extra_approval_for_unattributed_changes": {
+                                "type": "boolean",
+                                "description": "When Copilot opens a pull request without a human collaborator, require one more approving review if a non-zero approval count is required."
+                              },
                               "require_last_push_approval": {
                                 "type": "boolean",
                                 "description": "Whether the most recent reviewable push must be approved by someone other than the person who pushed it."
@@ -42123,7 +42958,7 @@
                               },
                               "required_reviewers": {
                                 "type": "array",
-                                "description": "> [!NOTE]\n> `required_reviewers` is in beta and subject to change.\n\nA collection of reviewers and associated file patterns. Each reviewer has a list of file patterns which determine the files that reviewer is required to review.",
+                                "description": "A collection of reviewers and associated file patterns. Each reviewer has a list of file patterns which determine the files that reviewer is required to review.",
                                 "items": {
                                   "title": "RequiredReviewerConfiguration",
                                   "description": "A reviewing team, and file patterns describing which files they must approve changes to.",
@@ -42612,8 +43447,77 @@
                         }
                       },
                       {
+                        "title": "code_quality",
+                        "description": "Choose which severity levels of code quality results should block pull request merges. When configured, a code quality analysis must be done on the pull request before the changes can be merged.",
+                        "type": "object",
+                        "required": [
+                          "type"
+                        ],
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "code_quality"
+                            ]
+                          },
+                          "parameters": {
+                            "type": "object",
+                            "properties": {
+                              "severity": {
+                                "type": "string",
+                                "description": "The lowest severity level at which code quality reviews need to be resolved before commits can be merged.",
+                                "enum": [
+                                  "errors",
+                                  "warnings",
+                                  "notes",
+                                  "all"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "severity"
+                            ]
+                          }
+                        }
+                      },
+                      {
+                        "title": "code_coverage",
+                        "description": "Enforce minimum line coverage thresholds on pull requests. This rule evaluates uploaded coverage data but does not wait for coverage uploads. To ensure coverage is evaluated before merging, make each status check associated with a coverage upload a required status check.",
+                        "type": "object",
+                        "required": [
+                          "type"
+                        ],
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "code_coverage"
+                            ]
+                          },
+                          "parameters": {
+                            "type": "object",
+                            "properties": {
+                              "max_coverage_drop": {
+                                "type": "number",
+                                "format": "float",
+                                "description": "The maximum percentage points that line coverage may drop relative to the default branch. Pull requests that reduce line coverage by more than this amount will be blocked.",
+                                "minimum": 0,
+                                "maximum": 100
+                              },
+                              "minimum_coverage": {
+                                "type": "number",
+                                "format": "float",
+                                "description": "The absolute minimum line coverage percentage required. Pull requests with line coverage below this threshold will be blocked.",
+                                "minimum": 0,
+                                "maximum": 100
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
                         "title": "copilot_code_review",
-                        "description": "Request Copilot code review for new pull requests automatically if the author has access to Copilot code review and their premium requests quota has not reached the limit.",
+                        "description": "Request Copilot code review for new pull requests automatically if the author has access to Copilot code review and AI credits.",
                         "type": "object",
                         "required": [
                           "type"
@@ -42673,6 +43577,13 @@
                           "parameters": {
                             "type": "object",
                             "properties": {
+                              "ignored_file_paths": {
+                                "type": "array",
+                                "description": "Files matching these patterns are allowed even when they also match a restricted path.",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
                               "restricted_file_paths": {
                                 "type": "array",
                                 "description": "The file paths that are restricted from being pushed to the commit graph.",
@@ -42765,6 +43676,13 @@
                           "parameters": {
                             "type": "object",
                             "properties": {
+                              "ignored_file_paths": {
+                                "type": "array",
+                                "description": "Files matching these patterns may exceed the maximum size.",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
                               "max_file_size": {
                                 "type": "integer",
                                 "description": "The maximum file size allowed in megabytes. This limit does not apply to Git Large File Storage (Git LFS).",
@@ -43221,6 +44139,11 @@
                     },
                     {
                       "type": "boolean",
+                      "name": "require_extra_approval_for_unattributed_changes",
+                      "description": "<p>When Copilot opens a pull request without a human collaborator, require one more approving review if a non-zero approval count is required.</p>"
+                    },
+                    {
+                      "type": "boolean",
                       "name": "require_last_push_approval",
                       "description": "<p>Whether the most recent reviewable push must be approved by someone other than the person who pushed it.</p>",
                       "isRequired": true
@@ -43240,7 +44163,7 @@
                     {
                       "type": "array of objects",
                       "name": "required_reviewers",
-                      "description": "<div class=\"ghd-alert ghd-alert-accent\" data-container=\"alert\"><p class=\"ghd-alert-title\"><svg version=\"1.1\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" class=\"octicon mr-2\" aria-hidden><path d=\"M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z\"></path></svg>Note</p>\n<p>\n<code>required_reviewers</code> is in beta and subject to change.</p>\n</div>\n<p>A collection of reviewers and associated file patterns. Each reviewer has a list of file patterns which determine the files that reviewer is required to review.</p>",
+                      "description": "<p>A collection of reviewers and associated file patterns. Each reviewer has a list of file patterns which determine the files that reviewer is required to review.</p>",
                       "childParamsGroups": [
                         {
                           "type": "array of strings",
@@ -43729,8 +44652,76 @@
             },
             {
               "type": "object",
+              "name": "code_quality",
+              "description": "<p>Choose which severity levels of code quality results should block pull request merges. When configured, a code quality analysis must be done on the pull request before the changes can be merged.</p>",
+              "childParamsGroups": [
+                {
+                  "type": "string",
+                  "name": "type",
+                  "description": "",
+                  "isRequired": true,
+                  "enum": [
+                    "code_quality"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "name": "parameters",
+                  "description": "",
+                  "childParamsGroups": [
+                    {
+                      "type": "string",
+                      "name": "severity",
+                      "description": "<p>The lowest severity level at which code quality reviews need to be resolved before commits can be merged.</p>",
+                      "isRequired": true,
+                      "enum": [
+                        "errors",
+                        "warnings",
+                        "notes",
+                        "all"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "name": "code_coverage",
+              "description": "<p>Enforce minimum line coverage thresholds on pull requests. This rule evaluates uploaded coverage data but does not wait for coverage uploads. To ensure coverage is evaluated before merging, make each status check associated with a coverage upload a required status check.</p>",
+              "childParamsGroups": [
+                {
+                  "type": "string",
+                  "name": "type",
+                  "description": "",
+                  "isRequired": true,
+                  "enum": [
+                    "code_coverage"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "name": "parameters",
+                  "description": "",
+                  "childParamsGroups": [
+                    {
+                      "type": "number",
+                      "name": "max_coverage_drop",
+                      "description": "<p>The maximum percentage points that line coverage may drop relative to the default branch. Pull requests that reduce line coverage by more than this amount will be blocked.</p>"
+                    },
+                    {
+                      "type": "number",
+                      "name": "minimum_coverage",
+                      "description": "<p>The absolute minimum line coverage percentage required. Pull requests with line coverage below this threshold will be blocked.</p>"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "object",
               "name": "copilot_code_review",
-              "description": "<p>Request Copilot code review for new pull requests automatically if the author has access to Copilot code review and their premium requests quota has not reached the limit.</p>",
+              "description": "<p>Request Copilot code review for new pull requests automatically if the author has access to Copilot code review and AI credits.</p>",
               "childParamsGroups": [
                 {
                   "type": "string",
@@ -43795,6 +44786,11 @@
                   "name": "parameters",
                   "description": "",
                   "childParamsGroups": [
+                    {
+                      "type": "array of strings",
+                      "name": "ignored_file_paths",
+                      "description": "<p>Files matching these patterns are allowed even when they also match a restricted path.</p>"
+                    },
                     {
                       "type": "array of strings",
                       "name": "restricted_file_paths",
@@ -43882,6 +44878,11 @@
                   "name": "parameters",
                   "description": "",
                   "childParamsGroups": [
+                    {
+                      "type": "array of strings",
+                      "name": "ignored_file_paths",
+                      "description": "<p>Files matching these patterns may exceed the maximum size.</p>"
+                    },
                     {
                       "type": "integer",
                       "name": "max_file_size",
@@ -44689,6 +45690,10 @@
                                 "type": "boolean",
                                 "description": "Require an approving review in pull requests that modify files that have a designated code owner."
                               },
+                              "require_extra_approval_for_unattributed_changes": {
+                                "type": "boolean",
+                                "description": "When Copilot opens a pull request without a human collaborator, require one more approving review if a non-zero approval count is required."
+                              },
                               "require_last_push_approval": {
                                 "type": "boolean",
                                 "description": "Whether the most recent reviewable push must be approved by someone other than the person who pushed it."
@@ -44705,7 +45710,7 @@
                               },
                               "required_reviewers": {
                                 "type": "array",
-                                "description": "> [!NOTE]\n> `required_reviewers` is in beta and subject to change.\n\nA collection of reviewers and associated file patterns. Each reviewer has a list of file patterns which determine the files that reviewer is required to review.",
+                                "description": "A collection of reviewers and associated file patterns. Each reviewer has a list of file patterns which determine the files that reviewer is required to review.",
                                 "items": {
                                   "title": "RequiredReviewerConfiguration",
                                   "description": "A reviewing team, and file patterns describing which files they must approve changes to.",
@@ -45194,8 +46199,77 @@
                         }
                       },
                       {
+                        "title": "code_quality",
+                        "description": "Choose which severity levels of code quality results should block pull request merges. When configured, a code quality analysis must be done on the pull request before the changes can be merged.",
+                        "type": "object",
+                        "required": [
+                          "type"
+                        ],
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "code_quality"
+                            ]
+                          },
+                          "parameters": {
+                            "type": "object",
+                            "properties": {
+                              "severity": {
+                                "type": "string",
+                                "description": "The lowest severity level at which code quality reviews need to be resolved before commits can be merged.",
+                                "enum": [
+                                  "errors",
+                                  "warnings",
+                                  "notes",
+                                  "all"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "severity"
+                            ]
+                          }
+                        }
+                      },
+                      {
+                        "title": "code_coverage",
+                        "description": "Enforce minimum line coverage thresholds on pull requests. This rule evaluates uploaded coverage data but does not wait for coverage uploads. To ensure coverage is evaluated before merging, make each status check associated with a coverage upload a required status check.",
+                        "type": "object",
+                        "required": [
+                          "type"
+                        ],
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "code_coverage"
+                            ]
+                          },
+                          "parameters": {
+                            "type": "object",
+                            "properties": {
+                              "max_coverage_drop": {
+                                "type": "number",
+                                "format": "float",
+                                "description": "The maximum percentage points that line coverage may drop relative to the default branch. Pull requests that reduce line coverage by more than this amount will be blocked.",
+                                "minimum": 0,
+                                "maximum": 100
+                              },
+                              "minimum_coverage": {
+                                "type": "number",
+                                "format": "float",
+                                "description": "The absolute minimum line coverage percentage required. Pull requests with line coverage below this threshold will be blocked.",
+                                "minimum": 0,
+                                "maximum": 100
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
                         "title": "copilot_code_review",
-                        "description": "Request Copilot code review for new pull requests automatically if the author has access to Copilot code review and their premium requests quota has not reached the limit.",
+                        "description": "Request Copilot code review for new pull requests automatically if the author has access to Copilot code review and AI credits.",
                         "type": "object",
                         "required": [
                           "type"
@@ -45255,6 +46329,13 @@
                           "parameters": {
                             "type": "object",
                             "properties": {
+                              "ignored_file_paths": {
+                                "type": "array",
+                                "description": "Files matching these patterns are allowed even when they also match a restricted path.",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
                               "restricted_file_paths": {
                                 "type": "array",
                                 "description": "The file paths that are restricted from being pushed to the commit graph.",
@@ -45347,6 +46428,13 @@
                           "parameters": {
                             "type": "object",
                             "properties": {
+                              "ignored_file_paths": {
+                                "type": "array",
+                                "description": "Files matching these patterns may exceed the maximum size.",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
                               "max_file_size": {
                                 "type": "integer",
                                 "description": "The maximum file size allowed in megabytes. This limit does not apply to Git Large File Storage (Git LFS).",

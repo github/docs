@@ -165,7 +165,7 @@ You can also use `..` to filter for an inclusive range. When working with a rang
 | ---------- | -------------
 | <code>field:<em>VALUE</em>..<em>VALUE</em></code> | **priority:1..3** will show items with a priority of 1, 2, or 3.
 |                                                   | **date:2022-01-01..2022-12-31** will show items from the year 2022.
-|                                                   | **points:\*..10** will show items with an points value of anything up to and including 10.
+|                                                   | **points:\*..10** will show items with a points value of anything up to and including 10.
 |                                                   | **iteration:"Iteration 1..Iteration 4"** will show items in "Iteration 1", "Iteration 2", "Iteration 3", and "Iteration 4."
 
 ## Filtering assignees and reviewers using keywords
@@ -227,8 +227,6 @@ You can also use a <code>&ast;</code> as a wildcard.
 
 {% endif %}
 
-{% ifversion issue-types %}
-
 ## Filtering by issue type
 
 If your organization uses issue types, you can filter for particular types.
@@ -237,10 +235,6 @@ If your organization uses issue types, you can filter for particular types.
 | ---------- | -------------
 | <code>type:&quot;<em>ISSUE TYPE</em>&quot;    | **type:&quot;bug&quot;** will show issues with the "bug" type.
 
-{% endif %}
-
-{% ifversion sub-issues %}
-
 ## Filtering by parent issue
 
 You can filter your sub-issues by their parent issue.
@@ -248,5 +242,3 @@ You can filter your sub-issues by their parent issue.
 | Qualifier  | Example
 | ---------- | -------------
 | <code>parent-issue:<em>OWNER/REPO#ISSUE NUMBER</em></code> | **parent-issue:octocat/game#4** will show issues with issue #4 in octocat/game as their parent issue.
-
-{% endif %}

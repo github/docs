@@ -937,7 +937,7 @@
         },
         {
           "httpStatusCode": "400",
-          "description": "<p>Bad Request</p>"
+          "description": "<p>Bad Request because security product settings conflict, are unsupported by your plan, or required products are not enabled in the configuration.</p>"
         },
         {
           "httpStatusCode": "403",
@@ -946,6 +946,10 @@
         {
           "httpStatusCode": "404",
           "description": "<p>Resource not found</p>"
+        },
+        {
+          "httpStatusCode": "422",
+          "description": "<p>Validation failed because of unavailable security products, invalid feature dependencies, or an invalid configuration.</p>"
         }
       ],
       "previews": [],
@@ -1790,33 +1794,6 @@
           ]
         },
         {
-          "type": "object",
-          "name": "code_scanning_default_setup_options",
-          "description": "<p>Feature options for code scanning default setup</p>",
-          "childParamsGroups": [
-            {
-              "type": "string",
-              "name": "runner_type",
-              "description": "<p>Whether to use labeled runners or standard GitHub runners.</p>",
-              "enum": [
-                "standard",
-                "labeled",
-                "not_set"
-              ]
-            },
-            {
-              "type": "string or null",
-              "name": "runner_label",
-              "description": "<p>The label of the runner to use for code scanning default setup when runner_type is 'labeled'.</p>"
-            },
-            {
-              "type": "boolean or null",
-              "name": "allow_advanced",
-              "description": "<p>Whether to allow repos which use advanced setup</p>"
-            }
-          ]
-        },
-        {
           "type": "string",
           "name": "code_scanning_delegated_alert_dismissal",
           "description": "<p>The enablement status of code scanning delegated alert dismissal</p>",
@@ -1905,6 +1882,33 @@
           "enum": [
             "enforced",
             "unenforced"
+          ]
+        },
+        {
+          "type": "object",
+          "name": "code_scanning_default_setup_options",
+          "description": "<p>Feature options for code scanning default setup</p>",
+          "childParamsGroups": [
+            {
+              "type": "string",
+              "name": "runner_type",
+              "description": "<p>Whether to use labeled runners or standard GitHub runners.</p>",
+              "enum": [
+                "standard",
+                "labeled",
+                "not_set"
+              ]
+            },
+            {
+              "type": "string or null",
+              "name": "runner_label",
+              "description": "<p>The label of the runner to use for code scanning default setup when runner_type is 'labeled'.</p>"
+            },
+            {
+              "type": "boolean or null",
+              "name": "allow_advanced",
+              "description": "<p>Whether to allow repos which use advanced setup</p>"
+            }
           ]
         }
       ],
@@ -2222,6 +2226,10 @@
           "description": "<p>Not modified</p>"
         },
         {
+          "httpStatusCode": "400",
+          "description": "<p>Bad Request because of a global configuration, incompatible parameters, or invalid enforcement changes.</p>"
+        },
+        {
           "httpStatusCode": "403",
           "description": "<p>Forbidden</p>"
         },
@@ -2231,7 +2239,11 @@
         },
         {
           "httpStatusCode": "409",
-          "description": "<p>Conflict</p>"
+          "description": "<p>Conflict because security configuration work is already in progress.</p>"
+        },
+        {
+          "httpStatusCode": "422",
+          "description": "<p>Validation failed because of unavailable security products or an invalid configuration.</p>"
         }
       ],
       "previews": [],
@@ -2397,7 +2409,11 @@
         },
         {
           "httpStatusCode": "409",
-          "description": "<p>Conflict</p>"
+          "description": "<p>Conflict because security configuration work is already in progress.</p>"
+        },
+        {
+          "httpStatusCode": "422",
+          "description": "<p>Validation failed because the request does not match the request schema.</p>"
         }
       ],
       "previews": [],
@@ -2789,6 +2805,10 @@
         {
           "httpStatusCode": "404",
           "description": "<p>Resource not found</p>"
+        },
+        {
+          "httpStatusCode": "422",
+          "description": "<p>Validation failed because a public default is not supported in the current environment.</p>"
         }
       ],
       "previews": [],
@@ -2855,13 +2875,13 @@
         },
         {
           "name": "status",
-          "description": "<p>A comma-separated list of statuses. If specified, only repositories with these attachment statuses will be returned.</p>\n<p>Can be: <code>all</code>, <code>attached</code>, <code>attaching</code>, <code>removed</code>, <code>enforced</code>, <code>failed</code>, <code>updating</code>, <code>removed_by_enterprise</code></p>",
           "in": "query",
           "required": false,
           "schema": {
             "type": "string",
             "default": "all"
-          }
+          },
+          "description": "<p>A comma-separated list of statuses. If specified, only repositories with these attachment statuses will be returned.</p>\n<p>Can be: <code>all</code>, <code>attached</code>, <code>attaching</code>, <code>removed</code>, <code>enforced</code>, <code>failed</code>, <code>updating</code>, <code>removed_by_enterprise</code></p>"
         }
       ],
       "bodyParameters": [],
@@ -3351,6 +3371,10 @@
         {
           "httpStatusCode": "200",
           "description": "<p>OK</p>"
+        },
+        {
+          "httpStatusCode": "400",
+          "description": "<p>Bad Request because of unsupported attachment statuses.</p>"
         },
         {
           "httpStatusCode": "403",
@@ -4373,6 +4397,22 @@
         {
           "httpStatusCode": "201",
           "description": "<p>Successfully created code security configuration</p>"
+        },
+        {
+          "httpStatusCode": "400",
+          "description": "<p>Bad Request because security product settings conflict, are unsupported by your plan, or required products are not enabled in the configuration.</p>"
+        },
+        {
+          "httpStatusCode": "403",
+          "description": "<p>Forbidden</p>"
+        },
+        {
+          "httpStatusCode": "404",
+          "description": "<p>Resource not found</p>"
+        },
+        {
+          "httpStatusCode": "422",
+          "description": "<p>Validation failed because of unavailable security products, invalid feature dependencies, or an invalid configuration.</p>"
         }
       ],
       "previews": [],
@@ -5341,33 +5381,6 @@
           ]
         },
         {
-          "type": "object",
-          "name": "code_scanning_default_setup_options",
-          "description": "<p>Feature options for code scanning default setup</p>",
-          "childParamsGroups": [
-            {
-              "type": "string",
-              "name": "runner_type",
-              "description": "<p>Whether to use labeled runners or standard GitHub runners.</p>",
-              "enum": [
-                "standard",
-                "labeled",
-                "not_set"
-              ]
-            },
-            {
-              "type": "string or null",
-              "name": "runner_label",
-              "description": "<p>The label of the runner to use for code scanning default setup when runner_type is 'labeled'.</p>"
-            },
-            {
-              "type": "boolean or null",
-              "name": "allow_advanced",
-              "description": "<p>Whether to allow repos which use advanced setup</p>"
-            }
-          ]
-        },
-        {
           "type": "string",
           "name": "code_scanning_delegated_alert_dismissal",
           "description": "<p>The enablement status of code scanning delegated alert dismissal</p>",
@@ -5495,6 +5508,33 @@
           "enum": [
             "enforced",
             "unenforced"
+          ]
+        },
+        {
+          "type": "object",
+          "name": "code_scanning_default_setup_options",
+          "description": "<p>Feature options for code scanning default setup</p>",
+          "childParamsGroups": [
+            {
+              "type": "string",
+              "name": "runner_type",
+              "description": "<p>Whether to use labeled runners or standard GitHub runners.</p>",
+              "enum": [
+                "standard",
+                "labeled",
+                "not_set"
+              ]
+            },
+            {
+              "type": "string or null",
+              "name": "runner_label",
+              "description": "<p>The label of the runner to use for code scanning default setup when runner_type is 'labeled'.</p>"
+            },
+            {
+              "type": "boolean or null",
+              "name": "allow_advanced",
+              "description": "<p>Whether to allow repos which use advanced setup</p>"
+            }
           ]
         }
       ],
@@ -5817,6 +5857,26 @@
         {
           "httpStatusCode": "204",
           "description": "<p>Response when no new updates are made</p>"
+        },
+        {
+          "httpStatusCode": "400",
+          "description": "<p>Bad Request because of a global configuration, incompatible parameters, or an attempt to update attributes of an enterprise-owned configuration.</p>"
+        },
+        {
+          "httpStatusCode": "403",
+          "description": "<p>Forbidden</p>"
+        },
+        {
+          "httpStatusCode": "404",
+          "description": "<p>Resource not found</p>"
+        },
+        {
+          "httpStatusCode": "409",
+          "description": "<p>Conflict because security configuration work is already in progress.</p>"
+        },
+        {
+          "httpStatusCode": "422",
+          "description": "<p>Validation failed because of invalid enforcement values, unavailable security products, an attempt to change enterprise-enforced enforcement, or an invalid configuration.</p>"
         }
       ],
       "previews": [],
@@ -5991,6 +6051,26 @@
         {
           "httpStatusCode": "202",
           "description": "<p>Accepted</p>"
+        },
+        {
+          "httpStatusCode": "400",
+          "description": "<p>Bad Request</p>"
+        },
+        {
+          "httpStatusCode": "403",
+          "description": "<p>Forbidden</p>"
+        },
+        {
+          "httpStatusCode": "404",
+          "description": "<p>Resource not found</p>"
+        },
+        {
+          "httpStatusCode": "409",
+          "description": "<p>Conflict because security configuration work is already in progress for the\norganization, security configuration changes are blocked for the organization,\nor another organization in the same enterprise is applying security configurations.</p>"
+        },
+        {
+          "httpStatusCode": "422",
+          "description": "<p>Validation failed because the body does not match the request schema, <code>scope</code>\nis <code>selected</code> but <code>selected_repository_ids</code> is missing or empty, or a non-empty\n<code>selected_repository_ids</code> array is provided for another scope.</p>"
         }
       ],
       "previews": [],
@@ -6386,6 +6466,10 @@
         {
           "httpStatusCode": "404",
           "description": "<p>Resource not found</p>"
+        },
+        {
+          "httpStatusCode": "422",
+          "description": "<p>Validation failed because a public default is not supported in the current environment.</p>"
         }
       ],
       "previews": [],
@@ -6456,13 +6540,13 @@
         },
         {
           "name": "status",
-          "description": "<p>A comma-separated list of statuses. If specified, only repositories with these attachment statuses will be returned.</p>\n<p>Can be: <code>all</code>, <code>attached</code>, <code>attaching</code>, <code>detached</code>, <code>removed</code>, <code>enforced</code>, <code>failed</code>, <code>updating</code>, <code>removed_by_enterprise</code></p>",
           "in": "query",
           "required": false,
           "schema": {
             "type": "string",
             "default": "all"
-          }
+          },
+          "description": "<p>A comma-separated list of statuses. If specified, only repositories with these attachment statuses will be returned.</p>\n<p>Can be: <code>all</code>, <code>attached</code>, <code>attaching</code>, <code>detached</code>, <code>removed</code>, <code>enforced</code>, <code>failed</code>, <code>updating</code>, <code>removed_by_enterprise</code></p>"
         }
       ],
       "bodyParameters": [],
@@ -6954,12 +7038,20 @@
           "description": "<p>OK</p>"
         },
         {
+          "httpStatusCode": "400",
+          "description": "<p>Bad Request because of unsupported attachment statuses.</p>"
+        },
+        {
           "httpStatusCode": "403",
           "description": "<p>Forbidden</p>"
         },
         {
           "httpStatusCode": "404",
           "description": "<p>Resource not found</p>"
+        },
+        {
+          "httpStatusCode": "422",
+          "description": "<p>Validation failed because <code>removed</code> and <code>detached</code> are requested together.</p>"
         }
       ],
       "previews": [],

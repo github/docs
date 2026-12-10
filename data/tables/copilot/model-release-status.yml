@@ -15,27 +15,11 @@
 # - release_status: Release status
 
 # OpenAI models
-- name: 'GPT-5 mini'
-  provider: 'OpenAI'
-  release_status: 'GA'
-
 - name: 'GPT-5.3-Codex'
   provider: 'OpenAI'
   release_status: 'GA'
 
-- name: 'GPT-5.4'
-  provider: 'OpenAI'
-  release_status: 'GA'
-
-- name: 'GPT-5.4 mini'
-  provider: 'OpenAI'
-  release_status: 'GA'
-
 - name: 'GPT-5.4 nano'
-  provider: 'OpenAI'
-  release_status: 'GA'
-
-- name: 'GPT-5.5'
   provider: 'OpenAI'
   release_status: 'GA'
 
@@ -47,11 +31,31 @@
   provider: 'OpenAI'
   release_status: 'GA'
 
-- name: 'GPT-5.6 Terra'
+- name: 'GPT-6 Astra'
   provider: 'OpenAI'
   release_status: 'GA'
 
-- name: 'GPT-6 Astra'
+- name: 'GPT-6 Luna'
+  provider: 'OpenAI'
+  release_status: 'GA'
+
+- name: 'GPT-6 Sol'
+  provider: 'OpenAI'
+  release_status: 'GA'
+
+- name: 'GPT-6.1 Sol'
+  provider: 'OpenAI'
+  release_status: 'GA'
+
+- name: 'GPT-6.1 Terra'
+  provider: 'OpenAI'
+  release_status: 'GA'
+
+- name: 'GPT-6.2 Astra'
+  provider: 'OpenAI'
+  release_status: 'GA'
+
+- name: 'GPT-6.2 Sol'
   provider: 'OpenAI'
   release_status: 'GA'
 
@@ -65,11 +69,15 @@
   provider: 'Anthropic'
   release_status: 'GA'
 
+- name: 'Claude Fable 5.2'
+  provider: 'Anthropic'
+  release_status: 'GA'
+
 - name: 'Claude Haiku 4.5'
   provider: 'Anthropic'
   release_status: 'GA'
 
-- name: 'Claude Opus 4.7'
+- name: 'Claude Haiku 5.5'
   provider: 'Anthropic'
   release_status: 'GA'
 
@@ -77,11 +85,7 @@
   provider: 'Anthropic'
   release_status: 'GA'
 
-- name: 'Claude Opus 4.8 (fast mode) (preview)'
-  provider: 'Anthropic'
-  release_status: 'GA'
-
-- name: 'Claude Opus 5'
+- name: 'Claude Opus 5.5'
   provider: 'Anthropic'
   release_status: 'GA'
 
@@ -93,21 +97,29 @@
   provider: 'Anthropic'
   release_status: 'GA'
 
+- name: 'Claude Sonnet 5.5'
+  provider: 'Anthropic'
+  release_status: 'GA'
+
 # Google models
 
-- name: 'Gemini 3.5 Flash'
-  provider: 'Google'
-  release_status: 'GA'
-
-- name: 'Gemini 3.6 Flash'
-  provider: 'Google'
-  release_status: 'GA'
-
-- name: 'Gemini 3.7 Flash'
-  provider: 'Google'
-  release_status: 'GA'
-
 - name: 'Gemini 3.8 Flash'
+  provider: 'Google'
+  release_status: 'GA'
+
+- name: 'Gemini 4 Argon'
+  provider: 'Google'
+  release_status: 'GA'
+
+- name: 'Gemini 4 Carbon'
+  provider: 'Google'
+  release_status: 'GA'
+
+- name: 'Gemini 4 Hydrogen'
+  provider: 'Google'
+  release_status: 'GA'
+
+- name: 'Gemini 4 Neon'
   provider: 'Google'
   release_status: 'GA'
 
@@ -116,11 +128,15 @@
   provider: 'Microsoft'
   release_status: 'GA'
 
-# Open-weight models
-- name: 'Kimi K2.7 Code'
-  provider: 'Moonshot AI'
+- name: 'MAI Code 2'
+  provider: 'Microsoft'
   release_status: 'GA'
 
+- name: 'MAI Code 2 Flash'
+  provider: 'Microsoft'
+  release_status: 'GA'
+
+# Open-weight models
 - name: 'Kimi K3'
   provider: 'Moonshot AI'
   release_status: 'GA'
@@ -131,5 +147,9 @@
   release_status: 'GA'
 
 - name: 'Grok 4.6'
+  provider: 'xAI'
+  release_status: 'GA'
+
+- name: 'Grok 4.7'
   provider: 'xAI'
   release_status: 'GA'

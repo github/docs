@@ -17,7 +17,7 @@ docsTeamMetrics:
 
 Remote control lets you connect to a running {% data variables.copilot.copilot_cli_short %} session from any browser or from {% data variables.product.prodname_mobile %}. You can view session output, respond to permission requests, and continue working in the session without being at the machine where the session is running.
 
-This article explains how to enable and use remote control. For more conceptual information, see [AUTOTITLE](/copilot/concepts/agents/copilot-cli/about-remote-control).
+This article explains how to enable and use remote control. For more conceptual information, see [AUTOTITLE](/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/about-remote-control).
 
 {% data reusables.copilot.copilot-cli.synced-sessions-view-only %}
 
@@ -37,50 +37,34 @@ This article explains how to enable and use remote control. For more conceptual 
 You can enable remote control in several ways:
 
 * With a slash command during an interactive session.
-* With a command-line option when you start {% data variables.copilot.copilot_cli_short %}.
-* By configuring the CLI to enable remote control by default for all interactive sessions.
+* By configuring the CLI to enable remote control by default for new interactive sessions.
 * From JetBrains IDE settings before you start a session.
 
 ### Using the `/remote` slash command
 
-If you are already in an interactive session and want to enable remote control, enter:
+If you are already in an interactive session and want to enable remote control:
 
-```copilot copy
-/remote on
-```
+1. Enter `/environments` and select **Incoming connections**.
+1. Set **Accept remote connections** to **On** and wait for the remote access status to show **On**.
+1. Return to your session and enter:
+
+   ```copilot copy
+   /remote on
+   ```
 
 The CLI connects to {% data variables.product.prodname_dotcom_the_website %} and displays details for accessing the session remotely—see [Accessing a session from {% data variables.product.prodname_dotcom_the_website %}](#accessing-a-session-from-githubcom) and [Accessing a session from {% data variables.product.prodname_mobile %}](#accessing-a-session-from-github-mobile) later in this article.
 
 You can use the `/remote` slash command without an argument to check the current remote control status, or to redisplay the remote access details if remote control is currently enabled. If you want to end the remote connection for the current session, enter `/remote off`.
 
-### Using the `--remote` command-line option
-
-If you think you may want to access a session remotely, you can start the CLI with the `--remote` command-line option. This avoids the need to remember to use the `/remote` slash command during the session.
-
-```bash copy
-copilot --remote
-```
-
-Details for accessing the session remotely are displayed when the interactive session starts and can be displayed again at any time by using the `/remote` slash command.
-
 ### Configuring remote control to always be enabled
 
-If you always want your interactive CLI sessions to be remotely accessible, add the following to your {% data variables.product.prodname_copilot_short %} settings file (typically located at `~/.copilot/settings.json`):
+To make new interactive CLI sessions remotely accessible by default:
 
-```json copy
-{
-  "remoteSessions": true
-}
-```
+1. Enter `/environments` and select **Incoming connections**.
+1. Set **Accept remote connections** to **On**.
+1. Set **Publish new sessions by default** to **On**.
 
-To override this setting for a particular session, use the `--no-remote` option when you start the session:
-
-```bash copy
-copilot --no-remote
-```
-
-> [!NOTE]
-> The command-line options `--remote` and `--no-remote` always take precedence over the `remote` setting in the settings file.
+These preferences are saved for future CLI runs. To enable remote control for an existing session, use `/remote on`.
 
 ### Using JetBrains IDE settings
 
@@ -128,7 +112,7 @@ A {% data variables.copilot.copilot_cli_short %} session is available in {% data
 ### Use a QR code to quickly open a session on your phone
 
 1. In an interactive session, enter the `/remote` slash command to redisplay the remote session details.
-1. Press <kbd>Ctrl</kbd>+<kbd>E</kbd> to toggle on/off display of a QR code.
+1. Press <kbd>Ctrl</kbd>+<kbd>O</kbd> (letter O) to cycle the conversation's detail level until the QR code is displayed.
 
    > [!NOTE]
    > This keyboard shortcut expands/collapses all details in the session conversation, not just the QR code. It only works if the input field is currently empty.
@@ -163,10 +147,7 @@ On {% data variables.product.prodname_dotcom_the_website %}, a message tells you
 
 ## Preventing remote control
 
-Remote control is disabled by default, but may be enabled in your {% data variables.product.prodname_copilot_short %} settings file (typically `~/.copilot/settings.json`). You can ensure a session is not remotely controllable by:
-
-* **For a single session**: Start the CLI with `--no-remote` to prevent remote control for that session, regardless of your settings file value.
-* **Permanently**: Remove the `"remoteSessions": true` setting from `~/.copilot/settings.json`, or set it to `false`.
+Remote control is disabled by default. To stop sharing the current session, enter `/remote off`. To disable incoming account connections on this machine, enter `/environments`, select **Incoming connections**, and set **Accept remote connections** to **Off**. Set **Publish new sessions by default** to **Off** to stop automatically sharing new sessions.
 
 Enterprise owners can also restrict remote control of sessions hosted on your device using enterprise managed settings, regardless of your personal settings. Depending on the configured policy, remote control of sessions on your device may be disabled entirely, or only available to a controlling client that is SSO-authorized for specific organizations. This doesn't affect your ability to remotely control your own sessions hosted on other devices. See [AUTOTITLE](/copilot/reference/enterprise-administrators/enterprise-managed-settings).
 

@@ -1,9 +1,7 @@
 import { existsSync, readFileSync } from 'fs'
-import matter from '@gr2m/gray-matter'
+import matter from '@/frame/lib/gray-matter'
+import { isEqual } from 'lodash-es'
 
-// Filters out files from a list of filePaths
-// that have a contentType property in their frontmatter
-// where the contentType value matches the given contentType argument
 export function checkContentType(filePaths: string[], contentType: string) {
   const unallowedChangedFiles = []
   for (const filePath of filePaths) {
@@ -15,4 +13,20 @@ export function checkContentType(filePaths: string[], contentType: string) {
     }
   }
   return unallowedChangedFiles
+}
+
+// Compare parsed values so quoting and whitespace changes pass,
+// but a broken delimiter or invalid YAML counts as a change.
+export function hasFrontmatterChange(baseContent: string, headContent: string): boolean {
+  const baseData = parseFrontmatter(baseContent)
+  const headData = parseFrontmatter(headContent)
+  return headData === null || !isEqual(baseData, headData)
+}
+
+function parseFrontmatter(content: string): Record<string, unknown> | null {
+  try {
+    return matter(content).data
+  } catch {
+    return null
+  }
 }

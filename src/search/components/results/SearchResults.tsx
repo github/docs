@@ -1,13 +1,14 @@
 import { Heading, Pagination, Text, Token } from '@primer/react-brand'
 import { SearchIcon } from '@primer/octicons-react'
 import { useRouter } from 'next/router'
-import React, { useEffect, useRef, useState } from 'react'
-import cx from 'classnames'
+import React, { useEffect, useRef } from 'react'
+import cx from 'clsx'
 
 import { useTranslation } from '@/languages/components/useTranslation'
 import { Link } from '@/frame/components/Link'
 import { sendEvent, uuidv4 } from '@/events/components/events'
 import { EventType } from '@/events/types'
+import { sanitizeSearchQuery } from '@/search/lib/sanitize-search-query'
 
 import styles from './SearchResults.module.scss'
 
@@ -16,8 +17,7 @@ import type { GeneralSearchHit, GeneralSearchResponse } from '@/search/types'
 import type { estypes } from '@elastic/elasticsearch'
 import { GENERAL_SEARCH_RESULTS } from '@/events/components/event-groups'
 import { RenderedHTML } from '@/frame/components/ui/RenderedHTML/RenderedHTML'
-import { renderHTMLString } from '@/frame/components/ui/RenderedHTML/render-html-string'
-import { markdownComponents } from '@/frame/components/ui/MarkdownContent/markdownComponents'
+import { renderHitTitle } from '@/search/components/results/highlighted-title'
 
 type Props = {
   results: GeneralSearchResponse
@@ -82,6 +82,8 @@ function NoSearchResults() {
   )
 }
 
+// A hit carries one toplevel, so the design's +N chip needs a real topics array indexed first.
+// The chip stays a span because every anchor inside a result needs the versioned pathname.
 function SearchResultHit({
   hit,
   query,
@@ -97,8 +99,7 @@ function SearchResultHit({
   debug: boolean
   eventGroupId: React.MutableRefObject<string>
 }) {
-  const title =
-    hit.highlights.title && hit.highlights.title.length > 0 ? hit.highlights.title[0] : hit.title
+  const titleHighlight = hit.highlights.title?.[0]
 
   let content = ''
   if (hit.highlights.content_explicit?.length) {
@@ -107,10 +108,6 @@ function SearchResultHit({
     content = hit.highlights.content[0]
   }
 
-  // The title, category chip, snippet and debug line are all *direct* children of the grid
-  // root on purpose. Wrapping the title and chip in a flex row would make that wrapper the
-  // first <div> in the result, and src/search/tests/rendering.ts reads a <div> inside the
-  // result to assert the highlighted snippet.
   return (
     <div className={cx(styles.searchResult, styles.search_result)} data-testid="search-result">
       <Heading as="h2" size="subhead-medium" className={styles.resultTitle}>
@@ -121,7 +118,7 @@ function SearchResultHit({
           onClick={() => {
             sendEvent({
               type: EventType.searchResult,
-              search_result_query: Array.isArray(query) ? query[0] : query,
+              search_result_query: sanitizeSearchQuery(Array.isArray(query) ? query[0] : query),
               search_result_index: index,
               search_result_total: totalHits,
               search_result_rank: (totalHits - index) / totalHits,
@@ -131,15 +128,9 @@ function SearchResultHit({
             })
           }}
         >
-          {renderHTMLString(title, markdownComponents)}
+          {renderHitTitle(hit.title, titleHighlight)}
         </Link>
       </Heading>
-      {/*
-        A hit carries exactly one `toplevel`, so this is deliberately a single chip; the "+N"
-        overflow chip in the design needs a real `topics` array indexed first. Rendered as a
-        span and never an anchor, because every <a> inside a result must carry the versioned
-        pathname (asserted in src/search/tests/rendering.ts).
-      */}
       {hit.toplevel && (
         <Token
           className={styles.resultTopic}
@@ -169,17 +160,7 @@ function SearchResultHit({
 
 function ResultsPagination({ page, totalPages }: { page: number; totalPages: number }) {
   const router = useRouter()
-  const [asPath, setAsPath] = useState('')
   const [asPathRoot, asPathQuery = ''] = router.asPath.split('#')[0].split('?')
-
-  useEffect(() => {
-    if (asPath) {
-      const firstSearchResult = document.getElementsByClassName(
-        'search-result-link',
-      )[0] as HTMLElement
-      firstSearchResult?.focus()
-    }
-  }, [asPath])
 
   function hrefBuilder(pageNumber: number) {
     const params = new URLSearchParams(asPathQuery)
@@ -198,7 +179,7 @@ function ResultsPagination({ page, totalPages }: { page: number; totalPages: num
           pageCount={Math.min(totalPages, 10)}
           currentPage={page}
           hrefBuilder={hrefBuilder}
-          onPageChange={(event: React.MouseEvent, pageNum: number) => {
+          onPageChange={async (event: React.MouseEvent, pageNum: number) => {
             event.preventDefault()
 
             const [pathRoot, pathQuery = ''] = router.asPath.split('#')[0].split('?')
@@ -212,8 +193,14 @@ function ResultsPagination({ page, totalPages }: { page: number; totalPages: num
             if (params.toString()) {
               newPath += `?${params}`
             }
-            setAsPath(newPath)
-            router.push(newPath)
+            // router.push resolves after the new results render, so focus lands on a new hit
+            const navigated = await router.push(newPath)
+            if (navigated) {
+              const firstSearchResult = document.getElementsByClassName('search-result-link')[0] as
+                | HTMLElement
+                | undefined
+              firstSearchResult?.focus()
+            }
           }}
         />
       </div>

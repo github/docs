@@ -261,7 +261,7 @@
                 },
                 "has_next_page": {
                   "type": "boolean",
-                  "description": "Indicates if there are more pages of results available (maps to hasNextPage from billing platform)"
+                  "description": "Indicates if there are more pages of results available"
                 },
                 "total_count": {
                   "type": "integer",
@@ -464,7 +464,7 @@
                 },
                 "has_next_page": {
                   "type": "boolean",
-                  "description": "Indicates if there are more pages of results available (maps to hasNextPage from billing platform)"
+                  "description": "Indicates if there are more pages of results available"
                 },
                 "total_count": {
                   "type": "integer",
@@ -535,7 +535,7 @@
         {
           "type": "boolean",
           "name": "prevent_further_usage",
-          "description": "<p>Whether to prevent additional spending once the budget is exceeded. For <code>user</code> and <code>multi_user_customer</code> scopes, this must be <code>true</code>.</p>"
+          "description": "<p>Whether to prevent additional spending once the budget is exceeded. Set to <code>false</code> for an alerting-only budget, including user-level scopes.</p>"
         },
         {
           "type": "object",
@@ -568,7 +568,7 @@
         {
           "type": "string",
           "name": "budget_entity_name",
-          "description": "<p>The name of the entity to apply the budget to</p>",
+          "description": "<p>The entity to apply the budget to. The expected value depends on <code>budget_scope</code>.</p>\n<ul>\n<li><code>repository</code>: The repository name, or <code>owner/repo</code>.</li>\n<li><code>organization</code>, <code>multi_user_customer</code>, and <code>user</code>: Not used. For <code>user</code>, set the <code>user</code> field instead.</li>\n</ul>",
           "default": ""
         },
         {
@@ -665,6 +665,14 @@
                     "budget_entity_name": {
                       "type": "string",
                       "description": "The name of the entity to apply the budget to"
+                    },
+                    "user": {
+                      "type": "string",
+                      "description": "The user login when the budget is scoped to a single user (`user` scope)."
+                    },
+                    "consumed_amount": {
+                      "type": "number",
+                      "description": "The consumed amount for the specified user within the budget. Only included for `user`-scoped budgets."
                     },
                     "budget_amount": {
                       "type": "integer",
@@ -901,6 +909,10 @@
                       "description": "Array of user login names who will receive alerts. Present but not applicable for user-scope as alerting is always disabled for them."
                     }
                   }
+                },
+                "consumed_amount": {
+                  "type": "number",
+                  "description": "The current usage amount counted toward the budget. How usage is calculated may vary by budget type."
                 }
               },
               "required": [
@@ -991,7 +1003,7 @@
         {
           "type": "boolean",
           "name": "prevent_further_usage",
-          "description": "<p>Whether to prevent additional spending once the budget is exceeded. For budgets with <code>user</code> or <code>multi_user_customer</code> scope, this must remain <code>true</code>.</p>"
+          "description": "<p>Whether to prevent additional spending once the budget is exceeded. Set to <code>false</code> for an alerting-only budget, including user-level scopes.</p>"
         },
         {
           "type": "object",
@@ -1011,42 +1023,9 @@
           ]
         },
         {
-          "type": "string",
-          "name": "budget_scope",
-          "description": "<p>The scope of the budget for this organization.</p>\n<ul>\n<li><code>organization</code>: Apply the budget to the organization.</li>\n<li><code>repository</code>: Apply the budget to a specific repository in the organization.</li>\n<li><code>multi_user_customer</code>: Apply a universal budget to all users in the organization.</li>\n<li><code>user</code>: Apply the budget to a single user in the organization.</li>\n</ul>",
-          "enum": [
-            "enterprise",
-            "organization",
-            "repository",
-            "cost_center",
-            "multi_user_customer",
-            "user"
-          ]
-        },
-        {
-          "type": "string",
-          "name": "budget_entity_name",
-          "description": "<p>The name of the entity to apply the budget to</p>"
-        },
-        {
-          "type": "string",
-          "name": "budget_type",
-          "description": "<p>The type of pricing model used by the budget. Determines how <code>budget_product_sku</code> is interpreted.</p>\n<ul>\n<li><code>BundlePricing</code>: Covers all AI credit SKUs. Set <code>budget_product_sku</code> to <code>ai_credits</code>.</li>\n<li><code>ProductPricing</code>: Covers all SKUs that belong to a product. Set <code>budget_product_sku</code> to a product such as <code>actions</code> or <code>packages</code>.</li>\n<li><code>SkuPricing</code>: Covers a single, specific SKU. Set <code>budget_product_sku</code> to a SKU such as <code>actions_linux</code>.</li>\n</ul>"
-        },
-        {
-          "type": "string",
-          "name": "budget_product_sku",
-          "description": "<p>A single product or SKU that will be covered in the budget</p>"
-        },
-        {
-          "type": "string",
-          "name": "user",
-          "description": "<p>The username of the user for <code>user</code> scope budgets.</p>"
-        },
-        {
           "type": "string or null or integer",
           "name": "expires_at",
-          "description": "<p>The date the budget will expire in <code>YYYY-MM-DD</code> format. Only dates in the future are accepted.\nIf not set, the budget will not expire. Setting to <code>null</code> or <code>0</code> will remove the expiration date from a budget if set.</p>\n<p>Only supported for budgets with <code>budget_scope</code> of <code>user</code></p>"
+          "description": "<p>The date the budget will expire in <code>YYYY-MM-DD</code> format. Only dates in the future are accepted.\nIf not set, the budget will not expire. Setting to <code>null</code> or <code>0</code> will remove the expiration date from a budget if set.</p>\n<p>Only supported for existing user-scoped budgets.</p>"
         }
       ],
       "descriptionHTML": "<p>Updates an existing budget for an organization. The authenticated user must be an organization admin or billing manager.</p>",
@@ -1431,7 +1410,7 @@
             "description": "<p>Response when getting a billing AI credit usage report</p>",
             "example": {
               "timePeriod": {
-                "year": 2025
+                "year": 2026
               },
               "organization": "GitHub",
               "usageItems": [
@@ -1446,7 +1425,13 @@
                   "discountQuantity": 0,
                   "discountAmount": 0,
                   "netQuantity": 100,
-                  "netAmount": 1
+                  "netAmount": 1,
+                  "tokenInput": 300,
+                  "tokenOutput": 120,
+                  "tokenImageInput": 0,
+                  "tokenImageOutput": 0,
+                  "tokenCacheRead": 80,
+                  "tokenCacheWrite": 20
                 }
               ]
             },
@@ -1537,6 +1522,42 @@
                       "netAmount": {
                         "type": "number",
                         "description": "Net amount of the usage line item."
+                      },
+                      "tokenInput": {
+                        "type": "integer",
+                        "format": "int64",
+                        "minimum": 0,
+                        "description": "Raw input tokens, without pricing or discount adjustments."
+                      },
+                      "tokenOutput": {
+                        "type": "integer",
+                        "format": "int64",
+                        "minimum": 0,
+                        "description": "Raw output tokens, without pricing or discount adjustments."
+                      },
+                      "tokenImageInput": {
+                        "type": "integer",
+                        "format": "int64",
+                        "minimum": 0,
+                        "description": "Raw image input tokens, without pricing or discount adjustments."
+                      },
+                      "tokenImageOutput": {
+                        "type": "integer",
+                        "format": "int64",
+                        "minimum": 0,
+                        "description": "Raw image output tokens, without pricing or discount adjustments."
+                      },
+                      "tokenCacheRead": {
+                        "type": "integer",
+                        "format": "int64",
+                        "minimum": 0,
+                        "description": "Raw cache read tokens, without pricing or discount adjustments."
+                      },
+                      "tokenCacheWrite": {
+                        "type": "integer",
+                        "format": "int64",
+                        "minimum": 0,
+                        "description": "Raw cache creation tokens, excluding extended cache creation."
                       }
                     },
                     "required": [
@@ -2375,7 +2396,7 @@
             "description": "<p>Response when getting a billing AI credit usage report</p>",
             "example": {
               "timePeriod": {
-                "year": 2025
+                "year": 2026
               },
               "user": "monalisa",
               "usageItems": [
@@ -2390,7 +2411,13 @@
                   "discountQuantity": 0,
                   "discountAmount": 0,
                   "netQuantity": 100,
-                  "netAmount": 1
+                  "netAmount": 1,
+                  "tokenInput": 300,
+                  "tokenOutput": 120,
+                  "tokenImageInput": 0,
+                  "tokenImageOutput": 0,
+                  "tokenCacheRead": 80,
+                  "tokenCacheWrite": 20
                 }
               ]
             },
@@ -2477,6 +2504,42 @@
                       "netAmount": {
                         "type": "number",
                         "description": "Net amount of the usage line item."
+                      },
+                      "tokenInput": {
+                        "type": "integer",
+                        "format": "int64",
+                        "minimum": 0,
+                        "description": "Raw input tokens, without pricing or discount adjustments."
+                      },
+                      "tokenOutput": {
+                        "type": "integer",
+                        "format": "int64",
+                        "minimum": 0,
+                        "description": "Raw output tokens, without pricing or discount adjustments."
+                      },
+                      "tokenImageInput": {
+                        "type": "integer",
+                        "format": "int64",
+                        "minimum": 0,
+                        "description": "Raw image input tokens, without pricing or discount adjustments."
+                      },
+                      "tokenImageOutput": {
+                        "type": "integer",
+                        "format": "int64",
+                        "minimum": 0,
+                        "description": "Raw image output tokens, without pricing or discount adjustments."
+                      },
+                      "tokenCacheRead": {
+                        "type": "integer",
+                        "format": "int64",
+                        "minimum": 0,
+                        "description": "Raw cache read tokens, without pricing or discount adjustments."
+                      },
+                      "tokenCacheWrite": {
+                        "type": "integer",
+                        "format": "int64",
+                        "minimum": 0,
+                        "description": "Raw cache creation tokens, excluding extended cache creation."
                       }
                     },
                     "required": [

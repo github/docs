@@ -9,7 +9,6 @@ The `src/links` directory manages:
 - **Link Validation**: Ensuring all internal and external links in the documentation are valid.
 - **Link Maintenance**: Automated tools to update links when pages are moved or renamed.
 - **User Experience**: Components like "Hover Cards" that provide context when users hover over internal links.
-- **Compliance**: Checking for specific link patterns (e.g., `github/github` links).
 
 ## Architecture
 
@@ -24,7 +23,6 @@ The `src/links` directory manages:
 - **`extract-links.ts`**: Pulls links out of content files. Shared by all the checkers.
 - **`page-anchors.ts`** and **`heading-anchors.ts`**: Compute the anchors a page exposes, so `#fragment` links can be validated. `heading-anchors.ts` strips inline Markdown from a heading before computing its slug.
 - **`cross-page-anchors.ts`**: Tracks `/some/path#fragment` links found while scanning, so they can be resolved once every page's anchors are known.
-- **`validate-docs-urls.ts`**: Validates URLs that point at docs.github.com.
 - **`validate-redirected-fragment.ts`**: When `update-internal-links` rewrites a link's path via a redirect, checks that the original fragment still exists at the new destination.
 - **`link-report.ts`**: Builds the reports the checkers post to pull requests and issues.
 - **`update-internal-links.ts`**: The core logic for refactoring links. It parses Markdown/Liquid, identifies links, and updates their `href` or title based on a provided map of changes. It handles:
@@ -37,8 +35,7 @@ The `src/links` directory manages:
 
 - **`check-links-pr.ts`**: Fast validation of internal links in changed files. Built to finish in under 10 minutes on a typical PR.
 - **`check-links-internal.ts`**: Comprehensive check of all internal links across every version and language. Runs on a schedule.
-- **`check-links-external.ts`**: Validates external URLs, with aggressive caching to keep the cost down. Runs on a schedule.
-- **`check-github-github-links.ts`**: Ensures that we don't accidentally link to private `github/github` URLs in public documentation.
+- **`check-links-external.ts`**: Validates external URLs in content files and reusables, with aggressive caching to keep the cost down. Runs on a schedule.
 - **`update-internal-links.ts`**: A CLI wrapper around the library function to perform bulk updates on the content files.
 
 ## Setup & Usage
@@ -68,12 +65,6 @@ npm run check-links-external
 npm run check-links-external -- --max 100
 ```
 
-Links into `github/github`:
-
-```bash
-npm run check-github-github-links
-```
-
 ### Updating Links
 
 If you have moved content or changed titles and need to update references:
@@ -86,19 +77,17 @@ This script typically relies on the state of the `content` directory to determin
 
 ## Automation
 
-| Workflow                       | Runs               |
-| ------------------------------ | ------------------ |
-| `link-check-on-pr.yml`         | Every pull request |
-| `link-check-internal.yml`      | Mondays, 16:20 UTC |
-| `link-check-external.yml`      | Mondays, 16:20 UTC |
-| `link-check-github-github.yml` | Mondays, 16:20 UTC |
+| Workflow                  | Runs               |
+| ------------------------- | ------------------ |
+| `link-check-on-pr.yml`    | Every pull request |
+| `link-check-internal.yml` | Mondays, 16:20 UTC |
+| `link-check-external.yml` | Mondays, 16:20 UTC |
 
 See [`lib/README.md`](lib/README.md) for how to investigate and triage a broken link report.
 
 ## Dependencies
 
-- **`cheerio`**: Used by `validate-docs-urls.ts` to parse HTML.
-- **`src/frame`**: Uses `cookies` and other utilities for request context.
+- **`src/frame`**: Uses `warmServer` to load pages and redirects for internal link checks, plus page-data, frontmatter, and path utilities for `update-internal-links`.
 
 ## Ownership
 

@@ -8,4 +8,5 @@ versions:
   ghec: '*'
 children:
   - /comparing-githubs-rest-api-and-graphql-api
+  - /api-versions
 ---

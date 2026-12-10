@@ -1,8 +1,9 @@
 import React from 'react'
-import cx from 'classnames'
+import cx from 'clsx'
 import GithubSlugger from 'github-slugger'
 
 import { HeadingLink } from '@/frame/components/article/HeadingLink'
+import { Link } from '@/frame/components/Link'
 import { RenderedHTML } from '@/frame/components/ui/RenderedHTML/RenderedHTML'
 import { ChangelogItemT } from './types'
 import styles from '@/frame/components/ui/MarkdownContent/MarkdownContent.module.scss'
@@ -11,6 +12,15 @@ type Props = {
   changelogItems: ChangelogItemT[]
   years?: number[]
   currentYear?: number
+}
+
+// Preview titles store Markdown links to a removed page, so show only the link text.
+// "The [Checks preview](/graphql/overview/schema-previews#checks-preview) includes these changes:"
+// becomes "The Checks preview includes these changes:".
+const MARKDOWN_LINK = /\[([^\]]+)\]\([^)\s]+\)/g
+
+function ChangeTitle({ title }: { title: string }) {
+  return <p>{title.replace(MARKDOWN_LINK, '$1')}</p>
 }
 
 function YearNav({ years, currentYear }: { years: number[]; currentYear: number }) {
@@ -22,9 +32,14 @@ function YearNav({ years, currentYear }: { years: number[]; currentYear: number 
             {year}
           </span>
         ) : (
-          <a key={year} className="mr-3" href={String(year)}>
+          <Link
+            key={year}
+            className="mr-3"
+            href={`/graphql/overview/changelog/${year}`}
+            makeAbsolute
+          >
             {year}
-          </a>
+          </Link>
         ),
       )}
     </nav>
@@ -43,19 +58,21 @@ export function Changelog({ changelogItems, years, currentYear }: Props) {
         <HeadingLink as="h2" slug={slug}>
           {heading}
         </HeadingLink>
-        {(item.schemaChanges || []).map((change, changeIndex) => (
-          <React.Fragment key={changeIndex}>
-            <p>{change.title}</p>
-            <ul>
-              {change.changes.map((changeItem) => (
-                <RenderedHTML as="li" key={changeItem} html={changeItem} />
-              ))}
-            </ul>
-          </React.Fragment>
-        ))}
+        {(item.schemaChanges || [])
+          .filter((change) => change.changes.length > 0)
+          .map((change, changeIndex) => (
+            <React.Fragment key={changeIndex}>
+              <ChangeTitle title={change.title} />
+              <ul>
+                {change.changes.map((changeItem) => (
+                  <RenderedHTML as="li" key={changeItem} html={changeItem} />
+                ))}
+              </ul>
+            </React.Fragment>
+          ))}
         {(item.previewChanges || []).map((change, changeIndex) => (
           <React.Fragment key={changeIndex}>
-            <p>{change.title}</p>
+            <ChangeTitle title={change.title} />
             <ul>
               {change.changes.map((changeItem) => (
                 <RenderedHTML as="li" key={changeItem} html={changeItem} />
@@ -65,7 +82,7 @@ export function Changelog({ changelogItems, years, currentYear }: Props) {
         ))}
         {(item.upcomingChanges || []).map((change, changeIndex) => (
           <React.Fragment key={changeIndex}>
-            <p>{change.title}</p>
+            <ChangeTitle title={change.title} />
             <ul>
               {change.changes.map((changeItem) => (
                 <RenderedHTML as="li" key={changeItem} html={changeItem} />

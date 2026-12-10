@@ -1,8 +1,4 @@
-import crypto from 'crypto'
-import fs from 'fs/promises'
-
 import { isRequestError, retryingGithub } from '@/workflows/github'
-import { octoSecondaryRatelimitRetry } from '@/workflows/secondary-ratelimit-retry'
 const github = retryingGithub()
 
 // https://docs.github.com/rest/reference/git#get-a-reference
@@ -20,7 +16,7 @@ export async function getCommitSha(owner: string, repo: string, ref: string) {
   }
 }
 
-// based on https://docs.github.com/rest/reference/git#get-a-reference
+// https://docs.github.com/rest/reference/git#get-a-reference
 export async function hasMatchingRef(owner: string, repo: string, ref: string) {
   try {
     await github.git.getRef({
@@ -64,8 +60,6 @@ export async function getTree(owner: string, repo: string, ref: string) {
       tree_sha: treeSha,
       recursive: 'true',
     })
-    // only return files that match the patterns in allowedPaths
-    // skip actions/changes files
     return data.tree
   } catch (err) {
     console.log('error getting tree', owner, repo, ref)
@@ -80,7 +74,6 @@ export async function getContentsForBlob(owner: string, repo: string, sha: strin
     repo,
     file_sha: sha,
   })
-  // decode blob contents
   return Buffer.from(data.content, 'base64').toString()
 }
 
@@ -91,7 +84,6 @@ export async function getContents(owner: string, repo: string, ref: string, path
   if (!('content' in data) || !data.content) {
     return await getContentsForBlob(owner, repo, data.sha)
   }
-  // decode Base64 encoded contents
   return Buffer.from(data.content, 'base64').toString()
 }
 
@@ -103,7 +95,6 @@ export async function getContentAndData(owner: string, repo: string, ref: string
     'content' in data && data.content
       ? Buffer.from(data.content, 'base64').toString()
       : await getContentsForBlob(owner, repo, data.sha)
-  // decode Base64 encoded contents
   return { content, blobSha: data.sha }
 }
 
@@ -156,92 +147,6 @@ export async function createIssueComment(
   }
 }
 
-// Search for a string in a file in code and return the array of paths to files that contain string
-export async function getPathsWithMatchingStrings(
-  strArr: string[],
-  org: string,
-  repo: string,
-  { cache = true, forceDownload = false } = {},
-) {
-  const perPage = 100
-  const paths = new Set()
-
-  for (const str of strArr) {
-    try {
-      const q = `q=${str}+in:file+repo:${org}/${repo}`
-      let currentPage = 1
-      let totalCount = 0
-      let currentCount = 0
-
-      do {
-        const data = await searchCode(q, perPage, currentPage, cache, forceDownload)
-        data.items.map((el: { path: string }) => paths.add(el.path))
-        totalCount = data.total_count
-        currentCount += data.items.length
-        currentPage++
-      } while (currentCount < totalCount)
-    } catch (err) {
-      console.log(`error searching for ${str} in ${org}/${repo}`)
-      throw err
-    }
-  }
-
-  return paths
-}
-
-async function searchCode(
-  q: string,
-  perPage: number,
-  currentPage: number,
-  cache = true,
-  forceDownload = false,
-) {
-  const cacheKey = `searchCode-${q}-${perPage}-${currentPage}`
-  const tempFilename = `/tmp/searchCode-${crypto
-    .createHash('md5')
-    .update(cacheKey)
-    .digest('hex')}.json`
-
-  if (!forceDownload && cache) {
-    try {
-      return JSON.parse(await fs.readFile(tempFilename, 'utf8'))
-    } catch (error: unknown) {
-      if (
-        error instanceof Error &&
-        'code' in error &&
-        (error as NodeJS.ErrnoException).code === 'ENOENT'
-      ) {
-        console.log(`Cache miss on ${tempFilename} (${cacheKey})`)
-      } else {
-        throw error
-      }
-    }
-  }
-
-  try {
-    const { data } = await octoSecondaryRatelimitRetry(() =>
-      github.rest.search.code({
-        q,
-        per_page: perPage,
-        page: currentPage,
-      }),
-    )
-    if (cache) {
-      await fs.writeFile(tempFilename, JSON.stringify(data))
-      console.log(`Wrote search results to ${tempFilename}`)
-    }
-
-    return data
-  } catch (err) {
-    console.log(`error searching for ${q} in code`)
-    throw err
-  }
-}
-
-// Recursively gets the contents of a directory within a repo. Returns an
-// array of file contents. This function could be modified to return an array
-// of objects that include the path and the content of the file if needed
-// in the future.
 export async function getDirectoryContents(
   owner: string,
   repo: string,
@@ -260,7 +165,6 @@ export async function getDirectoryContents(
         const blobContents = await getContentsForBlob(owner, repo, blob.sha)
         files.push({ path: blob.path, content: blobContents })
       } else {
-        // decode Base64 encoded contents
         const decodedContent = Buffer.from(blob.content, 'base64').toString()
         files.push({ path: blob.path, content: decodedContent })
       }

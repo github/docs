@@ -13,6 +13,8 @@ Certain types of files are excluded from {% data variables.copilot.copilot_code-
 
 If you include any of these files in a pull request, {% data variables.copilot.copilot_code-review_short %} will not consider the file when carrying out the review. Similarly, using {% data variables.copilot.copilot_code-review_short %} on one of these files in your IDE, will not generate review comments.
 
+On {% data variables.product.prodname_dotcom_the_website %}, when a dependency scan is enabled, {% data variables.copilot.copilot_code-review_short %} can review `requirements.txt`, `build.sbt`, `build.gradle`, and `build.gradle.kts` in the repository root. See [AUTOTITLE](/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review#dependency-scans).
+
 This is an example of some of the files that are excluded from {% data variables.copilot.copilot_code-review_short %}:
 
 * `.gitignore`

@@ -4,6 +4,7 @@ intro: 'Review common issues and solutions for issues that may impact the upgrad
 versions:
   ghes: '*'
 children:
+  - /recovering-from-the-mssql-cu28-update
   - /restoring-from-a-failed-upgrade
   - /known-issues-with-upgrades-to-your-instance
   - /rotating-the-signing-key-for-upgrade-packages

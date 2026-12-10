@@ -9,6 +9,8 @@ permissions: Enterprise owners
 audience:
   - driver
 contentType: how-tos
+docsTeamMetrics:
+  - code-quality
 allowTitleToDifferFromFilename: true
 redirect_from:
   - /code-security/code-quality/how-tos/allow-in-enterprise
@@ -18,8 +20,6 @@ category:
 
 > [!NOTE]
 > {% data variables.product.prodname_code_quality_short %} has its own standalone enterprise policies. Access was previously controlled by your {% data variables.product.prodname_AS %} policies, and those existing settings are automatically applied to the new {% data variables.product.prodname_code_quality_short %} policies.
-
-{% data reusables.code-quality.agentic-autofix-preview-note %}
 
 When you allow {% data variables.product.prodname_code_quality_short %} for an organization and set the repository admin policy to **Allowed**, repository administrators can enable {% data variables.product.prodname_code_quality_short %} scans and all associated capabilities, including bulk agentic remediation with {% data variables.product.prodname_copilot_short %}. There is no separate policy for agentic remediation.
 

@@ -1,11 +1,10 @@
 name: Triage new pull requests
 
-# **What it does**: Adds triage label to new pull requests in the open source repository.
-# **Why we have it**: Update project board for new pull requests for triage.
-# **Who does it impact**: Docs open source.
+# Labels opened or reopened public docs pull requests for triage,
+# unless a persona label already routed them to a team review board.
 
 on:
-  # Needed in lieu of `pull_request` so that PRs from a fork can be triaged.
+  # pull_request_target lets PRs from forks be triaged.
   pull_request_target:
     types:
       - reopened
@@ -20,14 +19,33 @@ jobs:
   triage_pulls:
     if: ${{ github.repository == 'github/docs' }}
     runs-on: ubuntu-latest
-
+    # Share this group with the persona workflow so jobs for an item run one at a time against live labels.
+    concurrency:
+      group: triage-label-${{ github.event.pull_request.number }}
+      cancel-in-progress: false
+      queue: max
     steps:
       - name: Check out repo
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
 
       - uses: ./.github/actions/node-npm-setup
 
+      - name: Check for persona labels
+        id: persona
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            // Skip items that a persona label routed to a team review board, including labels added after the event fired.
+            const labels = await github.paginate(github.rest.issues.listLabelsOnIssue, {
+              ...context.repo,
+              issue_number: context.issue.number,
+              per_page: 100,
+            })
+            const personaLabels = ['builder persona', 'driver persona']
+            core.setOutput('labeled', labels.some((label) => personaLabels.includes(label.name)))
+
       - name: Label new pull requests with 'triage'
+        if: steps.persona.outputs.labeled != 'true'
         uses: ./.github/actions/labeler
         with:
           addLabels: 'triage'

@@ -5,17 +5,13 @@ intro: Learn the core concepts that you'll need to understand {% data variables.
 versions:
   feature: copilot
 children:
-  - /completions
-  - /chat
-  - /agents
-  - /about-cloud-and-local-sandboxes
-  - /prompting
-  - /context
-  - /tools
+  - /copilot-surfaces
+  - /agent-capabilities
+  - /prompting-and-context
+  - /customizations
   - /models
   - /billing-and-usage
-  - /network-settings
+  - /security-governance-and-network-settings
   - /enterprise
 contentType: concepts
 ---
-

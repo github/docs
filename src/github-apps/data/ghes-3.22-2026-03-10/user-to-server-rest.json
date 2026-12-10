@@ -1,24 +1,6 @@
 {
   "actions": [
     {
-      "slug": "get-github-actions-cache-usage-for-an-enterprise",
-      "subcategory": "cache",
-      "verb": "get",
-      "requestPath": "/enterprises/{enterprise}/actions/cache/usage"
-    },
-    {
-      "slug": "get-github-actions-cache-usage-policy-for-an-enterprise",
-      "subcategory": "cache",
-      "verb": "get",
-      "requestPath": "/enterprises/{enterprise}/actions/cache/usage-policy"
-    },
-    {
-      "slug": "set-github-actions-cache-usage-policy-for-an-enterprise",
-      "subcategory": "cache",
-      "verb": "patch",
-      "requestPath": "/enterprises/{enterprise}/actions/cache/usage-policy"
-    },
-    {
       "slug": "get-github-actions-cache-usage-for-an-organization",
       "subcategory": "cache",
       "verb": "get",
@@ -1103,6 +1085,18 @@
       "subcategory": "installations",
       "verb": "get",
       "requestPath": "/user/installations/{installation_id}/repositories"
+    },
+    {
+      "slug": "add-a-repository-to-an-app-installation",
+      "subcategory": "installations",
+      "verb": "put",
+      "requestPath": "/user/installations/{installation_id}/repositories/{repository_id}"
+    },
+    {
+      "slug": "remove-a-repository-from-an-app-installation",
+      "subcategory": "installations",
+      "verb": "delete",
+      "requestPath": "/user/installations/{installation_id}/repositories/{repository_id}"
     }
   ],
   "billing": [
@@ -2153,10 +2147,10 @@
       "requestPath": "/enterprises/{enterprise}/apps/organizations/{org}/installations/{installation_id}/repositories/remove"
     },
     {
-      "slug": "get-the-audit-log-for-an-enterprise",
-      "subcategory": "audit-log",
+      "slug": "list-push-rule-bypass-requests-within-an-enterprise",
+      "subcategory": "bypass-requests",
       "verb": "get",
-      "requestPath": "/enterprises/{enterprise}/audit-log"
+      "requestPath": "/enterprises/{enterprise}/bypass-requests/push-rules"
     },
     {
       "slug": "get-organization-custom-properties-schema-for-an-enterprise",
@@ -2237,10 +2231,16 @@
       "requestPath": "/enterprises/{enterprise}/properties/schema/{custom_property_name}"
     },
     {
-      "slug": "get-github-advanced-security-active-committers-for-an-enterprise",
-      "subcategory": "licensing",
+      "slug": "get-enterprise-ruleset-history",
+      "subcategory": "rules",
       "verb": "get",
-      "requestPath": "/enterprises/{enterprise}/settings/billing/advanced-security"
+      "requestPath": "/enterprises/{enterprise}/rulesets/{ruleset_id}/history"
+    },
+    {
+      "slug": "get-enterprise-ruleset-version",
+      "subcategory": "rules",
+      "verb": "get",
+      "requestPath": "/enterprises/{enterprise}/rulesets/{ruleset_id}/history/{version_id}"
     },
     {
       "slug": "list-pre-receive-hooks-for-an-organization",

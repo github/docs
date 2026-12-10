@@ -1,10 +1,7 @@
 name: Notify release PMs
 
-# **What it does**: Posts review notification comments on release issues
-# in github/releases for generated GHES release notes.
-# **Why we have it**: So comments are always posted by docs-bot, without
-# needing to distribute a PAT to individual team members.
-# **Who does it impact**: Docs content (GHES release DRIs).
+# Docs-bot posts generated GHES release-note review comments on github/releases issues
+# so PMs do not need a shared PAT.
 
 on:
   workflow_dispatch:
@@ -40,6 +37,10 @@ permissions:
 
 jobs:
   notify:
+    permissions:
+      contents: read
+      pull-requests: read
+      id-token: write
     name: Notify release PMs
     if: github.repository == 'github/docs-internal'
     runs-on: ubuntu-latest
@@ -58,7 +59,19 @@ jobs:
         with:
           ref: ${{ steps.pr-ref.outputs.ref }}
 
-      - uses: ./.github/actions/node-npm-setup
+      - name: Checkout workflow setup action
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          ref: ${{ github.workflow_sha }}
+          path: .workflow-actions
+          sparse-checkout: .github/actions/node-npm-setup-cfs
+          persist-credentials: false
+
+      - uses: ./.workflow-actions/.github/actions/node-npm-setup-cfs
+        with:
+          registry: ${{ vars.CFS_NPM_REGISTRY }}
+          tenant-id: ${{ vars.CFS_GITHUBAZURE_TENANT_ID }}
+          reader-client-id: ${{ vars.CFS_GITHUBAZURE_READER_CLIENT_ID }}
 
       - name: Post notification comments
         env:

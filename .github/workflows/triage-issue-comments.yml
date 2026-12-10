@@ -1,8 +1,6 @@
 name: Triage new issue comments
 
-# **What it does**: Adds label triage to new issue comments in the open source repository.
-# **Why we have it**: Update open source project board for review.
-# **Who does it impact**: Docs open source.
+# Labels public issues for triage when external contributors add new comments.
 
 on:
   issue_comment:
@@ -17,6 +15,11 @@ jobs:
   triage-issue-comments:
     if: ${{ github.repository == 'github/docs' && !github.event.issue.pull_request }}
     runs-on: ubuntu-latest
+    # Share this group with the persona workflow so its triage removal can't interleave with this label check.
+    concurrency:
+      group: triage-label-${{ github.event.issue.number }}
+      cancel-in-progress: false
+      queue: max
 
     steps:
       - name: Check if the event originated from a team member

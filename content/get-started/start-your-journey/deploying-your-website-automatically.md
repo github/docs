@@ -28,18 +28,18 @@ Your feature is merged, so now you can share it. In this tutorial, you'll set up
 Set up {% data variables.product.prodname_pages %} to host your site, and use {% data variables.product.prodname_actions %} to build and publish it.
 
 1. On {% data variables.product.github %}, navigate to your `stargazers-log` repository.
-1. Under your repository name, click **Settings**.
-1. In the sidebar, in the "Code and automation" section, click **Pages**.
-1. Under "Build and deployment", from the **Source** dropdown, select **{% data variables.product.prodname_actions %}**.
+{% data reusables.repositories.sidebar-settings %}
+{% data reusables.pages.sidebar-pages %}
+1. Under "Build and deployment", under "Source", select **{% data variables.product.prodname_actions %}**.
 
-Leave the other settings at their defaults. Next, you'll create **your own workflow** to build and deploy your site automatically.
+Leave the other settings at their defaults. You don't need to use any of the suggested workflows that {% data variables.product.github %} shows. Next, you'll create your own workflow to build and deploy your site automatically.
 
 ## Creating a deployment workflow
 
 A workflow is a set of automated steps that {% data variables.product.prodname_actions %} runs for you. Add one that builds and deploys your site whenever you push to `main`.
 
 1. In your repository, create a file named `.github/workflows/deploy.yml`.
-    1. On the main page of your `stargazers-log` repository above the list of files, click **{% octicon "plus" aria-hidden="true" aria-label="plus" %}**, then click **{% octicon "plus" aria-hidden="true" aria-label="plus" %} Create new file**.
+    1. On the main page of your `stargazers-log` repository, above the list of files, select **Add file**, then click **Create new file**.
     1. In the file name field, type `.github/workflows/deploy.yml`.
 1. Add the following workflow content.
 
@@ -85,7 +85,8 @@ A workflow is a set of automated steps that {% data variables.product.prodname_a
    {%- endif %}
    ```
 
-1. Commit the file directly to the `main` branch.
+1. Click **Commit changes**.
+1. In the dialog that opens, keep the default option to commit directly to the `main` branch, then click **Commit changes**.
 
 ## Understanding the workflow
 
@@ -124,6 +125,6 @@ Across this series, you built a complete software project and practiced the {% d
 
 * Expand your understanding of Git and {% data variables.product.github %}. For more information, see [AUTOTITLE](/get-started/start-your-journey/git-and-github-learning-resources).
 * Explore {% data variables.copilot.copilot_chat_short %} to learn faster and get help as you code. For more information, see [AUTOTITLE]({% ifversion ghes %}/enterprise-cloud@latest{% endif %}/copilot/concepts/chat){% ifversion ghes %} in the {% data variables.product.prodname_ghe_cloud %} documentation{% endif %}.
-* Go deeper with AI and learn how agents can act like a practical coding partner by turning ideas into small actionable steps, generating examples, and handling repetitive work. For more information, see [AUTOTITLE]({% ifversion ghes %}/enterprise-cloud@latest{% endif %}/copilot/concepts/agents){% ifversion ghes %} in the {% data variables.product.prodname_ghe_cloud %} documentation{% endif %}.
+* Go deeper with AI and learn how agents can act like a practical coding partner by turning ideas into small actionable steps, generating examples, and handling repetitive work. For more information, see [AUTOTITLE]({% ifversion ghes %}/enterprise-cloud@latest{% endif %}/copilot/concepts/agent-capabilities){% ifversion ghes %} in the {% data variables.product.prodname_ghe_cloud %} documentation{% endif %}.
 * Learn more about automating your software projects with {% data variables.product.prodname_actions %} workflows. For more information, see [AUTOTITLE](/actions/get-started/understand-github-actions).
 * Add a custom domain or explore more ways to publish your website with {% data variables.product.prodname_pages %}. For more information, see [AUTOTITLE](/pages/getting-started-with-github-pages).

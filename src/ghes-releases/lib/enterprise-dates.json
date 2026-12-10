@@ -247,19 +247,19 @@
   },
   "3.17": {
     "releaseDate": "2025-05-13",
-    "deprecationDate": "2026-09-22",
+    "deprecationDate": "2026-09-24",
     "releaseCandidateDate": "2025-05-13",
     "generalAvailabilityDate": "2025-06-03"
   },
   "3.18": {
     "releaseDate": "2025-09-03",
-    "deprecationDate": "2026-10-14",
+    "deprecationDate": "2026-10-16",
     "releaseCandidateDate": "2025-09-03",
     "generalAvailabilityDate": "2025-10-14"
   },
   "3.19": {
     "releaseDate": "2025-12-02",
-    "deprecationDate": "2026-12-09",
+    "deprecationDate": "2027-01-06",
     "releaseCandidateDate": "2025-12-02",
     "generalAvailabilityDate": "2025-12-09"
   },
@@ -282,10 +282,10 @@
     "generalAvailabilityDate": "2026-09-08"
   },
   "3.23": {
-    "releaseDate": "2026-11-10",
-    "deprecationDate": "2027-12-08",
-    "releaseCandidateDate": "2026-11-10",
-    "generalAvailabilityDate": "2026-12-08"
+    "releaseDate": "2026-11-19",
+    "deprecationDate": "2027-12-10",
+    "releaseCandidateDate": "2026-11-19",
+    "generalAvailabilityDate": "2026-12-10"
   },
   "3.24": {
     "releaseDate": "2027-02-23",

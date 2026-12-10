@@ -1,0 +1,4 @@
+# Reference: github/ghes#15873
+# Phased upgrade execution with `ghe-upgrade --phase` (target package must be 3.21 or later)
+versions:
+  ghes: '>3.18'

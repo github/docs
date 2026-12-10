@@ -54,6 +54,8 @@ You can contact {% data variables.contact.enterprise_support %} through the {% d
 
 For more information, see [AUTOTITLE](/support/learning-about-github-support/about-github-premium-support).
 
+Select partners can purchase {% data variables.contact.partner_support %} to open support tickets on behalf of their customers. For more information, see [AUTOTITLE](/support/learning-about-github-support/github-partner-support).
+
 {% endif %}
 
 {% ifversion fpt or ghec %}
@@ -172,7 +174,7 @@ For urgent issues, we can help you in English 24 hours per day, 7 days per week,
 
 ### Holidays in Japan
 
-{% data variables.contact.enterprise_support %} does not provide Japanese-language support on December 28th through January 3rd as well as on the holidays listed in [国民の祝日について - 内閣府](https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html).
+{% data variables.contact.enterprise_support %} does not provide Japanese-language support on December 28th through January 4th as well as on the holidays listed in [国民の祝日について - 内閣府](https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html).
 
 {% data reusables.enterprise_enterprise_support.installing-releases %}
 

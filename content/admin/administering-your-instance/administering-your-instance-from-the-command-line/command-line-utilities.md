@@ -190,8 +190,6 @@ Flag | Description
 `--error-checks-only` | Only run high severity checks that should be treated as blocking errors.
 `--warning-checks-only` | Only run low severity checks that can be treated as warnings.
 
-{% ifversion ghes > 3.18 %}
-
 ### ghe-crypto
 
 This utility is used to verify and list {% data variables.enterprise.management_console %} `github-ssl` crypto settings for TLS and SSH connections.
@@ -275,8 +273,6 @@ ghe-crypto check ssh-ciphers chacha20-poly1305@openssh.com,aes256-gcm@openssh.co
 ```
 
 For more information about configuring cipher suites and cryptographic algorithms, see [AUTOTITLE](/admin/configuring-settings/hardening-security-for-your-enterprise/configuring-tls-and-ssh-ciphers).
-
-{% endif %}
 
 ### ghe-console
 
@@ -417,7 +413,7 @@ ghe-org-admin-promote -a
 
 ### ghe-reactivate-admin-login
 
-Use this command to immediately unlock the {% data variables.enterprise.management_console %} after an account lockout. To configure authentication policies for {% data variables.location.product_location %}, see [AUTOTITLE](/admin/configuring-settings/configuring-user-applications-for-your-enterprise/configuring-rate-limits#configuring-authentication-policy-rate-limits).
+Use this command to immediately unlock the {% data variables.enterprise.management_console %} after an account lockout. To configure authentication policies for {% data variables.location.product_location %}, see [AUTOTITLE](/admin/administering-your-instance/administering-your-instance-from-the-web-ui/managing-access-to-the-management-console#configuring-rate-limits-for-authentication-to-the-management-console).
 
 ```shell
 ghe-reactivate-admin-login
@@ -991,6 +987,8 @@ Flag | Description
 `-x/--exclude` | Exclude the local host.
 `--no-cache` | Exclude cache replicas.
 
+{% ifversion cluster-ha-replication %}
+
 ### ghe-cluster-repl-bootstrap
 
 This utility configures high availability replication to a secondary set of cluster nodes. For more information, see [AUTOTITLE](/admin/monitoring-and-managing-your-instance/configuring-clustering/configuring-high-availability-replication-for-a-cluster).
@@ -1014,6 +1012,8 @@ This utility displays the replication status for a cluster in a high availabilit
 ```shell
 ghe-cluster-repl-status
 ```
+
+{% endif %}
 
 ### ghe-cluster-set-password
 
@@ -1082,6 +1082,8 @@ This utility removes firewall rules from a cluster node that block all traffic t
 ghe-cluster-unblock-ip IP-ADDRESS
 ```
 
+{% ifversion cluster-ha-replication %}
+
 ### ghe-cluster-failover
 
 With the `ghe-cluster-failover` utility, you can fail over to your replica cluster. For more information, see [AUTOTITLE](/admin/monitoring-and-managing-your-instance/configuring-clustering/initiating-a-failover-to-your-replica-cluster).
@@ -1089,6 +1091,8 @@ With the `ghe-cluster-failover` utility, you can fail over to your replica clust
 ```shell
 ghe-cluster-failover
 ```
+
+{% endif %}
 
 ### ghe-dpages
 
@@ -1112,11 +1116,11 @@ ghe-dpages evacuate pages-server-UUID
 
 ### ghe-remove-node
 
-This utility removes a node from a cluster{% ifversion ghes > 3.17 %} or an additional node from a high availability (HA) configuration{% endif %}. For a planned replacement of a functional cluster node, set up the replacement node before using this command to remove the old node. For more information, see [AUTOTITLE](/admin/monitoring-and-managing-your-instance/configuring-clustering/replacing-a-cluster-node#replacing-a-functional-node).{% ifversion ghes > 3.17 %} For the required HA checks and verification steps, see [Removing an additional node](/admin/monitoring-and-managing-your-instance/additional-nodes/configuring-additional-nodes#removing-an-additional-node).{% endif %}
+This utility removes a node from a cluster or an additional node from a high availability (HA) configuration. For a planned replacement of a functional cluster node, set up the replacement node before using this command to remove the old node. For more information, see [AUTOTITLE](/admin/monitoring-and-managing-your-instance/configuring-clustering/replacing-a-cluster-node#replacing-a-functional-node). For the required HA checks and verification steps, see [Removing an additional node](/admin/monitoring-and-managing-your-instance/additional-nodes/configuring-additional-nodes#removing-an-additional-node).
 
 Before using this command for a planned removal, install the latest patch release for your feature release on every node. Every node must run the same exact release. Wait for any upgrade or configuration run to finish before starting removal. For emergency replacement of an unavailable cluster node, see [AUTOTITLE](/admin/monitoring-and-managing-your-instance/configuring-clustering/replacing-a-cluster-node#replacing-a-node-in-an-emergency).
 
-You must run this command from the primary MySQL node, which is typically the node designated as `mysql-master` in the cluster configuration file (`cluster.conf`).{% ifversion ghes > 3.17 %} In an HA configuration, run the command from the HA primary.{% endif %} You cannot remove the `mysql-master` or `redis-master` node. For more information, see [AUTOTITLE](/admin/monitoring-and-managing-your-instance/configuring-clustering/initializing-the-cluster#about-the-cluster-configuration-file).
+You must run this command from the primary MySQL node, which is typically the node designated as `mysql-master` in the cluster configuration file (`cluster.conf`). In an HA configuration, run the command from the HA primary. You cannot remove the `mysql-master` or `redis-master` node. For more information, see [AUTOTITLE](/admin/monitoring-and-managing-your-instance/configuring-clustering/initializing-the-cluster#about-the-cluster-configuration-file).
 
 ```shell
 ghe-remove-node HOSTNAME
@@ -1126,7 +1130,7 @@ The command does the following things:
 
 * Evacuates data from any data services running on the node, so that the remaining nodes contain copies of the data
 * Drains workloads from the node
-* Removes the node from the configuration.{% ifversion ghes > 3.17 %} If another non-primary node remains, the command runs `ghe-config-apply` and stops routing traffic to the removed node. If no non-primary node remains, the command removes cluster metadata and converts the primary to a standalone instance without running `ghe-config-apply`.{% else %} The command runs `ghe-config-apply` and stops routing traffic to the removed node.{% endif %}
+* Removes the node from the configuration. If another non-primary node remains, the command runs `ghe-config-apply` and stops routing traffic to the removed node. If no non-primary node remains, the command removes cluster metadata and converts the primary to a standalone instance without running `ghe-config-apply`.
 
 You can run the command with the following flags.
 
@@ -1136,7 +1140,7 @@ Flag | Description
 `-v/--verbose` | Prints additional information to the console.
 
 > [!NOTE]
-> {% ifversion ghes > 3.17 %}* In an HA configuration, you can use this command to remove an additional node. You cannot use it to remove the HA primary or a replica.{% endif %}
+> * In an HA configuration, you can use this command to remove an additional node. You cannot use it to remove the HA primary or a replica.
 >
 > * The target node must report `ready` in `nomad node status` to complete removal. The `--no-evacuate` flag does not remove an offline node from the configuration.
 > * This command does not support parallel execution. To remove multiple nodes, you must wait until this command has finished before running it for another node.
@@ -1168,6 +1172,8 @@ This utility allows you to evacuate all storage services before evacuating a clu
 ```shell
 ghe-storage evacuate storage-server-UUID
 ```
+
+{% ifversion ghes-node-eligibility-service-available %}
 
 ### nes
 
@@ -1229,6 +1235,8 @@ To manually update a node's eligibility for re-addition to the cluster:
 ```shell
 nes set-node-eligibility eligible HOSTNAME
 ```
+
+{% endif %}
 
 ## Git
 
@@ -1468,8 +1476,6 @@ Flag | Description
 
 ## High availability
 
-{% ifversion ghes > 3.17 %}
-
 ### ghe-repl-decommission
 
 This command decommissions the database entries for the node with the specified UUID. You run this command on the new primary after performing a failover to a replica node, to remove the decommissioned node's database entries. For more information, see [AUTOTITLE](/admin/monitoring-and-managing-your-instance/configuring-high-availability/initiating-a-failover-to-your-replica-appliance).
@@ -1477,8 +1483,6 @@ This command decommissions the database entries for the node with the specified 
 ```shell
 ghe-repl-decommission <UUID>
 ```
-
-{% endif %}
 
 ### ghe-repl-promote
 
@@ -1686,13 +1690,13 @@ GHE_LICENSE_FILE=/path/license ghe-license import
 
 ### elm
 
-`elm` is the command-line tool for {% data variables.product.prodname_elm %}, a tool for live migrations to {% data variables.enterprise.data_residency_site %}. See [AUTOTITLE](/migrations/elm/elm-cli-reference).
+`elm` is the command-line tool for {% data variables.product.prodname_elm %}, a tool for live migrations to {% data variables.enterprise.data_residency_site %}. See [AUTOTITLE](/migrations/elm/ghes-to-ghecom/elm-cli-reference).
 
 ## Security
 
 ### ghe-find-insecure-git-operations
 
-This utility searches your instance's logs and identifies Git operations over SSH that use insecure algorithms or hash functions, including DSA, RSA-SHA-1, HMAC-SHA-1, and CBC ciphers. You can use the output to support each client's transition to a more secure SSH connection. For more information, see [{% data variables.product.prodname_blog %}](https://github.blog/2022-06-28-improving-git-protocol-security-on-github-enterprise-server) and [AUTOTITLE](/admin/configuring-settings/hardening-security-for-your-enterprise/configuring-ssh-connections-to-your-instance).
+This utility searches your instance's logs and identifies Git operations over SSH that use insecure algorithms or hash functions, including DSA, RSA-SHA-1, HMAC-SHA-1, and CBC ciphers. You can use the output to support each client's transition to a more secure SSH connection. For more information, see [{% data variables.product.prodname_blog %}](https://blog.github.com/2022-06-28-improving-git-protocol-security-on-github-enterprise-server) and [AUTOTITLE](/admin/configuring-settings/hardening-security-for-your-enterprise/configuring-ssh-connections-to-your-instance).
 
 ```shell
 ghe-find-insecure-git-operations
@@ -2056,8 +2060,6 @@ We recommend writing to a file in `/data/user/tmp`.
 
 ## Database and storage
 
-{% ifversion ghes > 3.17 %}
-
 ### ghe-elasticsearch-watermarks
 
 This utility configures Elasticsearch disk watermark settings via API. This is an emergency break-glass solution that allows modification of watermark settings without requiring a configuration run.
@@ -2082,8 +2084,6 @@ To show current watermark settings:
 ```shell
 ghe-elasticsearch-watermarks status
 ```
-
-{% endif %}
 
 {% ifversion ghes > 3.20 %}
 
@@ -2165,8 +2165,6 @@ ghe-dep-graph-enable
 
 ## Monitoring
 
-{% ifversion ghes > 3.17 %}
-
 ### ghe-otelcol-validate
 
 This utility validates the OpenTelemetry Collector configuration file on {% data variables.location.product_location %}.
@@ -2174,5 +2172,3 @@ This utility validates the OpenTelemetry Collector configuration file on {% data
 ```shell
 ghe-otelcol-validate
 ```
-
-{% endif %}

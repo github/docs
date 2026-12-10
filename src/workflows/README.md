@@ -43,6 +43,55 @@ Many scripts are called from GitHub Actions workflows in `.github/workflows/`. T
 3. Require `GITHUB_TOKEN` environment variable
 4. Post results as PR comments or update PR/issue metadata
 
+Jobs that run only in `github/docs-internal` install npm packages through CFS with
+`.github/actions/node-npm-setup-cfs`. Shared jobs use `.github/actions/node-npm-setup`.
+
+GitHub employees install locally through [`gh cfs`](https://github.com/github/gh-cfs):
+
+```shell
+gh cfs -- npm ci --ignore-scripts
+npx husky src/workflows/husky
+```
+
+### Internal documentation feedback
+
+`.github/workflows/docs-feedback-internal.yml` runs only in `github/docs`, even
+though the workflow is maintained in `github/docs-internal` and mirrored publicly.
+Applying `docs-feedback-internal` to an issue or pull request records its title,
+description, author, and source link as a comment in the single internal feedback
+tracker, then posts a public handoff explanation and closes the source. It does
+not copy the conversation or code changes, and never includes the private tracker
+link in the public handoff comment.
+
+The workflow requires `DOCS_BOT_PAT_BASE` in `github/docs` with permission to read
+and comment on issues in `github/technical-content`. The repository's
+`GITHUB_TOKEN` comments on and closes the public source with `issues: write` and
+`pull-requests: write`. Fork pull requests use `pull_request_target` without
+checking out or executing contributor code.
+
+Keep the tracker configured in the workflow open. If recording fails, the source
+is not closed. Rerun a failed workflow to retry the handoff. Per-source concurrency
+and comment markers prevent duplicate entries on reruns or when a label is removed
+and reapplied. Descriptions longer than 60,000 characters are explicitly truncated
+with a link back to the full source.
+
+### Cancelling invalid public PR runs
+
+The invalid-label workflow closes rejected public issues and pull requests. For
+PRs, it also requests cancellation of an explicit list of CI and advisory
+workflows on the current head commit. It matches the source repository and branch
+because fork runs can omit PR associations. Rejection, recovery, cleanup, and
+Repo Sync workflows are not cancellation targets. Review guidance and
+maintainer-edit notices also keep running because reopening a PR does not
+retrigger them. Cancellation is skipped if the PR no longer has `invalid` or has
+the `skip-spammy-check` recovery label. Logs report the head commit, runs found,
+per-run skip reasons and cancellation requests, and a final count of requests,
+cancellation conflicts, and skipped runs.
+
+This is best-effort cancellation of existing runs, not an acceptance gate.
+Later runs, duplicate rejection comments, and in-flight issue workflows are not
+prevented. Internal workflows are unchanged.
+
 ## Data & External Dependencies
 
 ### Data inputs
@@ -97,4 +146,3 @@ When adding a new script:
 
 ### Planned work
 - Standardize error handling and logging across scripts
-

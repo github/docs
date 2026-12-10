@@ -1,13 +1,17 @@
 name: Index autocomplete search in Elasticsearch
 
-# **What it does**: Indexes AI search autocomplete data into Elasticsearch.
-# **Why we have it**: So we can power the APIs for AI search autocomplete.
-# **Who does it impact**: docs-engineering
+# Keep Elasticsearch autocomplete data current for AI search APIs.
 
 on:
   workflow_dispatch:
   schedule:
-    - cron: '20 16 * * 1-5' # Run Mon-Fri at 16:20 UTC / 8:20 PST
+    - cron: '20 16 * * 1-5'
+  # The GHES autocomplete index name uses the latest GHES release, so build the new index when releases change.
+  push:
+    branches:
+      - main
+    paths:
+      - 'src/versions/lib/enterprise-server-releases.ts'
   pull_request:
     paths:
       - .github/workflows/index-autocomplete-search.yml
@@ -17,15 +21,27 @@ on:
 permissions:
   contents: read
 
+# Production runs share indexes, and updateAlias deletes other runs' in-progress indexes, so run them one at a time.
+concurrency:
+  group: "${{ github.workflow }} @ ${{ github.event_name == 'pull_request' && github.head_ref || 'production' }}"
+  cancel-in-progress: false
+
 jobs:
   index-autocomplete-elasticsearch:
+    permissions:
+      contents: read
+      id-token: write
     if: ${{ github.repository == 'github/docs-internal' }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
 
-      - uses: ./.github/actions/node-npm-setup
+      - uses: ./.github/actions/node-npm-setup-cfs
+        with:
+          registry: ${{ vars.CFS_NPM_REGISTRY }}
+          tenant-id: ${{ vars.CFS_GITHUBAZURE_TENANT_ID }}
+          reader-client-id: ${{ vars.CFS_GITHUBAZURE_READER_CLIENT_ID }}
 
       - uses: ./.github/actions/setup-elasticsearch
         if: ${{ github.event_name == 'pull_request' }}
@@ -35,6 +51,7 @@ jobs:
           token: ${{ secrets.DOCS_BOT_PAT_BASE }}
           repository: github/docs-internal-data
           path: docs-internal-data
+          persist-credentials: false
 
       - name: Check that Elasticsearch is accessible
         if: ${{ github.event_name == 'pull_request' }}
@@ -47,12 +64,12 @@ jobs:
 
       - uses: ./.github/actions/create-workflow-failure-issue
         id: create-failure-issue
-        if: ${{ failure() && github.event_name == 'schedule' }}
+        if: ${{ failure() && github.event_name != 'workflow_dispatch' && github.event_name != 'pull_request' }}
         with:
           token: ${{ secrets.DOCS_BOT_PAT_BASE }}
 
       - uses: ./.github/actions/slack-alert
-        if: ${{ failure() && github.event_name == 'schedule' }}
+        if: ${{ failure() && github.event_name != 'workflow_dispatch' && github.event_name != 'pull_request' }}
         with:
           slack_token: ${{ secrets.SLACK_DOCS_BOT_TOKEN }}
           issue_url: ${{ steps.create-failure-issue.outputs.issue_url }}

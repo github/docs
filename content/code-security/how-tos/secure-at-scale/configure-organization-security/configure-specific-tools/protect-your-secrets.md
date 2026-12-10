@@ -5,8 +5,12 @@ intro: Secure your organization's secrets within your budget by enabling {% data
 product: Organizations on {% data variables.product.prodname_team %} or {% data variables.product.prodname_enterprise %}
 allowTitleToDifferFromFilename: true
 contentType: how-tos
+docsTeamMetrics:
+  - secret-protection
 versions:
-  feature: secret-risk-assessment
+  fpt: '*'
+  ghec: '*'
+  ghes: '*'
 redirect_from:
   - /code-security/securing-your-organization/understanding-your-organizations-exposure-to-leaked-secrets/choosing-github-secret-protection
   - /code-security/securing-your-organization/understanding-your-organizations-exposure-to-leaked-secrets/protect-your-secrets

@@ -14,7 +14,7 @@ As an enterprise owner, you can manage which {% data variables.product.prodname_
 
 You can enable or disable models for everyone in the enterprise. On top of this baseline, there are two different modes for controlling additional granular access to models: through organizations, or through enterprise teams.
 
-* In the default experience, enterprise owners can delegate decisions for each model to organizations. Organization owners can then set the model to enabled or disabled. Enterprise owners can also create model rules to enable or disable models in organizations directly.
+* In the default experience, enterprise owners can delegate decisions for each model to organizations. Organization owners can then set the model to enabled or disabled. Enterprise owners can also create targeted model rules to enable or disable models in organizations directly, but targeted model rules are closing down on January 12, 2027. Enterprises are recommended to evaluate the enterprise teams preview for granular model access policies.
 * As an opt-in preview, enterprises can switch to controlling granular model access exclusively through enterprise teams. This gives you more control over model access based on business needs, roles, or levels of training.
 
 ## Setting a baseline for model access
@@ -43,6 +43,18 @@ These models are labeled as "Delegate to Default Policy" in your model settings.
 
 If you are not happy with any of these settings, you can disable specific models, make them available only for specific organizations or teams, or disable the "Default availability" policy so unconfigured models default to disabled.
 
+## Configuring models available for {% data variables.copilot.copilot_fusion_short %}
+
+Configure which models you want available for {% data variables.copilot.copilot_fusion_short %}. See [AUTOTITLE](/copilot/concepts/models/copilot-fusion). Models enabled here will be available to a user through {% data variables.copilot.copilot_fusion_short %}, but only if your other model policies allow that user to use the model. 
+
+> [!NOTE]
+> Frontier models are often used by {% data variables.copilot.copilot_fusion_max %}. If you disable any of the models required for {% data variables.copilot.copilot_fusion_max %}, then {% data variables.copilot.copilot_fusion_max %} will not be available for use.
+
+{% data reusables.enterprise-accounts.ai-controls-tab %}
+{% data reusables.enterprise-accounts.copilot-sidebar %}
+1. Under **Models**, click **Configure {% data variables.copilot.copilot_fusion_short %} models**.
+1. Select a status for each model in the list. 
+
 ## Granting access to specific organizations (default)
 
 This section applies if you are **not** opted in to the enterprise teams model access preview.
@@ -51,7 +63,10 @@ To allow each organization to make its own decision about a model, select **Dele
 
 As an alternative to delegating control to organizations, targeted model rules let you control exactly which models are available to specific organizations, giving you more granular control than the enterprise-wide availability settings.
 
-### Creating a model policy
+> [!WARNING]
+> Targeted model rules are closing down and will be removed on January 12, 2027. Enterprises are recommended to evaluate the enterprise teams preview for granular model access policies.
+
+### Creating a model policy (closing down)
 
 1. In the "Targeted model rules" section, click **Create access rule**.
 1. Next to "Target organizations", click **Add organizations**, then select the organizations you want the rule to apply to.
@@ -100,7 +115,7 @@ To grant access to an enterprise team:
 
 ### Granting access to {% data variables.copilot.agent_apps %}
 
-{% data reusables.copilot.agent-apps-intro %} See [AUTOTITLE](/copilot/concepts/agents/agent-apps).
+{% data reusables.copilot.agent-apps-intro %} See [AUTOTITLE](/copilot/concepts/agent-capabilities/about-agents/agent-apps).
 
 Ensure models you want to enable specifically for apps are set to **Delegate to Enterprise Teams/Apps** in your enterprise's model policies.
 

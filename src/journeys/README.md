@@ -17,7 +17,6 @@ Journey tracks are defined in article frontmatter using the `journeyTracks` fiel
 ```
 src/journeys/
 ├── components/
-│   ├── JourneyTrackCard.tsx    # Card showing journey progress with next/prev links
 │   ├── JourneyTrackNav.tsx     # Navigation bar for prev/next articles in a track
 │   └── index.ts                # Component exports
 ├── lib/
@@ -26,7 +25,7 @@ src/journeys/
 ├── middleware/
 │   └── journey-track.ts        # Express middleware that attaches journey data to requests
 └── tests/
-    └── journey-path-resolver.ts # Unit tests for journey resolution logic
+    └── journey-path-resolver.test.ts # Unit tests for journey resolution logic
 ```
 
 

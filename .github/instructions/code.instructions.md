@@ -1,10 +1,10 @@
 ---
-applyTo: "src/**,.github/**,config/**,.devcontainer/**,**Dockerfile,package*.json"
+applyTo: "src/**,.github/**,config/**,.devcontainer/**,**Dockerfile,.dockerignore,package*.json"
 ---
 
 # Copilot code instructions for docs.github.com
 
-For code reviews and for creating or updating pull requests, follow the Guidelines, Tests, and Validate sections below.
+For code reviews and for creating or updating pull requests, follow the guidelines in the sections below.
 
 ## Guidelines
 
@@ -17,6 +17,8 @@ For code reviews and for creating or updating pull requests, follow the Guidelin
 - All new code should be written in TypeScript and not JavaScript.
 - We use absolute imports, relative to the `src` directory, using the `@` symbol. For example, `getRedirect` which lives in `src/redirects/lib/get-redirect.ts` can be imported with `import getRedirect from '@/redirects/lib/get-redirect'`. The same rule applies for TypeScript (`.ts`) imports, e.g. `import type { GeneralSearchHit } from '@/search/types'`
 - For updates to the content linter, read important information in `src/content-linter/README.md`.
+- Use the Node version in `engines.node` in `package.json` (`fnm use` or `nvm use`).
+- On GitHub-managed laptops, install with `gh cfs -- npm ci --ignore-scripts`, then `npx husky src/workflows/husky`. Before committing, rewrite internal `resolved` URLs in `package-lock.json` to `https://registry.npmjs.org/`, because this repo syncs to public `github/docs`.
 - Do not use git force push, and avoid git rebase.
 - When reading issues and pull requests, read all comments as well.
 - When you are updating an existing pull request, after you commit and push, _concisely_ comment on the pull request that you are GitHub Copilot and what changes you made and why.
@@ -24,7 +26,7 @@ For code reviews and for creating or updating pull requests, follow the Guidelin
 
 ## Tests
 
-We use `vitest` to write unit tests. Tests live in their own files in the `tests` subdirectory of a source (src) directory, e.g. `src/search/tests/api-ai-search.ts`. For integration tests, we can use the mock server in `src/tests/mocks/start-mock-server.ts` to mock external requests. For UI rendering tests, we use `playwright` and write tests in `src/fixtures/tests/playwright-rendering.spec.ts`
+We use `vitest` to write unit tests. Tests live in their own files in the `tests` subdirectory of a source (src) directory, e.g. `src/search/tests/api-ai-search.test.ts`. Name test files `*.test.ts`: Vitest only runs `src/<area>/**/tests/**/*.test.{ts,tsx}`. A plain `.ts` file in `tests/` is a helper or fixture. For integration tests, we can use the mock server in `src/tests/mocks/start-mock-server.ts` to mock external requests. For UI rendering tests, we use `playwright` and write tests in `src/fixtures/tests/playwright-rendering.spec.ts`
 
 **Important: Do NOT run `npm test` without a path argument.** Tests must be run per-suite because different suites require different environment variables. Running all tests at once will produce many false failures.
 
@@ -40,7 +42,7 @@ npm test -- src/<suite-name>/tests/
 
 For example: `npm test -- src/search/tests/` or `npm test -- src/versions/tests/`
 
-You can also target a single file: `npm test -- src/search/tests/ai-search-proxy.ts`
+You can also target a single file: `npm test -- src/search/tests/ai-search-proxy.test.ts`
 
 Add `--silent=false` to include `console.log` debugging output.
 
@@ -101,3 +103,27 @@ logger.error("Failure", { error });
 - Never log secrets, tokens, or PII.
 - Create loggers once at module scope, not inside functions.
 - Do not use the logger in scripts (locally-run code); `console.log` is fine there.
+
+## Code comments
+
+- Comments explain _why_ and not _what_. Use variables, names, types, and structure to convey _what_ the code does. If the code doesn't need a _why_, don't write a comment.
+- Document constraints, workarounds, unexpected dependencies, domain rules, user-visible consequences, security, ordering, and performance issues.
+- Be concise. Keep the comment to a glance.
+- Use active voice and active, specific verbs. Avoid phrases like "there is", "should", or vague "uses". Prefer "does x" over "is x". Do not hedge. If needed, write the action then the reason, such as "do X, so Y".
+- Do not narrate, restate, or summarize the code.
+- Avoid jargon, or define jargon if you must use it.
+- Describe the current state. Avoid framing such as "now" or "recently". Do not include the previous state.
+- In TypeScript and JavaScript, prefer `//` over `/*` comments. Only use `/*` if `//` makes the formatting too awkward or in JSX. Do not use JSDoc or TSDoc style comments.
+- Do not use comments to add headings, dividers, steps, or other structures.
+- Comments that need more than one line: break at sentence ends and clauses. Prettier does not reflow comment format.
+- Avoid excessive formatting. Only use parentheses to refer to literal syntax. Do not use markdown-style formatting. Do not use emdashes. You may use uppercase to emphasize words, rarely.
+- Keep comments inside a function body to a single line. Place multiline comments above the function.
+- Do not reference issues, pull requests, or discussions in the `github` organization, such as numbers or URLs. Include the context directly in the comment or in a nearby markdown file. You may use a full URL to an issue in an external open source project.
+- Do not reference line numbers or line counts. Do not reference specific versions unless a future version requires action.
+- Do not leave TODO, FIXME, or HACK comments.
+- Do not keep commented out code.
+- You may label deliberately absent fields.
+- You may write a simple input and output example for regular expressions. Use realistic data and not garbage like foo/bar or Alice/Bob.
+- You may use internal cross-reference identifiers in comments, such as unique error codes.
+- You may use tool directives such as `@ts-expect-error` or `eslint-disable` in rare cases.
+- You may add legally required comments like license and copyright.

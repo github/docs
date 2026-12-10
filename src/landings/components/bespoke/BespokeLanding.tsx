@@ -12,10 +12,14 @@ export const BespokeLanding = () => {
     title,
     intro,
     heroImage,
+    heroImageDark,
+    heroTheme,
     introLinks,
     tocItems,
     carousels,
     includedCategories,
+    keepArticleOrder,
+    showShareButton,
     landingType,
   } = useLandingContext()
   const { params, updateParams } = useMultiQueryParams({
@@ -27,9 +31,16 @@ export const BespokeLanding = () => {
     <DefaultLayout>
       <UtmPreserver />
       <div data-search="article-body">
-        <LandingHero title={title} intro={intro} heroImage={heroImage} introLinks={introLinks} />
+        <LandingHero
+          title={title}
+          intro={intro}
+          heroImage={heroImage}
+          heroImageDark={heroImageDark}
+          heroTheme={heroTheme}
+          introLinks={introLinks}
+          showShareButton={showShareButton}
+        />
 
-        {/* Render carousels */}
         {carousels &&
           Object.entries(carousels).map(([carouselKey, articles]) => (
             <LandingSection key={carouselKey}>
@@ -41,6 +52,7 @@ export const BespokeLanding = () => {
           <ArticleGrid
             tocItems={tocItems}
             includedCategories={includedCategories}
+            keepArticleOrder={keepArticleOrder}
             landingType={landingType}
             params={params}
             updateParams={updateParams}

@@ -1813,6 +1813,13 @@
           "href": "/graphql/reference/enterprise-admin#object-enterprisebillinginfo"
         },
         {
+          "name": "copilotCodeReviewPolicy",
+          "description": "<p>The configured Copilot code review policy. Requires enterprise AI controls read permissions.</p>",
+          "type": "EnterpriseCopilotCodeReviewPolicy",
+          "id": "enterprisecopilotcodereviewpolicy",
+          "href": "/graphql/reference/copilot#object-enterprisecopilotcodereviewpolicy"
+        },
+        {
           "name": "createdAt",
           "description": "<p>Identifies the date and time when the object was created.</p>",
           "type": "DateTime!",
@@ -1903,6 +1910,7 @@
             },
             {
               "name": "orderBy",
+              "defaultValue": "{field: ID, direction: ASC}",
               "description": "<p>Ordering options for enterprise teams returned from the connection.</p>",
               "type": {
                 "name": "EnterpriseTeamOrder",
@@ -1991,6 +1999,7 @@
             },
             {
               "name": "orderBy",
+              "defaultValue": "{field: UPDATED_AT, direction: DESC}",
               "description": "<p>Ordering options for the returned vulnerabilities.</p>",
               "type": {
                 "name": "SecurityVulnerabilityOrder",
@@ -2088,6 +2097,7 @@
             },
             {
               "name": "orderBy",
+              "defaultValue": "{field: LOGIN, direction: ASC}",
               "description": "<p>Ordering options for members returned from the connection.</p>",
               "type": {
                 "name": "EnterpriseMemberOrder",
@@ -2185,6 +2195,7 @@
             },
             {
               "name": "orderBy",
+              "defaultValue": "{field: LOGIN, direction: ASC}",
               "description": "<p>Ordering options for organizations returned from the connection.</p>",
               "type": {
                 "name": "OrganizationOrder",
@@ -2439,6 +2450,7 @@
             },
             {
               "name": "orderBy",
+              "defaultValue": "{field: NAME, direction: ASC}",
               "description": "<p>Ordering options for repositories returned from the connection.</p>",
               "type": {
                 "name": "RepositoryOrder",
@@ -2625,24 +2637,30 @@
         },
         {
           "name": "bandwidthQuota",
-          "description": "<p>The bandwidth quota in GB for all organizations owned by the enterprise.</p>",
+          "description": "<p>The bandwidth quota in GB for all organizations owned by the enterprise.\nQuotas based on LFS data packs have been removed. Always returns 0.</p>",
           "type": "Float!",
           "id": "float",
-          "href": "/graphql/reference/other#scalar-float"
+          "href": "/graphql/reference/other#scalar-float",
+          "isDeprecated": true,
+          "deprecationReason": "<p>Quotas based on LFS data packs have been removed. Always returns 0.</p>"
         },
         {
           "name": "bandwidthUsage",
-          "description": "<p>The bandwidth usage in GB for all organizations owned by the enterprise.</p>",
+          "description": "<p>The bandwidth usage in GB for all organizations owned by the enterprise. LFS\nbandwidth usage is now reported through the REST API. Always returns 0.</p>",
           "type": "Float!",
           "id": "float",
-          "href": "/graphql/reference/other#scalar-float"
+          "href": "/graphql/reference/other#scalar-float",
+          "isDeprecated": true,
+          "deprecationReason": "<p>LFS bandwidth usage is now reported through the REST API. Always returns 0.</p>"
         },
         {
           "name": "bandwidthUsagePercentage",
-          "description": "<p>The bandwidth usage as a percentage of the bandwidth quota.</p>",
+          "description": "<p>The bandwidth usage as a percentage of the bandwidth quota. Quotas based on\nLFS data packs have been removed. Always returns 0.</p>",
           "type": "Int!",
           "id": "int",
-          "href": "/graphql/reference/other#scalar-int"
+          "href": "/graphql/reference/other#scalar-int",
+          "isDeprecated": true,
+          "deprecationReason": "<p>Quotas based on LFS data packs have been removed. Always returns 0.</p>"
         },
         {
           "name": "storageQuota",
@@ -3127,6 +3145,7 @@
             },
             {
               "name": "orderBy",
+              "defaultValue": "{field: LOGIN, direction: ASC}",
               "description": "<p>Ordering options for administrators returned from the connection.</p>",
               "type": {
                 "name": "EnterpriseMemberOrder",
@@ -3276,6 +3295,7 @@
             },
             {
               "name": "orderBy",
+              "defaultValue": "{field: LOGIN, direction: ASC}",
               "description": "<p>Ordering options for organizations with this setting.</p>",
               "type": {
                 "name": "OrganizationOrder",
@@ -3353,6 +3373,7 @@
             },
             {
               "name": "orderBy",
+              "defaultValue": "{field: LOGIN, direction: ASC}",
               "description": "<p>Ordering options for organizations with this setting.</p>",
               "type": {
                 "name": "OrganizationOrder",
@@ -3434,6 +3455,7 @@
             },
             {
               "name": "orderBy",
+              "defaultValue": "{field: DOMAIN, direction: ASC}",
               "description": "<p>Ordering options for verifiable domains returned.</p>",
               "type": {
                 "name": "VerifiableDomainOrder",
@@ -3498,6 +3520,7 @@
             },
             {
               "name": "orderBy",
+              "defaultValue": "{field: HOST_NAME, direction: ASC}",
               "description": "<p>Ordering options for Enterprise Server installations returned.</p>",
               "type": {
                 "name": "EnterpriseServerInstallationOrder",
@@ -3613,6 +3636,7 @@
             },
             {
               "name": "orderBy",
+              "defaultValue": "{field: ALLOW_LIST_VALUE, direction: ASC}",
               "description": "<p>Ordering options for IP allow list entries returned.</p>",
               "type": {
                 "name": "IpAllowListEntryOrder",
@@ -3702,6 +3726,7 @@
             },
             {
               "name": "orderBy",
+              "defaultValue": "{field: LOGIN, direction: ASC}",
               "description": "<p>Ordering options for organizations with this setting.</p>",
               "type": {
                 "name": "OrganizationOrder",
@@ -3793,6 +3818,7 @@
             },
             {
               "name": "orderBy",
+              "defaultValue": "{field: LOGIN, direction: ASC}",
               "description": "<p>Ordering options for organizations with this setting.</p>",
               "type": {
                 "name": "OrganizationOrder",
@@ -3863,6 +3889,7 @@
             },
             {
               "name": "orderBy",
+              "defaultValue": "{field: LOGIN, direction: ASC}",
               "description": "<p>Ordering options for organizations with this setting.</p>",
               "type": {
                 "name": "OrganizationOrder",
@@ -3933,6 +3960,7 @@
             },
             {
               "name": "orderBy",
+              "defaultValue": "{field: LOGIN, direction: ASC}",
               "description": "<p>Ordering options for organizations with this setting.</p>",
               "type": {
                 "name": "OrganizationOrder",
@@ -4003,6 +4031,7 @@
             },
             {
               "name": "orderBy",
+              "defaultValue": "{field: LOGIN, direction: ASC}",
               "description": "<p>Ordering options for organizations with this setting.</p>",
               "type": {
                 "name": "OrganizationOrder",
@@ -4080,6 +4109,7 @@
             },
             {
               "name": "orderBy",
+              "defaultValue": "{field: LOGIN, direction: ASC}",
               "description": "<p>Ordering options for organizations with this setting.</p>",
               "type": {
                 "name": "OrganizationOrder",
@@ -4150,6 +4180,7 @@
             },
             {
               "name": "orderBy",
+              "defaultValue": "{field: LOGIN, direction: ASC}",
               "description": "<p>Ordering options for organizations with this setting.</p>",
               "type": {
                 "name": "OrganizationOrder",
@@ -4234,6 +4265,7 @@
             },
             {
               "name": "orderBy",
+              "defaultValue": "{field: LOGIN, direction: ASC}",
               "description": "<p>Ordering options for organizations with this setting.</p>",
               "type": {
                 "name": "OrganizationOrder",
@@ -4315,6 +4347,7 @@
             },
             {
               "name": "orderBy",
+              "defaultValue": "{field: LOGIN, direction: ASC}",
               "description": "<p>Ordering options for outside collaborators returned from the connection.</p>",
               "type": {
                 "name": "EnterpriseMemberOrder",
@@ -4405,6 +4438,7 @@
             },
             {
               "name": "orderBy",
+              "defaultValue": "{field: CREATED_AT, direction: DESC}",
               "description": "<p>Ordering options for pending enterprise administrator invitations returned from the connection.</p>",
               "type": {
                 "name": "EnterpriseAdministratorInvitationOrder",
@@ -4477,6 +4511,7 @@
             },
             {
               "name": "orderBy",
+              "defaultValue": "{field: CREATED_AT, direction: DESC}",
               "description": "<p>Ordering options for pending repository collaborator invitations returned from the connection.</p>",
               "type": {
                 "name": "RepositoryInvitationOrder",
@@ -4612,6 +4647,7 @@
             },
             {
               "name": "orderBy",
+              "defaultValue": "{field: CREATED_AT, direction: DESC}",
               "description": "<p>Ordering options for pending enterprise member invitations returned from the connection.</p>",
               "type": {
                 "name": "EnterpriseMemberInvitationOrder",
@@ -4682,6 +4718,7 @@
             },
             {
               "name": "orderBy",
+              "defaultValue": "{field: LOGIN, direction: ASC}",
               "description": "<p>Ordering options for organizations with this setting.</p>",
               "type": {
                 "name": "OrganizationOrder",
@@ -4752,6 +4789,7 @@
             },
             {
               "name": "orderBy",
+              "defaultValue": "{field: LOGIN, direction: ASC}",
               "description": "<p>Ordering options for organizations with this setting.</p>",
               "type": {
                 "name": "OrganizationOrder",
@@ -4822,6 +4860,7 @@
             },
             {
               "name": "orderBy",
+              "defaultValue": "{field: LOGIN, direction: ASC}",
               "description": "<p>Ordering options for organizations with this setting.</p>",
               "type": {
                 "name": "OrganizationOrder",
@@ -4885,6 +4924,7 @@
             },
             {
               "name": "orderBy",
+              "defaultValue": "{field: LOGIN, direction: ASC}",
               "description": "<p>Ordering options for support entitlement users returned from the connection.</p>",
               "type": {
                 "name": "EnterpriseMemberOrder",
@@ -4962,6 +5002,7 @@
             },
             {
               "name": "orderBy",
+              "defaultValue": "{field: LOGIN, direction: ASC}",
               "description": "<p>Ordering options for organizations with this setting.</p>",
               "type": {
                 "name": "OrganizationOrder",
@@ -5189,6 +5230,7 @@
             },
             {
               "name": "orderBy",
+              "defaultValue": "{field: LOGIN, direction: ASC}",
               "description": "<p>Ordering options for Enterprise Server user accounts returned from the connection.</p>",
               "type": {
                 "name": "EnterpriseServerUserAccountOrder",
@@ -5243,6 +5285,7 @@
             },
             {
               "name": "orderBy",
+              "defaultValue": "{field: CREATED_AT, direction: DESC}",
               "description": "<p>Ordering options for Enterprise Server user accounts uploads returned from the connection.</p>",
               "type": {
                 "name": "EnterpriseServerUserAccountsUploadOrder",
@@ -5448,6 +5491,7 @@
             },
             {
               "name": "orderBy",
+              "defaultValue": "{field: EMAIL, direction: ASC}",
               "description": "<p>Ordering options for Enterprise Server user account emails returned from the connection.</p>",
               "type": {
                 "name": "EnterpriseServerUserAccountEmailOrder",
@@ -5885,6 +5929,7 @@
             },
             {
               "name": "orderBy",
+              "defaultValue": "{field: ID, direction: ASC}",
               "description": "<p>Ordering options for organizations returned from the connection.</p>",
               "type": {
                 "name": "EnterpriseTeamOrganizationOrder",
@@ -5967,6 +6012,7 @@
             },
             {
               "name": "orderBy",
+              "defaultValue": "{field: ID, direction: ASC}",
               "description": "<p>Order for the connection.</p>",
               "type": {
                 "name": "EnterpriseTeamMemberOrder",
@@ -6214,6 +6260,7 @@
             },
             {
               "name": "orderBy",
+              "defaultValue": "{field: HOST_NAME, direction: ASC}",
               "description": "<p>Ordering options for installations returned from the connection.</p>",
               "type": {
                 "name": "EnterpriseServerInstallationOrder",
@@ -6307,6 +6354,7 @@
             },
             {
               "name": "orderBy",
+              "defaultValue": "{field: LOGIN, direction: ASC}",
               "description": "<p>Ordering options for organizations returned from the connection.</p>",
               "type": {
                 "name": "OrganizationOrder",

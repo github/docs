@@ -19,8 +19,8 @@
   business: true
   enterprise: true
 
-- name: Claude Opus 4.7
-  pro: false
+- name: Claude Haiku 5.5
+  pro: true
   pro_plus: true
   max: true
   business: true
@@ -29,18 +29,11 @@
 - name: Claude Opus 4.8
   pro: false
   pro_plus: true
-  max: true
-  business: true
-  enterprise: true
+  max: false
+  business: false
+  enterprise: false
 
-- name: Claude Opus 4.8 (fast mode) (preview)
-  pro: false
-  pro_plus: true
-  max: true
-  business: true
-  enterprise: true
-
-- name: Claude Opus 5
+- name: Claude Opus 5.5
   pro: false
   pro_plus: true
   max: true
@@ -61,6 +54,13 @@
   business: true
   enterprise: true
 
+- name: Claude Fable 5.2
+  pro: false
+  pro_plus: true
+  max: true
+  business: true
+  enterprise: true
+
 - name: Claude Sonnet 4.6
   pro: true
   pro_plus: true
@@ -75,21 +75,7 @@
   business: true
   enterprise: true
 
-- name: Gemini 3.5 Flash
-  pro: true
-  pro_plus: true
-  max: true
-  business: true
-  enterprise: true
-
-- name: Gemini 3.6 Flash
-  pro: true
-  pro_plus: true
-  max: true
-  business: true
-  enterprise: true
-
-- name: Gemini 3.7 Flash
+- name: Claude Sonnet 5.5
   pro: true
   pro_plus: true
   max: true
@@ -103,8 +89,29 @@
   business: true
   enterprise: true
 
-- name: GPT-5 mini
+- name: Gemini 4 Argon
+  pro: false
+  pro_plus: true
+  max: true
+  business: true
+  enterprise: true
+
+- name: Gemini 4 Carbon
+  pro: false
+  pro_plus: true
+  max: true
+  business: true
+  enterprise: true
+
+- name: Gemini 4 Hydrogen
   pro: true
+  pro_plus: true
+  max: true
+  business: true
+  enterprise: true
+
+- name: Gemini 4 Neon
+  pro: false
   pro_plus: true
   max: true
   business: true
@@ -117,33 +124,12 @@
   business: true
   enterprise: true
 
-- name: GPT-5.4
-  pro: true
-  pro_plus: true
-  max: true
-  business: true
-  enterprise: true
-
-- name: GPT-5.4 mini
-  pro: true
-  pro_plus: true
-  max: true
-  business: true
-  enterprise: true
-
 - name: GPT-5.4 nano
   pro: false
   pro_plus: true
   max: true
   business: false
   enterprise: false
-
-- name: GPT-5.5
-  pro: false
-  pro_plus: true
-  max: true
-  business: true
-  enterprise: true
 
 - name: GPT-5.6 Luna
   pro: true
@@ -159,14 +145,49 @@
   business: true
   enterprise: true
 
-- name: GPT-5.6 Terra
+- name: GPT-6 Astra
+  pro: false
+  pro_plus: true
+  max: true
+  business: true
+  enterprise: true
+
+- name: GPT-6 Luna
   pro: true
   pro_plus: true
   max: true
   business: true
   enterprise: true
 
-- name: GPT-6 Astra
+- name: GPT-6 Sol
+  pro: false
+  pro_plus: true
+  max: true
+  business: true
+  enterprise: true
+
+- name: GPT-6.1 Sol
+  pro: false
+  pro_plus: true
+  max: true
+  business: true
+  enterprise: true
+
+- name: GPT-6.1 Terra
+  pro: true
+  pro_plus: true
+  max: true
+  business: true
+  enterprise: true
+
+- name: GPT-6.2 Astra
+  pro: false
+  pro_plus: true
+  max: true
+  business: true
+  enterprise: true
+
+- name: GPT-6.2 Sol
   pro: false
   pro_plus: true
   max: true
@@ -187,7 +208,7 @@
   business: true
   enterprise: true
 
-- name: Kimi K2.7 Code
+- name: Grok 4.7
   pro: true
   pro_plus: true
   max: true
@@ -202,6 +223,20 @@
   enterprise: true
 
 - name: MAI-Code-1.1-Flash
+  pro: true
+  pro_plus: true
+  max: true
+  business: true
+  enterprise: true
+
+- name: MAI Code 2
+  pro: true
+  pro_plus: true
+  max: true
+  business: true
+  enterprise: true
+
+- name: MAI Code 2 Flash
   pro: true
   pro_plus: true
   max: true
