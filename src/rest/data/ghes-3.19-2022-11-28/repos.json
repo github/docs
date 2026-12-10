@@ -38063,6 +38063,9 @@
         "permissions": [
           {
             "\"Metadata\" repository permissions": "read"
+          },
+          {
+            "\"Rulesets\" repository permissions": "read"
           }
         ],
         "allowsPublicRead": true
@@ -42101,6 +42104,9 @@
         "permissions": [
           {
             "\"Metadata\" repository permissions": "read"
+          },
+          {
+            "\"Rulesets\" repository permissions": "read"
           }
         ],
         "allowsPublicRead": true

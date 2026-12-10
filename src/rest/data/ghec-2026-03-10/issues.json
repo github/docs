@@ -9967,7 +9967,7 @@
         {
           "type": "string",
           "name": "status",
-          "description": "<p>The initial status of the issue. Can be <code>Backlog</code>, <code>Todo</code>, <code>In progress</code>, or <code>In review</code>. If omitted, the issue starts in <code>Backlog</code>. If you do not have permission to set the status, the supplied value is ignored and the issue starts in <code>Backlog</code>. Cannot be <code>null</code> or an empty string. Ignored when issue statuses aren't available in the repository. Issue statuses are in public preview and subject to change.</p>"
+          "description": "<p>The initial status of the issue. Can be <code>Draft</code>, <code>Backlog</code>, <code>Todo</code>, <code>In progress</code>, or <code>In review</code>. If omitted, the issue starts in <code>Backlog</code>. If you do not have permission to set the status, the supplied value is ignored and the issue starts in <code>Backlog</code>. Cannot be <code>null</code> or an empty string. Ignored when issue statuses aren't available in the repository. Issue statuses are in public preview and subject to change.</p>"
         },
         {
           "type": "null or string or integer",
@@ -19399,7 +19399,7 @@
         {
           "type": "string",
           "name": "status",
-          "description": "<p>The status to give the issue. Can be <code>Backlog</code>, <code>Todo</code>, <code>In progress</code>, <code>In review</code>, <code>Done</code>, <code>Not planned</code>, or <code>Duplicate</code>. If omitted, the current status is preserved unless <code>state</code> or <code>state_reason</code> changes. Setting a status also updates <code>state</code> and <code>state_reason</code> as needed. If provided, <code>state</code> and <code>state_reason</code> must be consistent with the requested status. Changing the status to <code>Duplicate</code> requires <code>duplicate_issue_id</code>. Cannot be <code>null</code> or an empty string. The status and other applied field changes are saved together. If the status cannot be saved, those field changes are rolled back. Ignored when issue statuses aren't available in the repository. Issue statuses are in public preview and subject to change.</p>"
+          "description": "<p>The status to give the issue. Can be <code>Draft</code>, <code>Backlog</code>, <code>Todo</code>, <code>In progress</code>, <code>In review</code>, <code>Done</code>, <code>Not planned</code>, or <code>Duplicate</code>. If omitted, the current status is preserved unless <code>state</code> or <code>state_reason</code> changes. Setting a status also updates <code>state</code> and <code>state_reason</code> as needed. If provided, <code>state</code> and <code>state_reason</code> must be consistent with the requested status. Changing the status to <code>Duplicate</code> requires <code>duplicate_issue_id</code>. Cannot be <code>null</code> or an empty string. The status and other applied field changes are saved together. If the status cannot be saved, those field changes are rolled back. Ignored when issue statuses aren't available in the repository. Issue statuses are in public preview and subject to change.</p>"
         },
         {
           "type": "string or null",
