@@ -1130,6 +1130,16 @@
   hasExtendedMetadata: false
   base64Supported: false
   isduplicate: false
+- provider: Baseten
+  supportedSecret: Baseten API Key
+  secretType: baseten_api_key
+  isPublic: true
+  isPrivateWithGhas: false
+  hasPushProtection: false
+  hasValidityCheck: false
+  hasExtendedMetadata: false
+  base64Supported: false
+  isduplicate: true
 - provider: Beamer
   supportedSecret: Beamer API Key
   secretType: beamer_api_key

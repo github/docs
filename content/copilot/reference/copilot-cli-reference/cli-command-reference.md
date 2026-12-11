@@ -909,6 +909,7 @@ The `--available-tools` and `--excluded-tools` options support these values:
 | `ask_user` | Ask the user a question |
 | `glob` | Find files matching patterns |
 | `grep` (or `rg`) | Search for text in files |
+| `run_program` | Run a program that calls other tools. Available only when {% data variables.copilot.copilot_ptc %} is turned on. See [AUTOTITLE](/copilot/concepts/prompting-and-context/programmatic-tool-calling). |
 | `skill` | Invoke custom skills |
 | `web_fetch` | Fetch and parse web content |
 
