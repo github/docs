@@ -6,5 +6,6 @@ versions:
 children:
   - /speed-up-ci
   - /test-and-fix-your-app
+  - /modernize-legacy-code
 contentType: tutorials
 ---
