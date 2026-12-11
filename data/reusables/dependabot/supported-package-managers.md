@@ -231,7 +231,7 @@ In addition, {% data variables.product.prodname_dependabot %} supports updates t
 
 When pnpm writes `pnpm-lock.yaml` as two YAML documents, the dependency graph detects direct and transitive application dependencies in the second document. This is the default format for pnpm 12 projects that pin a pnpm version.
 
-If the dependency graph still shows stale results, see [AUTOTITLE](/code-security/reference/supply-chain-security/troubleshoot-dependabot/dependency-graph-errors#my-dependencies-dont-look-right-what-can-i-do).
+If the dependency graph still shows stale results, refresh {% data variables.product.prodname_dependabot_alerts %} to rebuild the graph. See [AUTOTITLE](/code-security/reference/supply-chain-security/troubleshoot-dependabot/dependency-graph-errors#my-dependencies-dont-look-right-what-can-i-do).
 
 {% else %}
 
