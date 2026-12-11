@@ -7653,28 +7653,6 @@
         "additional-permissions": false
       },
       {
-        "category": "repos",
-        "slug": "get-all-repository-rulesets",
-        "subcategory": "rules",
-        "verb": "get",
-        "requestPath": "/repos/{owner}/{repo}/rulesets",
-        "access": "read",
-        "user-to-server": true,
-        "server-to-server": true,
-        "additional-permissions": false
-      },
-      {
-        "category": "repos",
-        "slug": "get-a-repository-ruleset",
-        "subcategory": "rules",
-        "verb": "get",
-        "requestPath": "/repos/{owner}/{repo}/rulesets/{ruleset_id}",
-        "access": "read",
-        "user-to-server": true,
-        "server-to-server": true,
-        "additional-permissions": false
-      },
-      {
         "category": "metrics",
         "slug": "get-the-weekly-commit-activity",
         "subcategory": "statistics",
@@ -8740,6 +8718,17 @@
     "permissions": [
       {
         "category": "repos",
+        "slug": "get-all-repository-rulesets",
+        "subcategory": "rules",
+        "verb": "get",
+        "requestPath": "/repos/{owner}/{repo}/rulesets",
+        "access": "read",
+        "user-to-server": true,
+        "server-to-server": true,
+        "additional-permissions": true
+      },
+      {
+        "category": "repos",
         "slug": "list-repository-rule-suites",
         "subcategory": "rule-suites",
         "verb": "get",
@@ -8755,6 +8744,17 @@
         "subcategory": "rule-suites",
         "verb": "get",
         "requestPath": "/repos/{owner}/{repo}/rulesets/rule-suites/{rule_suite_id}",
+        "access": "read",
+        "user-to-server": true,
+        "server-to-server": true,
+        "additional-permissions": true
+      },
+      {
+        "category": "repos",
+        "slug": "get-a-repository-ruleset",
+        "subcategory": "rules",
+        "verb": "get",
+        "requestPath": "/repos/{owner}/{repo}/rulesets/{ruleset_id}",
         "access": "read",
         "user-to-server": true,
         "server-to-server": true,

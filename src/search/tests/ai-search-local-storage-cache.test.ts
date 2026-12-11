@@ -69,6 +69,45 @@ describe('useAISearchLocalStorageCache', () => {
     expect(getItem('How do I fork?', 'enterprise-cloud@latest', 'en')).toBeNull()
   })
 
+  test('does not return the cached answer for a different query with the same hash', () => {
+    const storage = mapStorage()
+    installStorage(storage)
+    const { getItem, setItem } = getCache()
+    const query = 'how do i delete a repo'
+    const collidingQuery = 'how dp\u0001i delete a repo'
+    setItem(query, 'answer', 'free-pro-team@latest', 'en')
+    setItem(collidingQuery, 'other answer', 'free-pro-team@latest', 'en')
+    expect(storage.setItem.mock.calls[0][0]).toBe(storage.setItem.mock.calls[2][0])
+    expect(getItem(query, 'free-pro-team@latest', 'en')).toBeNull()
+    expect(getItem(collidingQuery, 'free-pro-team@latest', 'en')).toBe('other answer')
+  })
+
+  test('treats an entry without a stored query as a cache miss', () => {
+    const storage = mapStorage()
+    installStorage(storage)
+    const { getItem, setItem } = getCache()
+    setItem('query', 'answer', 'free-pro-team@latest', 'en')
+    const key = storage.setItem.mock.calls[0][0]
+    storage.setItem(key, JSON.stringify({ data: 'answer', timestamp: Date.now() }))
+    expect(getItem('query', 'free-pro-team@latest', 'en')).toBeNull()
+  })
+
+  test.each([
+    ['missing', undefined],
+    ['mismatched', 'a different query'],
+  ])('removes an expired entry with a %s query', (_label, storedQuery) => {
+    const storage = mapStorage()
+    installStorage(storage)
+    const { getItem, setItem } = getCache()
+    setItem('query', 'answer', 'free-pro-team@latest', 'en')
+    const key = storage.setItem.mock.calls[0][0]
+    const expired = Date.now() - 8 * 24 * 60 * 60 * 1000
+    storage.setItem(key, JSON.stringify({ data: 'answer', query: storedQuery, timestamp: expired }))
+    expect(getItem('query', 'free-pro-team@latest', 'en')).toBeNull()
+    expect(storage.getItem(key)).toBeNull()
+    expect(JSON.parse(storage.getItem('test-cache-index')!)).toEqual([])
+  })
+
   test('treats blocked storage as a cache miss and skips caching', () => {
     Object.defineProperty(globalThis, 'localStorage', {
       configurable: true,

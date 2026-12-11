@@ -33,6 +33,14 @@ function filterRequestHeaders(src: Request['headers']) {
   return out
 }
 
+async function cancelReader(reader: ReadableStreamDefaultReader<Uint8Array>) {
+  try {
+    await reader.cancel()
+  } catch {
+    // The upstream body already errored, so there is nothing left to close.
+  }
+}
+
 router.post('/ai-search/v1', async (req: Request, res: Response, next: NextFunction) => {
   let reader: ReadableStreamDefaultReader<Uint8Array> | null = null
 
@@ -87,8 +95,10 @@ router.post('/ai-search/v1', async (req: Request, res: Response, next: NextFunct
         if (!res.headersSent) res.status(502).end('Bad Gateway')
       }
       if (reader) {
-        reader.releaseLock()
+        const upstreamReader = reader
         reader = null
+        // Cancel rather than release the lock, so a client disconnect also closes the upstream fetch.
+        void cancelReader(upstreamReader)
       }
     })
   } catch (err) {

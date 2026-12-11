@@ -1,0 +1,1 @@
+On Linux with recent versions of GNOME, the first time computer use types in an app, GNOME asks whether to allow remote interaction. Turn on **Allow Remote Interaction**, then click **Share**. GNOME may ask again later.

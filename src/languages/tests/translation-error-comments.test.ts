@@ -119,6 +119,20 @@ describe('Translation Error Comments', () => {
         expect(result).not.toContain('line=')
         expect(result).not.toContain('col=')
       })
+
+      test('keeps a link containing --> inside the comment', () => {
+        const error = new TitleFromAutotitleError(
+          'Could not find target page for [AUTOTITLE] link to /foo--><b>x</b>--->',
+        )
+        error.name = 'TitleFromAutotitleError'
+
+        const result = createTranslationFallbackComment(error, 'rawTitle')
+
+        expect(result.startsWith('<!-- ')).toBe(true)
+        expect(result.endsWith(' -->')).toBe(true)
+        expect(result.slice(4, -3)).not.toContain('--')
+        expect(result).toContain('/foo- -><b>x</b>- - ->')
+      })
     })
 
     describe('EmptyTitleError', () => {
