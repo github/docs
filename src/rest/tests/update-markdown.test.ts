@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { getGHESVersionFromFilepath } from '../scripts/utils/update-markdown'
+import { getGHESVersionFromFilepath, getMarkdownContent } from '../scripts/utils/update-markdown'
 
 describe('GHES version extraction for update-markdown', () => {
   test('extracts GHES version from file path with date suffix', () => {
@@ -51,5 +51,17 @@ describe('GHES version extraction for update-markdown', () => {
     if (extractedVersion) {
       expect(deprecated.includes(extractedVersion)).toBe(false)
     }
+  })
+})
+
+describe('REST names in update-markdown', () => {
+  test('rejects category and subcategory names that are not safe file names', async () => {
+    const versions = ['free-pro-team@latest']
+    await expect(getMarkdownContent({ '../escape': { alerts: { versions } } })).rejects.toThrow(
+      "Invalid REST category: '../escape'",
+    )
+    await expect(getMarkdownContent({ actions: { 'a/b': { versions } } })).rejects.toThrow(
+      "Invalid REST subcategory in actions: 'a/b'",
+    )
   })
 })

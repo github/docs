@@ -7,7 +7,6 @@ import type { ResolvedArticle } from '@/types'
 import { useTranslation } from '@/languages/components/useTranslation'
 import { DEFAULT_VERSION, useVersion } from '@/versions/components/useVersion'
 import styles from './LandingCarousel.module.scss'
-import { RenderedHTML } from '@/frame/components/ui/RenderedHTML/RenderedHTML'
 
 type LandingCarouselProps = {
   heading?: string
@@ -172,9 +171,7 @@ export const LandingCarousel = ({
             fullWidth
           >
             <Card.Heading>{article.title}</Card.Heading>
-            <Card.Description>
-              <RenderedHTML as="span" html={article.intro} />
-            </Card.Description>
+            <Card.Description>{article.intro}</Card.Description>
           </Card>
         ))}
       </div>

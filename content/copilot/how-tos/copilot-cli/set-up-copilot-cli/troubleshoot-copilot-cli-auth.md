@@ -17,8 +17,8 @@ If you encounter authentication errors, use the table below to identify the caus
 
 | Issue                                                   | Cause                                                                                | Fix                                                       | More information                                                                  |
 |---------------------------------------------------------|--------------------------------------------------------------------------------------|-----------------------------------------------------------|-----------------------------------------------------------------------------------|
-| No authentication information found                     | No credentials stored                                                                | Run `copilot login`                                       | [No authentication information found](#no-authentication-information-found)       |
-| 401 Unauthorized                                        | Token revoked or insufficient permissions                                            | Generate token with permissions                           | [Token expired or revoked](#token-expired-or-revoked)                             |
+| No authentication information found                    | No usable credentials found                                                          | Run `copilot login`                                       | [No authentication information found](#no-authentication-information-found)       |
+| Token could not be validated, including 401 Unauthorized | Network access or credential problem                                               | Check the reported error, network access, and credentials | [Token could not be validated](#token-could-not-be-validated)                     |
 | {% data variables.product.pat_classic_caps %} rejected  | {% data variables.product.pat_classic_caps %} (`ghp_`)                               | Use fine-grained {% data variables.product.pat_generic %} | [{% data variables.product.pat_classic_caps %} rejected](#token-classic-rejected) |
 | 403 Forbidden or policy denied                          | {% data variables.product.prodname_copilot_short %} license or enterprise/org policy | Check subscription and org settings                       | [Access denied](#access-denied)                                                   |
 | Keychain unavailable                                    | Missing system keychain                                                              | Restore system keychain access or accept plaintext          | [Keychain access failure](#keychain-access-failure)                               |
@@ -26,18 +26,19 @@ If you encounter authentication errors, use the table below to identify the caus
 
 ## No authentication information found
 
-{% data variables.copilot.copilot_cli_short %} displays the following error:
+In non-interactive use, {% data variables.copilot.copilot_cli_short %} displays the following error:
 
 <!-- markdownlint-disable GHD005 -->
 ```text
-Error: No authentication information found
-Copilot can be authenticated with GitHub using an OAuth Token or a Fine-Grained Personal Access Token
+Error: No authentication information found.
+
+Copilot can be authenticated with GitHub using an OAuth Token or a Fine-Grained Personal Access Token.
 ```
 <!-- markdownlint-enable GHD005 -->
 
 ### Cause 
 
-No credentials exist in any of the checked locations.
+The CLI didn't find any credentials it could use.
 
 ### Fix
 
@@ -84,31 +85,21 @@ If an item is found but authentication still fails, remove the saved credential 
     security delete-generic-password -s copilot-cli
   ```
 
-## Token expired or revoked
+<a name="token-expired-or-revoked"></a>
 
-{% data variables.copilot.copilot_cli_short %} displays the following error:
+## Token could not be validated
 
-<!-- markdownlint-disable GHD005 -->
-```text
-Error: Authentication failed
-
-Your GitHub token may be invalid, expired, or lacking the required permissions.
-
-To resolve this, try the following:
-  • Start 'copilot' and run the '${LOGIN_COMMAND}' command to re-authenticate
-  • If using a Fine-Grained PAT, ensure it has the 'Copilot Requests' permission enabled
-  • If using COPILOT_GITHUB_TOKEN, GH_TOKEN or GITHUB_TOKEN environment variable, verify the token is valid and not expired
-  • Run 'gh auth status' to check your current authentication status
-```
-<!-- markdownlint-enable GHD005 -->
+{% data variables.copilot.copilot_cli_short %} displays the message `Authentication token found but could not be validated.`, followed by details about the error.
 
 ### Cause
 
-The token was revoked, has expired, or was created without the required permissions.
+The CLI couldn't validate the token. The token might still be valid, for example if a network error or access restriction prevented validation.
 
 ### Fix
 
-Review the token's status and permissions on {% data variables.product.prodname_dotcom %}. If you use a {% data variables.product.pat_generic %}, it must be a {% data variables.product.pat_v2 %} owned by your **personal account** (not an organization) with the **{% data variables.product.prodname_copilot_short %} Requests** permission. Generate a new token with the required permissions if necessary. If the failed token comes from `COPILOT_GITHUB_TOKEN`, `GH_TOKEN`, or `GITHUB_TOKEN`, replace or unset that environment variable and restart the CLI before trying another authentication method. An environment token can continue to take precedence over a saved `/login` account. For other authentication methods, sign in again using the method you originally used.
+Check the reported error and your network connection. If access is restricted, connect to your VPN or an allowed network and restart the CLI.
+
+If the error points to a problem with the token, review its status and permissions on {% data variables.product.prodname_dotcom %}. If you use a {% data variables.product.pat_generic %}, it must be a {% data variables.product.pat_v2 %} owned by your **personal account** (not an organization) with the **{% data variables.product.prodname_copilot_short %} Requests** permission. Generate a new token with the required permissions if necessary. If the failed token comes from `COPILOT_GITHUB_TOKEN`, `GH_TOKEN`, or `GITHUB_TOKEN`, replace or unset that environment variable and restart the CLI before trying another authentication method. An environment token can continue to take precedence over a saved `/login` account. For other authentication methods, sign in again using the method you originally used.
 
 ## {% data variables.product.pat_classic_caps %} rejected
 
@@ -171,11 +162,7 @@ An organization policy blocks {% data variables.copilot.copilot_cli %}, or the u
 
 ## Keychain access failure
 
-During login, the CLI prompts you about the system keychain being unavailable and asks whether to store credentials in plaintext.
-
-```text
-System keychain unavailable. Store token in plaintext config file? (y/N)
-```
+During `/login`, the CLI displays **System vault not available** if it can't access secure credential storage. It asks whether to store the token in a plain text configuration file. If you choose **No, cancel sign-in**, your account state doesn't change.
 
 ### Cause
 

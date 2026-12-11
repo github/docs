@@ -66,7 +66,7 @@ Here's how the `src/archives/middleware/archived-enterprise-versions.ts` fallbac
 
 ## Tests
 
-Redirect tests are mainly found in `tests/routing/*`, with some additional tests in `src/frame/tests/server.ts`.
+Redirect tests are mainly found in `tests/routing/*`, with some additional tests in `src/frame/tests/server.test.ts`.
 
 The `src/fixtures/fixtures/*` directory includes `developer-redirects.json`, `graphql-redirects.json`, and `rest-redirects.json`.
 

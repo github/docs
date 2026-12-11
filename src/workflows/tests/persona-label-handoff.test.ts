@@ -68,7 +68,7 @@ describe('persona label handoff', () => {
     expect(github.rest.issues.removeLabel).toHaveBeenCalledOnce()
     expect(github.rest.issues.createComment).toHaveBeenCalledWith(
       expect.objectContaining({
-        body: "Thanks for your submission, @contributor! We've marked this for review by the appropriate team.\n\nThank you for raising this! We've triaged this for review by the appropriate team.",
+        body: "Thanks for your submission, @contributor! We've marked this for review by the appropriate team.",
       }),
     )
   })
@@ -89,6 +89,34 @@ describe('persona label handoff', () => {
     )
     expect(github.rest.issues.removeLabel).not.toHaveBeenCalled()
     expect(github.rest.issues.createComment).not.toHaveBeenCalled()
+  })
+
+  test.each([
+    [['builder persona'], 'Builder review'],
+    [['driver persona'], 'Driver review'],
+    [['driver persona', 'builder persona'], 'Builder and Driver'],
+    [['triage'], ''],
+  ])('sets Review needs from labels %j', async (labels, expected) => {
+    const stateScript = personaWorkflow.jobs['handle-persona-label'].steps.find(
+      (step: { name: string }) => step.name === 'Read live labels',
+    )!.with.script
+    const outputs: Record<string, unknown> = {}
+    const github = {
+      rest: {
+        issues: {
+          get: vi.fn().mockResolvedValue({
+            data: { state: 'open', labels: labels.map((name) => ({ name })) },
+          }),
+        },
+      },
+    }
+    await new Function('github', 'context', 'core', `return (async () => { ${stateScript} })()`)(
+      github,
+      { repo: { owner: 'github', repo: 'docs' }, issue: { number: 123 } },
+      { info: vi.fn(), setOutput: (key: string, value: unknown) => (outputs[key] = value) },
+    )
+    expect(outputs['review-needs']).toBe(expected)
+    expect(outputs.persona).toBe(expected !== '')
   })
 
   test('central triage leaves persona-label removal to the routing job', () => {

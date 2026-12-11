@@ -5,7 +5,13 @@ import { addError } from 'markdownlint-rule-helpers'
 import { getFrontmatter } from '../helpers/utils'
 import type { RuleParams, RuleErrorCallback } from '@/content-linter/types'
 
+function isInsideDir(dir: string, file: string): boolean {
+  const rel = path.relative(dir, file)
+  return !rel.startsWith('..') && !path.isAbsolute(rel)
+}
+
 // Journey guides render through getLinkData, which resolves hrefs only from the content root.
+// The site can't serve a file outside content/, so an href like /../README must fail here.
 function isValidGuidePath(guidePath: string): boolean {
   const ROOT = process.env.ROOT || '.'
 
@@ -13,13 +19,21 @@ function isValidGuidePath(guidePath: string): boolean {
   const normalizedPath = guidePath.startsWith('/') ? guidePath.substring(1) : guidePath
 
   const absolutePath = path.join(contentDir, `${normalizedPath}.md`)
-  if (fs.existsSync(absolutePath) && fs.statSync(absolutePath).isFile()) {
+  if (
+    isInsideDir(contentDir, absolutePath) &&
+    fs.existsSync(absolutePath) &&
+    fs.statSync(absolutePath).isFile()
+  ) {
     return true
   }
 
   // A directory with an index.md in it is a landing page.
   const indexPath = path.join(contentDir, normalizedPath, 'index.md')
-  return fs.existsSync(indexPath) && fs.statSync(indexPath).isFile()
+  return (
+    isInsideDir(contentDir, indexPath) &&
+    fs.existsSync(indexPath) &&
+    fs.statSync(indexPath).isFile()
+  )
 }
 
 export const journeyTracksGuidePathExists = {

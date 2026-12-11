@@ -1714,7 +1714,7 @@
   supportedSecret: Datadog Application Key
   secretType: datadog_app_key
   isPublic: true
-  isPrivateWithGhas: false
+  isPrivateWithGhas: true
   hasPushProtection: false
   hasValidityCheck: false
   hasExtendedMetadata: false
@@ -3110,6 +3110,16 @@
   isPublic: true
   isPrivateWithGhas: true
   hasPushProtection: true
+  hasValidityCheck: false
+  hasExtendedMetadata: false
+  base64Supported: false
+  isduplicate: false
+- provider: LogicMonitor
+  supportedSecret: LogicMonitor SCIM Token
+  secretType: logicmonitor_scim_token
+  isPublic: true
+  isPrivateWithGhas: false
+  hasPushProtection: false
   hasValidityCheck: false
   hasExtendedMetadata: false
   base64Supported: false
@@ -4538,7 +4548,7 @@
   supportedSecret: Siemens Code Token
   secretType: siemens_code_token
   isPublic: true
-  isPrivateWithGhas: false
+  isPrivateWithGhas: true
   hasPushProtection: false
   hasValidityCheck: false
   hasExtendedMetadata: false

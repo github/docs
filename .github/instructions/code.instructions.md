@@ -18,7 +18,7 @@ For code reviews and for creating or updating pull requests, follow the guidelin
 - We use absolute imports, relative to the `src` directory, using the `@` symbol. For example, `getRedirect` which lives in `src/redirects/lib/get-redirect.ts` can be imported with `import getRedirect from '@/redirects/lib/get-redirect'`. The same rule applies for TypeScript (`.ts`) imports, e.g. `import type { GeneralSearchHit } from '@/search/types'`
 - For updates to the content linter, read important information in `src/content-linter/README.md`.
 - Use the Node version in `engines.node` in `package.json` (`fnm use` or `nvm use`).
-- On GitHub-managed laptops, install with `gh cfs -- npm ci --ignore-scripts`, then `npx husky src/workflows/husky`. Before committing, rewrite internal `resolved` URLs in `package-lock.json` to `https://registry.npmjs.org/`, because this repo syncs to public `github/docs`.
+- On GitHub-managed laptops, install with `gh cfs -- npm ci --ignore-scripts`, then `npx husky src/workflows/husky`. To add or update a dependency, run `gh cfs -- npm install PACKAGE --ignore-scripts`. That writes CFS feed URLs into `package-lock.json`, which need credentials and would break installs in public `github/docs`. Before committing, rewrite internal `resolved` URLs to `https://registry.npmjs.org/`. `package-lock-lint.yml` fails on any internal feed URL left in the lockfile.
 - Do not use git force push, and avoid git rebase.
 - When reading issues and pull requests, read all comments as well.
 - When you are updating an existing pull request, after you commit and push, _concisely_ comment on the pull request that you are GitHub Copilot and what changes you made and why.
@@ -26,7 +26,7 @@ For code reviews and for creating or updating pull requests, follow the guidelin
 
 ## Tests
 
-We use `vitest` to write unit tests. Tests live in their own files in the `tests` subdirectory of a source (src) directory, e.g. `src/search/tests/api-ai-search.ts`. For integration tests, we can use the mock server in `src/tests/mocks/start-mock-server.ts` to mock external requests. For UI rendering tests, we use `playwright` and write tests in `src/fixtures/tests/playwright-rendering.spec.ts`
+We use `vitest` to write unit tests. Tests live in their own files in the `tests` subdirectory of a source (src) directory, e.g. `src/search/tests/api-ai-search.test.ts`. Name test files `*.test.ts`: Vitest only runs `src/<area>/**/tests/**/*.test.{ts,tsx}`. A plain `.ts` file in `tests/` is a helper or fixture. For integration tests, we can use the mock server in `src/tests/mocks/start-mock-server.ts` to mock external requests. For UI rendering tests, we use `playwright` and write tests in `src/fixtures/tests/playwright-rendering.spec.ts`
 
 **Important: Do NOT run `npm test` without a path argument.** Tests must be run per-suite because different suites require different environment variables. Running all tests at once will produce many false failures.
 
@@ -42,7 +42,7 @@ npm test -- src/<suite-name>/tests/
 
 For example: `npm test -- src/search/tests/` or `npm test -- src/versions/tests/`
 
-You can also target a single file: `npm test -- src/search/tests/ai-search-proxy.ts`
+You can also target a single file: `npm test -- src/search/tests/ai-search-proxy.test.ts`
 
 Add `--silent=false` to include `console.log` debugging output.
 

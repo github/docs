@@ -215,7 +215,7 @@ describe('aggregateFailures', () => {
     const result = aggregateFailures(failures)
     const occurrences = result.message.split('tag "else" not found').length - 1
     expect(occurrences).toBe(1)
-    expect(result.message).toContain('API Error: tag "else" not found, line:1, col:16 (×3)')
+    expect(result.message).toContain('`API Error: tag "else" not found, line:1, col:16` (×3)')
   })
 
   test('keeps distinct errors for the same page and caps the list', () => {
@@ -306,7 +306,7 @@ describe('aggregateFailures', () => {
     ]
 
     const result = aggregateFailures(failures)
-    expect(result.message).toContain('↳ API Error: boom')
+    expect(result.message).toContain('↳ `API Error: boom`')
     expect(result.message).not.toContain('(×')
   })
 
@@ -514,5 +514,59 @@ describe('aggregateFailures', () => {
     expect(result.message).not.toContain('<@U012ABCDEF>')
     expect(result.message).toContain('&lt;!channel&gt;')
     expect(result.message).toContain('&amp;')
+  })
+
+  test('wraps page paths and errors in code spans so Markdown stays literal', () => {
+    const failures: FailuresSummary[] = [
+      {
+        totalFailedPages: 1,
+        failures: [
+          {
+            indexName: 'github-docs-dotcom-en',
+            languageCode: 'en',
+            indexVersion: 'dotcom',
+            failures: [
+              {
+                relativePath: 'content/@octocat-[x](https://evil.test).md',
+                error: 'boom `@octocat` [x](https://evil.test) **bold**',
+                errorType: 'API Error',
+              },
+            ],
+          },
+        ],
+      },
+    ]
+
+    const result = aggregateFailures(failures)
+    expect(result.message).toContain('• `content/@octocat-[x](https://evil.test).md` (versions')
+    expect(result.message).toContain(
+      "↳ `API Error: boom '@octocat' [x](https://evil.test) **bold**`",
+    )
+  })
+
+  test('collapses line breaks in a page path so it stays on one report line', () => {
+    const failures: FailuresSummary[] = [
+      {
+        totalFailedPages: 1,
+        failures: [
+          {
+            indexName: 'github-docs-dotcom-en',
+            languageCode: 'en',
+            indexVersion: 'dotcom',
+            failures: [
+              {
+                relativePath: 'content/a\r\n\n# Heading\nb.md',
+                error: 'boom',
+                errorType: 'API Error',
+              },
+            ],
+          },
+        ],
+      },
+    ]
+
+    const result = aggregateFailures(failures)
+    expect(result.message).toContain('• `content/a # Heading b.md` (versions')
+    expect(result.message.split('\n').filter((line) => line.includes('Heading'))).toHaveLength(1)
   })
 })

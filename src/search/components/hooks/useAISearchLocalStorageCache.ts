@@ -2,6 +2,7 @@ import { useCallback } from 'react'
 
 interface CachedItem<T> {
   data: T
+  query: string
   timestamp: number
 }
 
@@ -21,8 +22,10 @@ export function useAISearchLocalStorageCache<T = unknown>(
 ) {
   const cacheIndexKey = `${cacheKeyPrefix}-index`
 
+  const normalizeQuery = (query: string): string => query.trim().toLowerCase()
+
   const generateCacheKey = (query: string, version: string, language: string): string => {
-    query = query.trim().toLowerCase()
+    query = normalizeQuery(query)
     // Hashing keeps cache keys short while version and language separate entries.
     let hash = 0
     for (let i = 0; i < query.length; i++) {
@@ -53,7 +56,8 @@ export function useAISearchLocalStorageCache<T = unknown>(
         const now = Date.now()
         const expirationTime = cachedItem.timestamp + expirationDays * 24 * 60 * 60 * 1000
         if (now < expirationTime) {
-          return cachedItem.data
+          // Different queries can share a hash, so only return the entry stored for this query.
+          return cachedItem.query === normalizeQuery(query) ? cachedItem.data : null
         } else {
           localStorage.removeItem(key)
           updateCacheIndex((index) => index.filter((entry) => entry.key !== key))
@@ -72,7 +76,7 @@ export function useAISearchLocalStorageCache<T = unknown>(
     (query: string, data: T, version: string, language: string): void => {
       const key = generateCacheKey(query, version, language)
       const now = Date.now()
-      const cachedItem: CachedItem<T> = { data, timestamp: now }
+      const cachedItem: CachedItem<T> = { data, query: normalizeQuery(query), timestamp: now }
 
       try {
         localStorage.setItem(key, JSON.stringify(cachedItem))

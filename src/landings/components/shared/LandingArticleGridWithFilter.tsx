@@ -9,7 +9,12 @@ import { useTranslation } from '@/languages/components/useTranslation'
 import { ChildTocItem, TocItem } from '@/landings/types'
 import { LandingType } from '@/landings/context/LandingContext'
 import type { QueryParams } from '@/search/components/hooks/useMultiQueryParams'
-import { flattenArticles, deriveStopWords, searchArticles } from '@/landings/lib/article-search'
+import {
+  flattenArticles,
+  deriveStopWords,
+  searchArticles,
+  MAX_QUERY_LENGTH,
+} from '@/landings/lib/article-search'
 import { onActionMenuItemKeyDownCapture } from '@/frame/components/lib/action-menu'
 
 import styles from './LandingArticleGridWithFilter.module.scss'
@@ -126,7 +131,8 @@ export const ArticleGrid = ({
 
   useEffect(() => {
     if (inputRef.current) {
-      inputRef.current.value = searchQuery
+      // Match the capped search query, but keep trailing spaces so typing between words works.
+      inputRef.current.value = searchQuery.trimStart().slice(0, MAX_QUERY_LENGTH)
     }
   }, [searchQuery])
 
@@ -316,6 +322,7 @@ export const ArticleGrid = ({
                 aria-label={t('article_grid.search_articles')}
                 ref={inputRef}
                 autoComplete="off"
+                maxLength={MAX_QUERY_LENGTH}
                 onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
                   const query = e.target.value || ''
                   handleSearch(query)

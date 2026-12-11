@@ -2,7 +2,8 @@ name: Handle persona-labeled issues and PRs
 
 # When the builder persona or driver persona label is added to an issue or PR
 # in github/docs, add it to the Docs Content Review Board project,
-# remove the triage label, and thank the author.
+# set its Review needs field from the persona labels, set Contributor type to
+# OS contributor if it's empty, remove the triage label, and thank the author.
 # When the label is removed, or board routing fails, put the item back in triage.
 # Reopening a persona-labeled item retries board routing.
 
@@ -49,8 +50,20 @@ jobs:
               ...context.repo,
               issue_number: context.issue.number,
             })
-            const personaLabels = ['builder persona', 'driver persona']
-            core.setOutput('persona', item.labels.some((label) => personaLabels.includes(label.name)))
+            const names = item.labels.map((label) => label.name)
+            core.info(`Item #${context.issue.number} is ${item.state} with labels: ${names.join(', ') || '(none)'}`)
+            const builder = names.includes('builder persona')
+            const driver = names.includes('driver persona')
+            const reviewNeeds =
+              builder && driver ? 'Builder and Driver' : builder ? 'Builder review' : driver ? 'Driver review' : ''
+            core.info(`builder persona: ${builder}, driver persona: ${driver}`)
+            if (reviewNeeds) {
+              core.info(`Review needs will be set to "${reviewNeeds}".`)
+            } else {
+              core.info('No persona labels, so Review needs will not be set.')
+            }
+            core.setOutput('persona', builder || driver)
+            core.setOutput('review-needs', reviewNeeds)
             core.setOutput('open', item.state === 'open')
 
       - name: Add item to project
@@ -65,6 +78,7 @@ jobs:
           echo "Adding $ITEM_URL to project $PROJECT_NUMBER..."
           item_id=$(gh project item-add "$PROJECT_NUMBER" --owner github --url "$ITEM_URL" --format json --jq '.id')
           echo "Added as project item $item_id."
+          echo "item-id=$item_id" >> "$GITHUB_OUTPUT"
 
           # Show the contributor's handle on the board, but keep any value
           # another workflow (such as OS Ready for review) has already set.
@@ -94,6 +108,83 @@ jobs:
             --text "$AUTHOR"
           echo "Contributor set to $AUTHOR on item $item_id."
 
+      # A separate step, so a failure here doesn't send the item back to triage.
+      - name: Set Review needs
+        if: steps.board.outcome == 'success' && steps.state.outputs.review-needs != ''
+        env:
+          GITHUB_TOKEN: ${{ secrets.DOCS_BOT_PAT_BASE }}
+          ITEM_ID: ${{ steps.board.outputs.item-id }}
+          REVIEW_NEEDS: ${{ steps.state.outputs.review-needs }}
+        run: |
+          project=$(gh api graphql -f id="$ITEM_ID" -f query='
+            query($id: ID!) {
+              node(id: $id) {
+                ... on ProjectV2Item {
+                  project {
+                    id
+                    field(name: "Review needs") {
+                      ... on ProjectV2SingleSelectField { id options { id name } }
+                    }
+                  }
+                }
+              }
+            }')
+          option_id=$(jq -r --arg name "$REVIEW_NEEDS" \
+            '.data.node.project.field.options[] | select(.name == $name) | .id' <<< "$project")
+          if [ -z "$option_id" ]; then
+            echo "::error::The Review needs field has no \"$REVIEW_NEEDS\" option."
+            exit 1
+          fi
+          echo "Setting Review needs to \"$REVIEW_NEEDS\"..."
+          gh project item-edit --id "$ITEM_ID" \
+            --project-id "$(jq -r '.data.node.project.id' <<< "$project")" \
+            --field-id "$(jq -r '.data.node.project.field.id' <<< "$project")" \
+            --single-select-option-id "$option_id"
+          echo "Review needs set to \"$REVIEW_NEEDS\" on item $ITEM_ID."
+
+      # Items without a Contributor type end up in the board's "No Contributor type" group.
+      # Keep any value another workflow (such as OS Ready for review) has already set.
+      - name: Set Contributor type
+        if: ${{ !cancelled() && steps.board.outcome == 'success' }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.DOCS_BOT_PAT_BASE }}
+          ITEM_ID: ${{ steps.board.outputs.item-id }}
+          CONTRIBUTOR_TYPE: OS contributor
+        run: |
+          item=$(gh api graphql -f id="$ITEM_ID" -f query='
+            query($id: ID!) {
+              node(id: $id) {
+                ... on ProjectV2Item {
+                  project {
+                    id
+                    field(name: "Contributor type") {
+                      ... on ProjectV2SingleSelectField { id options { id name } }
+                    }
+                  }
+                  fieldValueByName(name: "Contributor type") {
+                    ... on ProjectV2ItemFieldSingleSelectValue { name }
+                  }
+                }
+              }
+            }')
+          current=$(jq -r '.data.node.fieldValueByName.name // ""' <<< "$item")
+          if [ -n "$current" ]; then
+            echo "Contributor type is already set to \"$current\", leaving it unchanged."
+            exit 0
+          fi
+          option_id=$(jq -r --arg name "$CONTRIBUTOR_TYPE" \
+            '.data.node.project.field.options[] | select(.name == $name) | .id' <<< "$item")
+          if [ -z "$option_id" ]; then
+            echo "::error::The Contributor type field has no \"$CONTRIBUTOR_TYPE\" option."
+            exit 1
+          fi
+          echo "Setting Contributor type to \"$CONTRIBUTOR_TYPE\"..."
+          gh project item-edit --id "$ITEM_ID" \
+            --project-id "$(jq -r '.data.node.project.id' <<< "$item")" \
+            --field-id "$(jq -r '.data.node.project.field.id' <<< "$item")" \
+            --single-select-option-id "$option_id"
+          echo "Contributor type set to \"$CONTRIBUTOR_TYPE\" on item $ITEM_ID."
+
       - name: Update triage label and comment
         if: ${{ !cancelled() && steps.state.outcome == 'success' }}
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
@@ -107,7 +198,7 @@ jobs:
             const issue_number = context.issue.number
             const author = (context.payload.issue || context.payload.pull_request).user.login
             const previousBody = "Thank you for raising this! We've triaged this for review by the appropriate team."
-            const body = `Thanks for your submission, @${author}! We've marked this for review by the appropriate team.\n\n${previousBody}`
+            const body = `Thanks for your submission, @${author}! We've marked this for review by the appropriate team.`
 
             if (process.env.PERSONA !== 'true' || process.env.BOARD !== 'success') {
               // Closed items stay out of the triage queue, matching the triage workflows.

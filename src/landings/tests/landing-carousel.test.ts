@@ -6,6 +6,7 @@ import { beforeEach, describe, expect, test, vi } from 'vitest'
 
 const router = vi.hoisted(() => ({
   locale: 'en',
+  pathname: '/[versionId]/[productId]',
   query: {} as Record<string, string>,
 }))
 
@@ -23,7 +24,6 @@ vi.mock('@primer/react-brand', () => {
   Card.Description = passthrough
   return { Card }
 })
-vi.mock('@/frame/components/ui/RenderedHTML/RenderedHTML', () => ({ RenderedHTML: () => null }))
 
 const { LandingCarousel } = await import('@/landings/components/shared/LandingCarousel')
 
@@ -51,5 +51,21 @@ describe('LandingCarousel card links', () => {
     router.locale = 'ja'
     router.query = { versionId: 'enterprise-server@3.16' }
     expect(renderHrefs()).toEqual(['/ja/enterprise-server@3.16/actions/quickstart'])
+  })
+})
+
+describe('LandingCarousel card intros', () => {
+  test('renders the plain-text intro as text, not HTML', () => {
+    const carouselArticles = [
+      {
+        href: '/get-started/collapsed-sections',
+        title: 'Collapsed sections',
+        intro: 'Create a collapsed section with the <details> tag & more.',
+        category: [],
+      },
+    ]
+    const $ = load(renderToStaticMarkup(createElement(LandingCarousel, { carouselArticles })))
+    expect($('details')).toHaveLength(0)
+    expect($('a').text()).toContain('Create a collapsed section with the <details> tag & more.')
   })
 })

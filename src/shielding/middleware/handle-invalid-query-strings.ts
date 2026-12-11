@@ -87,13 +87,7 @@ export default function handleInvalidQuerystrings(
       noCacheControl(res)
       res.status(400).type('text').send('Invalid query string')
 
-      const tags = [
-        'response:400',
-        'reason:invalid-brackets',
-        `url:${req.url}`,
-        `path:${req.path}`,
-        `keys:${originalKeys.length}`,
-      ]
+      const tags = ['response:400', 'reason:invalid-brackets', `keys:${originalKeys.length}`]
       statsd.increment(STATSD_KEY, 1, tags)
 
       return
@@ -118,12 +112,7 @@ export default function handleInvalidQuerystrings(
       const message = honeypotted ? 'Honeypotted' : 'Too many unrecognized query string parameters'
       res.status(400).type('text').send(message)
 
-      const tags = [
-        'response:400',
-        `url:${req.url}`,
-        `path:${req.path}`,
-        `keys:${originalKeys.length}`,
-      ]
+      const tags = ['response:400', `keys:${originalKeys.length}`]
       statsd.increment(STATSD_KEY, 1, tags)
 
       return
@@ -153,12 +142,7 @@ export default function handleInvalidQuerystrings(
 
       res.safeRedirect(302, newURL)
 
-      const tags = [
-        'response:302',
-        `url:${req.url}`,
-        `path:${req.path}`,
-        `keys:${originalKeys.length}`,
-      ]
+      const tags = ['response:302', `keys:${originalKeys.length}`]
       statsd.increment(STATSD_KEY, 1, tags)
 
       return

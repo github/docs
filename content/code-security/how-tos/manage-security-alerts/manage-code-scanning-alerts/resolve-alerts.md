@@ -68,12 +68,12 @@ One assignment creates one agent session and one pull request for the selected a
 
 ### What happens after you assign an alert
 
-* {% data variables.product.prodname_copilot_short %} typically opens a draft pull request within a few minutes.
+* {% data variables.product.prodname_copilot_short %} typically opens a pull request within a few minutes.
 * The pull request, authored by {% data variables.product.prodname_copilot_short %}, summarizes the fix and validation steps.
 * Review the agent session log for details, and interact with {% data variables.product.prodname_copilot_short %} there.
 * You can also ask {% data variables.product.prodname_copilot_short %} to iterate by mentioning it in a pull request comment.
 
-{% data variables.product.prodname_copilot_short %} validates fixes on a best-effort basis. If it can't validate a fix, or thinks the alert might be a false positive, it says so in the pull request.
+{% data variables.product.prodname_copilot_short %} validates fixes on a best-effort basis. If it can't validate a fix, or thinks the alert might be a false positive, it says so in the pull request. Before you merge, confirm the fix actually resolves the alert. See [AUTOTITLE](/code-security/tutorials/manage-security-alerts/reviewing-agentic-autofix-pull-requests).
 
 You can also assign an alert with the REST API. Set the alert's assignee to `github-agentic-autofix[bot]`. See [AUTOTITLE](/rest/code-scanning/code-scanning#update-a-code-scanning-alert).
 

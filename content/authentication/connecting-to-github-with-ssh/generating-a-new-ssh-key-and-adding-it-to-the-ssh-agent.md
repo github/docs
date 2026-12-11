@@ -42,11 +42,11 @@ If you are a site administrator for {% data variables.location.product_location_
 1. Paste the text below, replacing the email used in the example with your {% data variables.product.github %} email address.
 
    ```shell
-   ssh-keygen -t ed25519 -C "your_email@example.com"
+   ssh-keygen -t ecdsa -b 384 -C "your_email@example.com"
    ```
 
    > [!NOTE]
-   > If you are using a legacy system that doesn't support the Ed25519 algorithm, use:
+   > If your system doesn't support ECDSA with the P-384 curve, use:
    >
    > ```shell
    > ssh-keygen -t rsa -b 4096 -C "your_email@example.com"
@@ -120,7 +120,7 @@ Before adding a new SSH key to the ssh-agent to manage your keys, you should hav
      Host {% ifversion ghes %}HOSTNAME{% else %}github.com{% endif %}
        AddKeysToAgent yes
        UseKeychain yes
-       IdentityFile ~/.ssh/id_ed25519
+       IdentityFile ~/.ssh/id_ecdsa
      ```
 
      > [!NOTE]
@@ -135,7 +135,7 @@ Before adding a new SSH key to the ssh-agent to manage your keys, you should hav
 1. Add your SSH private key to the ssh-agent and store your passphrase in the keychain. {% data reusables.ssh.add-ssh-key-to-ssh-agent %}
 
    ```shell
-   ssh-add --apple-use-keychain ~/.ssh/id_ed25519
+   ssh-add --apple-use-keychain ~/.ssh/id_ecdsa
    ```
 
    {% data reusables.ssh.apple-use-keychain %}
@@ -160,7 +160,7 @@ Before adding a new SSH key to the ssh-agent to manage your keys, you should hav
    {% data reusables.ssh.add-ssh-key-to-ssh-agent %}
 
    ```powershell
-   ssh-add c:/Users/YOU/.ssh/id_ed25519
+   ssh-add c:/Users/YOU/.ssh/id_ecdsa
    ```
 
 {% data reusables.ssh.add-public-key-to-github %}

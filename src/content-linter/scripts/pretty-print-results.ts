@@ -1,4 +1,5 @@
 import chalk from 'chalk'
+import stripAnsi from 'strip-ansi'
 
 interface LintResult {
   ruleDescription: string
@@ -16,6 +17,28 @@ type LintResults = Record<string, LintResult[]>
 
 function isNumber(value: unknown): value is number {
   return typeof value === 'number' && !isNaN(value)
+}
+
+// Content excerpts can carry terminal escape sequences.
+function toPrintable(text: string): string {
+  return escapeWorkflowCommands(
+    stripAnsi(text)
+      .replace(/[\n\r\t]/g, ' ')
+      .replace(/\p{Cc}/gu, ''),
+  )
+}
+
+// File labels show control characters as escapes, so a name like clear\x1b[2J.md stays identifiable.
+export function toPrintableLabel(text: string): string {
+  return escapeWorkflowCommands(
+    text.replace(/\p{Cc}/gu, (char) => `\\x${char.charCodeAt(0).toString(16).padStart(2, '0')}`),
+  )
+}
+
+// The Actions runner runs a line as a workflow command when it starts with '::' after leading
+// whitespace, or when it contains '##[' anywhere. Wrapping can start a line after any space.
+function escapeWorkflowCommands(text: string): string {
+  return text.replace(/(^|\s)::/g, '$1\\::').replace(/##\[/g, '##\\[')
 }
 
 function shorten(text: string, length = 70): string {
@@ -36,7 +59,7 @@ export function prettyPrintResults(
   }
 
   for (const [file, flaws] of Object.entries(results)) {
-    console.log(chalk.bold(file))
+    console.log(chalk.bold(toPrintableLabel(file)))
     console.log('')
 
     // Keep repeated rule failures together without losing line-number order within each group.
@@ -89,19 +112,19 @@ export function prettyPrintResults(
         console.log(
           label('Rule'),
           ruleNames,
-          chalk.dim(indentWrappedString(result.ruleDescription, ruleNames.length)),
+          chalk.dim(indentWrappedString(toPrintable(result.ruleDescription), ruleNames.length)),
         )
         if (!distinctDetails && result.errorDetail) {
           console.log(
             label('Detail'),
-            `${indentWrappedString(result.errorDetail.replace(/\n/g, ' ').trim(), PREFIX_PADDING.length * 8)}`,
+            `${indentWrappedString(toPrintable(result.errorDetail).trim(), PREFIX_PADDING.length * 8)}`,
           )
         }
 
         if (result.context) {
           console.log(
             label('Context'),
-            `${indentWrappedString(result.context.replace(/\n/g, ' ').trim(), PREFIX_PADDING.length * 8)}`,
+            `${indentWrappedString(toPrintable(result.context).trim(), PREFIX_PADDING.length * 8)}`,
           )
         }
       }
@@ -112,16 +135,13 @@ export function prettyPrintResults(
       if (distinctDetails && result.errorDetail) {
         console.log(
           label('Detail'),
-          indentWrappedString(
-            result.errorDetail.replace(/\n/g, ' ').trim(),
-            PREFIX_PADDING.length * 8,
-          ),
+          indentWrappedString(toPrintable(result.errorDetail).trim(), PREFIX_PADDING.length * 8),
         )
       }
       console.log(
         label('Line'),
         position.padEnd(6),
-        result.errorContext ? chalk.dim(shorten(result.errorContext.trim(), 80)) : '',
+        result.errorContext ? chalk.dim(shorten(toPrintable(result.errorContext).trim(), 80)) : '',
       )
 
       ruleDescription = result.ruleDescription

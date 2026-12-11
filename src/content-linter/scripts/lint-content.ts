@@ -13,7 +13,7 @@ import walkFiles from '@/workflows/walk-files'
 import { allConfig, allRules, customRules } from '../lib/helpers/get-rules'
 import { customConfig, githubDocsFrontmatterConfig } from '../style/github-docs'
 import { defaultConfig } from '../lib/default-markdownlint-options'
-import { prettyPrintResults } from './pretty-print-results'
+import { prettyPrintResults, toPrintableLabel } from './pretty-print-results'
 import { getLintableYml } from '@/content-linter/lib/helpers/get-lintable-yml'
 import { printAnnotationResults } from '../lib/helpers/print-annotations'
 import languages from '@/languages/lib/languages-server'
@@ -317,12 +317,26 @@ async function main() {
       .filter(([, fileResults]) => fileResults.some((flaw) => flaw.fixable))
       .map(([file]) => file)
     if (fixableFiles.length) {
+      // Terminals act on control characters, so leave those names out of the copyable command.
+      const printableFiles = fixableFiles.filter((file) => !/\p{Cc}/u.test(file))
+      const skippedCount = fixableFiles.length - printableFiles.length
       console.log('')
       console.log(
         `Content linting found ${fixableFiles.length} ${pluralize(fixableFiles, 'file')} ` +
-          'that can be automatically fixed.\nTo apply the fixes run this command and re-add the changed files:\n',
+          'that can be automatically fixed.',
       )
-      console.log(`  npm run lint-content -- --fix --paths ${fixableFiles.join(' ')}\n`)
+      if (printableFiles.length) {
+        console.log('To apply the fixes run this command and re-add the changed files:\n')
+        console.log(
+          `  npm run lint-content -- --fix --paths ${printableFiles.map(shellQuote).join(' ')}\n`,
+        )
+      }
+      if (skippedCount) {
+        console.log(
+          `The command leaves out ${skippedCount} ${pluralize(skippedCount, 'file')} with control ` +
+            'characters in the name. Rename and commit again.\n',
+        )
+      }
     }
   }
 
@@ -336,6 +350,12 @@ async function main() {
   } else {
     spinner.succeed('No errors found')
   }
+}
+
+// Plain names print as-is, so the command still works in shells without POSIX quoting.
+function shellQuote(value: string): string {
+  if (/^[\w@%+=:,./-]+$/.test(value)) return value
+  return `'${value.replace(/'/g, "'\\''")}'`
 }
 
 function pluralize(
@@ -716,7 +736,9 @@ function isOptionsValid() {
       if ('paths'.includes(filePath)) {
         console.warn('warning: did you mean --paths')
       } else {
-        console.warn(`warning: the value '${filePath}' was not found. Skipping this path.`)
+        console.warn(
+          `warning: the value '${toPrintableLabel(filePath)}' was not found. Skipping this path.`,
+        )
       }
       // Keep going so one bad path does not abandon the rest.
     }

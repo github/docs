@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { createLogger } from '@/observability/logger'
 
-// Most tests mock logger context; integration coverage lives in logger-integration.ts.
+// Most tests mock logger context; integration coverage lives in logger-integration.test.ts.
 vi.mock('@/observability/logger/lib/logger-context')
 
 function stripAnsi(s: string): string {
