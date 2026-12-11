@@ -1247,6 +1247,8 @@ Your account's {% data variables.product.prodname_copilot_short %} MCP policy al
 | `browser-use` | Browser interaction through a bundled plugin. | Available in CLI versions that include the plugin. Disabled by default. Install the browser extension, enable the plugin with `/plugin`, and start a new session. The legacy server name is `github-copilot-browser`. See [AUTOTITLE](/copilot/how-tos/copilot-cli/use-copilot-cli/browser-use). |
 | `computer-use` | Desktop application interaction through a bundled plugin. | Available for local sessions on macOS, Windows, and Linux. Disabled by default. Enable it with `/computer on`. On macOS, Accessibility and Screen Recording permissions are required. See [AUTOTITLE](/copilot/how-tos/copilot-cli/use-copilot-cli/computer-use). |
 
+The `computer-use` server is not available on Alpine Linux (musl libc). On supported Linux desktops, it enables the desktop's accessibility setting and leaves it enabled, and launches applications through XWayland when using Wayland. When run as root on Linux, it starts Chromium browsers without their browser sandbox.
+
 Managed settings can prevent you from enabling a server or its plugin.
 
 `--disable-builtin-mcps` disables `github-mcp-server`, `WorkIQ`, `browser-use`, and the legacy browser server name `github-copilot-browser` for the current run. It does not disable `computer-use`. Use `--disable-mcp-server computer-use` to disable that server for the current run, or `/computer off` to disable the plugin and save that preference. Use `--disable-mcp-server SERVER-NAME` to disable any other specific server for the current run.
