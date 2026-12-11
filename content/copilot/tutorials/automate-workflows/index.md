@@ -5,5 +5,6 @@ versions:
   feature: copilot
 children:
   - /speed-up-ci
+  - /test-and-fix-your-app
 contentType: tutorials
 ---

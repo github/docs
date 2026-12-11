@@ -216,3 +216,4 @@ To stop the automations:
 ## Next steps
 
 * To learn how to create and test an automation, see [AUTOTITLE](/copilot/how-tos/use-copilot-agents/cloud-agent/create-automations).
+* To see another set of automations that work together, see [AUTOTITLE](/copilot/tutorials/automate-workflows/test-and-fix-your-app).
