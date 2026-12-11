@@ -459,7 +459,7 @@
         "subcategory": "rule-suites",
         "verb": "get",
         "requestPath": "/orgs/{org}/rulesets/rule-suites",
-        "additional-permissions": false,
+        "additional-permissions": true,
         "access": "write"
       },
       {
@@ -468,7 +468,7 @@
         "subcategory": "rule-suites",
         "verb": "get",
         "requestPath": "/orgs/{org}/rulesets/rule-suites/{rule_suite_id}",
-        "additional-permissions": false,
+        "additional-permissions": true,
         "access": "write"
       },
       {
@@ -4041,7 +4041,7 @@
         "subcategory": "bypass-requests",
         "verb": "get",
         "requestPath": "/repos/{owner}/{repo}/bypass-requests/push-rules",
-        "additional-permissions": false,
+        "additional-permissions": true,
         "access": "write"
       },
       {
@@ -4050,7 +4050,7 @@
         "subcategory": "bypass-requests",
         "verb": "get",
         "requestPath": "/repos/{owner}/{repo}/bypass-requests/push-rules/{bypass_request_number}",
-        "additional-permissions": false,
+        "additional-permissions": true,
         "access": "write"
       },
       {

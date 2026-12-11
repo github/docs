@@ -26,6 +26,7 @@ const primerHouseComponents = [
   { name: 'SegmentedControl', replacement: '@/frame/components/ui/SegmentedControl' },
   { name: 'UnderlineNav', replacement: '@/frame/components/ui/UnderlineNav' },
   { name: 'Link', replacement: '@/frame/components/Link' },
+  { name: 'Spinner', replacement: '@/frame/components/ui/Spinner' },
 ]
 
 // Vitest only runs `src/<area>/**/tests/**/*.test.{ts,tsx}`, so test calls anywhere else are skipped silently.
