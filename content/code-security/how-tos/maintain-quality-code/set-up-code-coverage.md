@@ -79,6 +79,7 @@ Configure your test framework to output a coverage report in the Cobertura XML f
 | JavaScript/TypeScript | Istanbul / `nyc` | `nyc report --reporter=cobertura` |
 | Ruby | SimpleCov | Add `SimpleCov::Formatter::CoberturaFormatter` |
 | Go | `go test` + `gocover-cobertura` | `go test -coverprofile=cover.out && gocover-cobertura < cover.out > coverage.xml` |
+| PHP | PHPUnit | `phpunit --coverage-cobertura=coverage.xml` |
 
 > [!TIP]
 > If your framework isn't listed above, check its documentation for Cobertura output support. Many tools either support it directly or can convert to Cobertura XML from other formats.
