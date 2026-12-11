@@ -132,6 +132,10 @@ From the **{% data variables.copilot.copilot_automations_cap %}** pane in a repo
 
 To see all of your {% data variables.copilot.copilot_automations %} across every repository, and navigate to manage each one, use the {% data variables.copilot.copilot_automations_cap %} view at the user level.
 
+## See it in action
+
+To see complete workflows built from several {% data variables.copilot.copilot_automations %}, see [AUTOTITLE](/copilot/tutorials/automate-workflows).
+
 ## Further reading
 
 * [AUTOTITLE](/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/about-automations)
