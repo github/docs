@@ -3,7 +3,7 @@ title: '{% data variables.copilot.copilot_ptc_caps %} for {% data variables.prod
 shortTitle: '{% data variables.copilot.copilot_ptc_caps %}'
 allowTitleToDifferFromFilename: true
 intro: '{% data variables.product.prodname_copilot_short %} can run a one-off program that makes a series of tool calls, so multi-step tasks need fewer trips to the AI model.'
-product: '{% data reusables.gated-features.copilot-cli %}<br><a href="https://github.com/features/copilot/plans?ref_product=copilot&ref_type=purchase&ref_style=button" target="_blank" class="btn btn-primary mt-3 mr-3 no-underline"><span>Sign up for {% data variables.product.prodname_copilot_short %}</span> {% octicon "link-external" height:16 %}</a>'
+product: 'Available for all paid {% data variables.product.prodname_copilot_short %} plans.<br><a href="https://github.com/features/copilot/plans?ref_product=copilot&ref_type=purchase&ref_style=button" target="_blank" class="btn btn-primary mt-3 mr-3 no-underline"><span>Sign up for {% data variables.product.prodname_copilot_short %}</span> {% octicon "link-external" height:16 %}</a>'
 versions:
   feature: copilot
 contentType: concepts
