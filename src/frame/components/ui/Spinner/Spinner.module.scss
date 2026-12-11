@@ -1,0 +1,36 @@
+// Size rules sit in :where() so consumer classes override them without !important.
+.spinner {
+  display: block;
+  flex: none;
+  color: inherit;
+  animation: spinner-rotate 1s linear infinite;
+}
+
+:where(.spinner[data-size="small"]) {
+  width: 16px;
+  height: 16px;
+}
+
+:where(.spinner[data-size="medium"]) {
+  width: 32px;
+  height: 32px;
+}
+
+:where(.spinner[data-size="large"]) {
+  width: 64px;
+  height: 64px;
+}
+
+@keyframes spinner-rotate {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+// Slow the spin instead of stopping it, because a still arc reads as stuck
+// and the spinner is the only visual sign of loading.
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 3s;
+  }
+}

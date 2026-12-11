@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Spinner } from '@primer/react'
+import { Spinner } from '@/frame/components/ui/Spinner'
 import { SearchIcon, ArrowUpRightIcon, TriangleDownIcon, FileIcon } from '@primer/octicons-react'
 
 import { AskAIResults } from './AskAIResults'
