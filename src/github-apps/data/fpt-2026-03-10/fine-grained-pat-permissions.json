@@ -897,7 +897,7 @@
         "subcategory": "rule-suites",
         "verb": "get",
         "requestPath": "/orgs/{org}/rulesets/rule-suites",
-        "additional-permissions": false,
+        "additional-permissions": true,
         "access": "write"
       },
       {
@@ -906,7 +906,7 @@
         "subcategory": "rule-suites",
         "verb": "get",
         "requestPath": "/orgs/{org}/rulesets/rule-suites/{rule_suite_id}",
-        "additional-permissions": false,
+        "additional-permissions": true,
         "access": "write"
       },
       {

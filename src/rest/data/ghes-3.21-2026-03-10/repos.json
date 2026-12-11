@@ -25980,6 +25980,9 @@
         "permissions": [
           {
             "\"Contents\" repository permissions": "write"
+          },
+          {
+            "\"Rulesets\" repository permissions": "read"
           }
         ]
       }
@@ -26304,6 +26307,9 @@
         "permissions": [
           {
             "\"Contents\" repository permissions": "write"
+          },
+          {
+            "\"Rulesets\" repository permissions": "read"
           }
         ]
       }
