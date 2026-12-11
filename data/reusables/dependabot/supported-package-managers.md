@@ -227,7 +227,17 @@ In addition, {% data variables.product.prodname_dependabot %} supports updates t
 
 ### pnpm
 
+{% ifversion fpt or ghec %}
+
+When pnpm writes `pnpm-lock.yaml` as two YAML documents, the dependency graph detects direct and transitive application dependencies in the second document. This is the default format for pnpm 12 projects that pin a pnpm version.
+
+If the dependency graph still shows stale results, refresh {% data variables.product.prodname_dependabot_alerts %} to rebuild the graph. See [AUTOTITLE](/code-security/reference/supply-chain-security/troubleshoot-dependabot/dependency-graph-errors#my-dependencies-dont-look-right-what-can-i-do).
+
+{% else %}
+
 When pnpm writes `pnpm-lock.yaml` as two YAML documents, the dependency graph does not detect the dependencies in that file. This is the default format for pnpm 12 projects that pin a pnpm version. {% data variables.product.prodname_dependabot_version_updates %} still work, but {% data variables.product.prodname_dependabot_alerts %} and {% data variables.product.prodname_dependabot_security_updates %} are not created for those dependencies, and existing alerts for them may close.
+
+{% endif %}
 
 {% endif %}
 
