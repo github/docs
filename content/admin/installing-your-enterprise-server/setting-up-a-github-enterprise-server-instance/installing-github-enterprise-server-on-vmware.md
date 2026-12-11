@@ -53,6 +53,9 @@ category:
 
 {% data reusables.enterprise_installation.copy-the-vm-public-dns-name %}
 {% data reusables.enterprise_installation.upload-a-license-file %}
+{%- ifversion mysql-multi-disk-setup %}
+{% data reusables.enterprise_installation.enable-mysql-multi-disk-storage %}
+{%- endif %}
 {% data reusables.enterprise_installation.save-settings-in-web-based-mgmt-console %} For more information, see [AUTOTITLE](/admin/configuring-settings).
 {% data reusables.enterprise_installation.instance-will-restart-automatically %}
 {% data reusables.enterprise_installation.visit-your-instance %}
