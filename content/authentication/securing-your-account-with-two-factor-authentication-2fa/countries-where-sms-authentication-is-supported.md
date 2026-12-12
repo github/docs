@@ -88,6 +88,7 @@ If your country or region is not on this list, then we aren't currently able to 
 <li>Montserrat</li>
 <li>Mozambique</li>
 <li>Namibia</li>
+<li>Nepal</li>
 <li>Netherlands</li>
 <li>Netherlands Antilles</li>
 <li>New Zealand</li>
