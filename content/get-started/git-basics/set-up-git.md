@@ -45,6 +45,7 @@ If you do not need to work with files locally, {% data variables.product.github 
    >
    > 1. Install a terminal emulator such as Termux from the Google Play Store on your Chrome OS device.
    > 1. From the terminal emulator that you installed, install Git. For example, in Termux, enter `pkg install git` and then type `y` when prompted.
+   > 2. if you use windows use cd.. command before step 1
 
 1. [Set your username in Git](/get-started/git-basics/setting-your-username-in-git).
 1. [Set your commit email address in Git](/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address).
