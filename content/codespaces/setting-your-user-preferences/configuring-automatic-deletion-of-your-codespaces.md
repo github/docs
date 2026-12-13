@@ -58,7 +58,7 @@ You can check whether a codespace is due to be automatically deleted soon.
 
 When an inactive codespace is approaching the end of its retention period, this is indicated in your list of codespaces on {% data variables.product.prodname_dotcom %} at [https://github.com/codespaces](https://github.com/codespaces).
 
-![Screenshot of a list of three codespaces. The third of these is labeled "Expiring in 4 days" which is highlighted with a dark orange outline.](/assets/images/help/codespaces/retention-deletion-message.png)
+![Screenshot of two codespaces. The first has "Expiring in 4 days" outlined in dark orange.](/assets/images/help/codespaces/retention-deletion-message.png)
 
 ## Avoiding automatic deletion of codespaces
 
@@ -72,7 +72,7 @@ Codespaces incur storage costs, or consume your included storage allowance if th
 {% data reusables.codespaces.your-codespaces-procedure-step %}
 1. To the right of the codespace you want to exempt from automatic deletion, click {% octicon "kebab-horizontal" aria-label="Codespace configuration" %}, then click **{% octicon "bookmark" aria-hidden="true" aria-label="bookmark" %} Keep codespace**.
 
-   ![Screenshot of the dropdown menu for an active codespace. The "Keep codespace" option has a tooltip saying "Expires 10 days after shutdown."](/assets/images/help/codespaces/keep-codespace.png)
+   ![Screenshot of a codespace menu. The "Keep codespace" tooltip reads "Expires 1 month (43,200 minutes) after shutdown."](/assets/images/help/codespaces/keep-codespace.png)
 
 Codespaces that you have exempted from automatic deletion are indicated in your list of codespaces with the bookmark icon ({% octicon "bookmark-fill" aria-hidden="true" aria-label="bookmark-fill" %}).
 
@@ -114,7 +114,7 @@ You can check, in the {% data variables.product.prodname_vscode %} desktop appli
 
    If the codespace is nearing the end of its retention period, a line is included telling when this period is due to expire.
 
-   ![Screenshot of the "Remote Explorer" side bar. In the right-click menu for a codespace, "Expiring in 19 days" is highlighted with an orange outline.](/assets/images/help/codespaces/vscode-deleting-in-5-days.png)
+   ![Screenshot of the "Remote Explorer" side bar. On hover, the codespace details show "Expiring in 19 days" outlined in dark orange.](/assets/images/help/codespaces/vscode-deleting-in-5-days.png)
 
 {% endvscode %}
 
