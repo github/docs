@@ -61,6 +61,8 @@ Let's commit a change to the README file.
 {% data reusables.repositories.edit-file-button %}
 1. In the text box, type some information about yourself.
 {% data reusables.files.preview_change %}
+
+   The screenshot shows a different file. For this exercise, continue editing `README.md`.
 1. Review the changes you made to the file. If you select **Show diff**, you will see the new content in green.
 
    ![Screenshot of a file preview. The "Show diff" checkbox is enabled and additions to the file are shown with a green line. Both are outlined in orange.](/assets/images/help/repository/create-commit-review.png)
