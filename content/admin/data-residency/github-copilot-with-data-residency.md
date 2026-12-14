@@ -66,6 +66,7 @@ The models available for {% data variables.product.prodname_copilot_short %} var
 * {% data variables.copilot.gpt_61_sol %}
 * {% data variables.copilot.gpt_62_astra %}
 * {% data variables.copilot.gpt_62_sol %}
+* {% data variables.copilot.gpt_63_astra %}
 * {% data variables.copilot.claude_haiku_45 %}
 * {% data variables.copilot.claude_haiku_55 %}
 * {% data variables.copilot.claude_opus_55 %}

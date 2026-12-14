@@ -1,8 +1,7 @@
 import React, { useState, useRef, RefObject, useEffect, useMemo, useCallback, useId } from 'react'
 import { useRouter } from 'next/router'
-import { TextInput } from '@primer/react'
-import { Link as BrandLink, Stack } from '@primer/react-brand'
-import { SearchIcon, XCircleFillIcon, XIcon, ArrowLeftIcon } from '@primer/octicons-react'
+import { Link as BrandLink } from '@primer/react-brand'
+import { XIcon, ArrowLeftIcon } from '@primer/octicons-react'
 
 import { useTranslation } from '@/languages/components/useTranslation'
 import { IconButton } from '@/frame/components/ui/IconButton'
@@ -29,6 +28,7 @@ import { MAX_QUERY_LENGTH } from '@/search/lib/ai-search-constants'
 import { SearchContext, SearchContextType } from './SearchContext'
 import { buildSearchOptions, VIEW_ALL_OPTION_ID, type SearchOption } from './search-options'
 import { SearchDialog } from './SearchDialog'
+import { SearchField } from './SearchField'
 import { SearchGroups } from './SearchGroups'
 import styles from './SearchOverlay.module.scss'
 import { RenderedHTML } from '@/frame/components/ui/RenderedHTML/RenderedHTML'
@@ -572,14 +572,12 @@ export function SearchOverlay({
             variant="invisible"
           ></IconButton>
         </div>
-        <TextInput
-          className="width-full"
+        <SearchField
           data-testid="overlay-search-input"
-          ref={inputRef}
+          inputRef={inputRef}
           value={urlSearchInputQuery}
           onChange={handleSearchQueryChange}
           maxLength={MAX_QUERY_LENGTH}
-          leadingVisual={<SearchIcon />}
           role="combobox"
           // The listbox in both states, since ask-AI arrow targets sit outside the answer region.
           aria-controls="search-listbox"
@@ -588,30 +586,23 @@ export function SearchOverlay({
           aria-activedescendant={activeId ?? undefined}
           onKeyDown={handleKeyDown}
           placeholder={t('search.input.placeholder_no_icon')}
-          trailingAction={
-            <Stack justifyContent="center" padding="none" className={styles.stackMinWidth}>
-              <TextInput.Action
-                onClick={() => {
-                  setActiveId(null)
-                  if (isAskAIState) {
-                    updateParams({
-                      'search-overlay-ask-ai': '',
-                      'search-overlay-input': '',
-                    })
-                  } else {
-                    updateParams({
-                      'search-overlay-input': '',
-                    })
-                  }
-                  if (!isAskAIState) {
-                    updateAutocompleteResults('')
-                  }
-                }}
-                icon={XCircleFillIcon}
-                aria-label={t('search.overlay.clear_search_query')}
-              />
-            </Stack>
-          }
+          clearLabel={t('search.overlay.clear_search_query')}
+          onClear={() => {
+            setActiveId(null)
+            if (isAskAIState) {
+              updateParams({
+                'search-overlay-ask-ai': '',
+                'search-overlay-input': '',
+              })
+            } else {
+              updateParams({
+                'search-overlay-input': '',
+              })
+            }
+            if (!isAskAIState) {
+              updateAutocompleteResults('')
+            }
+          }}
         />
         {/* Below `md` there is no scrim to tap, so touch users need this to close. */}
         <IconButton

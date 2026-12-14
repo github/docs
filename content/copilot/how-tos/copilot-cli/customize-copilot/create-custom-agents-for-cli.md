@@ -26,7 +26,7 @@ For more information, see [AUTOTITLE](/copilot/concepts/customizations/custom-ag
 
 ## Creating a {% data variables.copilot.copilot_custom_agent_short %}
 
-Each {% data variables.copilot.copilot_custom_agent_short %} is defined by a Markdown file with an `.agent.md` or `.md` extension. You can create these files yourself, or you can add them from within the CLI, as described in the following steps.
+Each {% data variables.copilot.copilot_custom_agent_short %} is defined by a Markdown file with an `.agent.md` or `.md` extension. If you write the file yourself, include a `description` in the YAML frontmatter. You can also create the file from within the CLI, as described in the following steps.
 
 1. In interactive mode, enter `/agent`.
 1. Press <kbd>N</kbd> to create a new agent.
@@ -85,9 +85,9 @@ Each {% data variables.copilot.copilot_custom_agent_short %} is defined by a Mar
 
 1. Choose which tools your {% data variables.copilot.copilot_custom_agent_short %} should have access to.
 
-   By default, {% data variables.copilot.custom_agents_short %} have access to all available tools. If you restrict an agent's access, a `tools` specification is added to the agent file. When an agent runs as a subagent, it cannot use the `ask_user` tool, even if you selected it.
+   By default, {% data variables.copilot.custom_agents_short %} have access to all available tools. If you restrict an agent's access, a `tools` specification is added to the agent file. The CLI can still add default tools to a restricted list. For delegated subagents, add `strict-tools-list: true` to the agent's frontmatter to omit those defaults. This setting does not suppress default tools when you select the agent for the main session. When an agent runs as a subagent, it cannot use the `ask_user` tool, even if you selected it.
 
-1. Restart the CLI to load your new {% data variables.copilot.copilot_custom_agent_short %}.
+1. Reopen `/agent` to load your new {% data variables.copilot.copilot_custom_agent_short %}.
 
 ## Using a {% data variables.copilot.copilot_custom_agent_short %}
 
@@ -170,7 +170,7 @@ First, add a locally hosted model to the CLI. See [AUTOTITLE](/copilot/how-tos/c
 
    `include-custom-instructions: true` keeps your repository's instructions in effect for the subagent.
 
-1. Restart the CLI to load the agent. In a session using a cloud model, explicitly delegate a bounded task:
+1. In a session using a cloud model, open `/agent` to load the agent, then close the picker without selecting it. Explicitly delegate a bounded task:
 
    ```copilot
    Use the local-coder agent to add an empty-input test for
