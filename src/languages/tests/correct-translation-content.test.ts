@@ -4007,6 +4007,41 @@ Para más información, consulta "[AUTOTITLE](/path)".
     })
   })
 
+  describe('misspelled variables namespace in data tags', () => {
+    test('restores variaables', () => {
+      expect(fix('{% data variaables.product.prodname_pro %}', 'es')).toBe(
+        '{% data variables.product.prodname_pro %}',
+      )
+    })
+
+    test('restores variablescopilot', () => {
+      expect(fix('{% data variablescopilot.copilot_business_short %}', 'es')).toBe(
+        '{% data variables.copilot.copilot_business_short %}',
+      )
+    })
+
+    test('leaves correct data tags unchanged', () => {
+      const good = '{% data variables.copilot.copilot_business_short %}'
+      expect(fix(good, 'es')).toBe(good)
+    })
+  })
+
+  describe('symbolic operators in version conditions', () => {
+    test('rewrites || and && in elsif and ifversion', () => {
+      expect(fix('{% elsif fpt || ghec %}', 'ko')).toBe('{% elsif fpt or ghec %}')
+      expect(fix('{%- ifversion fpt && ghes > 3.20 %}', 'ko')).toBe(
+        '{%- ifversion fpt and ghes > 3.20 %}',
+      )
+    })
+
+    test('leaves word operators and other tags unchanged', () => {
+      const good = '{% elsif fpt or ghec %}'
+      expect(fix(good, 'ko')).toBe(good)
+      const other = '{% if a || b %}'
+      expect(fix(other, 'ko')).toBe(other)
+    })
+  })
+
   describe('translated feature flag names in conditions', () => {
     test('restores the fr management-console-manage-ghes-parity flag', () => {
       expect(fix('{% ifversion management-console-manage-ghes-parité %}', 'fr')).toBe(

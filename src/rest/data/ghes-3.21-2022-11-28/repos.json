@@ -14220,6 +14220,11 @@
           "description": "<p>The new name to be given to the repository.</p>"
         },
         {
+          "type": "object",
+          "name": "custom_properties",
+          "description": "<p>Custom property values to set when the transfer does not require approval from the new owner. The keys are custom property names, and the values are the corresponding custom property values.</p>"
+        },
+        {
           "type": "array of integers",
           "name": "team_ids",
           "description": "<p>ID of the team or teams to add to the repository. Teams can only be added to organization-owned repositories.</p>"
@@ -14238,7 +14243,11 @@
                 12,
                 345
               ],
-              "new_name": "octorepo"
+              "new_name": "octorepo",
+              "custom_properties": {
+                "environment": "production",
+                "team": "octoengineering"
+              }
             },
             "parameters": {
               "owner": "OWNER",

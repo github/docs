@@ -52,7 +52,7 @@ To access the dashboard and export NDJSON reports, see [AUTOTITLE](/copilot/how-
 For related information, see:
 
 * Guidance on what the metrics suggest and how to act on them: [AUTOTITLE](/copilot/reference/copilot-usage-metrics/interpret-copilot-metrics).
-* Supported IDEs and data collection requirements: [AUTOTITLE](/copilot/reference/copilot-usage-metrics/usage-metrics-coverage).
+* Supported clients and data collection requirements: [AUTOTITLE](/copilot/reference/copilot-usage-metrics/usage-metrics-coverage).
 * Repository-level dashboard metrics, including pull request activity and {% data variables.copilot.copilot_code-review_short %} outcomes: [AUTOTITLE](/copilot/reference/copilot-usage-metrics/repository-insights-metrics).
 * AI adoption phase definitions and classification rules: [AUTOTITLE](/copilot/reference/copilot-usage-metrics/ai-adoption-phases).
 * API report and NDJSON export fields: [AUTOTITLE](/copilot/reference/copilot-usage-metrics/metrics-api-fields). Dashboard labels don't always match API field names, and some metrics are available only in one source.

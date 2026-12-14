@@ -55,7 +55,7 @@ The host registers as an environment owned by the account you authenticate with.
 1. Start the environment host. Replace `HOST-NAME` with a name that you will recognize in the environment selector.
 
    ```shell
-   copilot --environment-host "HOST-NAME"
+   copilot --host-environment "HOST-NAME"
    ```
 
    The command starts the host and registers the machine under the name you chose. Keep the host running so that clients can connect to it.
