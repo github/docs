@@ -56,8 +56,6 @@ The models available for {% data variables.product.prodname_copilot_short %} var
 ### European Union
 
 * {% data variables.copilot.gpt_4o_mini %}
-* {% data variables.copilot.gpt_41 %}
-* {% data variables.copilot.gpt_52 %}
 * {% data variables.copilot.gpt_53_codex %}
 * {% data variables.copilot.gpt_54_nano %}
 * {% data variables.copilot.gpt_56_luna %}

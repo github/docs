@@ -1,0 +1,3 @@
+# Enabling MySQL multi-disk storage during initial setup in the Management Console
+versions:
+  ghes: '>=3.23'

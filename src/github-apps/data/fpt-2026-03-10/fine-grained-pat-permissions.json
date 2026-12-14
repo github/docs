@@ -897,7 +897,7 @@
         "subcategory": "rule-suites",
         "verb": "get",
         "requestPath": "/orgs/{org}/rulesets/rule-suites",
-        "additional-permissions": false,
+        "additional-permissions": true,
         "access": "write"
       },
       {
@@ -906,7 +906,7 @@
         "subcategory": "rule-suites",
         "verb": "get",
         "requestPath": "/orgs/{org}/rulesets/rule-suites/{rule_suite_id}",
-        "additional-permissions": false,
+        "additional-permissions": true,
         "access": "write"
       },
       {
@@ -8097,24 +8097,6 @@
         "subcategory": "rules",
         "verb": "get",
         "requestPath": "/repos/{owner}/{repo}/rules/branches/{branch}",
-        "additional-permissions": false,
-        "access": "read"
-      },
-      {
-        "category": "repos",
-        "slug": "get-all-repository-rulesets",
-        "subcategory": "rules",
-        "verb": "get",
-        "requestPath": "/repos/{owner}/{repo}/rulesets",
-        "additional-permissions": false,
-        "access": "read"
-      },
-      {
-        "category": "repos",
-        "slug": "get-a-repository-ruleset",
-        "subcategory": "rules",
-        "verb": "get",
-        "requestPath": "/repos/{owner}/{repo}/rulesets/{ruleset_id}",
         "additional-permissions": false,
         "access": "read"
       },

@@ -891,7 +891,38 @@ test.describe('search dialog', () => {
     await mockSearch(page, { delayMs: 4000 })
     await input.pressSequentially('b')
     await expect(status).toHaveText('Loading search results', { timeout: 3000 })
+
+    const spinner = page.getByRole('dialog').locator('[aria-hidden="true"] > svg[data-size]')
+    await expect(spinner).toBeVisible()
+    const size = await spinner.evaluate((el) => {
+      const { width, height } = getComputedStyle(el)
+      return { width, height }
+    })
+    expect(size).toEqual({ width: '32px', height: '32px' })
+    expect(await spinner.evaluate((el) => getComputedStyle(el).animationName)).not.toBe('none')
+    expect(await spinner.evaluate((el) => getComputedStyle(el).animationDuration)).toBe('1s')
+
     await expect(status).toHaveText('', { timeout: 10_000 })
+  })
+
+  test('slows the loading spinner when reduced motion is on', async ({ page }) => {
+    test.setTimeout(30_000)
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('/')
+    await turnOffExperimentsInPage(page)
+    await mockSearch(page)
+
+    await page.getByTestId('toggle-search').click()
+    const input = page.getByTestId('overlay-search-input')
+    await input.fill('foo')
+    await expect(page.locator('#search-option-general-0')).toBeVisible()
+
+    await page.unroute('**/api/search/combined-search/v1**')
+    await mockSearch(page, { delayMs: 4000 })
+    await input.pressSequentially('b')
+    const spinner = page.getByRole('dialog').locator('[aria-hidden="true"] > svg[data-size]')
+    await expect(spinner).toBeVisible({ timeout: 3000 })
+    expect(await spinner.evaluate((el) => getComputedStyle(el).animationDuration)).toBe('3s')
   })
 
   // Holds the Copilot answer, one source and one sentence, until the test releases it.

@@ -35503,7 +35503,7 @@
         }
       ],
       "bodyParameters": [],
-      "descriptionHTML": "<p>Lists the selectable planning statuses available.\nPlanning statuses are returned in deterministic display order:\nBacklog, Todo, In progress, In review, Done, Not planned, and Duplicate.\nClients should expect new keys to be added.\nReturns <code>404 Not Found</code> when issue statuses aren't available in the repository.</p>\n<div class=\"ghd-alert ghd-alert-accent\" data-container=\"alert\"><p class=\"ghd-alert-title\"><svg version=\"1.1\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" class=\"octicon mr-2\" aria-hidden><path d=\"M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z\"></path></svg>Note</p>\n<p>\nIssue statuses are in public preview and subject to change.</p>\n</div>\n<p>You need read access to the repository's issues to use this endpoint.</p>\n<p>OAuth app tokens and personal access tokens (classic) need the <code>repo</code> scope\nto use this endpoint with a private repository.</p>\n<p>Fine-grained access tokens require the \"Issues\" repository permission (read).</p>",
+      "descriptionHTML": "<p>Lists the selectable planning statuses available.\nPlanning statuses are returned in deterministic display order:\nDraft, Backlog, Todo, In progress, In review, Done, Not planned, and Duplicate.\nClients should expect new keys to be added.\nReturns <code>404 Not Found</code> when issue statuses aren't available in the repository.</p>\n<div class=\"ghd-alert ghd-alert-accent\" data-container=\"alert\"><p class=\"ghd-alert-title\"><svg version=\"1.1\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" class=\"octicon mr-2\" aria-hidden><path d=\"M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z\"></path></svg>Note</p>\n<p>\nIssue statuses are in public preview and subject to change.</p>\n</div>\n<p>You need read access to the repository's issues to use this endpoint.</p>\n<p>OAuth app tokens and personal access tokens (classic) need the <code>repo</code> scope\nto use this endpoint with a private repository.</p>\n<p>Fine-grained access tokens require the \"Issues\" repository permission (read).</p>",
       "codeExamples": [
         {
           "request": {
@@ -39751,6 +39751,9 @@
         "permissions": [
           {
             "\"Metadata\" repository permissions": "read"
+          },
+          {
+            "\"Rulesets\" repository permissions": "read"
           }
         ],
         "allowsPublicRead": true
@@ -44107,6 +44110,9 @@
         "permissions": [
           {
             "\"Metadata\" repository permissions": "read"
+          },
+          {
+            "\"Rulesets\" repository permissions": "read"
           }
         ],
         "allowsPublicRead": true

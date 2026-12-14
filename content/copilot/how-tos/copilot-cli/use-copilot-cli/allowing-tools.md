@@ -48,7 +48,7 @@ The `--available-tools` and `--excluded-tools` options restrict the set of tools
 * `--available-tools` disables all tools other than those you specify.
 * `--excluded-tools` disables only the specified tools.
 
-If you use both options together, the CLI will apply the allowlist specified by `--available-tools` and ignore the denylist specified by `--excluded-tools`.
+If you use both options together, the CLI applies both lists. A tool listed in `--excluded-tools` is disabled even if it's also listed in `--available-tools`.
 
 If a tool is not in the available set, the AI model won't be able to use it at all, even if you specify it with the `--allow-tool` option. In an interactive session where you do not specify an available tool set, the AI model may try to use a tool, only to be denied. The `--available-tools` and `--excluded-tools` options prevent you wasting interactions with the model in this way.
 
