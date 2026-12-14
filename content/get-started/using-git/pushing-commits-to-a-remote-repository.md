@@ -76,7 +76,7 @@ Each repository uses either the SHA-1 or the SHA-256 hash algorithm. Git can't p
 
 You can't change a repository's hash algorithm. To fix the error, create a new repository that uses the matching algorithm:
 
-* If you're pushing a local repository to a new repository on {% data variables.product.github %}, check your local repository's algorithm before creating the new repository by running `git rev-parse --show-object-format`. Select the same algorithm when you create the new repository. Then add it as a remote and push your branch. Replace `NEW-REMOTE-NAME` and `NEW-REMOTE-URL` with the name and URL of the new remote, and replace `BRANCH-NAME` with your branch name:
+* If you're pushing a local repository to a new repository on {% data variables.product.github %}, check your local repository's algorithm before creating the new repository by running `git rev-parse --show-object-format`. Select the same algorithm when you create the new repository. If you create the repository by running `gh repo create` with the `--source` and `--push` options in {% data variables.product.prodname_cli %} version 2.107.0 or later, {% data variables.product.prodname_cli %} uses your local repository's algorithm, adds the new repository as a remote, and pushes your commits. Otherwise, add the new repository as a remote and push your branch. Replace `NEW-REMOTE-NAME` and `NEW-REMOTE-URL` with the name and URL of the new remote, and replace `BRANCH-NAME` with your branch name:
 
   
 * If you're fetching into a local repository that you created with `git init`, such as in a script, create the repository with the remote repository's algorithm instead. For example, to fetch from a SHA-256 repository, use `git init --object-format=sha256`.
