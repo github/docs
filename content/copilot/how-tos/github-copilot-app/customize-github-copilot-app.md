@@ -101,6 +101,8 @@ The **Customize** page shows plugins and other customizations from the sources c
 
 Repository defaults are a project-specific option in clients that read `.github/copilot/settings.json`. Members can turn off these defaults. Enterprise managed settings always win: required plugins cannot be turned off, and blocked plugins cannot be turned on. For an overview of plugin behavior, see [AUTOTITLE](/copilot/concepts/customizations/plugins).
 
+Organization team maintainers and organization owners can also choose plugins that are installed and enabled by default for their team's direct members. For team setup, see [AUTOTITLE](/copilot/how-tos/administer-copilot/manage-for-organization/configure-plugins-for-organization-teams).
+
 ### Install a plugin
 
 1. Click **Customize** in the app sidebar.
@@ -113,6 +115,8 @@ To test a plugin in the app, add the marketplace that contains it, then find and
 1. Click **Customize** in the app sidebar.
 1. Click **Installed**.
 1. Turn on or off the toggle next to the plugin.
+
+Turning off a team plugin saves your choice in this client's settings. Removing the plugin from the team and adding it again does not reset your choice. Required plugins cannot be turned off.
 
 ## Adding a plugin marketplace
 

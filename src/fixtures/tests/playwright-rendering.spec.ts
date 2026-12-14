@@ -2,6 +2,7 @@ import dotenv from 'dotenv'
 import { test, expect, type Page } from '@playwright/test'
 import { turnOffExperimentsInPage } from '../helpers/turn-off-experiments'
 import { contrastRatio } from '@/fixtures/helpers/color-contrast'
+import { MAX_QUERY_LENGTH } from '@/landings/lib/article-search'
 import {
   HOVERCARDS_ENABLED,
   ANALYTICS_ENABLED,
@@ -890,7 +891,38 @@ test.describe('search dialog', () => {
     await mockSearch(page, { delayMs: 4000 })
     await input.pressSequentially('b')
     await expect(status).toHaveText('Loading search results', { timeout: 3000 })
+
+    const spinner = page.getByRole('dialog').locator('[aria-hidden="true"] > svg[data-size]')
+    await expect(spinner).toBeVisible()
+    const size = await spinner.evaluate((el) => {
+      const { width, height } = getComputedStyle(el)
+      return { width, height }
+    })
+    expect(size).toEqual({ width: '32px', height: '32px' })
+    expect(await spinner.evaluate((el) => getComputedStyle(el).animationName)).not.toBe('none')
+    expect(await spinner.evaluate((el) => getComputedStyle(el).animationDuration)).toBe('1s')
+
     await expect(status).toHaveText('', { timeout: 10_000 })
+  })
+
+  test('slows the loading spinner when reduced motion is on', async ({ page }) => {
+    test.setTimeout(30_000)
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('/')
+    await turnOffExperimentsInPage(page)
+    await mockSearch(page)
+
+    await page.getByTestId('toggle-search').click()
+    const input = page.getByTestId('overlay-search-input')
+    await input.fill('foo')
+    await expect(page.locator('#search-option-general-0')).toBeVisible()
+
+    await page.unroute('**/api/search/combined-search/v1**')
+    await mockSearch(page, { delayMs: 4000 })
+    await input.pressSequentially('b')
+    const spinner = page.getByRole('dialog').locator('[aria-hidden="true"] > svg[data-size]')
+    await expect(spinner).toBeVisible({ timeout: 3000 })
+    expect(await spinner.evaluate((el) => getComputedStyle(el).animationDuration)).toBe('3s')
   })
 
   // Holds the Copilot answer, one source and one sentence, until the test releases it.
@@ -3752,6 +3784,22 @@ test.describe('LandingArticleGridWithFilter component', () => {
     await expect(noResultsMessage).toHaveText('No articles found matching your criteria.')
   })
 
+  test('long filter in the URL shows the capped query in the search box', async ({ page }) => {
+    const searched = 'Grid'.padEnd(MAX_QUERY_LENGTH)
+    const query = new URLSearchParams({ 'articles-filter': `${searched}noSuchArticles` })
+    await page.goto(`/get-started/article-grid-discovery?${query}`)
+
+    await expect(page.getByPlaceholder('Search articles')).toHaveValue(searched)
+    await expect(page.getByTestId('article-grid').getByTestId('article-card')).toHaveCount(4)
+  })
+
+  test('leading whitespace in the URL filter does not count toward the cap', async ({ page }) => {
+    const query = new URLSearchParams({ 'articles-filter': `${' '.repeat(MAX_QUERY_LENGTH)}Grid` })
+    await page.goto(`/get-started/article-grid-discovery?${query}`)
+
+    await expect(page.getByPlaceholder('Search articles')).toHaveValue('Grid')
+  })
+
   test('out-of-range or invalid page in the URL still shows articles', async ({ page }) => {
     const articleCards = page.getByTestId('article-grid').getByTestId('article-card')
 
@@ -3927,7 +3975,7 @@ test.describe('Non-child page resolution', () => {
 })
 
 test.describe('copy as markdown button', () => {
-  // api-article-body.ts serves this fixture's article-body fetch, so the copy path succeeds.
+  // The /api/article/body endpoint serves this fixture; api-article-body.test.ts covers the same URL.
   const articlePath = '/en/get-started/start-your-journey/api-article-body-test-page'
 
   test('shows a checkmark after a successful copy', async ({ page, context }) => {

@@ -21,11 +21,8 @@ export default function abort(req: ExtendedRequest, res: Response, next: NextFun
     }
 
     const incrementTags = []
-    // Request contextualizers might not run before an abort, so guard optional request fields.
-    if (req.pagePath) {
-      incrementTags.push(`path:${req.pagePath}`)
-    }
-    if (req.context?.currentCategory) {
+    // Tag only matched pages, since unmatched paths would add a tag value per URL.
+    if (req.context?.page && req.context.currentCategory) {
       incrementTags.push(`product:${req.context.currentCategory}`)
     }
     statsd.increment('middleware.abort', 1, incrementTags)

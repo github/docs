@@ -55,8 +55,9 @@ On Windows, you can also run agent sessions inside a Windows Subsystem for Linux
 * **Chats:** Brainstorm in a conversation mode without creating a dedicated branch or workspace.
 * **Session history:** Use `/chronicle` to get insights from previous sessions, including work you started in the app.
 * **Canvases:** Open custom, agent-driven artifacts and interfaces where people and agents can collaborate.
+* **Office files:** Create and edit Word documents, Excel workbooks, and PowerPoint presentations with an agent directly in the app. Open an Office file in a canvas to work on it alongside the agent. See [AUTOTITLE](/copilot/how-tos/github-copilot-app/working-with-office-files).
 * **Browser use:** Allow {% data variables.product.prodname_copilot_short %} to interact with websites as part of a task. For more information, see [AUTOTITLE](/copilot/how-tos/github-copilot-app/browser-use).
-* **Computer use:** Allow local sessions on macOS and Windows to interact with desktop applications, including legacy and GUI-only software that do not provide an API, command-line interface, or MCP integration. For more information, see [AUTOTITLE](/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/computer-use).
+* **Computer use:** Allow local sessions on macOS, Windows, and Linux to interact with desktop applications, including legacy and GUI-only software that do not provide an API, command-line interface, or MCP integration. For more information, see [AUTOTITLE](/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/computer-use).
 
 ## The {% data variables.copilot.github_copilot_app %} workflow
 

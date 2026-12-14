@@ -6,6 +6,7 @@ import { beforeEach, describe, expect, test, vi } from 'vitest'
 
 const router = vi.hoisted(() => ({
   locale: 'en',
+  pathname: '/[versionId]/[productId]',
   query: {} as Record<string, string>,
 }))
 

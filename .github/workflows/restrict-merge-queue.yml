@@ -1,6 +1,6 @@
 name: Restrict who can queue merges
 
-# Checks merge-queue enqueuers against github/technical-content and ejects failures.
+# Checks merge-queue enqueuers against the teams allowed to merge and ejects failures.
 # This avoids a branch-protection rule with its own merge queue, which could lock the branch.
 
 on:
@@ -30,7 +30,7 @@ jobs:
     if: github.repository == 'github/docs-internal'
     runs-on: ubuntu-latest
     steps:
-      - name: Check that the enqueuer is on the Technical Content team
+      - name: Check that the enqueuer is on a team that can merge these files
         if: github.event_name == 'merge_group'
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
@@ -39,11 +39,30 @@ jobs:
           github-token: ${{ secrets.DOCS_BOT_PAT_BASE }}
           script: |
             // Numeric org and team IDs survive team renames; org github is 9919.
-            // Team technical-content is 325922.
             const ORG_ID = 9919
-            const TEAM_ID = 325922
-            const TEAM = 'github/technical-content'
+            // Members of each team can merge pull requests when every changed file matches the team's paths.
+            // '*' allows every file without listing them. GitHub counts child-team members as parent members.
+            // A null ID turns an entry off. Look up an ID with: gh api orgs/github/teams/SLUG --jq .id
+            // Teams can't be secret, or docs-bot can't read their membership.
+            const TEAMS = [
+              { id: 325922, name: 'github/technical-content', paths: '*' },
+              {
+                id: null,
+                name: 'github/GHES-RELEASES-TEAM',
+                label: 'GHES release notes',
+                // Matches data/release-notes/enterprise-server/3-23/0-rc1.yml and data/reusables/release-notes/large-adoc-files-issue.md.
+                paths: [
+                  /^data\/release-notes\/enterprise-server\/\d+-\d+\/\d+(-rc\d+)?\.yml$/,
+                  /^data\/reusables\/release-notes\/[a-zA-Z0-9][a-zA-Z0-9._-]*\.md$/,
+                ],
+                reviewRepo: 'github/docs-content',
+              },
+            ]
+            // At 300 files, the compare API cannot tell whether it truncated the list.
+            const MAX_COMPARE_FILES = 300
+            // Each rejection reason gets its own marker, so one explanation can't hide the other.
             const MARKER = '<!-- merge-queue-restriction -->'
+            const OUTSIDE_PATHS_MARKER = '<!-- merge-queue-restriction-outside-paths -->'
             const EXEMPT_USERS = ['docs-bot']
             const CONTENT_SLACK_CHANNEL = 'C0E9DK082'
             const MAX_ATTEMPTS = 3
@@ -66,7 +85,7 @@ jobs:
             // Retry transient failures before failing closed.
             // github/technical-content bypasses the ruleset,
             // so a broken check blocks non-Docs merges only.
-            // A 404 returns null data instead of an error because both endpoints use it as a valid answer.
+            // A 404 returns null data instead of an error because the team endpoints use it as a valid answer.
             async function ask(description, route, params) {
               for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
                 core.info(`${description} (attempt ${attempt} of ${MAX_ATTEMPTS})...`)
@@ -89,75 +108,95 @@ jobs:
               core.setFailed(`${detail} Failing closed, so this stays out of the queue. Ask in #docs-content.`)
             }
 
-            // Checking the parent team covers every child team: docs-content,
-            // docs-engineering, docs-localization, docs-content-systems,
-            // docs-product-managers, docs-open-source, docs-design,
-            // docs-content-design, and copilot-docs.
-            // GitHub resolves child-team members as members of the parent.
-            const membershipResult = await ask(
-              `Asking the API whether @${actor} is on ${TEAM}`,
-              'GET /organizations/{org_id}/team/{team_id}/memberships/{username}',
-              { org_id: ORG_ID, team_id: TEAM_ID, username: actor },
-            )
-
-            if (membershipResult.error) {
-              giveUp(
-                `Could not check ${TEAM} membership for @${actor}. ` +
-                  `The last attempt returned HTTP ${membershipResult.error.status}.`,
+            // Returns the membership, null for a non-member, or undefined after giving up.
+            // A 404 can also mean a deleted or hidden team, so read the team back before trusting it.
+            async function getMembership(teamId, team) {
+              const membershipResult = await ask(
+                `Asking the API whether @${actor} is on ${team}`,
+                'GET /organizations/{org_id}/team/{team_id}/memberships/{username}',
+                { org_id: ORG_ID, team_id: teamId, username: actor },
               )
-              return
-            }
 
-            const membership = membershipResult.data
+              if (membershipResult.error) {
+                giveUp(
+                  `Could not check ${team} membership for @${actor}. ` +
+                    `The last attempt returned HTTP ${membershipResult.error.status}.`,
+                )
+                return undefined
+              }
 
-            if (membership) {
-              core.info(`Asked: @${actor} has membership state "${membership.state}" on ${TEAM}.`)
-            } else {
-              core.info(`Asked: the API reports no membership for @${actor} on ${TEAM} (HTTP 404).`)
+              const membership = membershipResult.data
 
-              // The 404 response is identical for a non-member, deleted team,
-              // and token without org visibility.
-              // Read the team before blocking the merge, or infrastructure failures would blame every enqueuer.
+              if (membership) {
+                core.info(`Asked: @${actor} has membership state "${membership.state}" on ${team}.`)
+                return membership
+              }
+
+              core.info(`Asked: the API reports no membership for @${actor} on ${team} (HTTP 404).`)
               const teamResult = await ask(
-                `A 404 is ambiguous, so reading ${TEAM} back to confirm it is still visible`,
+                `A 404 is ambiguous, so reading ${team} back to confirm it is still visible`,
                 'GET /organizations/{org_id}/team/{team_id}',
-                { org_id: ORG_ID, team_id: TEAM_ID },
+                { org_id: ORG_ID, team_id: teamId },
               )
 
               if (teamResult.error || !teamResult.data) {
                 giveUp(
-                  `Could not read ${TEAM} itself, so the 404 for @${actor} says nothing about their membership. ` +
+                  `Could not read ${team} itself, so the 404 for @${actor} says nothing about their membership. ` +
                     `The last attempt returned HTTP ${teamResult.error?.status ?? 404}. ` +
                     'Either the team is gone or this token lost access to it.',
                 )
+                return undefined
+              }
+
+              core.info(`Read it back: ${team} is visible as "${teamResult.data.slug}", so the 404 is a real answer.`)
+              return null
+            }
+
+            // Diffs only this queue entry, which is enough because the ruleset groups with ALLGREEN.
+            // Returns the changed files, or undefined after giving up.
+            async function listMergeGroupFiles() {
+              const { base_sha: base, head_sha: head } = context.payload.merge_group ?? {}
+              if (!base || !head) {
+                giveUp('The merge group event has no base or head SHA to compare.')
+                return undefined
+              }
+
+              const compareResult = await ask(
+                `Listing the files this merge group changes between ${base} and ${head}`,
+                'GET /repos/{owner}/{repo}/compare/{basehead}',
+                { owner: context.repo.owner, repo: context.repo.repo, basehead: `${base}...${head}` },
+              )
+
+              if (compareResult.error || !compareResult.data) {
+                giveUp(
+                  `Could not compare ${base}...${head}. ` +
+                    `The last attempt returned HTTP ${compareResult.error?.status ?? 404}.`,
+                )
+                return undefined
+              }
+
+              const { status, behind_by: behindBy, files } = compareResult.data
+              if (status !== 'ahead' || behindBy !== 0) {
+                giveUp(`Expected ${head} to be ahead of ${base}, but the comparison is "${status}".`)
+                return undefined
+              }
+
+              if (!Array.isArray(files) || files.length === 0 || files.length >= MAX_COMPARE_FILES) {
+                giveUp(`Could not get a complete list of changed files. The comparison lists ${files?.length ?? 0}.`)
+                return undefined
+              }
+
+              core.info(`Listed ${files.length} changed file(s).`)
+              return files
+            }
+
+            // Comment once. Keep the marker on its own line, or GitHub renders the rest as raw HTML.
+            async function commentOnce(number, marker, body) {
+              if (!number) {
+                core.warning(`Could not find a pull request number in "${ref}". Skipping the comment.`)
                 return
               }
 
-              core.info(`Read it back: ${TEAM} is visible as "${teamResult.data.slug}", so the 404 is a real answer.`)
-            }
-
-            if (membership?.state === 'active') {
-              core.info(`@${actor} is an active member of ${TEAM}. Allowing the merge.`)
-              return
-            }
-
-            const reason = membership
-              ? `@${actor} has a "${membership.state}" membership on ${TEAM} rather than an active one.`
-              : `@${actor} is not a member of ${TEAM}.`
-            core.info(`Blocking the merge. ${reason}`)
-
-            // Queue ref refs/heads/gh-readonly-queue/<base>/pr-<number>-<sha> names this actor's PR.
-            const ref = context.payload.merge_group?.head_ref ?? context.ref
-            core.info(`Working out which pull request this merge group is for, from "${ref}"...`)
-            const number = Number(ref.match(/\/pr-(\d+)-[0-9a-f]+$/)?.[1])
-
-            if (!number) {
-              core.warning(`Worked it out: could not find a pull request number in "${ref}". Skipping the comment.`)
-            } else {
-              core.info(`Worked it out: this merge group is for #${number}.`)
-
-              // Comment once; repeated attempts already have the explanation,
-              // and repeating it adds noise.
               core.info(`Reading the existing comments on #${number}...`)
               const comments = await github.paginate(github.rest.issues.listComments, {
                 owner: context.repo.owner,
@@ -167,33 +206,122 @@ jobs:
               })
               core.info(`Read ${comments.length} comment(s) on #${number}.`)
 
-              if (comments.some((comment) => comment.body?.includes(MARKER))) {
+              if (comments.some((comment) => comment.body?.includes(marker))) {
                 core.info(`#${number} already has this explanation, so not commenting again.`)
-              } else {
-                core.info(`Commenting on #${number} to explain...`)
-                await github.rest.issues.createComment({
-                  owner: context.repo.owner,
-                  repo: context.repo.repo,
-                  issue_number: number,
-                  body: [
-                    // Put the marker on its own line.
-                    // GitHub treats <!-- at the start of a block as an HTML block that runs
-                    // through the line containing -->, so shared-line content renders as literal text.
-                    MARKER,
-                    [
-                      `👋 Hi @${actor}, this pull request was removed from the merge queue.`,
-                      'Only the GitHub Technical Content team merges to `main` in this repository.',
-                      'Once this is reviewed and ready, ask in',
-                      `[#docs-content](https://github.slack.com/archives/${CONTENT_SLACK_CHANNEL})`,
-                      'and someone on the team can merge it for you.',
-                    ].join(' '),
-                  ].join('\n'),
-                })
-                core.info(`Commented on #${number}.`)
+                return
               }
+
+              core.info(`Commenting on #${number} to explain...`)
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: number,
+                body: [marker, body].join('\n'),
+              })
+              core.info(`Commented on #${number}.`)
             }
 
-            core.setFailed(
-              `Only ${TEAM} merges to main in this repository. ${reason} ` +
-                'Ask in #docs-content and someone on the team can merge this for you.',
-            )
+            // Queue ref refs/heads/gh-readonly-queue/<base>/pr-<number>-<sha> names this actor's PR.
+            const ref = context.payload.merge_group?.head_ref ?? context.ref
+            core.info(`Working out which pull request this merge group is for, from "${ref}"...`)
+            const number = Number(ref?.match(/\/pr-(\d+)-[0-9a-f]+$/)?.[1])
+            core.info(number ? `Worked it out: this merge group is for #${number}.` : 'Could not work it out.')
+
+            const pathTeams = []
+            for (const team of TEAMS.filter(({ id }) => id)) {
+              const membership = await getMembership(team.id, team.name)
+              if (membership === undefined) return
+              if (membership?.state !== 'active') continue
+
+              if (team.paths === '*') {
+                core.info(`@${actor} is an active member of ${team.name}. Allowing the merge.`)
+                return
+              }
+              pathTeams.push(team)
+            }
+
+            let outsideCount = null
+
+            if (pathTeams.length > 0) {
+              const files = await listMergeGroupFiles()
+              if (!files) return
+
+              // Check the old name of a renamed file too, so a rename cannot move other files out.
+              const namesOf = (file) =>
+                file.status === 'renamed' || 'previous_filename' in file
+                  ? [file.filename, file.previous_filename]
+                  : [file.filename]
+              // One team must cover every file, so a pull request cannot mix two teams' paths.
+              const outsideByTeam = pathTeams.map((team) =>
+                files
+                  .filter((file) =>
+                    namesOf(file).some(
+                      (filename) =>
+                        typeof filename !== 'string' || !team.paths.some((pattern) => pattern.test(filename)),
+                    ),
+                  )
+                  .map(({ filename }) => filename),
+              )
+              const team = pathTeams[outsideByTeam.findIndex((outside) => outside.length === 0)]
+
+              if (team) {
+                core.info(`@${actor} is an active member of ${team.name}, and every changed file matches. Allowing the merge.`)
+                // Other required checks can still eject this entry, so the comment says queued, not merged.
+                const reviewIssue = new URLSearchParams({
+                  title: `Review ${team.label} merged in github/docs-internal#${number}`,
+                  body: [
+                    `github/docs-internal#${number} merged under the ${team.label} exception.`,
+                    'Review the changes and follow up as needed.',
+                  ].join(' '),
+                })
+                try {
+                  await commentOnce(
+                    number,
+                    `<!-- merge-queue-restriction-path-team-${team.id} -->`,
+                    [
+                      `👋 @${actor} queued this pull request under the ${team.label} exception.`,
+                      `Members of \`${team.name}\` can merge pull requests that change only ${team.label}.`,
+                      `After it merges, [open a review issue](https://github.com/${team.reviewRepo}/issues/new?${reviewIssue})`,
+                      'so the Technical Content team can review the changes.',
+                    ].join(' '),
+                  )
+                } catch (error) {
+                  core.warning(`Could not comment about the ${team.label} exception: ${error.message}`)
+                }
+                return
+              }
+
+              outsideCount = Math.min(...outsideByTeam.map((outside) => outside.length))
+              core.info(`Changes outside each team's paths: ${JSON.stringify(outsideByTeam)}`)
+            }
+
+            const teamNames = pathTeams.map(({ name }) => name).join(' and ')
+            const reason =
+              outsideCount === null
+                ? `@${actor} is not an active member of a team that can merge here.`
+                : `@${actor} is on ${teamNames}, but this changes ${outsideCount} file(s) outside the team's paths.`
+            core.info(`Blocking the merge. ${reason}`)
+
+            const askContent = [
+              'ask in',
+              `[#docs-content](https://github.slack.com/archives/${CONTENT_SLACK_CHANNEL})`,
+              'and someone on the team can merge it for you.',
+            ].join(' ')
+            const teamRules = pathTeams
+              .map(({ name, label }) => `members of \`${name}\` can merge pull requests that change only ${label}`)
+              .join(', and ')
+            const explanation = [
+              `👋 Hi @${actor}, this pull request was removed from the merge queue.`,
+              ...(outsideCount === null
+                ? [
+                    'Only the GitHub Technical Content team merges to `main` in this repository.',
+                    `Once this is reviewed and ready, ${askContent}`,
+                  ]
+                : [
+                    `In this repository, ${teamRules}, but this one changes other files.`,
+                    `Check **Files changed** and remove those changes, or ${askContent}`,
+                  ]),
+            ].join(' ')
+            await commentOnce(number, outsideCount === null ? MARKER : OUTSIDE_PATHS_MARKER, explanation)
+
+            core.setFailed(`${reason} Ask in #docs-content and someone on the Technical Content team can merge this for you.`)

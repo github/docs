@@ -59,7 +59,7 @@ Purpose-built utilities, schemas, and workflows that power our Liquid `{% data %
   - Liquid tags: `content-render/liquid/data.ts`, `indented-data-reference.ts`
   - Content linter: `content-linter/lib/linting-rules/liquid-data-tags.ts`, `frontmatter-intro-links.ts`
   - Server: `app/lib/app-router-context.ts`, `app/lib/server-context-utils.ts`
-  - Metrics/tests: `content-render/tests`, `content-linter/tests/site-data-references.ts`
+  - Metrics/tests: `content-render/tests`, `content-linter/tests/site-data-references.test.ts`
 - Translation notes:
   - Fallbacks ensure missing localized YAML/MD reads from English.
   - Specific files are forced-English to avoid corrupt translations (see constants in `get-data.ts`).

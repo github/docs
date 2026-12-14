@@ -67,10 +67,11 @@ function resolveGuide(href: string, contentDir: string, landingFile: string): st
   for (const base of bases) {
     for (const candidate of [`${normalized}.md`, path.join(normalized, 'index.md')]) {
       const full = path.resolve(base, candidate)
-      if (!fs.existsSync(full) || !fs.statSync(full).isFile()) continue
       // path.relative uses platform separators, so keys match lookups on Windows.
       const rel = path.relative(contentDir, full)
+      // Check containment first, so the file system never probes paths outside content/.
       if (rel.startsWith('..') || path.isAbsolute(rel)) continue
+      if (!fs.existsSync(full) || !fs.statSync(full).isFile()) continue
       return rel
     }
   }

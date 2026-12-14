@@ -1,1 +1,1 @@
-If the commits you make in {% data variables.product.prodname_desktop %} are associated with the wrong account on {% data variables.product.github %}, update the email address in your Git configuration using {% data variables.product.prodname_desktop %}.
+If the commits you make in {% data variables.product.prodname_desktop %} are associated with the wrong account on {% data variables.product.github %}, check your commit email address. Update it in your Git configuration, or in the account's commit identity if you use a separate identity for each account.

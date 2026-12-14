@@ -179,6 +179,240 @@ describe('invalid PR run cancellation', () => {
   })
 })
 
+describe('merge queue restriction', () => {
+  const TECHNICAL_CONTENT = 325922
+  const RELEASE_NOTES = 1234567
+  const SITE_POLICY = 7654321
+  const TEAM_ROUTE = 'GET /organizations/{org_id}/team/{team_id}'
+  const MEMBERSHIP_ROUTE = `${TEAM_ROUTE}/memberships/{username}`
+  const COMPARE_ROUTE = 'GET /repos/{owner}/{repo}/compare/{basehead}'
+  const workflow = workflows.find(({ filename }) => filename === 'restrict-merge-queue.yml')!
+  const script = workflow.data.jobs['merge-queue-restriction'].steps[0].with!.script as string
+  const releaseNotesId = /id: \w+(,\s+name: '[^']+',\s+label: 'GHES release notes')/
+  const withTeam = script.replace(releaseNotesId, `id: ${RELEASE_NOTES}$1`)
+  const withoutTeam = script.replace(releaseNotesId, 'id: null$1')
+  const withSitePolicy = withTeam.replace(
+    'const TEAMS = [',
+    `const TEAMS = [{
+      id: ${SITE_POLICY},
+      name: 'github/site-policy-admins',
+      label: 'site policy',
+      paths: [/^content\\/site-policy\\//],
+      reviewRepo: 'github/site-policy',
+    },`,
+  )
+  const context = {
+    actor: 'monalisa',
+    repo: { owner: 'github', repo: 'docs-internal' },
+    payload: {
+      merge_group: {
+        head_ref: 'refs/heads/gh-readonly-queue/main/pr-65013-0f3c9a1',
+        base_sha: 'a1b2c3',
+        head_sha: 'd4e5f6',
+      },
+    },
+  }
+  const notFound = Object.assign(new Error('Not Found'), { status: 404 })
+  const releaseNote = { filename: 'data/release-notes/enterprise-server/3-22/8.yml' }
+
+  type ChangedFile = { filename: string; previous_filename?: string; status?: string }
+  function client({
+    members = [] as number[],
+    hiddenTeams = [] as number[],
+    files = [releaseNote] as ChangedFile[],
+    compare = {},
+    comments = [] as { body: string }[],
+  } = {}) {
+    const request = vi.fn(async (route: string, params: Record<string, unknown>) => {
+      const teamId = params.team_id as number
+      if (route === MEMBERSHIP_ROUTE && members.includes(teamId))
+        return { data: { state: 'active' } }
+      if (route === MEMBERSHIP_ROUTE || hiddenTeams.includes(teamId)) throw notFound
+      if (route === TEAM_ROUTE) return { data: { slug: `team-${teamId}` } }
+      if (route === COMPARE_ROUTE) {
+        return { data: { status: 'ahead', behind_by: 0, files, ...compare } }
+      }
+      throw new Error(`Unexpected route ${route}`)
+    })
+    return {
+      request,
+      paginate: vi.fn().mockResolvedValue(comments),
+      rest: { issues: { listComments: vi.fn(), createComment: vi.fn() } },
+    }
+  }
+
+  async function execute(github: ReturnType<typeof client>, source = withTeam) {
+    const core = { info: vi.fn(), warning: vi.fn(), setFailed: vi.fn() }
+    await new Function('github', 'context', 'core', `return (async () => { ${source} })()`)(
+      github,
+      context,
+      core,
+    )
+    const comment = github.rest.issues.createComment.mock.calls[0]?.[0]?.body as string | undefined
+    return { core, comment }
+  }
+
+  function routes(github: ReturnType<typeof client>) {
+    return github.request.mock.calls.map(([route]) => route)
+  }
+
+  test('lets Technical Content merge without checking files', async () => {
+    const github = client({ members: [TECHNICAL_CONTENT] })
+    const { core, comment } = await execute(github)
+    expect(core.setFailed).not.toHaveBeenCalled()
+    expect(routes(github)).toEqual([MEMBERSHIP_ROUTE])
+    expect(comment).toBeUndefined()
+  })
+
+  test('blocks everyone else while the release notes team is unset', async () => {
+    const github = client({ members: [RELEASE_NOTES] })
+    const { core, comment } = await execute(github, withoutTeam)
+    expect(core.setFailed).toHaveBeenCalledWith(expect.stringContaining('is not an active member'))
+    expect(routes(github)).not.toContain(COMPARE_ROUTE)
+    expect(comment).toContain('Only the GitHub Technical Content team merges')
+  })
+
+  test('lets the release notes team merge release notes and reusables', async () => {
+    const github = client({
+      members: [RELEASE_NOTES],
+      files: [
+        releaseNote,
+        { filename: 'data/release-notes/enterprise-server/3-23/0-rc1.yml' },
+        {
+          filename: 'data/release-notes/enterprise-server/3-21/12.yml',
+          previous_filename: 'data/release-notes/enterprise-server/3-21/11.yml',
+        },
+        { filename: 'data/reusables/release-notes/2026-10-merge-bypass-required-status-checks.md' },
+      ],
+    })
+    const { core, comment } = await execute(github)
+    expect(core.setFailed).not.toHaveBeenCalled()
+    expect(github.request).toHaveBeenCalledWith(COMPARE_ROUTE, {
+      ...context.repo,
+      basehead: 'a1b2c3...d4e5f6',
+    })
+    expect(comment).toContain(`<!-- merge-queue-restriction-path-team-${RELEASE_NOTES} -->`)
+    expect(comment).toContain('under the GHES release notes exception')
+    expect(comment).toContain('https://github.com/github/docs-content/issues/new?title=')
+    expect(comment).toContain('github%2Fdocs-internal%2365013')
+  })
+
+  test('comments about the exception only once and never blocks on comment failures', async () => {
+    const commented = client({
+      members: [RELEASE_NOTES],
+      comments: [{ body: `<!-- merge-queue-restriction-path-team-${RELEASE_NOTES} -->\nEarlier` }],
+    })
+    expect((await execute(commented)).comment).toBeUndefined()
+
+    const failing = client({ members: [RELEASE_NOTES] })
+    failing.rest.issues.createComment.mockRejectedValue(new Error('Server Error'))
+    const { core } = await execute(failing)
+    expect(core.setFailed).not.toHaveBeenCalled()
+    expect(core.warning).toHaveBeenCalledWith(expect.stringContaining('Server Error'))
+  })
+
+  test.each([
+    { filename: 'content/admin/release-notes.md' },
+    {
+      filename: 'content/admin/upgrade-notes.md',
+      previous_filename: 'content/admin/release-notes.md',
+    },
+    { filename: releaseNote.filename, previous_filename: 'content/admin/release-notes.md' },
+    { filename: releaseNote.filename, status: 'renamed' },
+    { filename: 'data/release-notes/enterprise-server/3-22/PLACEHOLDER.yml' },
+    { filename: 'data/release-notes/enterprise-server/3-22/0-rc.yml' },
+    { filename: 'data/reusables/release-notes/.2024-08-resolvconf-wont-start.md.swp' },
+    { filename: 'data/reusables/enterprise/release-notes.md' },
+  ])('blocks the release notes team from merging %o', async (file) => {
+    const github = client({ members: [RELEASE_NOTES], files: [releaseNote, file] })
+    const { core, comment } = await execute(github)
+    expect(core.setFailed).toHaveBeenCalledWith(expect.stringContaining('1 file(s) outside'))
+    expect(comment).toContain('but this one changes other files')
+  })
+
+  test('keeps separate explanations for each rejection reason', async () => {
+    const outside = { filename: 'content/admin/release-notes.md' }
+    const afterGeneric = client({
+      members: [RELEASE_NOTES],
+      files: [releaseNote, outside],
+      comments: [{ body: '<!-- merge-queue-restriction -->\nEarlier' }],
+    })
+    expect((await execute(afterGeneric)).comment).toContain(
+      '<!-- merge-queue-restriction-outside-paths -->',
+    )
+
+    const afterOutside = client({
+      comments: [{ body: '<!-- merge-queue-restriction-outside-paths -->\nEarlier' }],
+    })
+    expect((await execute(afterOutside)).comment).toContain('<!-- merge-queue-restriction -->\n')
+  })
+
+  test('blocks people outside both teams without listing files', async () => {
+    const github = client()
+    const { core, comment } = await execute(github)
+    expect(core.setFailed).toHaveBeenCalledWith(expect.stringContaining('is not an active member'))
+    expect(routes(github)).not.toContain(COMPARE_ROUTE)
+    expect(comment).toContain('Only the GitHub Technical Content team merges')
+  })
+
+  test.each([
+    { status: 'diverged' },
+    { behind_by: 1 },
+    { files: [] },
+    { files: Array.from({ length: 300 }, () => releaseNote) },
+  ])('fails closed on an incomplete comparison %o', async (compare) => {
+    const { core, comment } = await execute(client({ members: [RELEASE_NOTES], compare }))
+    expect(core.setFailed).toHaveBeenCalledWith(expect.stringContaining('Failing closed'))
+    expect(comment).toBeUndefined()
+  })
+
+  test('fails closed when docs-bot cannot see the release notes team', async () => {
+    const github = client({ hiddenTeams: [RELEASE_NOTES] })
+    const { core, comment } = await execute(github)
+    expect(core.setFailed).toHaveBeenCalledWith(expect.stringContaining('Could not read'))
+    expect(comment).toBeUndefined()
+  })
+
+  test('requires one team to cover every changed file', async () => {
+    expect(withSitePolicy).toContain(`id: ${SITE_POLICY}`)
+    const sitePolicy = { filename: 'content/site-policy/privacy-policies/github-cookies.md' }
+
+    const allowed = await execute(
+      client({ members: [SITE_POLICY], files: [sitePolicy] }),
+      withSitePolicy,
+    )
+    expect(allowed.core.setFailed).not.toHaveBeenCalled()
+    expect(allowed.comment).toContain('under the site policy exception')
+    expect(allowed.comment).toContain('https://github.com/github/site-policy/issues/new?')
+
+    const requeued = await execute(
+      client({
+        members: [SITE_POLICY],
+        files: [sitePolicy],
+        comments: [{ body: `<!-- merge-queue-restriction-path-team-${RELEASE_NOTES} -->` }],
+      }),
+      withSitePolicy,
+    )
+    expect(requeued.comment).toContain('under the site policy exception')
+
+    const otherTeam = await execute(client({ members: [SITE_POLICY] }), withSitePolicy)
+    expect(otherTeam.core.setFailed).toHaveBeenCalledWith(expect.stringContaining('1 file(s)'))
+
+    const secondNote = { filename: 'data/release-notes/enterprise-server/3-21/13.yml' }
+    const mixed = await execute(
+      client({
+        members: [SITE_POLICY, RELEASE_NOTES],
+        files: [releaseNote, secondNote, sitePolicy],
+      }),
+      withSitePolicy,
+    )
+    expect(mixed.core.setFailed).toHaveBeenCalledWith(
+      expect.stringMatching(/is on github\/site-policy-admins and github\/.+ 1 file\(s\)/),
+    )
+    expect(mixed.comment).toContain('change only site policy, and members of')
+  })
+})
+
 function actionsUsedInWorkflow(workflow: WorkflowMeta) {
   return Object.keys(flatten(workflow))
     .filter((key) => key.endsWith('.uses'))

@@ -175,6 +175,10 @@ You will see a description of the proposed improvement and the changes to be app
 
 For more information about how {% data variables.product.github %} mitigates the risks of {% data variables.copilot.copilot_cloud_agent %}, see [AUTOTITLE](/copilot/concepts/agents/cloud-agent/risks-and-mitigations).
 
+## See it in action
+
+To see complete workflows built from several {% data variables.copilot.copilot_automations %}, see [AUTOTITLE](/copilot/tutorials/automate-workflows).
+
 ## Further reading
 
 * [AUTOTITLE](/copilot/how-tos/use-copilot-agents/cloud-agent/create-automations)

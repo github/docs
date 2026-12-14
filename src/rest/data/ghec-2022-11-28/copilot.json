@@ -4513,7 +4513,6 @@
           "type": "object",
           "name": "default_availability",
           "description": "",
-          "isRequired": true,
           "childParamsGroups": [
             {
               "type": "string",

@@ -130,6 +130,38 @@ describe(ruleName, () => {
     expect(result[PRIORITY_VALIDATION][0].errorDetail).toContain('nonexistent-absolute')
   })
 
+  test('article paths that resolve outside the content directory fail', async () => {
+    // Every invalid entry resolves to src/fixtures/fixtures/index.md, outside content/.
+    const landing = (entries: string[]) =>
+      [
+        '---',
+        'title: Landing',
+        'layout: category-landing',
+        'carousels:',
+        '  recommended:',
+        ...entries.map((entry) => `    - ${entry}`),
+        '---',
+        '',
+      ].join('\n')
+    const rootLanding = 'src/fixtures/fixtures/content/landing.md'
+    const subdirLanding = 'src/fixtures/fixtures/content/subdir/landing.md'
+    const result = await runRule(frontmatterLandingCarousels, {
+      strings: {
+        [rootLanding]: landing(['/article-one', '/../index', '..']),
+        [subdirLanding]: landing(['/article-one', 'article-three', '../../index']),
+      },
+      ...fmOptions,
+    })
+    expect(result[rootLanding]).toHaveLength(1)
+    expect(result[rootLanding][0].errorDetail).toBe(
+      "Found invalid article paths in carousel 'recommended': /../index, ..",
+    )
+    expect(result[subdirLanding]).toHaveLength(1)
+    expect(result[subdirLanding][0].errorDetail).toBe(
+      "Found invalid article paths in carousel 'recommended': ../../index",
+    )
+  })
+
   test('non-string carousel entries are skipped without throwing', async () => {
     const markdown = [
       '---',

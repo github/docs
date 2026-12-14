@@ -136,6 +136,20 @@ In an interactive session, enter:
 
 When adding a marketplace, you identify it by its source. When removing it, use the marketplace name shown in the marketplace list. The command fails if plugins from the marketplace are still installed. Add `--force` to also uninstall those plugins.
 
+A marketplace supplied only by your organization team cannot currently be removed locally, even with `--force`. You can still disable or uninstall its individual plugins unless managed policy requires them.
+
+## Turn off an organization team default
+
+Organization team defaults are optional. To turn off a plugin enabled by your team, enter:
+
+```shell copy
+copilot plugin disable PLUGIN-NAME
+```
+
+Replace `PLUGIN-NAME` with the plugin name shown by `copilot plugin list`. You can also use `copilot plugin uninstall PLUGIN-NAME` to remove it.
+
+Your choice is saved in this client's settings. Removing the plugin from the team and adding it again does not reset your choice. Managed settings still take precedence. For team setup and membership requirements, see [AUTOTITLE](/copilot/how-tos/administer-copilot/manage-for-organization/configure-plugins-for-organization-teams).
+
 ## Turn off a repository default
 
 Repository defaults are optional. To turn off a plugin enabled by repository settings, add a `false` entry to `enabledPlugins` in `.github/copilot/settings.local.json`:

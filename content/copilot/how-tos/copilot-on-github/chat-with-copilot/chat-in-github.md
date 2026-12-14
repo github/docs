@@ -23,9 +23,9 @@ category:
   - Author and optimize with Copilot
 ---
 
-## Submitting a question to {% data variables.copilot.copilot_chat_short %}
+## Submitting a question to {% data variables.product.prodname_copilot_short %}
 
-{% data variables.copilot.copilot_chat_short %} is available from any page on {% data variables.product.github %}. Some questions work best in a specific context, such as a repository, issue, or pull request.
+{% data variables.product.prodname_copilot_short %} is available from any page on {% data variables.product.github %}. Some questions work best in a specific context, such as a repository, issue, or pull request.
 
 {% data reusables.copilot.access-chat-instructions %}
 1. In the prompt box, type a question and press <kbd>Enter</kbd>.
@@ -54,7 +54,7 @@ You can choose from a selection of AI models, each with different strengths. Dif
 
 {% data reusables.copilot.model-picker-enable-alternative-models %}
 
-1. At the bottom of {% data variables.copilot.copilot_chat_short %}, select the **CURRENT-MODEL** {% octicon "chevron-down" aria-hidden="true" aria-label="chevron-down" %} dropdown menu, then click the AI model of your choice.
+1. At the bottom of {% data variables.product.prodname_copilot_short %}, select the **CURRENT-MODEL** {% octicon "chevron-down" aria-hidden="true" aria-label="chevron-down" %} dropdown menu, then click the AI model of your choice.
 
 After submitting a prompt, you can also regenerate a response using a different model by clicking the retry icon ({% octicon "sync" aria-label="The re-run icon" %}) below the response. You can switch between responses to compare results.
 
@@ -66,20 +66,13 @@ To create a subthread, hover over one of your previous questions and click the {
 
 The response to your edited question is displayed in a new subthread. An edit counter appears below the question. Hover over the counter, then click {% octicon "chevron-left" aria-label="Previous response" %} or {% octicon "chevron-right" aria-label="Next response" %} to navigate between subthreads.
 
-### Using images in {% data variables.copilot.copilot_chat_short %}
+### Using images in {% data variables.product.prodname_copilot_short %}
 
 {% data reusables.copilot.using-images-in-chat %}
 
 To attach a file, drag and drop it into the prompt box, or click {% octicon "plus" aria-label="Add attachment" %} and select **{% octicon "file-code" aria-hidden="true" %} Upload from computer**. Select a model that supports image input from the model picker.
 
-### Continuing a conversation alongside an agent session
-
-When you start a {% data variables.copilot.copilot_cloud_agent %} task from {% data variables.copilot.copilot_chat_short %}—for example, by asking {% data variables.product.prodname_copilot_short %} to create a pull request or research a repository—you can keep chatting while the {% data variables.copilot.copilot_cloud_agent_short %} session runs. {% data variables.copilot.copilot_chat_short %} reflects the status of the in-progress session and draws on its context, so you can ask follow-up questions about what the agent is doing. When the session is complete, you can ask further questions about the work or start another session from {% data variables.copilot.copilot_chat_short %}. For more information, see [AUTOTITLE](/copilot/how-tos/copilot-on-github/use-copilot-agents/manage-and-track-agents).
-
-### Conversation history and retention
-
-{% data variables.copilot.copilot_chat_short %} stores up to 100 of your most recent conversations. Messages within each conversation are kept for 28 days before being permanently deleted. Once a conversation has no messages left, it's automatically removed from your history.
-
 ## Further reading
 
+* [AUTOTITLE](/copilot/concepts/copilot-surfaces/copilot-on-github)
 * [AUTOTITLE](/copilot/tutorials/explore-a-codebase)

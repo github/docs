@@ -48,6 +48,7 @@ After publishing the repository, share its URL with people who need to add it to
 
 * For personal use, add the marketplace in the client where you want to use its plugins. For client instructions, see [AUTOTITLE](/copilot/how-tos/copilot-in-your-ide/customize-copilot/extend-copilot-with-tools-and-context/using-plugins), [AUTOTITLE](/copilot/how-tos/copilot-cli/customize-copilot/plugins-finding-installing), or [AUTOTITLE](/copilot/how-tos/github-copilot-app/customize-github-copilot-app).
 * For a repository, declare marketplace and plugin defaults in `.github/copilot/settings.json`. Contributors can override repository defaults locally in supported surfaces. {% data variables.copilot.copilot_in_the_cloud_short %} uses these repository settings and has no local override. See [AUTOTITLE](/copilot/reference/copilot-cli-reference/cli-config-dir-reference#repository-settings-githubcopilotsettingsjson).
+* For an organization team, ask a team maintainer or organization owner to add the marketplace and choose plugins for direct members. See [AUTOTITLE](/copilot/how-tos/administer-copilot/manage-for-organization/configure-plugins-for-organization-teams).
 * For enterprise requirements, use managed settings to make marketplaces available and require or block plugins. See [AUTOTITLE](/copilot/how-tos/administer-copilot/manage-for-enterprise/use-managed-settings/manage-plugin-marketplaces-and-plugins).
 
 ## Further reading

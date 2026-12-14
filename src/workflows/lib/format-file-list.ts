@@ -3,7 +3,7 @@ export function formatFileList(files: string[]): string {
   return files.map((file) => `\n - ${toCodeSpan(String(file))}`).join('')
 }
 
-function toCodeSpan(text: string): string {
+export function toCodeSpan(text: string): string {
   // A line break would end the list item and let the rest render as Markdown.
   const singleLine = text.replace(/[\r\n]+/g, ' ')
   const longestBacktickRun = Math.max(0, ...(singleLine.match(/`+/g) || []).map((r) => r.length))

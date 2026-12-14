@@ -99,9 +99,33 @@ To discard a group of changed lines, right-click the vertical bar to the right o
 
 ![Screenshot of the diff view of a file. To the right of the line numbers, a narrow, darker blue line is highlighted with an orange outline.](/assets/images/help/desktop/discard-multiple-lines.png)
 
+## Checking the author of your commit
+
+Before committing, click your profile picture next to the commit message fields to check the email address used for your commit.
+
+If you use a separate identity for each account, the popover shows the repository's assigned account and its saved commit identity. You can edit the identity from the popover. Changes apply to other repositories assigned to the same account, not just the current repository.
+
+{% mac %}
+
+![Screenshot of the @octocat commit author popover on a Mac. The "Edit Account Identity" button is outlined in dark orange.](/assets/images/help/desktop/mac-commit-account-identity.png)
+
+{% endmac %}
+
+{% windows %}
+
+![Screenshot of the @octocat commit author popover on Windows. The "Edit account identity" button is outlined in dark orange.](/assets/images/help/desktop/windows-commit-account-identity.png)
+
+{% endwindows %}
+
+The account you use to push a commit does not determine its attribution on {% data variables.product.github %}. Use a verified email address associated with the intended account, or that account's {% data variables.product.github %}-provided `noreply` email address. Changing your identity affects new commits, not the authors of existing commits.
+
 ## Write a commit message and push your changes
 
 Once you're satisfied with the changes you've chosen to include in your commit, you need to describe your commit and push your changes. If you've collaborated on a commit, you can also attribute a commit to more than one author.
+
+{% ifversion copilot %}
+To let {% data variables.product.prodname_copilot_short %} create one or more commits from your selected changes, see [AUTOTITLE](/desktop/making-changes-in-a-branch/committing-changes-with-github-copilot-in-github-desktop).
+{% endif %}
 
 > [!NOTE]
 > {% data reusables.desktop.tags-push-with-commits %} For more information, see [AUTOTITLE](/desktop/managing-commits/managing-tags-in-github-desktop).

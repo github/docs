@@ -100,6 +100,13 @@ You can configure how {% data variables.copilot.copilot_code-review_short %} com
    > [!NOTE]
    > {% data reusables.copilot.code-review.cross-repo-context-preview-note %}
 
+1. To choose which comments {% data variables.product.prodname_copilot_short %} includes in reviews, next to "Filter comments by severity," select an option. {% data variables.product.prodname_copilot_short %} always includes high-severity comments.
+   * **Show all comments**: Include comments of every severity. This is the default.
+   * **Show medium and high**: Filter out low-severity comments.
+   * **Show high only**: Filter out low- and medium-severity comments.
+
+   The filter applies to both manual and automatic reviews in the repository. {% data variables.product.prodname_copilot_short %} doesn't post the comments it filters out.
+
 ## Configuring automatic code review for repositories in an organization
 
 You can enable automatic code reviews for repositories in your organization and customize how code reviews are performed.
@@ -147,7 +154,7 @@ You can configure how {% data variables.copilot.copilot_code-review_short %} com
 
    If your enterprise enforces a billing choice, you cannot override it at the organization level.
 
-   This choice applies to both manually requested and automatic code reviews, and changes billing only. It does not grant access to {% data variables.copilot.copilot_code-review_short %} or enable reviews for members without a license. To use **Organization**, {% data variables.product.prodname_ai_credits_short %} paid usage must be enabled for the organization. Setting a budget is optional. See [AUTOTITLE](/copilot/concepts/billing/organizations-and-enterprises/usage-based-billing#what-happens-if-i-exceed-my-included-ai-credits).
+   This choice applies to both manually requested and automatic code reviews, and changes billing only. It does not grant access to {% data variables.copilot.copilot_code-review_short %} or enable reviews for members without a license. To use **Organization**, {% data variables.product.prodname_ai_credits_short %} paid usage must be enabled for the organization. Setting a budget is optional. See [AUTOTITLE](/copilot/concepts/billing-and-usage/organizations-and-enterprises/billing#what-happens-if-i-exceed-my-included-ai-credits).
 1. To choose whether {% data variables.product.prodname_copilot_short %} can approve pull requests in your repositories, select an option under "Approvals," next to "Count {% data variables.product.prodname_copilot_short %} approvals toward merge requirements."
    * **Enabled everywhere**: {% data variables.product.prodname_copilot_short %} approvals can count toward merge requirements in every repository in the organization.
    * **Let repositories decide**: Repository admins can decide this in repository settings.
@@ -222,6 +229,6 @@ You can use the {% data variables.product.github %} REST and GraphQL APIs to man
 
 * **Enterprise**: Enable or disable {% data variables.copilot.copilot_code-review_short %} for all organizations, or let organization owners decide.
 * **Organization**: Enable or disable {% data variables.copilot.copilot_code-review_short %} when the enterprise lets organization owners decide, set the default review effort level, and configure the runner that {% data variables.copilot.copilot_code-review_short %} uses.
-* **Repository**: Set the review effort level and choose whether reviews use custom instructions and MCP servers.
+* **Repository**: Set the review effort level, filter comments by severity, and choose whether reviews use custom instructions and MCP servers.
 
 Other settings on this page, such as maximum review effort, billing, and approvals, are not available through the API. For more information, see [AUTOTITLE](/rest/copilot/copilot-code-review) and [GraphQL API reference for {% data variables.product.prodname_copilot_short %}](/graphql/reference/copilot).

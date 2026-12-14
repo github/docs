@@ -6,6 +6,7 @@ import { expect, test, vi } from 'vitest'
 
 import { describeIfElasticsearchURL } from '@/tests/helpers/conditional-runs'
 import { get, getDOM } from '@/tests/helpers/e2etest'
+import { MAX_QUERY_LENGTH } from '@/search/lib/ai-search-constants'
 
 if (!process.env.ELASTICSEARCH_URL) {
   console.warn(
@@ -119,6 +120,15 @@ describeIfElasticsearchURL('search rendering page', () => {
   test('more than one search query', async () => {
     const { $ } = await getDOM('/en/search?query=foo&query=bar')
     expect($('[data-testid="search-results"]').text()).toMatch('Cannot have multiple values')
+    const results = $('[data-testid="search-result"]')
+    expect(results.length).toBe(0)
+  })
+
+  test('query too long', async () => {
+    const sp = new URLSearchParams()
+    sp.set('query', 'a'.repeat(MAX_QUERY_LENGTH + 1))
+    const { $ } = await getDOM(`/en/search?${sp.toString()}`)
+    expect($('[data-testid="search-results"]').text()).toMatch('Query exceeds maximum length')
     const results = $('[data-testid="search-result"]')
     expect(results.length).toBe(0)
   })

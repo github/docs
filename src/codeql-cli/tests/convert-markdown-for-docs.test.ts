@@ -89,6 +89,35 @@ For more information, see \`codeql database analyze<database-analyze>\`{.interpr
     )
   })
 
+  test('keeps aka.ms links that redirect outside docs.github.com', async () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {})
+    fetchMock.mockResolvedValueOnce(
+      new Response(null, {
+        status: 302,
+        headers: { location: 'https://learn.microsoft.com/azure/sarif' },
+      }),
+    )
+    const content = '# bqrs interpret\n\nSee [SARIF support](https://aka.ms/sarif-support).\n'
+
+    const result = await convertContentToDocs(content, {}, 'bqrs-interpret.md')
+
+    expect(result.content).toContain('[SARIF support](https://aka.ms/sarif-support)')
+    expect(result.content).not.toContain('/azure/sarif')
+  })
+
+  test.each(['https://example.com/?r=aka.ms', 'http://aka.ms/x', 'https://aka.ms:8443/x'])(
+    'ignores links outside https://aka.ms: %s',
+    async (url) => {
+      fetchMock.mockClear()
+      const content = `# bqrs interpret\n\nSee [the guide](${url}).\n`
+
+      const result = await convertContentToDocs(content, {}, 'bqrs-interpret.md')
+
+      expect(fetchMock).not.toHaveBeenCalled()
+      expect(result.content).toContain(`[the guide](${url})`)
+    },
+  )
+
   test('handles edge case: no filename provided', async () => {
     const result = await convertContentToDocs(testContent, {}, '')
 

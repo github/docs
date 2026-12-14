@@ -35,6 +35,7 @@ import {
   type CrossPageAnchorFlaw,
   generatePRComment,
   groupBrokenLinks,
+  isLinkCheckerComment,
   mergeVersionedLinkFlaws,
 } from '@/links/lib/link-report'
 import { uploadArtifact } from '@/links/scripts/upload-artifact'
@@ -264,14 +265,13 @@ async function commentOnPR(
     anchorsBlocking: process.env.FAIL_ON_ANCHOR_FLAW === 'true',
   })
 
-  // The hidden marker identifies this bot's previous PR comment.
-  const marker = '<!-- link-checker-pr-comment -->'
-  const { data: comments } = await octokit.rest.issues.listComments({
+  const comments = await octokit.paginate(octokit.rest.issues.listComments, {
     owner,
     repo,
     issue_number: pullNumber,
+    per_page: 100,
   })
-  const existingComment = comments.find((c) => c.body?.includes(marker))
+  const existingComment = comments.find(isLinkCheckerComment)
 
   if (!comment) {
     console.log('No broken links to report')

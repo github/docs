@@ -922,6 +922,11 @@ describe('checkAssetLink', () => {
   test('returns false for non-asset paths', () => {
     expect(checkAssetLink('/actions/getting-started')).toBe(false)
   })
+
+  test('returns false for paths that resolve outside assets', () => {
+    expect(checkAssetLink('/assets/../package.json')).toBe(false)
+    expect(checkAssetLink('/assets/images/../../package.json')).toBe(false)
+  })
 })
 
 describe('checkInternalLink version-only redirects', () => {

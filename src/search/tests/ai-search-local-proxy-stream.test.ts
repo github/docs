@@ -62,4 +62,36 @@ describe('AI Search local proxy streaming', () => {
     expect(response.headers.get('content-type')).toBe('application/x-ndjson')
     expect(await response.text()).toBe(lines.join(''))
   })
+
+  test('cancels the upstream body when the client disconnects', async () => {
+    const encoder = new TextEncoder()
+    const cancel = vi.fn()
+    let firstChunkSent = false
+    const body = new ReadableStream<Uint8Array>({
+      pull(controller) {
+        if (!firstChunkSent) {
+          firstChunkSent = true
+          controller.enqueue(encoder.encode(lines[0]))
+        }
+        return new Promise(() => {})
+      },
+      cancel,
+    })
+    vi.mocked(fetchStream).mockResolvedValue(
+      new Response(body, { status: 200, headers: { 'content-type': 'application/x-ndjson' } }),
+    )
+
+    const controller = new AbortController()
+    const response = await fetch(`${baseUrl}/ai-search/v1`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ query: 'test query', version: 'dotcom' }),
+      signal: controller.signal,
+    })
+    const clientReader = response.body!.getReader()
+    await clientReader.read()
+    controller.abort()
+
+    await vi.waitFor(() => expect(cancel).toHaveBeenCalled())
+  })
 })

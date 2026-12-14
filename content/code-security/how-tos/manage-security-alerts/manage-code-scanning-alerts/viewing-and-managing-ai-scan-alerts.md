@@ -1,5 +1,5 @@
 ---
-title: Viewing and managing AI Scan alerts on your repository''s default branch
+title: Viewing and managing AI Scan alerts on your repository's default branch
 shortTitle: 'Manage {% data variables.product.prodname_ai_scan %} backlog alerts'
 intro: 'Run an {% data variables.product.prodname_ai_scan %}, review the alerts in your {% data variables.product.prodname_code_scanning %} backlog, and check fixes for security vulnerabilities.'
 allowTitleToDifferFromFilename: true

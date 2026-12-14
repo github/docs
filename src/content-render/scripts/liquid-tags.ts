@@ -482,7 +482,7 @@ function loadDataValue(type: 'reusable' | 'variable', dataPath: string): string 
       const pathParts = dataPath.split('.')
       let current: unknown = data
       for (let i = 1; i < pathParts.length; i++) {
-        if (current && typeof current === 'object' && pathParts[i] in current) {
+        if (current && typeof current === 'object' && Object.hasOwn(current, pathParts[i])) {
           current = (current as Record<string, unknown>)[pathParts[i]]
         } else {
           return null
@@ -790,7 +790,7 @@ async function resolveVariable(variablePath: string, verbose?: boolean): Promise
     const [, ...keyPath] = pathParts
     let value: unknown = data
     for (const key of keyPath) {
-      if (value && typeof value === 'object' && key in value) {
+      if (value && typeof value === 'object' && Object.hasOwn(value, key)) {
         value = (value as Record<string, unknown>)[key]
       } else {
         if (verbose) {

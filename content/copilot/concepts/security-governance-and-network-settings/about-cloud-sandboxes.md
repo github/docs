@@ -45,18 +45,21 @@ For more information about local sandboxing, see [AUTOTITLE](/copilot/concepts/s
 
 ## Where {% data variables.product.prodname_copilot_short %} uses cloud sandboxes
 
-By default, {% data variables.product.prodname_copilot_short %} runs a cloud session in a cloud sandbox when you start it from any of these places:
+By default, {% data variables.product.prodname_copilot_short %} uses a cloud sandbox when creating a cloud session. The following clients create cloud sessions by default:
 
 * The chat interface on the {% data variables.product.github %} website
 * {% data variables.product.prodname_mobile %}
 * Slack and Microsoft Teams
+
+Additionally, the following {% data variables.product.prodname_copilot_short %} clients run sessions on your machine by default, but can create cloud sessions as well:
+
 * The {% data variables.copilot.github_copilot_app %}
 * {% data variables.product.prodname_vscode %}
-* Cloud sessions in the {% data variables.copilot.copilot_sdk_short %}
+* {% data variables.copilot.copilot_cli_short %}
+* {% data variables.product.prodname_jetbrains_ides %}
+* {% data variables.copilot.copilot_sdk_short %}
 
-In {% data variables.copilot.copilot_cli_short %}, sessions run on your machine by default. You can also start a session in a cloud sandbox. See [Starting a cloud session from {% data variables.copilot.copilot_cli_short %}](#starting-a-cloud-session-from-copilot-cli).
-
-In {% data variables.product.prodname_jetbrains_ides %}, you can choose to run a session in a cloud sandbox ({% data variables.release-phases.public_preview %}). See [AUTOTITLE](/copilot/how-tos/copilot-in-your-ide/chat-with-copilot/chat-in-ide?tool=jetbrains#running-a-session-in-a-cloud-sandbox).
+See [Starting a cloud session from {% data variables.copilot.copilot_cli_short %}](#starting-a-cloud-session-from-copilot-cli) and [AUTOTITLE](/copilot/how-tos/copilot-in-your-ide/chat-with-copilot/chat-in-ide?tool=jetbrains#running-a-session-in-a-cloud-sandbox).
 
 ## Choosing where {% data variables.product.prodname_copilot_short %} runs
 

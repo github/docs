@@ -156,11 +156,14 @@ describe('dynamic assets', () => {
     expect(res.headers['content-type']).toMatch(/text\/plain/)
   })
 
-  test.each(['key', 'key=value'])('any query string (%p) triggers a redirect', async (qs) => {
-    const res = await get(`/assets/images/_fixtures/screenshot.webp?${qs}`)
-    expect(res.statusCode).toBe(302)
-    expect(res.headers.location).toBe('/assets/images/_fixtures/screenshot.webp')
-    expect(res.headers['cache-control']).toContain('public')
-    expect(res.headers['cache-control']).toMatch(/max-age=[1-9]/)
-  })
+  test.each(['key', 'key=value', '', '&'])(
+    'any query string (%p) triggers a redirect',
+    async (qs) => {
+      const res = await get(`/assets/images/_fixtures/screenshot.webp?${qs}`)
+      expect(res.statusCode).toBe(302)
+      expect(res.headers.location).toBe('/assets/images/_fixtures/screenshot.webp')
+      expect(res.headers['cache-control']).toContain('public')
+      expect(res.headers['cache-control']).toMatch(/max-age=[1-9]/)
+    },
+  )
 })

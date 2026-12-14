@@ -42,8 +42,8 @@ export default async function dynamicAssets(
     return res.status(405).type('text/plain').send('Method Not Allowed')
   }
 
-  // Query strings create distinct dynamic asset URLs, so redirect them to the canonical cached URL.
-  if (Object.keys(req.query).length > 0) {
+  // Redirect query strings to the canonical cached URL; empty WebP queries like ?& parse to {}.
+  if (Object.keys(req.query).length > 0 || (req.path.endsWith('.webp') && req.url.includes('?'))) {
     // Cache the redirect so repeated noncanonical URLs do not keep reaching the backend.
     defaultCacheControl(res)
 

@@ -1,0 +1,1 @@
+Turning off these policies lets {% data variables.product.prodname_actions %} workflows run on code that no person has read yet. Don't turn them off in a repository whose workflows can reach production secrets or deploy to production. See [AUTOTITLE](/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations).

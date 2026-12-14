@@ -13,6 +13,9 @@ import { getExperimentVariationForContext } from './experiments/experiment'
 import { EventType, EventPropsByType } from '../types'
 import { isHeadless } from './is-headless'
 import { sendHydroAnalyticsEvent, getOctoClientId } from './hydro-analytics'
+import { sanitizeSameOriginUrl, sanitizeUrlSearch } from '@/events/components/sanitize-url'
+import { sanitizeSearchQuery } from '@/search/lib/sanitize-search-query'
+import { ASK_AI_EVENT_GROUP } from '@/events/components/event-groups'
 
 const BATCH_INTERVAL = 5000 // Flush queued events every 5 seconds.
 
@@ -98,6 +101,8 @@ export function sendEvent<T extends EventType>({
   eventGroupKey?: string
   eventGroupId?: string
 } & EventPropsByType[T]) {
+  // Ask AI events can fire before the URL gets the Ask AI flag.
+  const isAskAI = eventGroupKey === ASK_AI_EVENT_GROUP
   const body = {
     type,
 
@@ -108,12 +113,13 @@ export function sendEvent<T extends EventType>({
       created: new Date().toISOString(),
       page_event_id: pageEventId,
 
-      referrer: pageReferrer ?? document.referrer,
-      title: document.title,
-      href: location.href,
+      referrer: sanitizeSameOriginUrl(pageReferrer ?? document.referrer, location.origin),
+      // The search page title includes the query.
+      title: sanitizeSearchQuery(document.title),
+      href: sanitizeSameOriginUrl(location.href, location.origin, isAskAI),
       hostname: location.hostname,
       path: location.pathname,
-      search: location.search,
+      search: sanitizeUrlSearch(location.search, isAskAI),
       hash: location.hash,
       path_language: getMetaContent('path-language'),
       path_version: getMetaContent('path-version'),
@@ -364,7 +370,7 @@ function initLinkEvent() {
 
     sendEvent({
       type: EventType.link,
-      link_url: link.href,
+      link_url: sanitizeSameOriginUrl(link.href, location.origin),
       link_samesite: sameSite,
       link_samepage: sameSite && link.pathname === location.pathname,
       link_container: container?.dataset.container,
@@ -376,7 +382,7 @@ function initLinkEvent() {
   document.documentElement.addEventListener('click', (evt) => {
     const target = evt.target as HTMLElement
     if (!target.closest('.ghd-scroll-to-top')) return
-    const url = window.location.href.split('#')[0]
+    const url = sanitizeSameOriginUrl(window.location.href.split('#')[0], location.origin)
     sendEvent({
       type: EventType.link,
       link_url: `${url}#scroll-to-top`,
@@ -409,7 +415,7 @@ function initHoverEvent() {
       hoveredUrls.add(link.href)
       sendEvent({
         type: EventType.hover,
-        hover_url: link.href,
+        hover_url: sanitizeSameOriginUrl(link.href, location.origin),
         hover_samesite: sameSite,
       })
     }, 500)

@@ -91,7 +91,7 @@ With these plans you'll receive access to the following features and capabilitie
 > [!NOTE]
 > * {% data variables.copilot.copilot_free_short %} plans are only available to individual developers who don't have access to {% data variables.product.prodname_copilot_short %} through an organization or enterprise.
 > * Verified teachers and maintainers of popular open source projects may be eligible for free access to {% data variables.copilot.copilot_pro_short %}.
-> * Users on paid plans have access to {% data variables.copilot.copilot_in_the_cloud_short %}, subject to applicable organization and enterprise policies. {% data variables.copilot.copilot_free_short %} users can continue to use {% data variables.copilot.copilot_chat_short %} on {% data variables.product.prodname_dotcom_the_website %} and {% data variables.product.prodname_mobile %}, and can upgrade to a paid plan to access {% data variables.copilot.copilot_in_the_cloud_short %}.
+> * {% data variables.copilot.copilot_in_the_cloud_short %} is available on all plans, including {% data variables.copilot.copilot_free_short %}, subject to applicable organization and enterprise policies.
 
 ### {% data variables.product.prodname_ai_credits %} allowance by plan
 

@@ -5,6 +5,7 @@
 import { describe, expect, test, vi } from 'vitest'
 import { describeIfElasticsearchURL } from '@/tests/helpers/conditional-runs'
 import { get } from '@/tests/helpers/e2etest'
+import { MAX_QUERY_LENGTH } from '@/search/lib/ai-search-constants'
 import { GeneralSearchResponse, SearchResultAggregations, GeneralSearchHit } from '@/search/types'
 
 if (!process.env.ELASTICSEARCH_URL) {
@@ -268,6 +269,19 @@ describeIfElasticsearchURL('search v1 middleware', () => {
       }
       expect(errorResponse.error).toMatch('Cannot have multiple values')
     }
+  })
+
+  test('query over the maximum length is 400 bad request', async () => {
+    const sp = new URLSearchParams()
+    sp.set('query', 'a'.repeat(MAX_QUERY_LENGTH + 1))
+    const res = await get(`/api/search/v1?${sp.toString()}`)
+    expect(res.statusCode).toBe(400)
+    const errorResponse = JSON.parse(res.body) as {
+      error: string
+      key?: string
+    }
+    expect(errorResponse.error).toMatch('Query exceeds maximum length')
+    expect(errorResponse.key).toBe('query')
   })
 
   test('breadcrumbless records should always return a string', async () => {

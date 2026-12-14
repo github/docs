@@ -5,5 +5,6 @@ versions:
   ghes: '*'
 children:
   - /stalled-notification-task
+  - /actions-initialization-fails
 shortTitle: Actions configuration
 ---

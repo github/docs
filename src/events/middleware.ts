@@ -2,7 +2,6 @@ import { createLogger } from '@/observability/logger'
 import express from 'express'
 import { omit, without, mapValues } from 'lodash-es'
 import QuickLRU from 'quick-lru'
-import { ErrorObject } from 'ajv'
 
 import type { ExtendedRequest } from '@/types'
 import type { Response } from 'express'
@@ -12,7 +11,7 @@ import type { EventT } from './lib/hydro'
 import catchMiddlewareError from '@/observability/middleware/catch-middleware-error'
 import { noCacheControl } from '@/frame/middleware/cache-control'
 import { getJsonValidator } from '@/tests/lib/validate-json-schema'
-import { formatErrors } from './lib/middleware-errors'
+import { formatErrors, getValidationErrorHash } from '@/events/lib/middleware-errors'
 import { publish as _publish } from './lib/hydro'
 import { DOTCOM_USER_COOKIE_NAME, STAFFONLY_COOKIE_NAME } from '@/frame/lib/constants'
 import { analyzeComment, getGuessedLanguage } from './lib/analyze-comment'
@@ -37,19 +36,12 @@ async function publish(...args: Parameters<typeof _publish>) {
   return await _publish(...args)
 }
 
+// Hash validation errors in an LRU cache to avoid flooding Hydro with repeated failures.
+// Keys carry a 10-second bucket, and the LRU treats entries as expired after 60 seconds.
 const sentValidationErrors = new QuickLRU({
   maxSize: 10_000,
   maxAge: 1000 * 60,
 })
-
-// Hash validation errors in an LRU cache to avoid flooding Hydro with repeated failures.
-const getValidationErrorHash = (validateErrors: ErrorObject[]) => {
-  // Hash keys include a 10-second bucket; the LRU retains buckets for up to 60 seconds.
-  const window: number = Math.floor(new Date().getTime() / 10000)
-  return `${window}:${(validateErrors || [])
-    .map((error: ErrorObject) => error.message + error.instancePath + JSON.stringify(error.params))
-    .join(':')}`
-}
 
 router.post(
   '/',

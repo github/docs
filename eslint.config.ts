@@ -26,7 +26,12 @@ const primerHouseComponents = [
   { name: 'SegmentedControl', replacement: '@/frame/components/ui/SegmentedControl' },
   { name: 'UnderlineNav', replacement: '@/frame/components/ui/UnderlineNav' },
   { name: 'Link', replacement: '@/frame/components/Link' },
+  { name: 'Spinner', replacement: '@/frame/components/ui/Spinner' },
 ]
+
+// Vitest only runs `src/<area>/**/tests/**/*.test.{ts,tsx}`, so test calls anywhere else are skipped silently.
+const vitestTestFileMessage =
+  'Vitest only runs src/<area>/**/tests/**/*.test.{ts,tsx} files, so tests anywhere else never run. Rename or move this file.'
 
 // Flat config replaces rule options per block instead of merging them,
 // so file overrides call this with an allow list to keep every other ban.
@@ -56,7 +61,26 @@ function restrictedImports(allow: string[] = []): Linter.RuleEntry {
                   'Import from @/frame/lib/gray-matter instead. It stops frontmatter from running JavaScript.',
               },
             ]),
+        ...(allow.includes('vitest')
+          ? []
+          : [
+              {
+                name: 'vitest',
+                importNames: ['describe', 'it', 'test', 'suite'],
+                allowTypeImports: true,
+                message: vitestTestFileMessage,
+              },
+            ]),
       ],
+      patterns: allow.includes('vitest')
+        ? []
+        : [
+            {
+              regex: '(^|/)conditional-runs(\\.[jt]s)?$',
+              allowTypeImports: true,
+              message: vitestTestFileMessage,
+            },
+          ],
     },
   ]
 }
@@ -317,6 +341,14 @@ export default [
     files: ['src/frame/lib/gray-matter.ts'],
     rules: {
       'no-restricted-imports': restrictedImports(['@gr2m/gray-matter']),
+    },
+  },
+
+  // Only files Vitest runs may define tests. conditional-runs.ts wraps describe and test for them.
+  {
+    files: ['src/*/**/tests/**/*.test.{ts,tsx}', 'src/tests/helpers/conditional-runs.ts'],
+    rules: {
+      'no-restricted-imports': restrictedImports(['vitest']),
     },
   },
 

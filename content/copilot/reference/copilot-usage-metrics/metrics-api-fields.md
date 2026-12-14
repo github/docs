@@ -343,7 +343,7 @@ When these fields are present, empty arrays and distinct counts of `0` mean that
 
 ## Metrics fields for the {% data variables.copilot.github_copilot_app_short %}
 
-The `totals_by_copilot_app` object contains the following nested fields when usage of the {% data variables.copilot.github_copilot_app_short %} is present. It appears in per-user reports and in aggregated enterprise reports; it is omitted or null when the user or enterprise had no activity in the {% data variables.copilot.github_copilot_app_short %} that day. Unlike `totals_by_cli`, coding activity in the {% data variables.copilot.github_copilot_app_short %} is also reflected in `totals_by_feature`, `totals_by_model_feature`, `totals_by_language_feature`, and `totals_by_language_model` under the `copilot_app` feature value, and in the top-level code activity and lines-of-code metrics. There is no `last_known_app_version` field.
+The `totals_by_copilot_app` object contains the following nested fields when usage of the {% data variables.copilot.github_copilot_app_short %} is present. It appears in per-user reports and in aggregated enterprise and organization reports. It is omitted or null when the user, enterprise, or organization had no activity in the {% data variables.copilot.github_copilot_app_short %} that day. Unlike `totals_by_cli`, coding activity in the {% data variables.copilot.github_copilot_app_short %} is also reflected in `totals_by_feature`, `totals_by_model_feature`, `totals_by_language_feature`, and `totals_by_language_model` under the `copilot_app` feature value, and in the top-level code activity and lines-of-code metrics. The `last_known_app_version` object appears in per-user reports only.
 
 | Field | Type | Nullable | Description |
 |:--|:--|:--|:--|
@@ -353,6 +353,9 @@ The `totals_by_copilot_app` object contains the following nested fields when usa
 | `totals_by_copilot_app.token_usage.output_tokens_sum` | `integer` | No | Total output tokens generated across all requests in the {% data variables.copilot.github_copilot_app_short %} on this day. |
 | `totals_by_copilot_app.token_usage.prompt_tokens_sum` | `integer` | No | Total prompt tokens sent across all requests in the {% data variables.copilot.github_copilot_app_short %} on this day. |
 | `totals_by_copilot_app.token_usage.avg_tokens_per_request` | `number` | Yes | Average of output and prompt tokens per request in the {% data variables.copilot.github_copilot_app_short %}, computed as `(output_tokens_sum + prompt_tokens_sum) ÷ request_count`. Null when there were no requests that day. |
+| `totals_by_copilot_app.last_known_app_version` | `object` | Yes | Most recently observed {% data variables.copilot.github_copilot_app_short %} version for the user that day (UTC), as `{ app_version, sampled_at }`. Per-user reports only. Null or omitted when unavailable, including in older reports. |
+| `totals_by_copilot_app.last_known_app_version.app_version` | `string` | No | The {% data variables.copilot.github_copilot_app_short %} application version string, not the bundled SDK or runtime version. Present when `last_known_app_version` is present. |
+| `totals_by_copilot_app.last_known_app_version.sampled_at` | `string` | No | Timestamp (ISO 8601, UTC) when the version was observed in telemetry. Present when `last_known_app_version` is present. |
 
 ## BYOK metrics fields
 

@@ -3,6 +3,9 @@ import { fuzzyMatchScore, stripStopWords } from '@/landings/lib/fuzzy-match'
 
 const STOP_WORD_THRESHOLD = 0.8
 
+// The server filters articles from the URL query during render, and scoring cost grows with query length.
+export const MAX_QUERY_LENGTH = 100
+
 // Parents with childTocItems are index pages, not article cards.
 const flattenArticlesRecursive = (articles: (TocItem | ChildTocItem)[]): ArticleCardItems => {
   const flattened: ArticleCardItems = []
@@ -61,7 +64,7 @@ export const searchArticles = (
   query: string,
   stopWords: string[],
 ): ArticleCardItems => {
-  const cleanedQuery = stripStopWords(query, stopWords)
+  const cleanedQuery = stripStopWords(query.trim().slice(0, MAX_QUERY_LENGTH), stopWords)
 
   const scored = articles
     .map((article) => {

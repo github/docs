@@ -33,7 +33,7 @@ describe('GitHub Apps transformer', () => {
 
       expect(res.body).toMatch(/^## /m)
 
-      expect(res.body).not.toMatch(/<!--.*?-->/)
+      expect(res.body).not.toContain('<!--')
     })
 
     test('user-to-server-rest page renders with markdown structure', async () => {
