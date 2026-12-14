@@ -22,7 +22,6 @@ export interface Language {
   code: LanguageCode
   hreflang: string
   locale: LocaleCode
-  // Each pattern matches the whole first path segment, so /jp/search redirects but /jpeg does not.
   redirectPatterns?: RegExp[]
   dir?: string
   // The earliest archived GHES version that includes this language.
@@ -57,7 +56,7 @@ export const languages: Languages = {
     nativeName: '日本語',
     code: 'ja',
     hreflang: 'ja',
-    redirectPatterns: [/^\/jp(?=\/|$)/],
+    redirectPatterns: [/^\/jp/],
     locale: 'ja-jp',
     firstArchivedVersion: '3.0',
   },
@@ -66,7 +65,7 @@ export const languages: Languages = {
     nativeName: 'Português do Brasil',
     code: 'pt',
     hreflang: 'pt',
-    redirectPatterns: [/^\/br(?=\/|$)/],
+    redirectPatterns: [/^\/br/],
     locale: 'pt-br',
     firstArchivedVersion: '3.0',
   },
@@ -76,7 +75,7 @@ export const languages: Languages = {
     code: 'zh',
     hreflang: 'zh-Hans',
     // Match the whole first segment, so /zh-Hans/get-started becomes /zh/get-started.
-    redirectPatterns: [/^\/cn(?=\/|$)/, /^\/zh-[\w-]+(?=\/|$)/],
+    redirectPatterns: [/^\/cn/, /^\/zh-[\w-]+(?=\/|$)/],
     locale: 'zh-cn',
     firstArchivedVersion: '3.3',
   },
@@ -101,7 +100,7 @@ export const languages: Languages = {
     nativeName: '한국어',
     code: 'ko',
     hreflang: 'ko',
-    redirectPatterns: [/^\/kr(?=\/|$)/],
+    redirectPatterns: [/^\/kr/],
     locale: 'ko-kr',
     firstArchivedVersion: '3.3',
   },

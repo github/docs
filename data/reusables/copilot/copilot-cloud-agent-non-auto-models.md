@@ -16,7 +16,6 @@
 * {% data variables.copilot.gpt_61_terra %}
 * {% data variables.copilot.gpt_62_astra %}
 * {% data variables.copilot.gpt_62_sol %}
-* {% data variables.copilot.gpt_63_astra %}
 * {% data variables.copilot.grok_45 %}
 * {% data variables.copilot.grok_46 %}
 * {% data variables.copilot.grok_47 %}

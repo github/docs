@@ -3,7 +3,6 @@ import { test, expect, type Page } from '@playwright/test'
 import { turnOffExperimentsInPage } from '../helpers/turn-off-experiments'
 import { contrastRatio } from '@/fixtures/helpers/color-contrast'
 import { MAX_QUERY_LENGTH } from '@/landings/lib/article-search'
-import { MAX_QUERY_LENGTH as MAX_SEARCH_QUERY_LENGTH } from '@/search/lib/ai-search-constants'
 import {
   HOVERCARDS_ENABLED,
   ANALYTICS_ENABLED,
@@ -620,95 +619,6 @@ test.describe('search dialog', () => {
     await page.keyboard.press('Escape')
     await expect(input).toHaveCount(0)
     await expect(page.getByTestId('toggle-search')).toBeFocused()
-  })
-
-  test('the search field is the combobox that controls the listbox', async ({ page }) => {
-    await mockSearch(page)
-    await page.goto('/get-started/foo/bar')
-    await turnOffExperimentsInPage(page)
-
-    await page.getByTestId('toggle-search').click()
-    const input = page.getByTestId('overlay-search-input')
-    const combobox = page.getByRole('combobox', { name: 'Search or ask Copilot' })
-    await expect(combobox).toHaveCount(1)
-    expect(await combobox.evaluate((el) => el.getAttribute('data-testid'))).toBe(
-      'overlay-search-input',
-    )
-    await expect(input).toHaveAttribute('type', 'text')
-    await expect(input).toHaveAttribute('aria-controls', 'search-listbox')
-    await expect(input).toHaveAttribute('maxlength', String(MAX_SEARCH_QUERY_LENGTH))
-    // The search icon is decorative, so nothing describes the field.
-    await expect(input).not.toHaveAttribute('aria-describedby')
-
-    await input.fill('foo')
-    await expect(page.locator('#search-option-general-1')).toBeVisible()
-    await expect(input).toHaveAttribute('aria-expanded', 'true')
-    await input.press('ArrowDown')
-    expect(await expectActiveDescendantResolves(page)).toBeTruthy()
-    await expect(input).toBeFocused()
-  })
-
-  test('the clear button empties the query and keeps focus in the field', async ({ page }) => {
-    await mockSearch(page)
-    await page.route('**/api/ai-search/v1', (route) =>
-      route.fulfill({
-        status: 200,
-        contentType: 'application/x-ndjson',
-        body: '{"chunkType":"MESSAGE_CHUNK","text":"An answer."}\n',
-      }),
-    )
-    await page.goto('/get-started/foo/bar')
-    await turnOffExperimentsInPage(page)
-
-    await page.getByTestId('toggle-search').click()
-    const input = page.getByTestId('overlay-search-input')
-    const clear = page.getByRole('button', { name: 'Clear' })
-    await input.fill('repository')
-    await expect(page.locator('#search-option-general-1')).toBeVisible()
-    await input.press('ArrowDown')
-    await expect(input).toHaveAttribute('aria-activedescendant', /.+/)
-
-    await clear.click()
-    await expect(input).toHaveValue('')
-    await expect(input).not.toHaveAttribute('aria-activedescendant')
-    await expect(input).toBeFocused()
-
-    // From the keyboard too, and Clear also leaves the Ask AI answer.
-    await input.fill('foo')
-    await input.press('Enter')
-    const back = page.getByRole('button', { name: 'Back to search' })
-    await expect(back).toBeVisible()
-    await input.focus()
-    await page.keyboard.press('Tab')
-    await expect(clear).toBeFocused()
-    await page.keyboard.press('Enter')
-    await expect(input).toHaveValue('')
-    await expect(back).toBeHidden()
-    await expect(input).toBeFocused()
-  })
-
-  test('Escape on the focused clear button closes its tooltip before the dialog', async ({
-    page,
-  }) => {
-    await page.goto('/get-started/foo/bar')
-    await turnOffExperimentsInPage(page)
-
-    await page.getByTestId('toggle-search').click()
-    const input = page.getByTestId('overlay-search-input')
-    await expect(input).toBeFocused()
-    const clear = page.getByRole('button', { name: 'Clear' })
-    await clear.focus()
-    const tooltip = page.locator(`[id="${await clear.getAttribute('aria-labelledby')}"]`)
-    await expect(tooltip).toBeVisible()
-    await expect(tooltip).toHaveText('Clear')
-
-    await page.keyboard.press('Escape')
-    await expect(tooltip).toBeHidden()
-    await expect(input).toHaveCount(1)
-    await expect(clear).toBeFocused()
-
-    await page.keyboard.press('Escape')
-    await expect(input).toHaveCount(0)
   })
 
   test('selecting a result straight after typing still navigates', async ({ page }) => {

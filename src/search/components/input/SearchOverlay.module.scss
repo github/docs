@@ -83,6 +83,45 @@ $mutedTextColor: var(--fgColor-muted, var(--color-fg-muted, #656d76));
     overflow-y: auto;
   }
 
+  // Type from Figma node 446-105514. The field is @primer/react's TextInput, since brand's
+  // has no interactive trailing action for the clear button. The rules below restyle it.
+
+  input {
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 480;
+    line-height: 1.5;
+    letter-spacing: 0.18px;
+  }
+
+  // Figma draws the field as a bare icon and text on the canvas, so strip Primer's input box.
+  [class*="TextInput-wrapper"] {
+    height: 40px;
+    padding-left: 0;
+    background-color: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+
+    // Focus stays in the input while arrow keys move through results, so a :focus-within
+    // ring would always show and convey nothing. The caret marks focus.
+    outline: none;
+
+    &::after {
+      display: none;
+    }
+  }
+
+  // Figma puts an 18px glyph 24px from the query text. Primer ships 16px and 8px.
+  :global(.TextInput-icon) {
+    margin-right: 24px;
+
+    svg {
+      width: 18px;
+      height: 18px;
+    }
+  }
+
   .dividerTopMargin {
     margin: 0;
   }
@@ -388,6 +427,10 @@ $optionActiveFill: rgba(129, 139, 152, 0.15);
   font-weight: bolder;
 }
 
+.stackMinWidth {
+  min-width: 34px;
+}
+
 .dividerTopMargin {
   display: block;
   margin-top: 16px;
@@ -398,7 +441,7 @@ $optionActiveFill: rgba(129, 139, 152, 0.15);
   @include dashedRule;
 }
 
-// The input's focus indicator. The input has no ring because it holds focus
+// The input's focus indicator. Primer's ring is stripped because the input holds focus
 // nearly all the time; instead this rule turns solid accent while the input is focused,
 // and drops back to dashed when Tab moves to the close button or into an answer. The
 // second pixel is a shadow, so the layout doesn't move.

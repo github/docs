@@ -58,12 +58,6 @@
   excels_at: Advanced, efficient reasoning for complex coding tasks
   further_reading: '[GPT-6.2 Astra model card](https://deploymentsafety.openai.com/gpt-6-2-astra-sol/gpt-6-2-astra-sol.pdf)'
 
-# TBD: replace further_reading with the GPT-6.3 Astra model card once OpenAI publishes it
-- name: GPT-6.3 Astra
-  task_area: Agentic coding, long-running tasks, and terminal work
-  excels_at: Terminal tasks at the same level as or better than GPT-6.2 Astra
-  further_reading: 'Coming soon'
-
 # Anthropic
 - name: Claude Fable 5
   task_area: Long-horizon, autonomous coding and knowledge-work
