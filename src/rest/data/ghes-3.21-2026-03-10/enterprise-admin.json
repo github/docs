@@ -7663,6 +7663,10 @@
         {
           "httpStatusCode": "200",
           "description": "<p>Success</p>"
+        },
+        {
+          "httpStatusCode": "503",
+          "description": "<p>Service unavailable</p>"
         }
       ],
       "previews": [],
