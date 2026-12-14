@@ -33,6 +33,8 @@ Only organization owners can pin repositories. For more information, see [Pinnin
 
 You can share information about how to engage with your organization by creating an organization profile README for both public users and members of the organization. {% data variables.product.prodname_dotcom %} shows your organization profile README in the "Overview" tab of your organization.
 
+Public and member-only profile READMEs use `.github` and `.github-private` repositories, respectively. For more information about these repositories, see [AUTOTITLE](/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-dot-github-directories-and-repositories).
+
 You can choose what information to include in your organization profile README. Here are some examples of information that may be helpful.
 
 * An "About" section that describes your organization
