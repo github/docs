@@ -3941,6 +3941,12 @@
       "requestPath": "/enterprises/{enterprise}/rulesets/{ruleset_id}/history/{version_id}"
     },
     {
+      "slug": "download-an-enterprise-server-license",
+      "subcategory": "licensing",
+      "verb": "get",
+      "requestPath": "/enterprises/{enterprise}/server-licenses/download"
+    },
+    {
       "slug": "get-model-policies-for-an-enterprise-team",
       "subcategory": "ai-controls",
       "verb": "get",

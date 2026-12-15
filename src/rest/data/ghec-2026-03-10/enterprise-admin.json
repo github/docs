@@ -10137,6 +10137,85 @@
     {
       "serverUrl": "https://api.github.com",
       "verb": "get",
+      "requestPath": "/enterprises/{enterprise}/server-licenses/download",
+      "title": "Download an enterprise server license",
+      "category": "enterprise-admin",
+      "subcategory": "licensing",
+      "parameters": [
+        {
+          "name": "enterprise",
+          "description": "<p>The slug version of the enterprise name.</p>",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "bodyParameters": [],
+      "descriptionHTML": "<p>Downloads the file for the enterprise's newest GitHub Enterprise Server license\nrecord, regardless of license status. Requires metered licensing eligibility and\na nonsuspended enterprise. Geographic restrictions return <code>451</code>. Does not generate,\nrenew, or fall back to older licenses.</p>\n<p>Personal access tokens (classic) require <code>manage_billing:enterprise</code> or\n<code>admin:enterprise</code>. The user must be an enterprise owner, billing manager, or\nhave enterprise billing-read or billing-write permission.</p>\n<p>GitHub App installation and user access tokens require enterprise billing-read\npermission on the target enterprise; user tokens also require the user's access\nabove. OAuth app tokens and fine-grained personal access tokens are unsupported.</p>\n<p>For installation tokens only, the request IP must resolve to a permitted country;\nan unknown country returns <code>500 Server Error</code>.</p>\n<p>Successful responses contain a binary attachment named\n<code>github-enterprise-{reference}.ghl</code>. Downloads and JSON errors, including authentication,\nAPI-version, and rate-limit errors handled by this endpoint, use\n<code>Cache-Control: private, no-store</code>, without ETag or Last-Modified headers.\nSuccessful conditional requests return the complete file with <code>200</code>, not <code>304</code>.\nJSONP callbacks are ignored, including when authentication fails.</p>",
+      "codeExamples": [
+        {
+          "request": {
+            "description": "Example",
+            "acceptHeader": "application/vnd.github.v3+json",
+            "parameters": {
+              "enterprise": "ENTERPRISE"
+            }
+          },
+          "response": {
+            "statusCode": "200",
+            "contentType": "application/octet-stream",
+            "description": "<p>Unchanged license file bytes</p>",
+            "example": "<binary license file contents>",
+            "schema": {
+              "type": "string",
+              "format": "binary"
+            }
+          }
+        }
+      ],
+      "statusCodes": [
+        {
+          "httpStatusCode": "200",
+          "description": "<p>The existing license file.</p>"
+        },
+        {
+          "httpStatusCode": "401",
+          "description": "<p>Requires authentication</p>"
+        },
+        {
+          "httpStatusCode": "403",
+          "description": "<p>The caller lacks permission to download the license.</p>"
+        },
+        {
+          "httpStatusCode": "404",
+          "description": "<p>The enterprise is unavailable or ineligible, or no license record or file is available.</p>"
+        },
+        {
+          "httpStatusCode": "451",
+          "description": "<p>A geographic trade restriction prevents the download.</p>"
+        },
+        {
+          "httpStatusCode": "500",
+          "description": "<p>The stored reference is blank, the license file could not be retrieved, or an installation-token request's country could not be determined.</p>"
+        }
+      ],
+      "previews": [],
+      "progAccess": {
+        "userToServerRest": true,
+        "serverToServer": true,
+        "fineGrainedPat": false,
+        "permissions": [
+          {
+            "\"Enterprise billing\" enterprise permissions": "read"
+          }
+        ]
+      }
+    },
+    {
+      "serverUrl": "https://api.github.com",
+      "verb": "get",
       "requestPath": "/enterprises/{enterprise}/settings/billing/advanced-security",
       "title": "Get GitHub Advanced Security active committers for an enterprise",
       "category": "enterprise-admin",

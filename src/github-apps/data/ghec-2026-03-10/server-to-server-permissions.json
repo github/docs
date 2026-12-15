@@ -845,6 +845,17 @@
     "displayTitle": "Enterprise permissions for \"Enterprise billing\"",
     "permissions": [
       {
+        "category": "enterprise-admin",
+        "slug": "download-an-enterprise-server-license",
+        "subcategory": "licensing",
+        "verb": "get",
+        "requestPath": "/enterprises/{enterprise}/server-licenses/download",
+        "access": "read",
+        "user-to-server": true,
+        "server-to-server": true,
+        "additional-permissions": false
+      },
+      {
         "category": "billing",
         "slug": "get-billing-ai-credit-usage-report-for-an-enterprise",
         "subcategory": "usage",
