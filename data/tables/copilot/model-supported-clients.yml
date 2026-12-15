@@ -50,15 +50,6 @@
   xcode: true
   jetbrains: true
 
-- name: Claude Fable 5
-  dotcom: true
-  cli: true
-  vscode: true
-  vs: true
-  eclipse: true
-  xcode: true
-  jetbrains: true
-
 - name: Claude Fable 5.1
   dotcom: true
   cli: true
@@ -97,24 +88,6 @@
 
 - name: Claude Sonnet 5.5
   dotcom: true
-  cli: true
-  vscode: true
-  vs: true
-  eclipse: true
-  xcode: true
-  jetbrains: true
-
-- name: Gemini 3.8 Flash
-  dotcom: false
-  cli: true
-  vscode: true
-  vs: true
-  eclipse: true
-  xcode: true
-  jetbrains: true
-
-- name: Gemini 4 Argon
-  dotcom: false
   cli: true
   vscode: true
   vs: true
@@ -284,15 +257,6 @@
   xcode: true
   jetbrains: true
 
-- name: Grok 4.6
-  dotcom: false
-  cli: true
-  vscode: true
-  vs: true
-  eclipse: true
-  xcode: true
-  jetbrains: true
-
 - name: Grok 4.7
   dotcom: false
   cli: true
@@ -303,6 +267,15 @@
   jetbrains: true
 
 - name: Kimi K3
+  dotcom: true
+  cli: true
+  vscode: true
+  vs: true
+  eclipse: true
+  xcode: true
+  jetbrains: true
+
+- name: Kimi K3.1 Pro
   dotcom: true
   cli: true
   vscode: true

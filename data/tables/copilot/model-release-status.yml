@@ -65,10 +65,6 @@
 
 # Anthropic models
 
-- name: 'Claude Fable 5'
-  provider: 'Anthropic'
-  release_status: 'GA'
-
 - name: 'Claude Fable 5.1'
   provider: 'Anthropic'
   release_status: 'GA'
@@ -107,14 +103,6 @@
 
 # Google models
 
-- name: 'Gemini 3.8 Flash'
-  provider: 'Google'
-  release_status: 'GA'
-
-- name: 'Gemini 4 Argon'
-  provider: 'Google'
-  release_status: 'GA'
-
 - name: 'Gemini 4 Carbon'
   provider: 'Google'
   release_status: 'GA'
@@ -145,12 +133,12 @@
   provider: 'Moonshot AI'
   release_status: 'GA'
 
-# xAI models
-- name: 'Grok 4.5'
-  provider: 'xAI'
+- name: 'Kimi K3.1 Pro'
+  provider: 'Moonshot AI'
   release_status: 'GA'
 
-- name: 'Grok 4.6'
+# xAI models
+- name: 'Grok 4.5'
   provider: 'xAI'
   release_status: 'GA'
 

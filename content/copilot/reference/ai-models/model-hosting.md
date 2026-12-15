@@ -50,18 +50,17 @@ Used for:
 * {% data variables.copilot.claude_sonnet_55 %}
 * {% data variables.copilot.claude_opus_48 %}
 * {% data variables.copilot.claude_opus_55 %}
-* {% data variables.copilot.claude_fable_5 %}
 * {% data variables.copilot.claude_fable_51 %}
 * {% data variables.copilot.claude_fable_52 %}
 
 > [!WARNING]
-> When {% data variables.copilot.claude_fable_5 %}, {% data variables.copilot.claude_fable_51 %}, or {% data variables.copilot.claude_fable_52 %} is used, Anthropic retains data, including prompts and outputs, by default to operate safety classifiers that detect harmful use.
+> When {% data variables.copilot.claude_fable_51 %} or {% data variables.copilot.claude_fable_52 %} is used, Anthropic retains data, including prompts and outputs, by default to operate safety classifiers that detect harmful use.
 >
-> Customers can request to use {% data variables.copilot.claude_fable_5 %}, {% data variables.copilot.claude_fable_51 %}, or {% data variables.copilot.claude_fable_52 %} with zero data retention (ZDR) through the end of 2026 under a time-bound exemption while Anthropic rolls out Enterprise Frontier Safeguards (EFS). After that point, continued use of these models would require EFS, which will enable eligible customers to keep their data under their own control while also enabling automated safety monitoring. For an enterprise that has been approved and configured for this type of access, {% data variables.copilot.claude_fable_5 %}, {% data variables.copilot.claude_fable_51 %}, and {% data variables.copilot.claude_fable_52 %} requests will use the ZDR endpoint through the end of 2026 when the models are enabled.
+> Customers can request to use {% data variables.copilot.claude_fable_51 %} or {% data variables.copilot.claude_fable_52 %} with zero data retention (ZDR) through the end of 2026 under a time-bound exemption while Anthropic rolls out Enterprise Frontier Safeguards (EFS). After that point, continued use of these models would require EFS, which will enable eligible customers to keep their data under their own control while also enabling automated safety monitoring. For an enterprise that has been approved and configured for this type of access, {% data variables.copilot.claude_fable_51 %} and {% data variables.copilot.claude_fable_52 %} requests will use the ZDR endpoint through the end of 2026 when the models are enabled.
 >
 > To learn whether your enterprise is eligible and request access, contact your {% data variables.product.github %} account team.
 >
-> Approval for access does not automatically enable {% data variables.copilot.claude_fable_5 %}, {% data variables.copilot.claude_fable_51 %}, or {% data variables.copilot.claude_fable_52 %}. An enterprise or organization administrator must still enable each model before users can access it. Other Claude models, except for {% data variables.copilot.claude_fable_5 %}, {% data variables.copilot.claude_fable_51 %}, and {% data variables.copilot.claude_fable_52 %}, continue to operate under ZDR.
+> Approval for access does not automatically enable {% data variables.copilot.claude_fable_51 %} or {% data variables.copilot.claude_fable_52 %}. An enterprise or organization administrator must still enable each model before users can access it. Other Claude models, except for {% data variables.copilot.claude_fable_51 %} and {% data variables.copilot.claude_fable_52 %}, continue to operate under ZDR.
 >
 > Customers who enable a Fable model with ZDR agree to use this model only for internal operations, including to develop and evaluate products for their own customers. They may not make the model endpoints or outputs available externally.
 
@@ -69,7 +68,7 @@ These models are hosted by Amazon Web Services, Anthropic PBC, and Google Cloud 
 
 * Amazon Bedrock: Amazon makes the [following data commitments](https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html): _Amazon Bedrock doesn't store or log your prompts and completions. Amazon Bedrock doesn't use your prompts and completions to train any AWS models and doesn't distribute them to third parties_.
 <!-- markdownlint-disable GHD046 -->
-* Anthropic PBC: {% data variables.product.github %} maintains a [zero data retention agreement](https://privacy.anthropic.com/en/articles/8956058-i-have-a-zero-retention-agreement-with-anthropic-what-products-does-it-apply-to) with Anthropic for generally available Anthropic features in {% data variables.product.prodname_copilot %}. {% data variables.copilot.claude_fable_5 %}, {% data variables.copilot.claude_fable_51 %}, and {% data variables.copilot.claude_fable_52 %} are not covered by this agreement by default. Enterprises that meet eligibility requirements can use {% data variables.copilot.claude_fable_5 %}, {% data variables.copilot.claude_fable_51 %}, and {% data variables.copilot.claude_fable_52 %} with zero data retention through the end of 2026 under a separate time-bound exemption; contact your account manager to learn more. Some Anthropic features in beta or {% data variables.release-phases.public_preview %}—including tool search via the Messages API—are also not covered by this agreement. For these features, data may be retained by Anthropic in accordance with [Anthropic's ZDR documentation](https://platform.claude.com/docs/en/build-with-claude/zero-data-retention). {% data variables.product.github %} will update this page as ZDR coverage changes.
+* Anthropic PBC: {% data variables.product.github %} maintains a [zero data retention agreement](https://privacy.anthropic.com/en/articles/8956058-i-have-a-zero-retention-agreement-with-anthropic-what-products-does-it-apply-to) with Anthropic for generally available Anthropic features in {% data variables.product.prodname_copilot %}. {% data variables.copilot.claude_fable_51 %} and {% data variables.copilot.claude_fable_52 %} are not covered by this agreement by default. Enterprises that meet eligibility requirements can use {% data variables.copilot.claude_fable_51 %} and {% data variables.copilot.claude_fable_52 %} with zero data retention through the end of 2026 under a separate time-bound exemption; contact your account manager to learn more. Some Anthropic features in beta or {% data variables.release-phases.public_preview %}—including tool search via the Messages API—are also not covered by this agreement. For these features, data may be retained by Anthropic in accordance with [Anthropic's ZDR documentation](https://platform.claude.com/docs/en/build-with-claude/zero-data-retention). {% data variables.product.github %} will update this page as ZDR coverage changes.
 <!-- markdownlint-enable GHD046 -->
 * Google Cloud: [Google commits to not training on {% data variables.product.github %} data as part of their service terms](https://cloud.google.com/vertex-ai/generative-ai/docs/data-governance). {% data variables.product.github %} is additionally not subject to prompt logging for abuse monitoring.
 
@@ -81,8 +80,6 @@ When using {% data variables.copilot.claude %}, input prompts and output complet
 
 Used for:
 
-* {% data variables.copilot.gemini_38_flash %}
-* {% data variables.copilot.gemini_4_argon %}
 * {% data variables.copilot.gemini_4_carbon %}
 * {% data variables.copilot.gemini_4_hydrogen %}
 * {% data variables.copilot.gemini_4_neon %}
@@ -98,7 +95,6 @@ When using {% data variables.copilot.gemini %} models, input prompts and output 
 Used for:
 
 * {% data variables.copilot.grok_45 %}
-* {% data variables.copilot.grok_46 %}
 * {% data variables.copilot.grok_47 %}
 
 These models are hosted on xAI. xAI operates these models in {% data variables.product.prodname_copilot %} under a zero data retention API policy. This means xAI commits that user content (both inputs sent to the model and outputs generated by the model):
@@ -145,16 +141,17 @@ Open-weight models have publicly available weights. {% data reusables.copilot.op
 Used for:
 
 * {% data variables.copilot.kimi_k3 %}
+* {% data variables.copilot.kimi_k31_pro %}
 
-{% data variables.copilot.kimi_k3 %} was developed by Moonshot AI. It is an open-weight model that may be less aligned than other {% data variables.product.prodname_copilot_short %} models, with an elevated risk of geographic bias. Before you enable the model, review the [{% data variables.copilot.kimi_k3 %} model card](https://huggingface.co/moonshotai/Kimi-K3) and run your own evaluations.
+{% data variables.copilot.kimi_k3 %} and {% data variables.copilot.kimi_k31_pro %} were developed by Moonshot AI. They are open-weight models that may be less aligned than other {% data variables.product.prodname_copilot_short %} models, with an elevated risk of geographic bias. Before you enable either model, review the [{% data variables.copilot.kimi_k3 %} model card](https://huggingface.co/moonshotai/Kimi-K3) or the [{% data variables.copilot.kimi_k31_pro %} model card](https://huggingface.co/moonshotai/Kimi-K3.1-Pro), and run your own evaluations.
 
-{% data variables.copilot.kimi_k3 %} is hosted by {% data variables.product.github %} on Fireworks AI.
+{% data variables.copilot.kimi_k3 %} and {% data variables.copilot.kimi_k31_pro %} are hosted by {% data variables.product.github %} on Fireworks AI.
 
 {% data variables.copilot.kimi_k3 %} is covered by a zero data retention agreement with the hosting provider. Fireworks AI does not use prompts or completions to train models, and prompts and completions are not sent to Moonshot AI.
 
 {% data variables.product.github %} does not use {% data variables.copilot.copilot_business_short %} or {% data variables.copilot.copilot_enterprise_short %} customer data to train AI models. For individual subscribers—{% data variables.copilot.copilot_free_short %}, {% data variables.copilot.copilot_pro_short %}, {% data variables.copilot.copilot_pro_plus_short %}, and {% data variables.copilot.copilot_max_short %} users—{% data variables.product.github %} may use {% data variables.product.prodname_copilot_short %} interaction data, including prompts (inputs), suggestions (outputs), and code snippets generated during {% data variables.product.prodname_copilot_short %} sessions to train and improve AI models, in accordance with our [AUTOTITLE](/free-pro-team@latest/site-policy/privacy-policies/github-general-privacy-statement) and applicable user settings. Individual subscribers can opt out of having their data used for AI model training. To manage this setting, see [AUTOTITLE](/copilot/how-tos/manage-your-account/manage-policies#model-training-and-improvements).
 
-When using {% data variables.copilot.kimi_k3 %}, input prompts and output completions continue to run through {% data variables.product.prodname_copilot %}'s content filters.
+When using {% data variables.copilot.kimi_k3 %} or {% data variables.copilot.kimi_k31_pro %}, input prompts and output completions continue to run through {% data variables.product.prodname_copilot %}'s content filters.
 
 ## Inline suggestions
 

@@ -1,9 +1,6 @@
 * {% data variables.copilot.claude_opus_55 %}
 * {% data variables.copilot.claude_sonnet_55 %}
-* {% data variables.copilot.claude_haiku_45 %}
 * {% data variables.copilot.claude_haiku_55 %}
-* {% data variables.copilot.gemini_38_flash %}
-* {% data variables.copilot.gemini_4_argon %}
 * {% data variables.copilot.gemini_4_carbon %}
 * {% data variables.copilot.gemini_4_hydrogen %}
 * {% data variables.copilot.gemini_4_neon %}
@@ -18,7 +15,6 @@
 * {% data variables.copilot.gpt_62_sol %}
 * {% data variables.copilot.gpt_63_astra %}
 * {% data variables.copilot.grok_45 %}
-* {% data variables.copilot.grok_46 %}
 * {% data variables.copilot.grok_47 %}
 * {% data variables.copilot.mai_code_1_1_flash %}
 * {% data variables.copilot.mai_code_2 %}

@@ -50,9 +50,6 @@
   provider: OpenAI
 
 # Anthropic
-- name: Claude Haiku 4.5
-  provider: Anthropic
-
 - name: Claude Opus 5.5
   provider: Anthropic
 
@@ -61,10 +58,6 @@
 
 - name: Claude Sonnet 5.5
   provider: Anthropic
-
-# Google
-- name: Gemini 3.8 Flash
-  provider: Google
 
 # Microsoft
 - name: MAI-Code-1.1-Flash
