@@ -312,7 +312,7 @@
     "is-svg": "6.0.0",
     "jiti": "^2.6.1",
     "lint-staged": "^17.0.4",
-    "lowdb": "7.0.1",
+    "lowdb": "8.0.1",
     "markdownlint": "^0.34.0",
     "markdownlint-rule-helpers": "^0.25.0",
     "markdownlint-rule-search-replace": "^1.2.0",
