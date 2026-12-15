@@ -94,6 +94,17 @@ For more information about the `/meta` endpoint, see [AUTOTITLE](/rest/meta/meta
 | 74.241.131.48/28         | 20.240.220.192/28         |
 | 20.240.211.176/28        | 20.240.211.208/28         |
 
+### India
+
+| Ranges for egress traffic | Ranges for ingress traffic |
+| ------------------------- | -------------------------- |
+| 4.213.227.224/28 | 98.70.78.64/28 |
+| 4.188.85.112/28 | 20.198.22.80/28 |
+| 98.70.88.128/28 | 98.70.64.80/28 |
+| 4.213.10.80/28 | {% octicon "dash" aria-label="No additional ingress range" %} |
+| 4.186.74.32/28 | {% octicon "dash" aria-label="No additional ingress range" %} |
+| 4.186.74.48/28 | {% octicon "dash" aria-label="No additional ingress range" %} |
+
 ### Japan
 
 | Ranges for egress traffic | Ranges for ingress traffic |
@@ -141,6 +152,14 @@ Most {% data variables.product.prodname_copilot %} services require access to yo
 | x64 | `francecentral`, `swedencentral` |
 | arm64 | `francecentral` |
 | GPU | `italynorth`, `swedencentral` |
+
+### Supported regions in India
+
+| Runner type | Supported regions |
+| ----------- | ----------------- |
+| x64 | `centralindia`, `southindia` |
+| arm64 | `centralindia` |
+| GPU | `centralindia`, `southindia` |
 
 ### Supported regions in Japan
 
@@ -208,6 +227,19 @@ EU region:
 * 20.240.220.176/28
 * 20.240.211.208/28
 * 20.240.211.224/28
+
+#### India
+
+Actions IPs:
+* 20.235.213.174
+
+India region:
+* 98.70.78.64/28
+* 98.70.60.96/28
+* 20.198.22.80/28
+* 20.197.34.48/28
+* 98.70.64.80/28
+* 20.40.62.208/28
 
 #### Japan
 

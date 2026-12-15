@@ -7,6 +7,7 @@ The available regions are:
 * Australia
 * Brazil
 * EU (includes Azure regions in EFTA countries, currently Norway and Switzerland)
+* India
 * Japan
 * US
 
