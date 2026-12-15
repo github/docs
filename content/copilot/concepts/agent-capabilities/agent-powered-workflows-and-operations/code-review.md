@@ -3,7 +3,7 @@ title: Agentic code review
 shortTitle: Code review
 allowTitleToDifferFromFilename: true
 intro: 'Use {% data variables.product.prodname_copilot %} for agentic code review locally or in the cloud to identify issues and suggest fixes you can apply directly to your work.'
-product: '{% data reusables.copilot.plans.permission-paid-plans-cfi %}<br><a href="https://github.com/settings/copilot/code_review" target="_blank" class="btn btn-primary mt-3 mr-3 no-underline"><span>Enable Agentic code review</span> {% octicon "link-external" height:16 %}</a>'
+product: '{% data reusables.copilot.plans.permission-paid-plans-cfi %}<br><a href="https://github.com/settings/copilot/code_review?utm_source=ccr-docs-cta-enable-ccr-discount&utm_medium=docs&utm_campaign=github-copilot-day-during-post-event-dec-2026" target="_blank" class="btn btn-primary mt-3 mr-3 no-underline"><span>Enable Agentic code review</span> {% octicon "link-external" height:16 %}</a>'
 versions:
   feature: copilot
 redirect_from:
