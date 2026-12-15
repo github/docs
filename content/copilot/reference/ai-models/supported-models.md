@@ -99,6 +99,7 @@ Choosing a larger context window or higher reasoning will impact {% data variabl
 | {% data variables.copilot.gpt_62_sol %} | {% octicon "check" aria-label="Supported" %} | {% octicon "check" aria-label="Supported" %} |
 | {% data variables.copilot.gpt_63_astra %} | {% octicon "check" aria-label="Supported" %} | {% octicon "check" aria-label="Supported" %} |
 | {% data variables.copilot.kimi_k3 %} | {% octicon "check" aria-label="Supported" %} | {% octicon "check" aria-label="Supported" %} |
+| {% data variables.copilot.kimi_k31_pro %} | {% octicon "check" aria-label="Supported" %} | {% octicon "check" aria-label="Supported" %} |
 | {% data variables.copilot.mai_code_2 %} | {% octicon "check" aria-label="Supported" %} | {% octicon "check" aria-label="Supported" %} |
 | {% data variables.copilot.mai_code_2_flash %} | {% octicon "check" aria-label="Supported" %} | {% octicon "check" aria-label="Supported" %} |
 
@@ -153,6 +154,7 @@ Some {% data variables.product.prodname_copilot_short %} models require minimum 
 | {% data variables.copilot.claude_fable_51 %}    | TBD | TBD                    | TBD | TBD | TBD |
 | {% data variables.copilot.claude_fable_52 %}    | TBD | TBD                    | TBD | TBD | TBD |
 | {% data variables.copilot.kimi_k3 %}     | `v1.131` | TBD            | TBD | TBD | TBD |
+| {% data variables.copilot.kimi_k31_pro %} | `v1.148` | `17.14.22` or `18.1.0` | TBD | TBD | TBD |
 | {% data variables.copilot.mai_code_1_1_flash %}  | `v1.121` | TBD                            | TBD | TBD | TBD |
 | {% data variables.copilot.mai_code_2 %}          | TBD | `17.14.6` | TBD | TBD | TBD |
 | {% data variables.copilot.mai_code_2_flash %}    | TBD | `17.14.6` | TBD | TBD | TBD |

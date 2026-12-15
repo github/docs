@@ -310,3 +310,12 @@
   eclipse: true
   xcode: true
   jetbrains: true
+
+- name: Kimi K3.1 Pro
+  dotcom: true
+  cli: true
+  vscode: true
+  vs: true
+  eclipse: true
+  xcode: true
+  jetbrains: true

@@ -521,3 +521,11 @@
   input: $3.00
   cached_input: $0.30
   output: $15.00
+
+- model: 'Kimi K3.1 Pro'
+  provider: moonshot_ai
+  release_status: GA
+  category: Powerful
+  input: $2.00
+  cached_input: $0.20
+  output: $10.00
