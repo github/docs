@@ -8,6 +8,8 @@ redirect_from:
   - /account-and-profile/setting-up-and-managing-your-personal-account-on-github/managing-your-personal-account/managing-multiple-accounts
   - /account-and-profile/how-tos/setting-up-and-managing-your-personal-account-on-github/managing-your-personal-account/managing-multiple-accounts
 contentType: how-tos
+category:
+  - Change or close your account
 ---
 
 ## Contributing to multiple accounts using HTTPS and {% data variables.product.pat_generic %}s
@@ -33,7 +35,7 @@ Alternatively, if you want to use the HTTPS protocol for both accounts, you can 
    {% data reusables.git.clear-stored-gcm-credentials %}
 
      ```shell copy
-     echo "protocol=https\nhost=github.com" | git credential-manager erase
+     printf '%s\n' 'protocol=https' 'host=github.com' '' | git credential-manager erase
      ```
 {% data reusables.git.cache-on-repository-path %}
 {% data reusables.accounts.create-personal-access-tokens %}
@@ -50,7 +52,7 @@ Alternatively, if you want to use the HTTPS protocol for both accounts, you can 
    {% data reusables.git.clear-stored-gcm-credentials %}
 
     ```shell copy
-    echo "protocol=https`nhost=github.com" | git credential-manager erase
+    printf '%s\n' 'protocol=https' 'host=github.com' '' | git credential-manager erase
     ```
 
    * If the output is `wincred`, you're using the Windows Credential Manager. To clear the credentials, enter the following command.
@@ -74,7 +76,7 @@ Alternatively, if you want to use the HTTPS protocol for both accounts, you can 
    {% data reusables.git.clear-stored-gcm-credentials %}
 
     ```shell copy
-    echo "protocol=https\nhost=github.com" | git credential-manager erase
+    printf '%s\n' 'protocol=https' 'host=github.com' '' | git credential-manager erase
     ```
 {% data reusables.git.cache-on-repository-path %}
 {% data reusables.accounts.create-personal-access-tokens %}
@@ -107,16 +109,16 @@ If you are a member of an {% data variables.enterprise.prodname_emu_enterprise %
 
 1. Add the new ssh key to your {% data variables.enterprise.prodname_managed_user %}. See [AUTOTITLE](/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account#adding-a-new-ssh-key-to-your-account)
 
-1. Configure your SSH Config File `~/.ssh/config` to use the different keys. For example, if your personal SSH key is `~/.ssh/id_ed25519` and your {% data variables.enterprise.prodname_emu_enterprise %} SSH key is `~/.ssh/id_ed25519-emu`
+1. Configure your SSH Config File `~/.ssh/config` to use the different keys. For example, if your personal SSH key is `~/.ssh/id_ecdsa` and your {% data variables.enterprise.prodname_emu_enterprise %} SSH key is `~/.ssh/id_ecdsa-emu`
 
    ```text copy
    Host github.com
-	   IdentityFile ~/.ssh/id_ed25519
+	   IdentityFile ~/.ssh/id_ecdsa
        IdentitiesOnly yes
 
    Host github-emu.com
 	   Hostname github.com
-	   IdentityFile ~/.ssh/id_ed25519-emu
+	   IdentityFile ~/.ssh/id_ecdsa-emu
        IdentitiesOnly yes
    ```
 

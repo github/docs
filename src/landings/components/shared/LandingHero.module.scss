@@ -1,242 +1,214 @@
+// The landing hero uses Figma node 341:117125. Desktop anchors the isometric
+// banner art on the right; mobile moves the art below the content as a full-width band.
+// The wrapping LandingSection draws the framing borders.
 .landingHero {
-  position: relative;
   display: flex;
-  align-items: center;
-  padding: 4rem 0;
-  background-color: var(--bgColor-muted, var(--color-canvas-subtle, #f6f8fa));
-  background-size: cover;
-  background-position: center center;
+  flex-direction: column;
+  width: 100%;
+
+  // Desktop anchors banner art behind the content column. auto 100%
+  // scales it to the band's own (content-driven) height; pinned to the right
+  // border box so the right-side text gutter insets only the text, not the art.
+  background-size: auto 100%;
+  background-position: center right;
   background-repeat: no-repeat;
-  overflow: hidden;
-  height: 28rem;
-  width: 100%;
+  background-origin: border-box;
 }
 
+// The content column owns only vertical padding; the wrapping LandingSection
+// horizontal inset comes from the wrapping LandingSection frame so the hero
+// content aligns with the other sections' headers/cards.
 .heroContent {
-  position: relative;
-  width: 50rem;
-  max-width: 50rem;
-  padding: 0 7rem;
   display: flex;
-  align-items: center;
-}
-
-.heroText {
-  text-align: left;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  padding-block: 2rem;
   width: 100%;
 }
 
+// Brand Heading size 2 owns the type scale; this only adds an optical
+// max-width so long titles wrap before the edge.
 .heroHeading {
-  font-size: 4rem;
-  font-weight: 600;
-  line-height: 1.2;
-  margin: 0 0 1rem 0;
-  color: var(--fgColor-default, var(--color-fg-default, #1f2328));
+  margin: 0;
   max-width: 48rem;
 }
 
+// RenderedHTML keeps raw block-level intro markup that Text as p cannot hold.
+// Brand Text size 200 muted owns the 16px Figma type and color; this bounds line length.
 .heroDescription {
-  font-size: 1.25rem;
-  line-height: 1.5;
-  color: var(--fgColor-muted, var(--color-fg-muted, #656d76));
-  margin: 0 0 2rem 0;
-  max-width: 36rem;
+  margin: 0;
+  max-width: 48rem;
 }
 
-.heroActions {
-  display: flex;
-  gap: 1rem;
-  flex-wrap: wrap;
+// Figma buttons plus text spacing needs a small top gap above the actions.
+.heroButtons {
+  margin-top: 0.25rem;
 }
 
-.heroAction {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.75rem 1.5rem;
-  border-radius: 6px;
-  font-weight: 500;
-  text-decoration: none;
-  transition: all 0.2s ease;
-  min-height: 2.75rem;
-  border: 1px solid transparent;
-}
-
-.heroPrimaryAction {
-  background-color: var(
-    --bgColor-success-emphasis,
-    var(--color-btn-primary-bg, #1f883d)
-  );
-  color: var(--fgColor-onEmphasis, var(--color-btn-primary-text, #ffffff));
-  border-color: var(
-    --borderColor-success-emphasis,
-    var(--color-btn-primary-border, #1f883d)
-  );
-
-  &:hover {
-    background-color: var(
-      --bgColor-success-emphasis,
-      var(--color-btn-primary-hover-bg, #1a7f37)
-    );
-    border-color: var(
-      --borderColor-success-emphasis,
-      var(--color-btn-primary-hover-border, #1a7f37)
-    );
-    text-decoration: none;
-  }
-
-  &:focus {
-    outline: 2px solid
-      var(
-        --borderColor-success-emphasis,
-        var(--color-btn-primary-focus, #1f883d)
-      );
-    outline-offset: 2px;
-  }
-}
-
-.heroSecondaryAction {
-  background-color: transparent;
-  color: var(--fgColor-default, var(--color-fg-default, #1f2328));
-
-  @media (max-width: 865px) {
-    background-color: var(
-      --bgColor-muted,
-      var(--color-canvas-subtle, #f6f8fa)
-    ) !important;
-  }
-
-  border-color: var(
-    --borderColor-default,
-    var(--color-border-default, #d1d9e0)
-  );
-
-  &:hover {
-    background-color: var(--bgColor-muted, var(--color-canvas-subtle, #f3f4f6));
-    border-color: var(
-      --borderColor-default,
-      var(--color-border-default, #d1d9e0)
-    );
-    text-decoration: none;
-  }
-
-  &:focus {
-    outline: 2px solid
-      var(--borderColor-accent-emphasis, var(--color-accent-emphasis, #0969da));
-    outline-offset: 2px;
-  }
+// Share drops under the calls to action when the button group is already full.
+.heroShare {
+  margin-top: -0.25rem;
 }
 
 @media (max-width: 865px) {
+  // Drop the right-anchored background art; show the image as a band instead.
   .landingHero {
-    height: 28rem;
-    flex-direction: column;
-    text-align: center;
-    justify-content: center;
-    background-color: var(--bgColor-muted, var(--color-canvas-subtle, #f6f8fa));
-    position: relative;
-
-    background-position: center right;
+    background-image: none !important;
   }
 
   .heroContent {
+    padding-block: 1.5rem;
+  }
+
+  // Figma mobile stacks calls to action full-width. Brand ButtonGroup renders
+  // a section laying children in a row; force a full-width column and
+  // make each Button fill it.
+  .heroButtons {
     width: 100%;
-    order: 2;
-    padding: 1rem;
-    position: relative;
-    z-index: 1;
-    backdrop-filter: blur(1rem);
-    background-color: color-mix(
-      in srgb,
-      var(--color-canvas-subtle) 70%,
-      transparent
-    );
-    border-radius: 12px;
-    margin: 0 1rem;
-  }
 
-  .heroHeading {
-    font-size: 3rem;
-  }
+    section {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      width: 100%;
+    }
 
-  .heroDescription {
-    font-size: 1.1rem;
-  }
-
-  .heroActions {
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-  }
-
-  .heroAction {
-    width: auto;
-    min-width: 12rem;
-  }
-
-  .heroText {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
+    a,
+    button {
+      width: 100%;
+    }
   }
 }
 
-@media (max-width: 480px) {
-  .landingHero {
-    height: 28rem;
-    background-color: var(--bgColor-muted, var(--color-canvas-subtle, #f6f8fa));
-    flex-direction: column;
-    text-align: center;
-    padding: 1rem 0 1rem;
-    justify-content: center;
-    position: relative;
-
-    background-position: center right;
+// Swap in the dark-mode art (set inline as --hero-image-dark) where a hero
+// provides one. !important beats the inline light image; the width guard keeps
+// the mobile rule above, which hides the art, in charge below 866px. The
+// prefers-color-scheme block covers "sync with system" and the no-JS fallback,
+// matching Banner.module.scss.
+@media (min-width: 866px) {
+  :global([data-color-mode="dark"]) .hasDarkHeroImage {
+    background-image: var(--hero-image-dark) !important;
   }
+}
 
-  .heroContent {
-    width: 100%;
-    order: 2;
-    padding: 1rem;
-    position: relative;
-    z-index: 1;
+@media (min-width: 866px) and (prefers-color-scheme: dark) {
+  :global(html[data-color-mode="auto"][data-dark-theme*="dark"])
+    .hasDarkHeroImage {
+    background-image: var(--hero-image-dark) !important;
+  }
+}
+
+// Where the art is shown, the intro can extend far enough right to overlap the
+// right-anchored isometric art (the heading is short enough that it never
+// does). Instead of reserving a right gutter that shrinks the text column, put
+// a frosted-glass panel behind the intro so it stays readable over the art,
+// matching the homepage hero treatment in HomePageHero.module.scss.
+// Guarded to >=866px because the art is hidden below that, so no panel is
+// needed on mobile.
+@media (min-width: 866px) {
+  .heroIntroScrim {
+    display: inline-block;
     backdrop-filter: blur(1rem);
+    // A 70% wash of the page canvas keeps the intro readable over the
+    // isometric art without reading as a panel of its own. Brand's canvas is
+    // what body paints in src/frame/stylesheets/index.scss, so mixing Brand's
+    // token keeps this invisible except where it overlays art.
     background-color: color-mix(
       in srgb,
-      var(--color-canvas-subtle) 70%,
+      var(--brand-color-canvas-default) 70%,
       transparent
     );
-    border-radius: 12px;
-    margin: 0 0.5rem;
+    border-radius: var(--brand-borderRadius-medium, 0.75rem);
+    padding: 0.5rem 0.75rem;
+    margin: -0.5rem -0.75rem;
+  }
+}
+
+// Mo's Diner event theme, set by the heroTheme frontmatter key. A wordmark cell
+// and an intro cell sit above a checkered strip, all bleeding to the section's
+// side rules. Colors follow the color mode, so the wordmark uses the text color.
+.mosDiner {
+  --mos-diner-checker: color-mix(
+    in srgb,
+    #d5336b 45%,
+    var(--brand-color-canvas-default)
+  );
+  --mos-diner-square: 0.75rem;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  width: auto;
+  margin-inline: -16px;
+
+  @media (min-width: 768px) {
+    margin-inline: -32px;
   }
 
-  .heroText {
-    display: flex;
-    flex-direction: column;
-    text-align: center;
-    align-items: center;
+  // Heading and intro become grid cells of their own.
+  .heroContent {
+    display: contents;
   }
 
   .heroHeading {
-    font-size: 2.5rem;
-    line-height: 1;
-  }
-
-  .heroActions {
-    flex-direction: column;
-    justify-content: center;
+    display: flex;
     align-items: center;
+    justify-content: center;
+    max-width: none;
+    padding: 2.5rem 2rem;
+    border-right: 1px solid var(--brand-color-border-subtle);
   }
 
-  .heroAction {
-    min-width: 9rem;
-    padding: 0.5rem 1rem;
+  .heroDescription,
+  .heroButtons {
+    grid-column: 2;
+    align-self: center;
+    padding-inline: 3.5rem 2rem;
   }
 
-  .heroDescription {
-    font-size: 1rem;
-    max-height: 14rem;
-    text-overflow: ellipsis;
+  .themeAccent {
+    grid-column: 1 / -1;
+  }
+}
+
+// The artwork's aspect ratio keeps the mask from cropping.
+.heroWordmark {
+  display: block;
+  width: clamp(12rem, 75%, 21rem);
+  aspect-ratio: 470 / 238;
+  background-color: currentColor;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+}
+
+// Offset conic gradients draw a two-row checkerboard strip.
+.themeAccent {
+  height: calc(var(--mos-diner-square) * 2);
+  background-image: conic-gradient(
+    var(--mos-diner-checker) 25%,
+    transparent 0 50%,
+    var(--mos-diner-checker) 0 75%,
+    transparent 0
+  );
+  background-size: calc(var(--mos-diner-square) * 2)
+    calc(var(--mos-diner-square) * 2);
+  background-position: left top;
+}
+
+@media (max-width: 865px) {
+  .mosDiner {
+    grid-template-columns: minmax(0, 1fr);
+
+    .heroHeading {
+      justify-content: flex-start;
+      padding: 2rem 1.5rem 1rem;
+      border-right: 0;
+    }
+
+    .heroDescription,
+    .heroButtons {
+      grid-column: 1;
+      padding: 0 1.5rem 2rem;
+    }
   }
 }

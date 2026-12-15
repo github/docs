@@ -6,16 +6,15 @@ product: '{% data reusables.gated-features.codeql %}'
 allowTitleToDifferFromFilename: true
 versions:
   fpt: '*'
-  ghes: '>3.17'
+  ghes: '*'
   ghec: '*'
-topics:
-  - Code scanning
-  - CodeQL
 redirect_from:
   - /code-security/code-scanning/managing-your-code-scanning-configuration/actions-built-in-queries
   - /code-security/code-scanning/managing-your-code-scanning-configuration/github-actions-built-in-queries
   - /code-security/code-scanning/reference/code-ql-built-in-queries/actions-built-in-queries
 contentType: reference
+category:
+  - Find CodeQL CLI commands
 ---
 
 {% data variables.product.prodname_codeql %} includes many queries for analyzing {% data variables.product.prodname_actions %} workflows. {% data reusables.code-scanning.codeql-query-tables.query-suite-behavior %}

@@ -1,19 +1,15 @@
 ---
 title: About OpenTelemetry metrics
-intro: 'OpenTelemetry metrics provide a comprehensive monitoring solution for {% data variables.product.prodname_ghe_server %} instances, offering enhanced observability and management capabilities.'
+intro: OpenTelemetry metrics provide a comprehensive monitoring solution for {% data variables.product.prodname_ghe_server %} instances, offering enhanced observability and management capabilities.
 versions:
   feature: ghes-opentelemetry
-type: overview
 shortTitle: OpenTelemetry metrics
+contentType: concepts
+category:
+  - Monitor and audit your enterprise
 ---
 
 {% data reusables.enterprise.opentelemetry-migration %}
-
-{% ifversion ghes = 3.18 %}
-
-{% data reusables.enterprise.opentelemetry-preview %}
-
-{% endif %}
 
 ## About OpenTelemetry metrics
 
@@ -21,7 +17,7 @@ The OpenTelemetry monitoring stack is based on industry-standard observability t
 
 ### Benefits of OpenTelemetry metrics
 
-OpenTelemetry metrics offer several advantages over the legacy collectd system:
+OpenTelemetry metrics offer several advantages{% ifversion ghes-collectd-available %} over the legacy collectd system{% endif %}:
 
 * **Industry standard**: Based on widely adopted OpenTelemetry and Prometheus standards
 * **Scalable storage**: VictoriaMetrics provides efficient time-series data storage

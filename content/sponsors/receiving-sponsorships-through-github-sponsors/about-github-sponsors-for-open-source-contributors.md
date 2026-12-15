@@ -1,14 +1,16 @@
 ---
 title: About GitHub Sponsors for open source contributors
-intro: 'If you provide value to an open source project, you can become a sponsored contributor to receive payments for your work.'
+intro: If you provide value to an open source project, you can become a sponsored contributor to receive payments for your work.
 redirect_from:
   - /articles/about-github-sponsors-for-sponsored-developers
   - /github/supporting-the-open-source-community-with-github-sponsors/about-github-sponsors-for-sponsored-developers
 versions:
   fpt: '*'
   ghec: '*'
-type: overview
 shortTitle: Open source contributors
+contentType: concepts
+category:
+  - Understand sponsorships
 ---
 
 ## Joining {% data variables.product.prodname_sponsors %}
@@ -43,4 +45,4 @@ For more information, see [AUTOTITLE](/sponsors/receiving-sponsorships-through-g
 
 ## Further reading
 
-* [FAQ with the {% data variables.product.prodname_sponsors %} team](https://github.blog/2019-06-12-faq-with-the-github-sponsors-team/) on {% data variables.product.prodname_blog %}
+* [FAQ with the {% data variables.product.prodname_sponsors %} team](https://blog.github.com/2019-06-12-faq-with-the-github-sponsors-team/) on {% data variables.product.prodname_blog %}

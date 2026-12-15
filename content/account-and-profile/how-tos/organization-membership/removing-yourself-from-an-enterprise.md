@@ -6,6 +6,8 @@ versions:
   ghec: '*'
 shortTitle: Leave an enterprise
 contentType: how-tos
+category:
+  - Participate in organizations
 ---
 
 If your personal {% data variables.product.github %} account is a member of an enterprise, you can leave the enterprise at any time.
@@ -30,4 +32,4 @@ To leave an enterprise, you must remove yourself from every organization in the 
    * If you're an **owner**, you must go to the enterprise settings and remove yourself. See [AUTOTITLE](/admin/managing-accounts-and-repositories/managing-users-in-your-enterprise/inviting-people-to-manage-your-enterprise#removing-an-enterprise-administrator-from-your-enterprise-account).
    * If you're a **billing manager**, you must ask an enterprise owner to remove you using the instructions in [AUTOTITLE](/admin/managing-accounts-and-repositories/managing-users-in-your-enterprise/inviting-people-to-manage-your-enterprise#removing-an-enterprise-administrator-from-your-enterprise-account).
 
-   ![Screenshot of the enterprises page. Next to "unaffilated member", the "Leave" button is highlighted with an orange outline.](/assets/images/help/enterprises/enterprise-self-removal.png)
+   ![Screenshot of the enterprises page. Next to "unaffiliated member", the "Leave" button is highlighted with an orange outline.](/assets/images/help/enterprises/enterprise-self-removal.png)

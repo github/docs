@@ -1,0 +1,77 @@
+# Please keep this list sorted in the following order:
+# 1. By provider, in this order:
+#    - OpenAI
+#    - Anthropic
+#    - Google
+#    - Microsoft
+#    - others
+# 2. Within each provider group, alphabetically by model name.
+#
+# This file defines which AI models are supported by Copilot Auto model
+# selection and Copilot Fusion.
+# It is used to generate the supported models table.
+# All listed models are supported in Copilot cloud agent, Copilot Chat,
+# Copilot CLI, and the GitHub Copilot app.
+#
+# Column keys:
+# - name: The model name.
+# - provider: The model provider, in Title Case.
+
+# OpenAI
+
+- name: GPT-5.6 Luna
+  provider: OpenAI
+
+- name: GPT-5.6 Sol
+  provider: OpenAI
+
+- name: GPT-6 Astra
+  provider: OpenAI
+
+- name: GPT-6 Luna
+  provider: OpenAI
+
+- name: GPT-6 Sol
+  provider: OpenAI
+
+- name: GPT-6.1 Sol
+  provider: OpenAI
+
+- name: GPT-6.1 Terra
+  provider: OpenAI
+
+- name: GPT-6.2 Astra
+  provider: OpenAI
+
+- name: GPT-6.2 Sol
+  provider: OpenAI
+
+- name: GPT-6.3 Astra
+  provider: OpenAI
+
+# Anthropic
+- name: Claude Haiku 4.5
+  provider: Anthropic
+
+- name: Claude Opus 5.5
+  provider: Anthropic
+
+- name: Claude Sonnet 5
+  provider: Anthropic
+
+- name: Claude Sonnet 5.5
+  provider: Anthropic
+
+# Google
+- name: Gemini 3.8 Flash
+  provider: Google
+
+# Microsoft
+- name: MAI-Code-1.1-Flash
+  provider: Microsoft
+
+- name: MAI Code 2
+  provider: Microsoft
+
+- name: MAI Code 2 Flash
+  provider: Microsoft

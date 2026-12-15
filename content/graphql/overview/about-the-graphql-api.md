@@ -5,6 +5,8 @@ versions:
   fpt: '*'
   ghec: '*'
   ghes: '*'
+category:
+  - Get started and make API calls
 ---
 
 ## Overview
@@ -14,10 +16,10 @@ Here are some quick links to get you up and running with the GraphQL API:
 * [Authentication](/graphql/guides/forming-calls-with-graphql#authenticating-with-graphql)
 * [Root endpoint](/graphql/guides/forming-calls-with-graphql#the-graphql-endpoint)
 * [Schema introspection](/graphql/guides/introduction-to-graphql#discovering-the-graphql-api)
-* [Rate limits](/graphql/overview/resource-limitations)
+* [Rate limits](/graphql/overview/rate-limits-and-query-limits-for-the-graphql-api)
 * [Migrating from REST](/graphql/guides/migrating-from-rest-to-graphql)
 
-For more information about {% data variables.product.company_short %}'s APIs, see [AUTOTITLE](/rest/overview/about-githubs-apis).
+For more information about {% data variables.product.company_short %}'s APIs, see [AUTOTITLE](/rest/about-the-rest-api/comparing-githubs-rest-api-and-graphql-api).
 
 ## About GraphQL
 
@@ -37,15 +39,15 @@ The [GraphQL](https://graphql.org/) data query language is:
 
 GitHub chose GraphQL because it offers significantly more flexibility for our integrators. The ability to define precisely the data you want&mdash;and _only_ the data you want&mdash;is a powerful advantage over traditional REST API endpoints. GraphQL lets you replace multiple REST requests with _a single call_ to fetch the data you specify.
 
-For more details about why GitHub invested in GraphQL, see the original [announcement blog post](https://github.blog/2016-09-14-the-github-graphql-api/).
+For more details about why GitHub invested in GraphQL, see the original [announcement blog post](https://blog.github.com/2016-09-14-the-github-graphql-api/).
 
 ## About the GraphQL schema reference
 
 The docs in the sidebar are generated from the {% data variables.product.prodname_dotcom %} GraphQL [schema](/graphql/guides/introduction-to-graphql#discovering-the-graphql-api). All calls are validated and executed against the schema. Use these docs to find out what data you can call:
 
-* Allowed operations: [queries](/graphql/reference/queries) and [mutations](/graphql/reference/mutations).
+* Allowed operations: queries and mutations.
 
-* Schema-defined types: [scalars](/graphql/reference/scalars), [objects](/graphql/reference/objects), [enums](/graphql/reference/enums), [interfaces](/graphql/reference/interfaces), [unions](/graphql/reference/unions), and [input objects](/graphql/reference/input-objects).
+* Schema-defined types: scalars, objects, enums, interfaces, unions, and input objects.
 
 For other information, such as authentication and rate limit details, check out the [guides](/graphql/guides).
 

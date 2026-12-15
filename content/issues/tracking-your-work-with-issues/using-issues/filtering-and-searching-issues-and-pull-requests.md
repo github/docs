@@ -1,6 +1,6 @@
 ---
 title: Filtering and searching issues and pull requests
-intro: 'To find detailed information about a repository on {% data variables.product.github %}, you can filter, sort, and search issues and pull requests that are relevant to the repository.'
+intro: To find detailed information about a repository on {% data variables.product.github %}, you can filter, sort, and search issues and pull requests that are relevant to the repository.
 redirect_from:
   - /github/managing-your-work-on-github/finding-information-in-a-repository/filtering-issues-and-pull-requests-by-assignees
   - /articles/filtering-issues-and-pull-requests-by-assignees
@@ -39,7 +39,9 @@ versions:
   ghes: '*'
   ghec: '*'
 shortTitle: Filter and search
-type: how_to
+contentType: how-tos
+category:
+  - Create and work with issues
 ---
 
 {% data reusables.cli.filter-issues-and-pull-requests-tip %}
@@ -62,13 +64,11 @@ You can filter issues and pull requests to find:
 
    ![Screenshot of the list of issues for a repository. Above the list, a dropdown menu, labeled "Filters", is outlined in dark orange.](/assets/images/help/issues/issues-filter-dropdown.png)
 
-{% ifversion issues-advanced-search %}
-
 {% webui %}
 
 ## Building advanced filters for issues
 
-You can build advanced filters using boolean and nested queries on your repository's issues page{% ifversion issues-dashboard %} and the issues dashboard{% endif %}. As you type your filter, {% data variables.product.github %} will show available qualifiers, suggest values, and warn when there is a problem with your filter.
+You can build advanced filters using boolean and nested queries on your repository's issues page and the issues dashboard. As you type your filter, {% data variables.product.github %} will show available qualifiers, suggest values, and warn when there is a problem with your filter.
 
 ### Using boolean operators
 
@@ -86,7 +86,7 @@ To return results where either statement is true, use `OR`. In the example below
 assignee:octocat OR assignee:hubot
 ```
 
-If you choose not to use `AND` and `OR` operators, {% data variables.product.github %} will treat a space between statements as an `AND` operator{% ifversion ghes < 3.18 %} unless you are using an `org`, `repo`, or `user` field to filter by ownership, in which case any spaces will be treated as an `OR` operator{% endif %}.
+If you choose not to use `AND` and `OR` operators, {% data variables.product.github %} will treat a space between statements as an `AND` operator.
 
 ### Using parentheses for more complicated filters
 
@@ -96,15 +96,13 @@ You can also use parentheses to nest filters and group qualifiers. In the exampl
 (type:"Bug" AND assignee:octocat) OR (type:"Feature" AND assignee:hubot)
 ```
 
-You can nest filters using parentheses up to five levels deep.{% ifversion ghes < 3.18 %} It's not currently possible to include the `repo`, `org`, or `user` qualifiers within parentheses.{% endif %}
+You can nest filters using parentheses up to five levels deep.
 
 {% endwebui %}
 
-{% endif %}
-
 ## Filtering issues and pull requests by assignees
 
-Once you've [assigned an issue or pull request to someone](/issues/tracking-your-work-with-issues/assigning-issues-and-pull-requests-to-other-github-users), you can find items based on who's working on them.
+Once you've [assigned an issue or pull request to someone](/issues/tracking-your-work-with-issues/using-issues/assigning-issues-and-pull-requests-to-other-github-users), you can find items based on who's working on them.
 
 {% data reusables.repositories.navigate-to-repo %}
 {% data reusables.repositories.sidebar-issue-pr %}
@@ -128,8 +126,6 @@ Once you've [applied labels to an issue or pull request](/issues/using-labels-an
 > [!TIP]
 > To clear your filter selection, click **Clear current search query, filters, and sorts**.
 
-{% ifversion issue-types %}
-
 ## Filtering by issue type
 
 If your organization uses issue types, you can filter issues for a particular type. You can also type the `type:` qualifier directly into your filter.
@@ -142,6 +138,33 @@ If your organization uses issue types, you can filter issues for a particular ty
 
 1. In the list of type, click an issue type.
 
+{% ifversion issue-fields %}
+
+## Filtering by issue fields
+
+If your organization uses issue fields, you can filter issues by field values. Type `field.` followed by the field name and value in your filter. Field names with spaces should be enclosed in quotes.
+
+Examples:
+* `field.priority:high` -- find issues with priority set to "high"
+* `field."target date":>=2026-03-01` -- find issues with a target date on or after March 1, 2026
+* `field.story-points:>5` -- find issues with a number field value greater than 5
+* `field.priority:high,medium` -- find issues with priority set to "high" or "medium"
+
+For more information about managing issue fields, see [AUTOTITLE](/issues/tracking-your-work-with-issues/using-issues/managing-issue-fields).
+
+{% endif %}
+
+{% ifversion issue-statuses %}
+
+## Filtering by issue status
+
+> [!NOTE]
+> {% data reusables.issues.issue-statuses-preview %}
+
+To show active issues, above the list of issues, next to **Open** and **Closed**, select **Active**. Active issues have the Todo, In progress, or In review status. Issues with the Backlog status, open issues without a status, and closed issues aren't active.
+
+The Active filter adds `(category:planned OR category:started)` to your filter. You can also type `status:` or `category:` in your filter to choose a status or category. For more information, see [AUTOTITLE](/issues/tracking-your-work-with-issues/learning-about-issues/about-issue-statuses).
+
 {% endif %}
 
 ## Filtering pull requests by review status
@@ -149,13 +172,13 @@ If your organization uses issue types, you can filter issues for a particular ty
 You can use filters to list pull requests by review status and to find pull requests that you've reviewed or other people have asked you to review.
 
 You can filter a repository's list of pull requests to find:
-* Pull requests that haven't been [reviewed](/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews) yet
+* Pull requests that haven't been [reviewed](/pull-requests/reference/pull-request-reviews) yet
 * Pull requests that [require a review](/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches#require-pull-request-reviews-before-merging) before they can be merged
 * Pull requests that a reviewer has approved
 * Pull requests in which a reviewer has asked for changes
 * Pull requests that you have reviewed
 * Pull requests that someone has asked you directly to review
-* Pull requests that [someone has asked you, or a team you're a member of, to review](/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/requesting-a-pull-request-review)
+* Pull requests that [someone has asked you, or a team you're a member of, to review](/pull-requests/how-tos/create-pull-requests/requesting-a-pull-request-review)
 
 {% data reusables.repositories.navigate-to-repo %}
 {% data reusables.repositories.sidebar-pr %}
@@ -173,7 +196,7 @@ You can use filters to search for issues and pull requests that meet specific cr
 
 {% webui %}
 
-The issues and pull requests search bar allows you to define your own custom filters and sort by a wide variety of criteria. You can find the search bar on each repository's **Issues** and **Pull requests** tabs and on your [Issues and Pull requests dashboards](/issues/tracking-your-work-with-issues/viewing-all-of-your-issues-and-pull-requests).
+The issues and pull requests search bar allows you to define your own custom filters and sort by a wide variety of criteria. You can find the search bar on each repository's **Issues** and **Pull requests** tabs and on your [Issues and Pull requests dashboards](/issues/tracking-your-work-with-issues/using-issues/viewing-all-of-your-issues-and-pull-requests).
 
 ![Screenshot of the list of issues for a repository. Above the list, a search field, containing the query "is:issue is:open", is outlined in orange.](/assets/images/help/issues/issues-search-bar.png)
 
@@ -222,27 +245,29 @@ For issues, you can also use search to:
 
 * Filter for issues that are linked to a pull request by a closing reference: `linked:pr`
 * Filter issues by the reason they were closed: `is:closed reason:completed` or `is:closed reason:"not planned"`
-{% ifversion issue-types %}* Filter for issues with a particular type: `is:open type:"Bug"`{% endif %}{% ifversion issues-advanced-search %}
+* Filter for issues with a particular type: `is:open type:"Bug"`{% ifversion issue-fields %}
+* Filter for issues by field value: `is:open field.priority:high`{% endif %}{% ifversion issue-status-search %}
+* Filter for issues by status ({% data variables.release-phases.public_preview %}): `status:"In progress"` or `category:started`{% endif %}
 * Filter for issues that have metadata: `has:label`
 * Filter for issues that are missing metadata: `no:project`
-* Filter for issues from repositories [**owned**](/search-github/searching-on-github/searching-issues-and-pull-requests#search-within-a-users-or-organizations-repositories) by a certain user or organization, limited to up to 16 `user` and `org` qualifiers with no limit on `repo` qualifiers: `state:open is:issue org:github OR user:octocat`{% endif %}
+* Filter for issues from repositories [**owned**](/search-github/searching-on-github/searching-issues-and-pull-requests#search-within-a-users-or-organizations-repositories) by a certain user or organization, limited to up to 16 `user` and `org` qualifiers with no limit on `repo` qualifiers: `state:open is:issue org:github OR user:octocat`
 
 For pull requests, you can also use search to:
 
-* Filter [draft](/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests#draft-pull-requests) pull requests: `is:draft`
-* Filter pull requests that haven't been [reviewed](/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews) yet: `state:open is:pr review:none`
+* Filter [draft](/pull-requests/reference/pull-requests#draft-pull-requests) pull requests: `is:draft`
+* Filter pull requests that haven't been [reviewed](/pull-requests/reference/pull-request-reviews) yet: `state:open is:pr review:none`
 * Filter pull requests that [require a review](/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches#require-pull-request-reviews-before-merging) before they can be merged: `state:open is:pr review:required`
 * Filter pull requests that a reviewer has approved: `state:open is:pr review:approved`
 * Filter pull requests in which a reviewer has asked for changes: `state:open is:pr review:changes_requested`
-* Filter pull requests by [reviewer](/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews): `state:open is:pr reviewed-by:octocat`
-* Filter pull requests by the specific user [requested for review](/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/requesting-a-pull-request-review): `state:open is:pr review-requested:octocat`
+* Filter pull requests by [reviewer](/pull-requests/reference/pull-request-reviews): `state:open is:pr reviewed-by:octocat`
+* Filter pull requests by the specific user [requested for review](/pull-requests/how-tos/create-pull-requests/requesting-a-pull-request-review): `state:open is:pr review-requested:octocat`
 * Filter pull requests that someone has asked you directly to review: `state:open is:pr user-review-requested:@me`
 * Filter pull requests by the team requested for review: `state:open is:pr team-review-requested:github/docs`
 * Filter for pull requests that are linked to an issue that the pull request may close: `linked:issue`
 * Filter pull requests where all statuses are successful: `status:success`
 * Filter pull requests with at least one error or failure status: `status:failure`
 * Filter pull requests with no statuses or at least one status in the pending state: `status:pending`
-* Filter pull requests by state of [merging](/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/about-pull-request-merges): `is:merged` or `is:unmerged`
+* Filter pull requests by state of [merging](/pull-requests/reference/pull-request-merges): `is:merged` or `is:unmerged`
 
 ## Sorting issues and pull requests
 

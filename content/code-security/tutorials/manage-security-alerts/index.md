@@ -6,16 +6,9 @@ versions:
   fpt: '*'
   ghes: '*'
   ghec: '*'
-topics:
-  - Secret Protection
-  - Secret scanning
-  - Code Security
-  - Code scanning
-  - Vulnerabilities
-  - Dependencies
-  - Dependabot
 contentType: tutorials
 children:
   - prioritizing-dependabot-alerts-using-metrics
   - best-practices-for-participating-in-a-security-campaign
+  - reviewing-agentic-autofix-pull-requests
 ---

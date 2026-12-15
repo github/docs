@@ -12,6 +12,8 @@ versions:
   ghes: '*'
   ghec: '*'
 shortTitle: Generate new SSH key
+category:
+  - Connect with SSH
 ---
 
 ## About SSH key passphrases
@@ -30,7 +32,7 @@ You can generate a new SSH key on your local machine. After you generate the key
 
 {% ifversion ghes %}
 
-If you are a site administrator for {% data variables.location.product_location_enterprise %}, you can use the same key to grant yourself administrative SSH access to the instance. For more information, see [AUTOTITLE](/admin/configuration/configuring-your-enterprise/accessing-the-administrative-shell-ssh).
+If you are a site administrator for {% data variables.location.product_location_enterprise %}, you can use the same key to grant yourself administrative SSH access to the instance. For more information, see [AUTOTITLE](/admin/administering-your-instance/administering-your-instance-from-the-command-line/accessing-the-administrative-shell-ssh).
 
 {% endif %}
 
@@ -40,11 +42,11 @@ If you are a site administrator for {% data variables.location.product_location_
 1. Paste the text below, replacing the email used in the example with your {% data variables.product.github %} email address.
 
    ```shell
-   ssh-keygen -t ed25519 -C "your_email@example.com"
+   ssh-keygen -t ecdsa -b 384 -C "your_email@example.com"
    ```
 
    > [!NOTE]
-   > If you are using a legacy system that doesn't support the Ed25519 algorithm, use:
+   > If your system doesn't support ECDSA with the P-384 curve, use:
    >
    > ```shell
    > ssh-keygen -t rsa -b 4096 -C "your_email@example.com"
@@ -118,7 +120,7 @@ Before adding a new SSH key to the ssh-agent to manage your keys, you should hav
      Host {% ifversion ghes %}HOSTNAME{% else %}github.com{% endif %}
        AddKeysToAgent yes
        UseKeychain yes
-       IdentityFile ~/.ssh/id_ed25519
+       IdentityFile ~/.ssh/id_ecdsa
      ```
 
      > [!NOTE]
@@ -133,7 +135,7 @@ Before adding a new SSH key to the ssh-agent to manage your keys, you should hav
 1. Add your SSH private key to the ssh-agent and store your passphrase in the keychain. {% data reusables.ssh.add-ssh-key-to-ssh-agent %}
 
    ```shell
-   ssh-add --apple-use-keychain ~/.ssh/id_ed25519
+   ssh-add --apple-use-keychain ~/.ssh/id_ecdsa
    ```
 
    {% data reusables.ssh.apple-use-keychain %}
@@ -146,7 +148,7 @@ Before adding a new SSH key to the ssh-agent to manage your keys, you should hav
 
 {% data reusables.desktop.windows_git_bash %}
 
-1. In a new _admin elevated_ PowerShell window, ensure the ssh-agent is running. You can use the "Auto-launching the ssh-agent" instructions in [AUTOTITLE](/articles/working-with-ssh-key-passphrases), or start it manually:
+1. In a new _admin elevated_ PowerShell window, ensure the ssh-agent is running. You can use the "Auto-launching the ssh-agent" instructions in [AUTOTITLE](/authentication/connecting-to-github-with-ssh/working-with-ssh-key-passphrases), or start it manually:
 
    ```powershell
    # start the ssh-agent in the background
@@ -158,14 +160,14 @@ Before adding a new SSH key to the ssh-agent to manage your keys, you should hav
    {% data reusables.ssh.add-ssh-key-to-ssh-agent %}
 
    ```powershell
-   ssh-add c:/Users/YOU/.ssh/id_ed25519
+   ssh-add c:/Users/YOU/.ssh/id_ecdsa
    ```
 
 {% data reusables.ssh.add-public-key-to-github %}
 
 > ### Troubleshooting SSH agent conflicts in Windows
 >
-> In Windows environments, the native Windows OpenSSH implementation and the one included with Git for Windows (based on MSYS2/Bash) can coexist.
+> In Windows environments, the native Windows OpenSSH implementation and the one included with [Git for Windows](https://gitforwindows.org/) (based on MSYS2/Bash) can coexist.
 >
 > If you configure and save your passphrases in the Windows agent using PowerShell, Git may still prompt you for your passphrase during operations like `git push`. This can happen when Git for Windows uses its bundled `ssh.exe` (from MSYS2) instead of the Windows system OpenSSH client, and therefore can't talk to the Windows `ssh-agent` service.
 >
@@ -174,6 +176,14 @@ Before adding a new SSH key to the ssh-agent to manage your keys, you should hav
 > ```powershell
 > git config --global core.sshCommand "C:/Windows/System32/OpenSSH/ssh.exe"
 > ```
+>
+> You may need to specify which `ssh-keygen` binary Git should use to avoid conflicts with the binary bundled with Git for Windows. To define which binary is used, run the following command:
+> 
+> ```powershell
+> git config --global gpg.ssh.program "C:/Windows/System32/OpenSSH/ssh-keygen.exe"
+> ```
+> 
+> Alternatively, you can reinstall Git for Windows and select the **Use external OpenSSH** option during the installation process.
 
 
 {% endwindows %}
@@ -268,4 +278,6 @@ If you are using macOS or Linux, you may need to update your SSH client or insta
    
 {% data reusables.ssh.add-public-key-to-github %}
 
+## Further reading
 
+* [AUTOTITLE](/organizations/managing-programmatic-access-to-your-organization/github-credential-types)

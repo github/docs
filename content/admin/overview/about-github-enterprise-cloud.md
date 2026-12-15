@@ -1,9 +1,11 @@
 ---
 title: About GitHub Enterprise Cloud
-intro: 'Learn about {% data variables.product.prodname_ghe_cloud %}, its features, and management options for large businesses and teams.'
+intro: Learn about {% data variables.product.prodname_ghe_cloud %}, its features, and management options for large businesses and teams.
 versions:
   ghec: '*'
-type: overview
+contentType: concepts
+category:
+  - Get started with GitHub Enterprise
 ---
 
 {% data variables.product.prodname_ghe_cloud %} is a deployment option for {% data variables.product.prodname_enterprise %}, adding advanced features to {% data variables.product.prodname_dotcom %}, including:
@@ -20,13 +22,17 @@ For a full list of features included with {% data variables.product.prodname_ghe
 
 ## What are the differences between {% data variables.product.prodname_ghe_cloud %} and other plans?
 
-A key difference between {% data variables.product.prodname_ghe_cloud %} and other {% data variables.product.prodname_dotcom %} plans is access to an enterprise account, which gives administrators a central point for managing multiple organizations. See [AUTOTITLE](/admin/overview/about-enterprise-accounts).
+A key difference between {% data variables.product.prodname_ghe_cloud %} and other {% data variables.product.prodname_dotcom %} plans is access to an enterprise account, which gives administrators a central point for managing multiple organizations. See [AUTOTITLE](/admin/concepts/enterprise-fundamentals/enterprise-accounts).
 
 {% data reusables.enterprise.ghe-includes-ghec-and-ghes %} For more information about {% data variables.product.prodname_ghe_server %} and how it differs from {% data variables.product.prodname_ghe_cloud %}, see [AUTOTITLE](/admin/overview/about-github-for-enterprises#about-deployment-options).
 
 ## About enterprise types
 
 {% data reusables.enterprise.enterprise-types %}
+
+## {% data variables.product.prodname_copilot_short %} access
+
+Eligible enterprises can provide {% data variables.product.prodname_copilot_short %} access to licensed users at no additional per-user access charge. Administrators must assign access separately, and metered usage is billed from the first use without an included allowance. For eligibility and details, see [AUTOTITLE](/copilot/get-started/whats-changing-with-github-enterprise-and-copilot).
 
 ## About {% data variables.enterprise.data_residency_short %}
 

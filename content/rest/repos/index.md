@@ -19,7 +19,9 @@ children:
   - /contents
   - /custom-properties
   - /forks
+  - /issue-types
   - /lfs
+  - /planning-statuses
   - /repos
   - /rule-suites
   - /rules

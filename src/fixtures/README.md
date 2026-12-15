@@ -47,7 +47,7 @@ action.
 Feel free to create sub-directories or new files. For example, if it's
 about end-to-end testing a new custom Liquid tag called
 `lib/liquid-tags/snacks.ts` you create a new test called
-`src/fixtures/tests/snack.ts`. (And equally, you might want to create
+`src/fixtures/tests/snack.test.ts`. (And equally, you might want to create
 `src/fixtures/fixtures/content/get-started/foo/snacking.md`)
 
 To run the tests use:
@@ -136,7 +136,7 @@ When adding new functionality:
 Fixture content is maintained by the team. If tests break due to fixture issues:
 1. Check if fixture content needs updating
 2. Run `./src/tests/scripts/copy-fixture-data.ts` to sync
-3. Ask in #docs-engineering if unclear
+3. Ask in #technical-content if unclear
 
 ### Maintenance responsibilities
 - Keep fixtures minimal but functional

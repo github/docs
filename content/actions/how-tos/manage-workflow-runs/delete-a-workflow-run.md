@@ -1,7 +1,7 @@
 ---
 title: Deleting a workflow run
 shortTitle: Delete a workflow run
-intro: 'You can delete a workflow run that has been completed, or is more than two weeks old.'
+intro: You can delete a workflow run that has been completed, or is more than two weeks old.
 versions:
   fpt: '*'
   ghes: '*'
@@ -10,6 +10,9 @@ redirect_from:
   - /actions/managing-workflow-runs/deleting-a-workflow-run
   - /actions/managing-workflow-runs-and-deployments/managing-workflow-runs/deleting-a-workflow-run
   - /actions/how-tos/managing-workflow-runs-and-deployments/managing-workflow-runs/deleting-a-workflow-run
+category:
+  - Manage and monitor workflow runs
+contentType: how-tos
 ---
 
 {% data reusables.actions.enterprise-github-hosted-runners %}
@@ -23,4 +26,4 @@ redirect_from:
 
    ![Screenshot of a list of workflow runs. To the right of a run, an icon of three horizontal dots is highlighted with an orange outline.](/assets/images/help/settings/workflow-delete-run.png)
 
-1. Review the confirmation prompt and click **Yes, permanently delete this workflow run**.
+1. Review the confirmation prompt and click **Yes, delete this workflow run**.

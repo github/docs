@@ -9,11 +9,13 @@ versions:
   fpt: '*'
   ghec: '*'
   ghes: '*'
+category:
+  - Get started and make API calls
 ---
 
 
 > [!WARNING]
-> The GraphQL Explorer was removed from the documentation on November 11, 2025. See our [changelog announcement](https://github.blog/changelog/2025-11-07-graphql-explorer-removal-from-api-documentation-on-november-7-2025).
+> The GraphQL Explorer was removed from the documentation on November 11, 2025. See our [changelog announcement](https://blog.github.com/changelog/2025-11-07-graphql-explorer-removal-from-api-documentation-on-november-7-2025).
 
 ## Using GraphQL client IDEs
 

@@ -12,9 +12,10 @@ redirect_from:
 children:
   - about-github-support
   - about-github-premium-support
+  - github-partner-support
   - about-github-special-events-support
   - about-copilot-in-github-support
   - about-ticket-priority
+  - understanding-how-github-support-can-help-during-a-security-incident
   - github-marketplace-support
 ---
-

@@ -1,7 +1,7 @@
 ---
 title: Evaluate expressions in workflows and actions
 shortTitle: Expressions
-intro: 'Find information for expressions in {% data variables.product.prodname_actions %}.'
+intro: Find information for expressions in {% data variables.product.prodname_actions %}.
 versions:
   fpt: '*'
   ghes: '*'
@@ -11,6 +11,9 @@ redirect_from:
   - /actions/writing-workflows/choosing-what-your-workflow-does/expressions
   - /actions/writing-workflows/choosing-what-your-workflow-does/evaluate-expressions-in-workflows-and-actions
   - /actions/reference/evaluate-expressions-in-workflows-and-actions
+category:
+  - Write workflows
+contentType: reference
 ---
 
 ## Literals
@@ -21,7 +24,7 @@ As part of an expression, you can use `boolean`, `null`, `number`, or `string` d
 |-----------|---------------|
 | `boolean` | `true` or `false` |
 | `null`    | `null` |
-| `number`  | Any number format supported by JSON. |
+| `number`  | Decimal integer and floating-point literals, including exponent notation, hexadecimal literals such as `0xff`, and octal literals such as `0o17`. Hexadecimal and octal prefixes must be lowercase. |
 | `string`  | You don't need to enclose strings in `{% raw %}${{{% endraw %}` and `{% raw %}}}{% endraw %}`. However, if you do, you must use single quotes (`'`) around the string. To use a literal single quote, escape the literal single quote using an additional single quote (`''`). Wrapping with double quotes (`"`) will throw an error. |
 
 Note that in conditionals, falsy values (`false`, `0`, `-0`, `""`, `''`, `null`) are coerced to `false` and truthy (`true` and other non-falsy values) are coerced to `true`.
@@ -63,7 +66,7 @@ env:
 
   > [!NOTE]
   > * {% data variables.product.company_short %} ignores case when comparing strings.
-  > * `steps.<step_id>.outputs.<output_name>` evaluates as a string. {% data reusables.actions.expressions-syntax-evaluation %} For more information, see [AUTOTITLE](/actions/learn-github-actions/contexts#steps-context).
+  > * `steps.<step_id>.outputs.<output_name>` evaluates as a string. {% data reusables.actions.expressions-syntax-evaluation %} For more information, see [AUTOTITLE](/actions/reference/workflows-and-actions/contexts#steps-context).
   > * For numerical comparison, the `fromJSON()` function can be used to convert a string to a number. For more information on the `fromJSON()` function, see [fromJSON](#fromjson).
 
 {% data variables.product.prodname_dotcom %} performs loose equality comparisons.
@@ -272,6 +275,8 @@ Creates a hash for all `.rb` files in the `lib` directory at root level, includi
 
 `hashFiles('/lib/**/*.rb', '!/lib/foo/*.rb')`
 
+{% ifversion fpt or ghec %}
+
 ### case
 
 `case( pred1, val1, pred2, val2, ..., default )`
@@ -310,11 +315,13 @@ env:
 
 Sets `MY_ENV_VAR` based on the branch: `production` for `main`, `staging` for `staging`, `development` for branches starting with `feature/`, or `unknown` for all other branches.
 
+{% endif %}
+
 ## Status check functions
 
-You can use the following status check functions as expressions in `if` conditionals. A default status check of `success()` is applied unless you include one of these functions. For more information about `if` conditionals, see [AUTOTITLE](/actions/using-workflows/workflow-syntax-for-github-actions#jobsjob_idif) and [AUTOTITLE](/actions/creating-actions/metadata-syntax-for-github-actions#runsstepsif).
+You can use the following status check functions as expressions in `if` conditionals. A default status check of `success()` is applied unless you include one of these functions. For more information about `if` conditionals, see [AUTOTITLE](/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idif) and [AUTOTITLE](/actions/reference/workflows-and-actions/metadata-syntax#runsstepsif).
 
-Outside `if` conditionals, you can use `job.status` to access the job status. For more information, see [AUTOTITLE](/actions/reference/contexts-reference#job-context).
+Outside `if` conditionals, you can use `job.status` to access the job status. For more information, see [AUTOTITLE](/actions/reference/workflows-and-actions/contexts#job-context).
 
 ### success
 
@@ -405,18 +412,18 @@ You may also use the `*` syntax on an object. For example, suppose you have an o
   "scallions":
   {
     "colors": ["green", "white", "red"],
-    "ediblePortions": ["roots", "stalks"],
+    "ediblePortions": ["roots", "stalks"]
   },
   "beets":
   {
     "colors": ["purple", "red", "gold", "white", "pink"],
-    "ediblePortions": ["roots", "stems", "leaves"],
+    "ediblePortions": ["roots", "stems", "leaves"]
   },
   "artichokes":
   {
     "colors": ["green", "purple", "red", "black"],
-    "ediblePortions": ["hearts", "stems", "leaves"],
-  },
+    "ediblePortions": ["hearts", "stems", "leaves"]
+  }
 }
 ```
 
@@ -427,7 +434,7 @@ The filter `vegetables.*.ediblePortions` could evaluate to:
 [
   ["roots", "stalks"],
   ["hearts", "stems", "leaves"],
-  ["roots", "stems", "leaves"],
+  ["roots", "stems", "leaves"]
 ]
 ```
 

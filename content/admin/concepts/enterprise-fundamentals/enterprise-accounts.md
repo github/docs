@@ -16,6 +16,8 @@ versions:
   ghec: '*'
   ghes: '*'
 contentType: concepts
+category:
+  - Get started with GitHub Enterprise
 ---
 
 An enterprise account is the central point of administration for your business on {% data variables.product.github %}. It brings together administrative tools for access management, policies, billing, and more. Enterprise administrators can set up features and policies efficiently at scale before deploying them across the business.
@@ -42,6 +44,11 @@ An organization also contains the places where non-admins typically do their wor
 
 Generally, you can govern organizations consistently from your enterprise account. To allow for more tailored and granular administration, you can also delegate some decisions, such as policy settings, to organization administrators.
 
+{% ifversion ghec %}
+> [!TIP]
+> Limits apply to the number of users and organizations in an enterprise account. See [AUTOTITLE](/organizations/managing-organization-settings/organization-and-enterprise-account-limits).
+{% endif %}
+
 {% ifversion enterprise-teams %}
 
 ## Teams
@@ -58,7 +65,7 @@ Teams can be synced with IdP groups, allowing you to manage any privileges that 
 
 Repositories host files such as your company's source code or internal documentation. They are where developers typically do their work, and they contain their own features and administration options that need to live closer to the code, such as {% data variables.product.prodname_actions %} workflows.
 
-Repositories are owned by organizations and are not directly accessible under the enterprise account.{% ifversion custom-properties-enterprise %} However, your enterprise can define custom properties to apply the same governance model to all repositories with shared characteristics. For example, if you do not want anyone to delete repositories that contain production code, this is something you can govern from the enterprise level.{% endif %}
+Repositories are owned by organizations and are not directly accessible under the enterprise account.{% ifversion custom-properties-enterprise %} However, your enterprise can define custom properties to apply the same governance model to all repositories with shared characteristics.{% endif %} {% ifversion repo-policy-rules %} For example, if you do not want anyone to delete repositories that contain production code, this is something you can govern from the enterprise level.{% endif %}
 
 {% ifversion ghec %}
 
@@ -95,6 +102,6 @@ Users can also authorize {% data variables.product.prodname_github_apps %} to us
 
 ## Next steps
 
-Learn how to set up these features with our [AUTOTITLE](/enterprise-cloud@latest/enterprise-onboarding) journey for {% data variables.product.prodname_ghe_cloud %}.
+Learn how to set up these features with our [AUTOTITLE](/enterprise-cloud@latest/admin/enterprise-onboarding) journey for {% data variables.product.prodname_ghe_cloud %}.
 
 {% endif %}

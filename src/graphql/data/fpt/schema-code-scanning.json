@@ -1,0 +1,68 @@
+{
+  "objects": [
+    {
+      "name": "CodeQualityParameters",
+      "id": "codequalityparameters",
+      "href": "/graphql/reference/code-scanning#object-codequalityparameters",
+      "description": "<p>Choose which severity levels of code quality findings block pull request merges.\nWhen Code Quality is enabled, merges wait for analysis to finish, and findings\nat or above the selected severity must be fixed or dismissed. If Code Quality\nisn't enabled on the repository, this rule has no effect.</p>",
+      "isDeprecated": false,
+      "fields": [
+        {
+          "name": "severity",
+          "description": "<p>The lowest severity of code quality findings that must be fixed or dismissed\nbefore merging. \"All\" also includes findings without a severity.</p>",
+          "type": "CodeQualitySeverity!",
+          "id": "codequalityseverity",
+          "href": "/graphql/reference/code-scanning#enum-codequalityseverity"
+        }
+      ],
+      "category": "code-scanning"
+    }
+  ],
+  "enums": [
+    {
+      "name": "CodeQualitySeverity",
+      "id": "codequalityseverity",
+      "href": "/graphql/reference/code-scanning#enum-codequalityseverity",
+      "description": "<p>The lowest severity of code quality findings that must be fixed or dismissed\nbefore merging. \"All\" also includes findings without a severity.</p>",
+      "isDeprecated": false,
+      "values": [
+        {
+          "name": "ALL",
+          "description": "<p>All.</p>"
+        },
+        {
+          "name": "ERRORS",
+          "description": "<p>Errors.</p>"
+        },
+        {
+          "name": "NOTES",
+          "description": "<p>Notes and higher.</p>"
+        },
+        {
+          "name": "WARNINGS",
+          "description": "<p>Warnings and higher.</p>"
+        }
+      ],
+      "category": "code-scanning"
+    }
+  ],
+  "inputObjects": [
+    {
+      "name": "CodeQualityParametersInput",
+      "id": "codequalityparametersinput",
+      "href": "/graphql/reference/code-scanning#input-object-codequalityparametersinput",
+      "description": "<p>Choose which severity levels of code quality findings block pull request merges.\nWhen Code Quality is enabled, merges wait for analysis to finish, and findings\nat or above the selected severity must be fixed or dismissed. If Code Quality\nisn't enabled on the repository, this rule has no effect.</p>",
+      "isDeprecated": false,
+      "inputFields": [
+        {
+          "name": "severity",
+          "description": "<p>The lowest severity of code quality findings that must be fixed or dismissed\nbefore merging. \"All\" also includes findings without a severity.</p>",
+          "type": "CodeQualitySeverity!",
+          "id": "codequalityseverity",
+          "href": "/graphql/reference/code-scanning#enum-codequalityseverity"
+        }
+      ],
+      "category": "code-scanning"
+    }
+  ]
+}

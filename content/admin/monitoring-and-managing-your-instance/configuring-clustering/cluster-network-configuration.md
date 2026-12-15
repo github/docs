@@ -1,6 +1,6 @@
 ---
 title: Cluster network configuration
-intro: 'A {% data variables.product.prodname_ghe_server %} cluster requires proper DNS name resolution, load balancing, and communication between nodes.'
+intro: A {% data variables.product.prodname_ghe_server %} cluster requires proper DNS name resolution, load balancing, and communication between nodes.
 product: '{% data reusables.gated-features.cluster %}'
 redirect_from:
   - /enterprise/admin/clustering/cluster-network-configuration
@@ -10,8 +10,10 @@ redirect_from:
   - /admin/monitoring-managing-and-updating-your-instance/configuring-clustering/cluster-network-configuration
 versions:
   ghes: '*'
-type: reference
 shortTitle: Configure a cluster network
+contentType: reference
+category:
+  - Scale your instance
 ---
 
 ## About networking for a {% data variables.product.prodname_ghe_server %} cluster
@@ -83,7 +85,9 @@ If a network level firewall is in place between nodes, these ports will need to 
 | 8125/UDP  | Statsd |
 | 8301/UDP | Consul |
 | 8302/UDP | Consul |
+| {% ifversion ghes-collectd-available %} |
 | 25827/UDP | Collectd |
+| {% endif %} |
 
 ## Configuring a load balancer
 

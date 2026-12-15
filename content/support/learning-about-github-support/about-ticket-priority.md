@@ -5,6 +5,8 @@ shortTitle: Ticket priority
 versions:
   ghec: '*'
   ghes: '*'
+category:
+  - Understand your support options
 ---
 
 ## About ticket priorities
@@ -25,6 +27,8 @@ Ticket priority helps to ensure that support requests are handled in order, and 
 ## Scope of Support
 
 Please note that {% data variables.contact.github_support %} can only assist with issues that fall within {% data variables.product.company_short %}'s Scope of Support. Requests related to out-of-scope areas, such as third-party integration issues, custom scripts, or unsupported platforms, cannot be prioritized or addressed by {% data variables.contact.github_support %}.
+
+{% data reusables.support.discontinued-versions %}
 
 For more details and examples of what is considered out of scope for {% data variables.contact.github_support %}, see {% data variables.product.company_short %}'s [Scope of Support documentation](/support/learning-about-github-support/about-github-support#scope-of-support). If your request falls outside this scope, please refer to the relevant third-party’s support resources, community forums, or consult [{% data variables.product.prodname_expert_services %}](https://github.com/services/).
 
@@ -69,7 +73,20 @@ All tickets regarding security features follow this logic for ticket prioritizat
 | {% data variables.product.support_ticket_priority_high %} | Issues that affect the performance of {% data variables.product.github %}-supported ARC in an existing production environment but do not result in a complete system failure. | Delays in pod termination or assignment of jobs to pods, where the delay is not in line with expectations but does not entirely halt the workflow. |
 | {% data variables.product.support_ticket_priority_normal %} / {% data variables.product.support_ticket_priority_low %} | Any other minor issues not classified as {% data variables.product.support_ticket_priority_urgent %} or {% data variables.product.support_ticket_priority_high %} should be directed to [the open source {% data variables.product.prodname_actions_runner_controller %} repository](https://github.com/actions/actions-runner-controller) issues/discussions.  | Customization, performance analysis, initial setup. |
 
-For more information about what {% data variables.contact.github_support %} can assist with, see [AUTOTITLE](/actions/hosting-your-own-runners/managing-self-hosted-runners-with-actions-runner-controller/about-support-for-actions-runner-controller).
+For more information about what {% data variables.contact.github_support %} can assist with, see [AUTOTITLE](/actions/concepts/runners/support-for-arc).
+
+## Ticket priorities for {% data variables.product.prodname_copilot %}
+
+Tickets about {% data variables.product.prodname_copilot_short %} are prioritized according to the scope and impact of the issue, as described below. Critical platform errors or outages and widespread authentication failures follow the same criteria as other {% data variables.product.prodname_ghe_cloud %} issues. Platform-level outages are handled through {% data variables.product.company_short %}'s incident process and reflected on [githubstatus.com](https://www.githubstatus.com).
+
+| Priority | Description | Examples |
+| :---: | --- | --- |
+| {% data variables.product.support_ticket_priority_urgent %}<br><br>([{% data variables.contact.premium_support %}](/support/learning-about-github-support/about-github-premium-support) only) | Critical {% data variables.product.company_short %} service errors or outages prevent your organization or enterprise from using {% data variables.product.prodname_copilot_short %}. Production workflows are critically disrupted, and no usable workaround is available. This excludes disruptions caused by network configuration, third-party software such as proxy servers, or configuration changes made by your teams. | <ul><li>An outage prevents all members of your organization or enterprise from using {% data variables.product.prodname_copilot_short %}</li></ul> |
+| {% data variables.product.support_ticket_priority_high %} | Persistent issues prevent a team or multiple members of your organization or enterprise from using {% data variables.product.prodname_copilot_short %}, with no usable workaround. The disruption is limited to part of your organization or enterprise, or its impact on production workflows is limited. Without {% data variables.contact.premium_support %}, issues that otherwise meet the {% data variables.product.support_ticket_priority_urgent %} criteria are assigned {% data variables.product.support_ticket_priority_high %} priority. | <ul><li>A {% data variables.product.prodname_copilot_short %} feature is unavailable or severely degraded for a team, preventing continued use with no usable workaround</li></ul> |
+| {% data variables.product.support_ticket_priority_normal %} | Issues affect your use of {% data variables.product.prodname_copilot_short %}, but affected users can continue using the service or have a usable workaround. Access issues limited to an individual user and general configuration questions also fall into this priority. | <ul><li>Code completion suggestions not appearing or returning errors for an individual user</li><li>{% data variables.copilot.copilot_chat_short %} functioning inconsistently</li><li>A model is unavailable, but another available model allows users to continue working</li><li>Questions about configuration, seat assignment, or initial activation</li></ul> |
+| {% data variables.product.support_ticket_priority_low %} | Questions that are not time-sensitive, suggestions, or minor issues that do not block productivity. | <ul><li>Feature requests</li><li>Product feedback</li><li>Adoption guidance or best practices</li><li>Questions about usage reporting and analytics that are not time-sensitive</li></ul> |
+
+{% ifversion ghec %}For troubleshooting steps before contacting {% data variables.contact.github_support %}, see [AUTOTITLE](/copilot/how-tos/troubleshoot-copilot/troubleshoot-common-issues). Many {% data variables.product.prodname_copilot_short %} issues are caused by network configuration, firewalls, or proxy settings in your environment. For guidance on resolving these, see [AUTOTITLE](/copilot/how-tos/troubleshoot-copilot/troubleshoot-firewall-settings) and [AUTOTITLE](/copilot/how-tos/troubleshoot-copilot/troubleshoot-network-errors). To provide feedback on preview features, use {% data variables.contact.community_support_forum %}.{% endif %}
 
 ## Further reading
 

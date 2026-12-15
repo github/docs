@@ -6,6 +6,8 @@ versions:
   ghec: '*'
   ghes: '*'
 shortTitle: Customize organization profile
+category:
+  - Set up your organization
 ---
 
 
@@ -31,6 +33,8 @@ Only organization owners can pin repositories. For more information, see [Pinnin
 
 You can share information about how to engage with your organization by creating an organization profile README for both public users and members of the organization. {% data variables.product.prodname_dotcom %} shows your organization profile README in the "Overview" tab of your organization.
 
+Public and member-only profile READMEs use `.github` and `.github-private` repositories, respectively. For more information about these repositories, see [AUTOTITLE](/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-dot-github-directories-and-repositories).
+
 You can choose what information to include in your organization profile README. Here are some examples of information that may be helpful.
 
 * An "About" section that describes your organization
@@ -53,6 +57,8 @@ The content of public `README.md` will appear on your organization's public prof
 1. Commit the changes to the `README.md` file.
 
 ## Adding a member-only organization profile README
+
+>[!NOTE] Member-only organization profile READMEs will only load from a `.github-private` repository with its visibility set to private. Repositories in enterprises set to internal visibility will not work.
 
 The content of a member-only `README.md` will be displayed in the member view of your organization's profile.
 
@@ -103,4 +109,4 @@ You can replace the identicon with an image that represents your organization. T
 ## Further reading
 
 * [AUTOTITLE](/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes)
-* [AUTOTITLE](/account-and-profile/setting-up-and-managing-your-github-profile/customizing-your-profile/managing-your-profile-readme)
+* [AUTOTITLE](/account-and-profile/how-tos/profile-customization/managing-your-profile-readme)

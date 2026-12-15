@@ -18,6 +18,8 @@ redirect_from:
   - /billing/managing-billing-for-github-codespaces
   - /billing/managing-billing-for-your-products/about-billing-for-github-codespaces
 contentType: concepts
+category:
+  - Understand product costs
 ---
 
 ## How use of {% data variables.product.prodname_github_codespaces %} is measured
@@ -27,15 +29,20 @@ A {% data variables.product.prodname_github_codespaces %} instance (a "codespace
 * **Compute time**: processing time and power, while the codespace is active.
 * **Storage**: amount of disk space the codespace or prebuild occupies, while it exists.
 
-In addition, any prebuilt codespaces are generated using actions minutes, see [AUTOTITLE](/codespaces/prebuilding-your-codespaces/about-github-codespaces-prebuilds).
+In addition, generating prebuilt codespaces uses {% data variables.product.prodname_actions %} runner compute. The calculated runner cost can draw from your included compute usage. See [AUTOTITLE](/codespaces/prebuilding-your-codespaces/about-github-codespaces-prebuilds).
 
 ### Compute time
 
 The compute time for a codespace is the length of time for which that codespace is active. Total use of compute time for each processor type is calculated by summing the time used by all codespaces billable to a particular account. These totals are reported to the billing service every hour, and are billed monthly.
 
+* **Compute time:** Your included compute hours reset to the full amount at the start of each billing cycle. Compute usage is charged to the account that owns the codespace.
+* **Storage:** Storage charges accumulate throughout the month based on hourly usage. Your accrued storage charges reset to zero at the start of each billing cycle.
+
+For more information about billing cycles, see [AUTOTITLE](/billing/concepts/billing-cycles).
+
 ### Storage volume for codespaces
 
-Storage is a time-based measurement of the amount of storage used in GB-hours. The storage measured for codespaces includes:
+Storage is a time-based measurement of the amount of storage used, reported in GB-months. Usage is measured hourly, and each hour adds a fraction of a GB-month to your total. The storage measured for codespaces includes:
 
 * Any files you use in a codespace, such as cloned repositories and configuration files
 * Any data loaded to the codespace (for example, as input or output of the software running in the repository)
@@ -75,7 +82,7 @@ If your account does not have a valid payment method on file, usage is blocked o
 
 If you are blocked from resuming a codespace and need to continue work on changes in your codespace, you can do any of the following:
 
-* Add a payment method and review your budget settings to ensure they meet your usage needs. See [AUTOTITLE](/billing/tutorials/set-up-budgets#viewing-budgets).
+* Add a payment method and review your budget settings to ensure they meet your usage needs. See [AUTOTITLE](/billing/how-tos/set-up-budgets#viewing-budgets).
 * Export the changes from the codespace to a branch. See [AUTOTITLE](/codespaces/troubleshooting/exporting-changes-to-a-branch).
 * Wait for your monthly included usage to reset at the start of the next monthly billing cycle.
 
@@ -84,7 +91,7 @@ If you are blocked from resuming a codespace and need to continue work on change
 You pay for using {% data variables.product.prodname_codespaces %} using the payment method set up for your {% data variables.product.github %} account. See [AUTOTITLE](/billing/how-tos/set-up-payment/manage-payment-info).
 
 * To estimate costs for paid {% data variables.product.prodname_github_codespaces %} usage, use the {% data variables.product.github %} [pricing calculator](https://github.com/pricing/calculator?feature=codespaces).
-* To view your current minutes and storage, see [AUTOTITLE](/billing/managing-billing-for-your-products/viewing-your-product-usage).
+* To view your current minutes and storage, see [AUTOTITLE](/billing/how-tos/products/view-productlicense-use).
 * To optimize the use of codespaces:
    * For personal accounts, see [AUTOTITLE](/codespaces/troubleshooting/troubleshooting-included-usage)
    * For organization accounts, see [AUTOTITLE](/codespaces/managing-codespaces-for-your-organization/managing-the-cost-of-github-codespaces-in-your-organization)

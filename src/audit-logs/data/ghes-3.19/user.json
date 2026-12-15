@@ -26,8 +26,8 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
-      "created_at"
+      "created_at",
+      "operation_type"
     ]
   },
   {
@@ -57,10 +57,15 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
-      "created_at"
+      "actor_is_agent",
+      "actor_is_bot",
+      "created_at",
+      "oauth_application_id",
+      "operation_type"
     ],
-    "docs_reference_titles": "How GitHub billing works"
+    "docs_reference_titles": [
+      "How GitHub billing works"
+    ]
   },
   {
     "action": "account_recovery_token.confirm",
@@ -151,8 +156,8 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
-      "created_at"
+      "created_at",
+      "operation_type"
     ]
   },
   {
@@ -182,13 +187,16 @@
       "user",
       "user_id",
       "user_agent",
-      "oauth_application_id",
       "actions_cache_id",
       "actions_cache_key",
-      "actions_cache_version",
       "actions_cache_scope",
+      "actions_cache_version",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "oauth_application_id",
+      "operation_type",
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -218,8 +226,13 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "oauth_application_id",
+      "operation_type",
+      "public_repo",
+      "user_programmatic_access_name",
+      "workflow_run_id"
     ]
   },
   {
@@ -249,20 +262,24 @@
       "user",
       "user_id",
       "user_agent",
-      "customer_id",
-      "target_amount",
-      "target_type",
-      "target_id",
-      "alert_enabled",
-      "status",
-      "created_at",
-      "operation_type",
+      "actor_is_agent",
       "actor_is_bot",
-      "pricing_target_type",
-      "pricing_target_id",
-      "budget_limit_type",
+      "alert_enabled",
       "alert_recipient_user_ids",
-      "exclude_cost_center_usage"
+      "budget_limit_type",
+      "created_at",
+      "customer_id",
+      "exclude_cost_center_usage",
+      "expires_at",
+      "oauth_application_id",
+      "operation_type",
+      "pricing_target_id",
+      "pricing_target_type",
+      "status",
+      "target_amount",
+      "target_id",
+      "target_type",
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -292,12 +309,23 @@
       "user",
       "user_id",
       "user_agent",
-      "customer_id",
-      "uuid",
-      "status",
+      "actor_is_agent",
+      "actor_is_bot",
+      "alert_enabled",
+      "budget_limit_type",
       "created_at",
+      "customer_id",
+      "exclude_cost_center_usage",
+      "expires_at",
+      "oauth_application_id",
       "operation_type",
-      "actor_is_bot"
+      "pricing_target_id",
+      "pricing_target_type",
+      "status",
+      "target_amount",
+      "target_type",
+      "user_programmatic_access_name",
+      "uuid"
     ]
   },
   {
@@ -327,21 +355,31 @@
       "user",
       "user_id",
       "user_agent",
-      "customer_id",
-      "target_amount",
-      "target_type",
-      "target_id",
-      "alert_enabled",
-      "status",
-      "created_at",
-      "operation_type",
+      "actor_is_agent",
       "actor_is_bot",
-      "old_target_amount",
-      "old_budget_limit_type",
+      "alert_enabled",
+      "budget_limit_type",
+      "created_at",
+      "customer_id",
+      "exclude_cost_center_usage",
+      "expires_at",
+      "oauth_application_id",
       "old_alert_enabled",
-      "old_target_id",
+      "old_budget_limit_type",
+      "old_expires_at",
+      "old_pricing_target_id",
       "old_pricing_target_type",
-      "old_pricing_target_id"
+      "old_target_amount",
+      "old_target_id",
+      "old_target_type",
+      "operation_type",
+      "pricing_target_id",
+      "pricing_target_type",
+      "status",
+      "target_amount",
+      "target_id",
+      "target_type",
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -371,10 +409,14 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
       "created_at",
+      "oauth_application_id",
       "operation_type"
     ],
-    "docs_reference_titles": "Managing your payment and billing information"
+    "docs_reference_titles": [
+      "Managing your payment and billing information"
+    ]
   },
   {
     "action": "billing.change_email",
@@ -403,11 +445,17 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "email"
+      "email",
+      "oauth_application_id",
+      "operation_type",
+      "user_programmatic_access_name"
     ],
-    "docs_reference_titles": "Managing your payment and billing information"
+    "docs_reference_titles": [
+      "Managing your payment and billing information"
+    ]
   },
   {
     "action": "billing_customer.azure_subscription_linked",
@@ -436,6 +484,7 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
       "created_at",
       "operation_type"
     ]
@@ -467,6 +516,7 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
       "created_at",
       "operation_type"
     ]
@@ -498,9 +548,11 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_agent",
+      "actor_is_bot",
+      "created_at",
       "oauth_application_id",
-      "operation_type",
-      "created_at"
+      "operation_type"
     ]
   },
   {
@@ -530,8 +582,11 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
+      "created_at",
+      "oauth_application_id",
       "operation_type",
-      "created_at"
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -561,6 +616,7 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
       "created_at",
       "operation_type"
     ]
@@ -592,14 +648,14 @@
       "user",
       "user_id",
       "user_agent",
-      "query",
-      "filename",
-      "requested_at",
-      "start_date",
-      "end_date",
+      "actor_is_bot",
       "created_at",
+      "end_date",
+      "filename",
       "operation_type",
-      "actor_is_bot"
+      "query",
+      "requested_at",
+      "start_date"
     ]
   },
   {
@@ -629,12 +685,12 @@
       "user",
       "user_id",
       "user_agent",
-      "query",
-      "filename",
-      "requested_at",
+      "actor_is_bot",
       "created_at",
+      "filename",
       "operation_type",
-      "actor_is_bot"
+      "query",
+      "requested_at"
     ]
   },
   {
@@ -664,14 +720,14 @@
       "user",
       "user_id",
       "user_agent",
-      "query",
-      "filename",
-      "requested_at",
-      "start_date",
-      "end_date",
+      "actor_is_bot",
       "created_at",
+      "end_date",
+      "filename",
       "operation_type",
-      "actor_is_bot"
+      "query",
+      "requested_at",
+      "start_date"
     ]
   },
   {
@@ -701,12 +757,12 @@
       "user",
       "user_id",
       "user_agent",
-      "query",
-      "filename",
-      "requested_at",
+      "actor_is_bot",
       "created_at",
+      "filename",
       "operation_type",
-      "actor_is_bot"
+      "query",
+      "requested_at"
     ]
   },
   {
@@ -736,12 +792,15 @@
       "user",
       "user_id",
       "user_agent",
-      "name",
+      "actor_is_bot",
       "created_at",
-      "operation_type",
-      "actor_is_bot"
+      "name",
+      "oauth_application_id",
+      "operation_type"
     ],
-    "docs_reference_titles": "Enforcing policies for GitHub Actions in your enterprise"
+    "docs_reference_titles": [
+      "Enforcing policies for GitHub Actions in your enterprise"
+    ]
   },
   {
     "action": "business.set_actions_cache_storage_policy",
@@ -770,12 +829,15 @@
       "user",
       "user_id",
       "user_agent",
-      "name",
+      "actor_is_bot",
       "created_at",
-      "operation_type",
-      "actor_is_bot"
+      "name",
+      "oauth_application_id",
+      "operation_type"
     ],
-    "docs_reference_titles": "Enforcing policies for GitHub Actions in your enterprise"
+    "docs_reference_titles": [
+      "Enforcing policies for GitHub Actions in your enterprise"
+    ]
   },
   {
     "action": "business.set_actions_fork_pr_approvals_policy",
@@ -804,12 +866,16 @@
       "user",
       "user_id",
       "user_agent",
-      "name",
-      "policy",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "name",
+      "oauth_application_id",
+      "operation_type",
+      "policy"
     ],
-    "docs_reference_titles": "Enforcing policies for GitHub Actions in your enterprise"
+    "docs_reference_titles": [
+      "Enforcing policies for GitHub Actions in your enterprise"
+    ]
   },
   {
     "action": "business.set_actions_private_fork_pr_approvals_policy",
@@ -838,12 +904,16 @@
       "user",
       "user_id",
       "user_agent",
-      "name",
-      "policy",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "name",
+      "oauth_application_id",
+      "operation_type",
+      "policy"
     ],
-    "docs_reference_titles": "Enforcing policies for GitHub Actions in your enterprise"
+    "docs_reference_titles": [
+      "Enforcing policies for GitHub Actions in your enterprise"
+    ]
   },
   {
     "action": "business.set_actions_retention_limit",
@@ -872,12 +942,16 @@
       "user",
       "user_id",
       "user_agent",
-      "name",
+      "actor_is_bot",
+      "created_at",
       "limit",
-      "operation_type",
-      "created_at"
+      "name",
+      "oauth_application_id",
+      "operation_type"
     ],
-    "docs_reference_titles": "Enforcing policies for GitHub Actions in your enterprise"
+    "docs_reference_titles": [
+      "Enforcing policies for GitHub Actions in your enterprise"
+    ]
   },
   {
     "action": "business.set_default_workflow_permissions",
@@ -906,11 +980,16 @@
       "user",
       "user_id",
       "user_agent",
-      "name",
+      "actor_is_bot",
       "created_at",
+      "default_workflow_permissions_value",
+      "name",
+      "oauth_application_id",
       "operation_type"
     ],
-    "docs_reference_titles": "Enforcing policies for GitHub Actions in your enterprise"
+    "docs_reference_titles": [
+      "Enforcing policies for GitHub Actions in your enterprise"
+    ]
   },
   {
     "action": "business.set_fork_pr_workflows_policy",
@@ -939,12 +1018,16 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
+      "created_at",
       "name",
-      "policy",
+      "oauth_application_id",
       "operation_type",
-      "created_at"
+      "policy"
     ],
-    "docs_reference_titles": "Enforcing policies for GitHub Actions in your enterprise"
+    "docs_reference_titles": [
+      "Enforcing policies for GitHub Actions in your enterprise"
+    ]
   },
   {
     "action": "business.set_workflow_permission_can_approve_pr",
@@ -973,11 +1056,16 @@
       "user",
       "user_id",
       "user_agent",
-      "name",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "name",
+      "oauth_application_id",
+      "operation_type",
+      "workflow_permission_can_approve_pr_value"
     ],
-    "docs_reference_titles": "Enforcing policies for GitHub Actions in your enterprise"
+    "docs_reference_titles": [
+      "Enforcing policies for GitHub Actions in your enterprise"
+    ]
   },
   {
     "action": "checks.auto_trigger_disabled",
@@ -1006,11 +1094,16 @@
       "user",
       "user_id",
       "user_agent",
-      "visibility",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "operation_type",
+      "public_repo",
+      "visibility"
     ],
-    "docs_reference_titles": "/rest/checks#update-repository-preferences-for-check-suites"
+    "docs_reference_titles": [
+      "REST API endpoints for checks"
+    ]
   },
   {
     "action": "checks.auto_trigger_enabled",
@@ -1039,12 +1132,16 @@
       "user",
       "user_id",
       "user_agent",
-      "visibility",
-      "operation_type",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "public_repo"
+      "operation_type",
+      "public_repo",
+      "visibility"
     ],
-    "docs_reference_titles": "/rest/checks#update-repository-preferences-for-check-suites"
+    "docs_reference_titles": [
+      "REST API endpoints for checks"
+    ]
   },
   {
     "action": "checks.delete_logs",
@@ -1073,8 +1170,12 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
+      "created_at",
+      "oauth_application_id",
       "operation_type",
-      "created_at"
+      "public_repo",
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -1104,9 +1205,10 @@
       "user",
       "user_id",
       "user_agent",
-      "origin_repository",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "operation_type",
+      "origin_repository"
     ]
   },
   {
@@ -1136,15 +1238,17 @@
       "user",
       "user_id",
       "user_agent",
-      "pull_request_id",
-      "owner",
-      "name",
-      "operation_type",
-      "created_at",
-      "public_repo",
       "actor_is_bot",
+      "created_at",
+      "devcontainer_path",
       "machine_type",
-      "devcontainer_path"
+      "name",
+      "oauth_application_id",
+      "operation_type",
+      "owner",
+      "public_repo",
+      "pull_request_id",
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -1174,16 +1278,21 @@
       "user",
       "user_id",
       "user_agent",
-      "pull_request_id",
-      "owner",
-      "name",
-      "operation_type",
-      "created_at",
       "actor_is_bot",
+      "created_at",
+      "devcontainer_path",
       "machine_type",
-      "devcontainer_path"
+      "name",
+      "oauth_application_id",
+      "operation_type",
+      "owner",
+      "public_repo",
+      "pull_request_id",
+      "user_programmatic_access_name"
     ],
-    "docs_reference_titles": "Creating a codespace for a repository"
+    "docs_reference_titles": [
+      "Creating a codespace for a repository"
+    ]
   },
   {
     "action": "codespaces.destroy",
@@ -1212,13 +1321,20 @@
       "user",
       "user_id",
       "user_agent",
-      "pull_request_id",
-      "owner",
+      "actor_is_agent",
+      "actor_is_bot",
+      "created_at",
       "name",
+      "oauth_application_id",
       "operation_type",
-      "created_at"
+      "owner",
+      "public_repo",
+      "pull_request_id",
+      "user_programmatic_access_name"
     ],
-    "docs_reference_titles": "Deleting a codespace"
+    "docs_reference_titles": [
+      "Deleting a codespace"
+    ]
   },
   {
     "action": "codespaces.export_environment",
@@ -1247,11 +1363,13 @@
       "user",
       "user_id",
       "user_agent",
-      "oauth_application_id",
-      "owner",
+      "actor_is_bot",
       "created_at",
+      "oauth_application_id",
       "operation_type",
-      "public_repo"
+      "owner",
+      "public_repo",
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -1281,10 +1399,10 @@
       "user",
       "user_id",
       "user_agent",
-      "owner",
-      "public_repo",
       "created_at",
-      "operation_type"
+      "operation_type",
+      "owner",
+      "public_repo"
     ]
   },
   {
@@ -1314,14 +1432,17 @@
       "user",
       "user_id",
       "user_agent",
-      "name",
-      "owner",
-      "pull_request_id",
-      "machine_type",
-      "devcontainer_path",
-      "public_repo",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "devcontainer_path",
+      "machine_type",
+      "name",
+      "oauth_application_id",
+      "operation_type",
+      "owner",
+      "public_repo",
+      "pull_request_id",
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -1351,10 +1472,18 @@
       "user",
       "user_id",
       "user_agent",
-      "owner",
-      "operation_type",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "public_repo"
+      "devcontainer_path",
+      "machine_type",
+      "name",
+      "oauth_application_id",
+      "operation_type",
+      "owner",
+      "public_repo",
+      "pull_request_id",
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -1384,10 +1513,15 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
-      "created_at"
+      "actor_is_agent",
+      "actor_is_bot",
+      "created_at",
+      "oauth_application_id",
+      "operation_type"
     ],
-    "docs_reference_titles": "Managing access to other repositories within your codespace"
+    "docs_reference_titles": [
+      "Managing access to other repositories within your codespace"
+    ]
   },
   {
     "action": "copilot.cfb_seat_added",
@@ -1416,8 +1550,14 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "oauth_application_id",
+      "operation_type",
+      "owner",
+      "owner_type",
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -1447,10 +1587,18 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "oauth_application_id",
+      "operation_type",
+      "owner",
+      "owner_type",
+      "user_programmatic_access_name"
     ],
-    "docs_reference_titles": "What is GitHub Copilot?"
+    "docs_reference_titles": [
+      "About GitHub Copilot"
+    ]
   },
   {
     "action": "copilot.cfb_seat_assignment_refreshed",
@@ -1479,8 +1627,14 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "oauth_application_id",
+      "operation_type",
+      "owner",
+      "owner_type",
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -1510,8 +1664,13 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "operation_type",
+      "owner",
+      "owner_type",
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -1541,8 +1700,14 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "oauth_application_id",
+      "operation_type",
+      "owner",
+      "owner_type",
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -1573,7 +1738,10 @@
       "user_id",
       "user_agent",
       "created_at",
+      "oauth_application_id",
       "operation_type",
+      "owner",
+      "owner_type",
       "seat_assignment"
     ]
   },
@@ -1604,8 +1772,12 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "operation_type",
+      "owner",
+      "owner_type",
+      "seat_assignment"
     ]
   },
   {
@@ -1635,11 +1807,15 @@
       "user",
       "user_id",
       "user_agent",
-      "owner_type",
-      "owner",
-      "public_repo",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "oauth_application_id",
+      "operation_type",
+      "owner",
+      "owner_type",
+      "public_repo",
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -1669,11 +1845,15 @@
       "user",
       "user_id",
       "user_agent",
-      "owner_type",
-      "owner",
-      "public_repo",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "oauth_application_id",
+      "operation_type",
+      "owner",
+      "owner_type",
+      "public_repo",
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -1703,12 +1883,16 @@
       "user",
       "user_id",
       "user_agent",
-      "new_access",
-      "old_access",
-      "owner_type",
-      "owner",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "new_access",
+      "oauth_application_id",
+      "old_access",
+      "operation_type",
+      "owner",
+      "owner_type",
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -1738,10 +1922,10 @@
       "user",
       "user_id",
       "user_agent",
-      "name",
-      "runner_group_id",
       "created_at",
-      "operation_type"
+      "name",
+      "operation_type",
+      "runner_group_id"
     ]
   },
   {
@@ -1802,10 +1986,10 @@
       "user",
       "user_id",
       "user_agent",
-      "name",
-      "runner_group_id",
       "created_at",
-      "operation_type"
+      "name",
+      "operation_type",
+      "runner_group_id"
     ]
   },
   {
@@ -1835,10 +2019,14 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
-      "created_at"
+      "actor_is_bot",
+      "created_at",
+      "oauth_application_id",
+      "operation_type"
     ],
-    "docs_reference_titles": "/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/managing-security-and-analysis-settings-for-your-organization#enabling-or-disabling-a-feature-for-all-existing-repositories"
+    "docs_reference_titles": [
+      "Managing security and analysis settings for your organization"
+    ]
   },
   {
     "action": "dependabot_alerts.enable",
@@ -1867,10 +2055,16 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "oauth_application_id",
+      "operation_type",
+      "user_programmatic_access_name"
     ],
-    "docs_reference_titles": "/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/managing-security-and-analysis-settings-for-your-organization#enabling-or-disabling-a-feature-for-all-existing-repositories"
+    "docs_reference_titles": [
+      "Managing security and analysis settings for your organization"
+    ]
   },
   {
     "action": "dependabot_alerts_new_repos.disable",
@@ -1899,10 +2093,16 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "oauth_application_id",
+      "operation_type",
+      "user_programmatic_access_name"
     ],
-    "docs_reference_titles": "/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/managing-security-and-analysis-settings-for-your-organization#enabling-or-disabling-a-feature-automatically-when-new-repositories-are-added"
+    "docs_reference_titles": [
+      "Managing security and analysis settings for your organization"
+    ]
   },
   {
     "action": "dependabot_alerts_new_repos.enable",
@@ -1931,10 +2131,16 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_agent",
+      "actor_is_bot",
+      "created_at",
+      "oauth_application_id",
       "operation_type",
-      "created_at"
+      "user_programmatic_access_name"
     ],
-    "docs_reference_titles": "/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/managing-security-and-analysis-settings-for-your-organization#enabling-or-disabling-a-feature-automatically-when-new-repositories-are-added"
+    "docs_reference_titles": [
+      "Managing security and analysis settings for your organization"
+    ]
   },
   {
     "action": "dependabot_repository_access.repositories_updated",
@@ -1963,8 +2169,12 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_agent",
+      "actor_is_bot",
+      "created_at",
+      "oauth_application_id",
       "operation_type",
-      "created_at"
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -1994,10 +2204,14 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
-      "created_at"
+      "actor_is_bot",
+      "created_at",
+      "oauth_application_id",
+      "operation_type"
     ],
-    "docs_reference_titles": "/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/managing-security-and-analysis-settings-for-your-organization"
+    "docs_reference_titles": [
+      "Managing security and analysis settings for your organization"
+    ]
   },
   {
     "action": "dependabot_security_updates.enable",
@@ -2026,8 +2240,12 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "oauth_application_id",
+      "operation_type",
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -2057,10 +2275,16 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "oauth_application_id",
+      "operation_type",
+      "user_programmatic_access_name"
     ],
-    "docs_reference_titles": "/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/managing-security-and-analysis-settings-for-your-organization"
+    "docs_reference_titles": [
+      "Managing security and analysis settings for your organization"
+    ]
   },
   {
     "action": "dependabot_security_updates_new_repos.enable",
@@ -2089,8 +2313,12 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_agent",
+      "actor_is_bot",
+      "created_at",
+      "oauth_application_id",
       "operation_type",
-      "created_at"
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -2120,10 +2348,14 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
       "created_at",
+      "oauth_application_id",
       "operation_type"
     ],
-    "docs_reference_titles": "/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/managing-security-and-analysis-settings-for-your-organization"
+    "docs_reference_titles": [
+      "Managing security and analysis settings for your organization"
+    ]
   },
   {
     "action": "dependency_graph.enable",
@@ -2152,8 +2384,12 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "oauth_application_id",
+      "operation_type",
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -2183,10 +2419,16 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "oauth_application_id",
+      "operation_type",
+      "user_programmatic_access_name"
     ],
-    "docs_reference_titles": "/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/managing-security-and-analysis-settings-for-your-organization"
+    "docs_reference_titles": [
+      "Managing security and analysis settings for your organization"
+    ]
   },
   {
     "action": "dependency_graph_new_repos.enable",
@@ -2215,8 +2457,12 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "oauth_application_id",
+      "operation_type",
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -2246,11 +2492,21 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_agent",
+      "actor_is_bot",
+      "created_at",
+      "environment_name",
+      "integration",
       "name",
+      "oauth_application_id",
       "operation_type",
-      "created_at"
+      "public_repo",
+      "topic",
+      "user_programmatic_access_name"
     ],
-    "docs_reference_titles": "Managing environments for deployment"
+    "docs_reference_titles": [
+      "Managing environments for deployment"
+    ]
   },
   {
     "action": "environment.create",
@@ -2279,10 +2535,15 @@
       "user",
       "user_id",
       "user_agent",
-      "environment_name",
-      "public_repo",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "environment_name",
+      "oauth_application_id",
+      "operation_type",
+      "public_repo",
+      "topic",
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -2312,14 +2573,20 @@
       "user",
       "user_id",
       "user_agent",
-      "oauth_application_id",
-      "key",
-      "visibility",
-      "operation_type",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "public_repo"
+      "environment_name",
+      "key",
+      "oauth_application_id",
+      "operation_type",
+      "public_repo",
+      "user_programmatic_access_name",
+      "visibility"
     ],
-    "docs_reference_titles": "Managing environments for deployment"
+    "docs_reference_titles": [
+      "Managing environments for deployment"
+    ]
   },
   {
     "action": "environment.create_actions_variable",
@@ -2348,15 +2615,20 @@
       "user",
       "user_id",
       "user_agent",
-      "key",
-      "visibility",
-      "environment_name",
-      "public_repo",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
+      "environment_name",
+      "key",
+      "oauth_application_id",
       "operation_type",
-      "actor_is_bot"
+      "public_repo",
+      "user_programmatic_access_name",
+      "visibility"
     ],
-    "docs_reference_titles": "Store information in variables"
+    "docs_reference_titles": [
+      "Store information in variables"
+    ]
   },
   {
     "action": "environment.delete",
@@ -2385,13 +2657,19 @@
       "user",
       "user_id",
       "user_agent",
-      "name",
-      "operation_type",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
+      "environment_name",
+      "name",
+      "oauth_application_id",
+      "operation_type",
       "public_repo",
-      "actor_is_bot"
+      "user_programmatic_access_name"
     ],
-    "docs_reference_titles": "Managing environments for deployment"
+    "docs_reference_titles": [
+      "Managing environments for deployment"
+    ]
   },
   {
     "action": "environment.remove_actions_secret",
@@ -2420,13 +2698,19 @@
       "user",
       "user_id",
       "user_agent",
-      "oauth_application_id",
-      "key",
-      "operation_type",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "public_repo"
+      "environment_name",
+      "key",
+      "oauth_application_id",
+      "operation_type",
+      "public_repo",
+      "user_programmatic_access_name"
     ],
-    "docs_reference_titles": "Managing environments for deployment"
+    "docs_reference_titles": [
+      "Managing environments for deployment"
+    ]
   },
   {
     "action": "environment.remove_actions_variable",
@@ -2455,13 +2739,19 @@
       "user",
       "user_id",
       "user_agent",
-      "key",
-      "environment_name",
-      "public_repo",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "environment_name",
+      "key",
+      "oauth_application_id",
+      "operation_type",
+      "public_repo",
+      "user_programmatic_access_name"
     ],
-    "docs_reference_titles": "Store information in variables"
+    "docs_reference_titles": [
+      "Store information in variables"
+    ]
   },
   {
     "action": "environment.remove_protection_rule",
@@ -2490,12 +2780,20 @@
       "user",
       "user_id",
       "user_agent",
-      "name",
-      "operation_type",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "public_repo"
+      "environment_name",
+      "integration",
+      "name",
+      "oauth_application_id",
+      "operation_type",
+      "public_repo",
+      "user_programmatic_access_name"
     ],
-    "docs_reference_titles": "Managing environments for deployment"
+    "docs_reference_titles": [
+      "Managing environments for deployment"
+    ]
   },
   {
     "action": "environment.update_actions_secret",
@@ -2524,14 +2822,20 @@
       "user",
       "user_id",
       "user_agent",
-      "oauth_application_id",
-      "key",
-      "visibility",
-      "operation_type",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "public_repo"
+      "environment_name",
+      "key",
+      "oauth_application_id",
+      "operation_type",
+      "public_repo",
+      "user_programmatic_access_name",
+      "visibility"
     ],
-    "docs_reference_titles": "Managing environments for deployment"
+    "docs_reference_titles": [
+      "Managing environments for deployment"
+    ]
   },
   {
     "action": "environment.update_actions_variable",
@@ -2560,14 +2864,20 @@
       "user",
       "user_id",
       "user_agent",
-      "key",
-      "visibility",
-      "environment_name",
-      "public_repo",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "environment_name",
+      "key",
+      "oauth_application_id",
+      "operation_type",
+      "public_repo",
+      "user_programmatic_access_name",
+      "visibility"
     ],
-    "docs_reference_titles": "Store information in variables"
+    "docs_reference_titles": [
+      "Store information in variables"
+    ]
   },
   {
     "action": "environment.update_protection_rule",
@@ -2596,13 +2906,18 @@
       "user",
       "user_id",
       "user_agent",
-      "new_value",
-      "approvers_was",
       "approvers",
+      "approvers_was",
       "can_admins_bypass",
+      "environment_id",
+      "environment_name",
+      "new_value",
+      "old_value",
       "prevent_self_review"
     ],
-    "docs_reference_titles": "Managing environments for deployment"
+    "docs_reference_titles": [
+      "Managing environments for deployment"
+    ]
   },
   {
     "action": "gist.create",
@@ -2631,9 +2946,12 @@
       "user",
       "user_id",
       "user_agent",
-      "gist_id",
       "created_at",
+      "gist",
+      "gist_id",
+      "oauth_application_id",
       "operation_type",
+      "user_programmatic_access_name",
       "visibility"
     ]
   },
@@ -2664,10 +2982,13 @@
       "user",
       "user_id",
       "user_agent",
-      "gist_id",
-      "visibility",
       "created_at",
-      "operation_type"
+      "gist",
+      "gist_id",
+      "oauth_application_id",
+      "operation_type",
+      "user_programmatic_access_name",
+      "visibility"
     ]
   },
   {
@@ -2697,10 +3018,13 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
+      "created_at",
+      "gist",
       "gist_id",
-      "visibility",
-      "created_at"
+      "oauth_application_id",
+      "operation_type",
+      "user_programmatic_access_name",
+      "visibility"
     ]
   },
   {
@@ -2730,13 +3054,18 @@
       "user",
       "user_id",
       "user_agent",
-      "title",
-      "key",
-      "fingerprint",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "fingerprint",
+      "key",
+      "oauth_application_id",
+      "operation_type",
+      "title",
+      "user_programmatic_access_name"
     ],
-    "docs_reference_titles": "/authentication/managing-commit-signature-verification/telling-git-about-your-signing-key"
+    "docs_reference_titles": [
+      "Telling Git about your signing key"
+    ]
   },
   {
     "action": "git_signing_ssh_public_key.delete",
@@ -2765,14 +3094,19 @@
       "user",
       "user_id",
       "user_agent",
-      "title",
-      "key",
-      "fingerprint",
-      "explanation",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "explanation",
+      "fingerprint",
+      "key",
+      "oauth_application_id",
+      "operation_type",
+      "title",
+      "user_programmatic_access_name"
     ],
-    "docs_reference_titles": "/authentication/managing-commit-signature-verification/telling-git-about-your-signing-key"
+    "docs_reference_titles": [
+      "Telling Git about your signing key"
+    ]
   },
   {
     "action": "github_hosted_runner.create",
@@ -2801,10 +3135,14 @@
       "user",
       "user_id",
       "user_agent",
-      "name",
-      "runner_group_id",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "name",
+      "oauth_application_id",
+      "operation_type",
+      "runner_group_id",
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -2834,9 +3172,12 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
+      "oauth_application_id",
       "operation_type",
-      "actor_is_bot"
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -2866,10 +3207,14 @@
       "user",
       "user_id",
       "user_agent",
-      "name",
-      "runner_group_id",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "name",
+      "oauth_application_id",
+      "operation_type",
+      "runner_group_id",
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -2899,8 +3244,13 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "key",
+      "name",
+      "oauth_application_id",
+      "operation_type",
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -2930,8 +3280,14 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_agent",
+      "actor_is_bot",
+      "created_at",
+      "key",
+      "name",
+      "oauth_application_id",
       "operation_type",
-      "created_at"
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -2961,13 +3317,20 @@
       "user",
       "user_id",
       "user_agent",
-      "created_at",
-      "name",
-      "events",
       "active",
       "active_was",
+      "actor_is_agent",
+      "actor_is_bot",
+      "created_at",
+      "events",
       "hook_id",
-      "operation_type"
+      "integration",
+      "name",
+      "oauth_application_id",
+      "operation_type",
+      "public_repo",
+      "sponsors_listing_id",
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -2997,12 +3360,19 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
-      "name",
-      "hook_id",
+      "active",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
+      "events",
+      "hook_id",
+      "integration",
+      "name",
       "oauth_application_id",
-      "events"
+      "operation_type",
+      "public_repo",
+      "sponsors_listing_id",
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -3032,15 +3402,24 @@
       "user",
       "user_id",
       "user_agent",
+      "active",
+      "actor_is_agent",
+      "actor_is_bot",
+      "created_at",
+      "events",
+      "hook_id",
+      "integration",
+      "name",
       "oauth_application",
       "oauth_application_id",
-      "hook_id",
-      "events",
       "operation_type",
-      "name",
-      "created_at"
+      "public_repo",
+      "sponsors_listing_id",
+      "user_programmatic_access_name"
     ],
-    "docs_reference_titles": "About webhooks"
+    "docs_reference_titles": [
+      "About webhooks"
+    ]
   },
   {
     "action": "hook.destroy",
@@ -3069,12 +3448,19 @@
       "user",
       "user_id",
       "user_agent",
-      "events",
+      "active",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
+      "events",
+      "hook_id",
+      "integration",
       "name",
-      "operation_type",
       "oauth_application_id",
-      "hook_id"
+      "operation_type",
+      "public_repo",
+      "sponsors_listing_id",
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -3104,13 +3490,19 @@
       "user",
       "user_id",
       "user_agent",
-      "events",
-      "operation_type",
-      "name",
-      "events_were",
+      "active",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
+      "events",
+      "events_were",
       "hook_id",
-      "oauth_application_id"
+      "integration",
+      "name",
+      "oauth_application_id",
+      "operation_type",
+      "public_repo",
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -3140,11 +3532,13 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
-      "name",
-      "integration",
+      "actor_is_bot",
+      "application_client_id",
       "created_at",
-      "application_client_id"
+      "integration",
+      "name",
+      "oauth_application_id",
+      "operation_type"
     ]
   },
   {
@@ -3174,10 +3568,13 @@
       "user",
       "user_id",
       "user_agent",
-      "name",
+      "actor_is_agent",
+      "actor_is_bot",
+      "application_client_id",
+      "created_at",
       "integration",
-      "operation_type",
-      "created_at"
+      "name",
+      "operation_type"
     ]
   },
   {
@@ -3207,11 +3604,14 @@
       "user",
       "user_id",
       "user_agent",
-      "name",
-      "integration",
-      "operation_type",
+      "actor_is_agent",
+      "actor_is_bot",
+      "application_client_id",
       "created_at",
-      "application_client_id"
+      "integration",
+      "name",
+      "oauth_application_id",
+      "operation_type"
     ]
   },
   {
@@ -3241,14 +3641,22 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
-      "name",
-      "repository_selection",
+      "actor_is_agent",
+      "actor_is_bot",
+      "application_client_id",
       "created_at",
       "integration",
-      "application_client_id"
+      "name",
+      "oauth_application_id",
+      "operation_type",
+      "repository_selection",
+      "topic",
+      "trigger_id",
+      "user_programmatic_access_name"
     ],
-    "docs_reference_titles": "/apps/using-github-apps/authorizing-github-apps"
+    "docs_reference_titles": [
+      "Authorizing GitHub Apps"
+    ]
   },
   {
     "action": "integration_installation.destroy",
@@ -3277,14 +3685,20 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_agent",
+      "actor_is_bot",
+      "application_client_id",
       "created_at",
-      "repository_selection",
       "integration",
-      "operation_type",
       "name",
-      "application_client_id"
+      "oauth_application_id",
+      "operation_type",
+      "repository_selection",
+      "topic"
     ],
-    "docs_reference_titles": "/apps/using-github-apps/reviewing-and-modifying-installed-github-apps#blocking-access"
+    "docs_reference_titles": [
+      "Reviewing and modifying installed GitHub Apps"
+    ]
   },
   {
     "action": "integration_installation.repositories_added",
@@ -3313,17 +3727,23 @@
       "user",
       "user_id",
       "user_agent",
-      "repository_selection",
-      "name",
+      "actor_is_agent",
+      "actor_is_bot",
+      "application_client_id",
+      "created_at",
       "integration",
+      "name",
+      "oauth_application_id",
       "operation_type",
       "repositories_added",
-      "created_at",
       "repositories_added_names",
-      "actor_is_bot",
-      "application_client_id"
+      "repository_selection",
+      "topic",
+      "user_programmatic_access_name"
     ],
-    "docs_reference_titles": "/apps/using-github-apps/reviewing-and-modifying-installed-github-apps#modifying-repository-access"
+    "docs_reference_titles": [
+      "Reviewing and modifying installed GitHub Apps"
+    ]
   },
   {
     "action": "integration_installation.repositories_removed",
@@ -3352,17 +3772,22 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
-      "repository_selection",
-      "repositories_removed",
-      "integration",
-      "created_at",
-      "name",
-      "repositories_removed_names",
+      "actor_is_agent",
       "actor_is_bot",
-      "application_client_id"
+      "application_client_id",
+      "created_at",
+      "integration",
+      "name",
+      "oauth_application_id",
+      "operation_type",
+      "repositories_removed",
+      "repositories_removed_names",
+      "repository_selection",
+      "topic"
     ],
-    "docs_reference_titles": "/apps/using-github-apps/reviewing-and-modifying-installed-github-apps#modifying-repository-access"
+    "docs_reference_titles": [
+      "Reviewing and modifying installed GitHub Apps"
+    ]
   },
   {
     "action": "integration_installation.suspend",
@@ -3391,14 +3816,18 @@
       "user",
       "user_id",
       "user_agent",
-      "name",
-      "repository_selection",
-      "integration",
-      "operation_type",
+      "actor_is_agent",
+      "actor_is_bot",
+      "application_client_id",
       "created_at",
-      "application_client_id"
+      "integration",
+      "name",
+      "operation_type",
+      "repository_selection"
     ],
-    "docs_reference_titles": "/apps/using-github-apps/reviewing-and-modifying-installed-github-apps#blocking-access"
+    "docs_reference_titles": [
+      "Reviewing and modifying installed GitHub Apps"
+    ]
   },
   {
     "action": "integration_installation.unsuspend",
@@ -3427,13 +3856,18 @@
       "user",
       "user_id",
       "user_agent",
-      "name",
-      "repository_selection",
+      "actor_is_agent",
+      "actor_is_bot",
+      "application_client_id",
+      "created_at",
       "integration",
+      "name",
       "operation_type",
-      "created_at"
+      "repository_selection"
     ],
-    "docs_reference_titles": "/apps/using-github-apps/reviewing-and-modifying-installed-github-apps#blocking-access"
+    "docs_reference_titles": [
+      "Reviewing and modifying installed GitHub Apps"
+    ]
   },
   {
     "action": "integration_installation.version_updated",
@@ -3462,14 +3896,21 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_agent",
+      "actor_is_bot",
+      "application_client_id",
+      "created_at",
+      "events_added",
+      "events_removed",
+      "events_unchanged",
       "integration",
       "name",
       "operation_type",
-      "created_at",
-      "repository_selection",
-      "application_client_id"
+      "repository_selection"
     ],
-    "docs_reference_titles": "/apps/using-github-apps/approving-updated-permissions-for-a-github-app"
+    "docs_reference_titles": [
+      "Approving updated permissions for a GitHub App"
+    ]
   },
   {
     "action": "integration.manager_added",
@@ -3498,13 +3939,17 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
+      "application_client_id",
       "created_at",
-      "name",
+      "integration",
       "manager",
-      "operation_type",
-      "integration"
+      "name",
+      "operation_type"
     ],
-    "docs_reference_titles": "/organizations/managing-programmatic-access-to-your-organization/adding-and-removing-github-app-managers-in-your-organization#giving-someone-the-ability-to-manage-all-github-apps-owned-by-the-organization"
+    "docs_reference_titles": [
+      "Adding and removing GitHub App managers in your organization"
+    ]
   },
   {
     "action": "integration.manager_removed",
@@ -3533,13 +3978,17 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
-      "integration",
-      "name",
+      "actor_is_bot",
+      "application_client_id",
       "created_at",
-      "manager"
+      "integration",
+      "manager",
+      "name",
+      "operation_type"
     ],
-    "docs_reference_titles": "/organizations/managing-programmatic-access-to-your-organization/adding-and-removing-github-app-managers-in-your-organization#removing-a-github-app-managers-permissions-for-the-entire-organization"
+    "docs_reference_titles": [
+      "Adding and removing GitHub App managers in your organization"
+    ]
   },
   {
     "action": "integration.remove_client_secret",
@@ -3568,10 +4017,13 @@
       "user",
       "user_id",
       "user_agent",
-      "name",
+      "actor_is_agent",
+      "actor_is_bot",
+      "application_client_id",
+      "created_at",
       "integration",
-      "operation_type",
-      "created_at"
+      "name",
+      "operation_type"
     ]
   },
   {
@@ -3601,11 +4053,12 @@
       "user",
       "user_id",
       "user_agent",
-      "name",
-      "integration",
-      "operation_type",
+      "actor_is_bot",
+      "application_client_id",
       "created_at",
-      "application_client_id"
+      "integration",
+      "name",
+      "operation_type"
     ]
   },
   {
@@ -3635,11 +4088,12 @@
       "user",
       "user_id",
       "user_agent",
-      "name",
-      "integration",
-      "operation_type",
+      "actor_is_bot",
+      "application_client_id",
       "created_at",
-      "application_client_id"
+      "integration",
+      "name",
+      "operation_type"
     ]
   },
   {
@@ -3669,13 +4123,19 @@
       "user",
       "user_id",
       "user_agent",
-      "name",
-      "integration",
+      "actor_is_agent",
+      "actor_is_bot",
+      "application_client_id",
       "created_at",
+      "integration",
+      "name",
+      "oauth_application_id",
       "operation_type",
-      "application_client_id"
+      "user_programmatic_access_name"
     ],
-    "docs_reference_titles": "/apps/maintaining-github-apps/suspending-a-github-app-installation"
+    "docs_reference_titles": [
+      "Suspending a GitHub App installation"
+    ]
   },
   {
     "action": "integration.transfer",
@@ -3704,20 +4164,24 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
+      "application_client_id",
+      "created_at",
+      "integration",
       "name",
-      "transfer_to_id",
+      "operation_type",
       "requester",
       "requester_id",
-      "created_at",
-      "transfer_to",
-      "operation_type",
-      "integration",
       "transfer_from",
       "transfer_from_id",
       "transfer_from_type",
+      "transfer_to",
+      "transfer_to_id",
       "transfer_to_type"
     ],
-    "docs_reference_titles": "/apps/maintaining-github-apps/transferring-ownership-of-a-github-app"
+    "docs_reference_titles": [
+      "Transferring ownership of a GitHub App"
+    ]
   },
   {
     "action": "integration.unsuspend",
@@ -3746,13 +4210,16 @@
       "user",
       "user_id",
       "user_agent",
-      "name",
-      "integration",
+      "actor_is_bot",
+      "application_client_id",
       "created_at",
-      "operation_type",
-      "application_client_id"
+      "integration",
+      "name",
+      "operation_type"
     ],
-    "docs_reference_titles": "/apps/maintaining-github-apps/suspending-a-github-app-installation"
+    "docs_reference_titles": [
+      "Suspending a GitHub App installation"
+    ]
   },
   {
     "action": "issue_dependencies.blocked_by_add",
@@ -3781,11 +4248,14 @@
       "user",
       "user_id",
       "user_agent",
-      "title",
-      "public_repo",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
+      "oauth_application_id",
       "operation_type",
-      "actor_is_bot"
+      "public_repo",
+      "title",
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -3815,10 +4285,14 @@
       "user",
       "user_id",
       "user_agent",
-      "title",
-      "public_repo",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "oauth_application_id",
+      "operation_type",
+      "public_repo",
+      "title",
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -3848,11 +4322,14 @@
       "user",
       "user_id",
       "user_agent",
-      "title",
-      "public_repo",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
+      "oauth_application_id",
       "operation_type",
-      "actor_is_bot"
+      "public_repo",
+      "title",
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -3882,11 +4359,14 @@
       "user",
       "user_id",
       "user_agent",
-      "title",
-      "public_repo",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
+      "oauth_application_id",
       "operation_type",
-      "actor_is_bot"
+      "public_repo",
+      "title",
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -3916,8 +4396,9 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
-      "created_at"
+      "actor_is_bot",
+      "created_at",
+      "operation_type"
     ]
   },
   {
@@ -3947,12 +4428,15 @@
       "user",
       "user_id",
       "user_agent",
-      "secondary_category",
-      "primary_category",
-      "operation_type",
+      "actor_is_bot",
       "created_at",
+      "integration",
       "marketplace_listing",
-      "integration"
+      "oauth_application",
+      "oauth_application_id",
+      "operation_type",
+      "primary_category",
+      "secondary_category"
     ]
   },
   {
@@ -3982,12 +4466,13 @@
       "user",
       "user_id",
       "user_agent",
-      "primary_category",
-      "marketplace_listing",
+      "actor_is_bot",
+      "created_at",
       "integration",
-      "secondary_category",
+      "marketplace_listing",
       "operation_type",
-      "created_at"
+      "primary_category",
+      "secondary_category"
     ]
   },
   {
@@ -4017,13 +4502,15 @@
       "user",
       "user_id",
       "user_agent",
-      "primary_category",
+      "actor_is_bot",
       "created_at",
-      "oauth_application",
+      "integration",
       "marketplace_listing",
-      "secondary_category",
+      "oauth_application",
       "oauth_application_id",
-      "operation_type"
+      "operation_type",
+      "primary_category",
+      "secondary_category"
     ]
   },
   {
@@ -4054,11 +4541,11 @@
       "user_id",
       "user_agent",
       "created_at",
-      "secondary_category",
-      "operation_type",
+      "integration",
       "marketplace_listing",
+      "operation_type",
       "primary_category",
-      "integration"
+      "secondary_category"
     ]
   },
   {
@@ -4088,15 +4575,15 @@
       "user",
       "user_id",
       "user_agent",
-      "created_at",
-      "operation_type",
-      "marketplace_listing",
-      "has_free_trial",
-      "yearly_price_in_cents",
-      "description",
       "bullets",
+      "created_at",
+      "description",
+      "has_free_trial",
+      "marketplace_listing",
+      "marketplace_listing_plan",
       "monthly_price_in_cents",
-      "marketplace_listing_plan"
+      "operation_type",
+      "yearly_price_in_cents"
     ]
   },
   {
@@ -4126,14 +4613,14 @@
       "user",
       "user_id",
       "user_agent",
-      "marketplace_listing_plan",
-      "marketplace_listing",
-      "description",
       "bullets",
-      "has_free_trial",
       "created_at",
-      "operation_type",
+      "description",
+      "has_free_trial",
+      "marketplace_listing",
+      "marketplace_listing_plan",
       "monthly_price_in_cents",
+      "operation_type",
       "yearly_price_in_cents"
     ]
   },
@@ -4164,15 +4651,15 @@
       "user",
       "user_id",
       "user_agent",
-      "marketplace_listing_plan",
-      "description",
-      "yearly_price_in_cents",
-      "created_at",
       "bullets",
+      "created_at",
+      "description",
       "has_free_trial",
       "marketplace_listing",
+      "marketplace_listing_plan",
       "monthly_price_in_cents",
-      "operation_type"
+      "operation_type",
+      "yearly_price_in_cents"
     ]
   },
   {
@@ -4202,15 +4689,15 @@
       "user",
       "user_id",
       "user_agent",
-      "monthly_price_in_cents",
-      "marketplace_listing",
-      "description",
       "bullets",
-      "yearly_price_in_cents",
+      "created_at",
+      "description",
       "has_free_trial",
+      "marketplace_listing",
       "marketplace_listing_plan",
+      "monthly_price_in_cents",
       "operation_type",
-      "created_at"
+      "yearly_price_in_cents"
     ]
   },
   {
@@ -4240,13 +4727,15 @@
       "user",
       "user_id",
       "user_agent",
-      "secondary_category",
+      "actor_is_bot",
+      "created_at",
+      "integration",
+      "marketplace_listing",
+      "oauth_application",
       "oauth_application_id",
       "operation_type",
-      "oauth_application",
-      "created_at",
-      "marketplace_listing",
-      "primary_category"
+      "primary_category",
+      "secondary_category"
     ]
   },
   {
@@ -4276,13 +4765,15 @@
       "user",
       "user_id",
       "user_agent",
-      "primary_category",
-      "secondary_category",
+      "actor_is_bot",
+      "created_at",
+      "integration",
       "marketplace_listing",
       "oauth_application",
       "oauth_application_id",
       "operation_type",
-      "created_at"
+      "primary_category",
+      "secondary_category"
     ]
   },
   {
@@ -4312,9 +4803,13 @@
       "user",
       "user_id",
       "user_agent",
-      "public_repo",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "oauth_application_id",
+      "operation_type",
+      "public_repo",
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -4344,10 +4839,13 @@
       "user",
       "user_id",
       "user_agent",
-      "oauth_application_id",
-      "public_repo",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "oauth_application_id",
+      "operation_type",
+      "public_repo",
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -4377,9 +4875,13 @@
       "user",
       "user_id",
       "user_agent",
-      "public_repo",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "oauth_application_id",
+      "operation_type",
+      "public_repo",
+      "topic"
     ]
   },
   {
@@ -4409,11 +4911,17 @@
       "user",
       "user_id",
       "user_agent",
-      "max_entries_to_build",
-      "min_entries_to_merge",
-      "public_repo",
+      "actor_is_bot",
+      "check_response_timeout_minutes",
       "created_at",
-      "operation_type"
+      "max_entries_to_build",
+      "max_entries_to_merge",
+      "merge_method",
+      "merging_strategy",
+      "min_entries_to_merge",
+      "min_entries_to_merge_wait_minutes",
+      "operation_type",
+      "public_repo"
     ]
   },
   {
@@ -4443,8 +4951,9 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
-      "created_at"
+      "actor_is_bot",
+      "created_at",
+      "operation_type"
     ]
   },
   {
@@ -4474,8 +4983,9 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
-      "created_at"
+      "actor_is_bot",
+      "created_at",
+      "operation_type"
     ]
   },
   {
@@ -4536,9 +5046,11 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
       "created_at",
+      "oauth_application_id",
       "operation_type",
-      "actor_is_bot"
+      "public_repo"
     ]
   },
   {
@@ -4568,11 +5080,19 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
+      "actor_is_bot",
       "created_at",
-      "oauth_application_name"
+      "integration",
+      "oauth_application_id",
+      "oauth_application_name",
+      "operation_type",
+      "topic",
+      "user_programmatic_access_name"
     ],
-    "docs_reference_titles": "/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps, Managing your personal access tokens"
+    "docs_reference_titles": [
+      "Authorizing OAuth apps",
+      "Managing your personal access tokens"
+    ]
   },
   {
     "action": "oauth_access.destroy",
@@ -4601,12 +5121,20 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
       "explanation",
-      "oauth_application_name"
+      "integration",
+      "oauth_application_id",
+      "oauth_application_name",
+      "operation_type",
+      "topic",
+      "user_programmatic_access_name"
     ],
-    "docs_reference_titles": "/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps"
+    "docs_reference_titles": [
+      "Authorizing OAuth apps"
+    ]
   },
   {
     "action": "oauth_access.regenerate",
@@ -4635,9 +5163,14 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
       "created_at",
+      "integration",
+      "oauth_application_id",
+      "oauth_application_name",
       "operation_type",
-      "oauth_application_name"
+      "topic",
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -4668,6 +5201,7 @@
       "user_id",
       "user_agent",
       "created_at",
+      "explanation",
       "operation_type"
     ]
   },
@@ -4698,8 +5232,9 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
-      "created_at"
+      "actor_is_bot",
+      "created_at",
+      "operation_type"
     ]
   },
   {
@@ -4729,12 +5264,15 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
       "created_at",
+      "oauth_application",
       "oauth_application_id",
-      "operation_type",
-      "oauth_application"
+      "operation_type"
     ],
-    "docs_reference_titles": "/apps/oauth-apps/building-oauth-apps/authenticating-to-the-rest-api-with-an-oauth-app#registering-your-app"
+    "docs_reference_titles": [
+      "Authenticating to the REST API with an OAuth app"
+    ]
   },
   {
     "action": "oauth_application.destroy",
@@ -4763,12 +5301,15 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
       "created_at",
+      "oauth_application",
       "oauth_application_id",
-      "operation_type",
-      "oauth_application"
+      "operation_type"
     ],
-    "docs_reference_titles": "/apps/oauth-apps/building-oauth-apps/authenticating-to-the-rest-api-with-an-oauth-app#registering-your-app"
+    "docs_reference_titles": [
+      "Authenticating to the REST API with an OAuth app"
+    ]
   },
   {
     "action": "oauth_application.generate_client_secret",
@@ -4797,12 +5338,15 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
+      "created_at",
       "oauth_application",
       "oauth_application_id",
-      "operation_type",
-      "created_at"
+      "operation_type"
     ],
-    "docs_reference_titles": "/apps/oauth-apps/building-oauth-apps/authenticating-to-the-rest-api-with-an-oauth-app#registering-your-app"
+    "docs_reference_titles": [
+      "Authenticating to the REST API with an OAuth app"
+    ]
   },
   {
     "action": "oauth_application.remove_client_secret",
@@ -4831,12 +5375,15 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
+      "created_at",
       "oauth_application",
       "oauth_application_id",
-      "operation_type",
-      "created_at"
+      "operation_type"
     ],
-    "docs_reference_titles": "/apps/oauth-apps/building-oauth-apps/authenticating-to-the-rest-api-with-an-oauth-app#registering-your-app"
+    "docs_reference_titles": [
+      "Authenticating to the REST API with an OAuth app"
+    ]
   },
   {
     "action": "oauth_application.reset_secret",
@@ -4865,12 +5412,14 @@
       "user",
       "user_id",
       "user_agent",
-      "oauth_application",
-      "operation_type",
       "created_at",
-      "oauth_application_id"
+      "oauth_application",
+      "oauth_application_id",
+      "operation_type"
     ],
-    "docs_reference_titles": "/apps/oauth-apps/building-oauth-apps/authenticating-to-the-rest-api-with-an-oauth-app#registering-your-app"
+    "docs_reference_titles": [
+      "Authenticating to the REST API with an OAuth app"
+    ]
   },
   {
     "action": "oauth_application.revoke_all_tokens",
@@ -4899,12 +5448,15 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
+      "created_at",
       "oauth_application",
       "oauth_application_id",
-      "operation_type",
-      "created_at"
+      "operation_type"
     ],
-    "docs_reference_titles": "/apps/oauth-apps/building-oauth-apps/authenticating-to-the-rest-api-with-an-oauth-app#registering-your-app"
+    "docs_reference_titles": [
+      "Authenticating to the REST API with an OAuth app"
+    ]
   },
   {
     "action": "oauth_application.revoke_tokens",
@@ -4933,12 +5485,15 @@
       "user",
       "user_id",
       "user_agent",
-      "oauth_application_id",
-      "oauth_application",
+      "actor_is_bot",
       "created_at",
+      "oauth_application",
+      "oauth_application_id",
       "operation_type"
     ],
-    "docs_reference_titles": "/apps/oauth-apps/building-oauth-apps/authenticating-to-the-rest-api-with-an-oauth-app#registering-your-app"
+    "docs_reference_titles": [
+      "Authenticating to the REST API with an OAuth app"
+    ]
   },
   {
     "action": "oauth_application.transfer",
@@ -4967,12 +5522,15 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
+      "actor_is_bot",
       "created_at",
       "oauth_application",
-      "oauth_application_id"
+      "oauth_application_id",
+      "operation_type"
     ],
-    "docs_reference_titles": "/apps/oauth-apps/building-oauth-apps/authenticating-to-the-rest-api-with-an-oauth-app#registering-your-app"
+    "docs_reference_titles": [
+      "Authenticating to the REST API with an OAuth app"
+    ]
   },
   {
     "action": "oauth_authorization.create",
@@ -5001,12 +5559,18 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
-      "created_at",
       "actor_is_bot",
-      "oauth_application_name"
+      "created_at",
+      "integration",
+      "oauth_application_id",
+      "oauth_application_name",
+      "operation_type",
+      "topic",
+      "user_programmatic_access_name"
     ],
-    "docs_reference_titles": "/apps/oauth-apps/using-oauth-apps/authorizing-oauth-apps"
+    "docs_reference_titles": [
+      "Authorizing OAuth apps"
+    ]
   },
   {
     "action": "oauth_authorization.destroy",
@@ -5035,13 +5599,19 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
       "explanation",
-      "actor_is_bot",
-      "oauth_application_name"
+      "integration",
+      "oauth_application_id",
+      "oauth_application_name",
+      "operation_type",
+      "user_programmatic_access_name"
     ],
-    "docs_reference_titles": "Reviewing and revoking authorization of GitHub Apps"
+    "docs_reference_titles": [
+      "Reviewing and revoking authorization of GitHub Apps"
+    ]
   },
   {
     "action": "oauth_authorization.update",
@@ -5070,12 +5640,16 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
-      "created_at",
       "actor_is_bot",
-      "oauth_application_name"
+      "created_at",
+      "integration",
+      "oauth_application_name",
+      "operation_type",
+      "topic"
     ],
-    "docs_reference_titles": "/apps/oauth-apps/using-oauth-apps/authorizing-oauth-apps"
+    "docs_reference_titles": [
+      "Authorizing OAuth apps"
+    ]
   },
   {
     "action": "org.add_member",
@@ -5104,10 +5678,14 @@
       "user",
       "user_id",
       "user_agent",
-      "permission",
-      "operation_type",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "actor_is_bot"
+      "invitation_id",
+      "oauth_application_id",
+      "operation_type",
+      "permission",
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -5137,12 +5715,14 @@
       "user",
       "user_id",
       "user_agent",
-      "inviter",
-      "public_repo",
-      "permission",
-      "invitee",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "invitee",
+      "inviter",
+      "oauth_application_id",
+      "operation_type",
+      "permission",
+      "public_repo"
     ]
   },
   {
@@ -5172,8 +5752,12 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_agent",
+      "actor_is_bot",
+      "created_at",
+      "oauth_application_id",
       "operation_type",
-      "created_at"
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -5203,8 +5787,10 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
-      "created_at"
+      "actor_is_bot",
+      "created_at",
+      "oauth_application_id",
+      "operation_type"
     ]
   },
   {
@@ -5234,8 +5820,12 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_agent",
+      "actor_is_bot",
+      "created_at",
+      "oauth_application_id",
       "operation_type",
-      "created_at"
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -5265,8 +5855,11 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
-      "created_at"
+      "actor_is_agent",
+      "actor_is_bot",
+      "created_at",
+      "oauth_application_id",
+      "operation_type"
     ]
   },
   {
@@ -5296,8 +5889,12 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "oauth_application_id",
+      "operation_type",
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -5327,14 +5924,14 @@
       "user",
       "user_id",
       "user_agent",
-      "query",
-      "filename",
-      "requested_at",
-      "start_date",
-      "end_date",
+      "actor_is_bot",
       "created_at",
+      "end_date",
+      "filename",
       "operation_type",
-      "actor_is_bot"
+      "query",
+      "requested_at",
+      "start_date"
     ]
   },
   {
@@ -5364,12 +5961,12 @@
       "user",
       "user_id",
       "user_agent",
-      "query",
-      "filename",
-      "requested_at",
+      "actor_is_bot",
       "created_at",
+      "filename",
       "operation_type",
-      "actor_is_bot"
+      "query",
+      "requested_at"
     ]
   },
   {
@@ -5399,14 +5996,14 @@
       "user",
       "user_id",
       "user_agent",
-      "query",
-      "filename",
-      "requested_at",
-      "start_date",
-      "end_date",
+      "actor_is_bot",
       "created_at",
+      "end_date",
+      "filename",
       "operation_type",
-      "actor_is_bot"
+      "query",
+      "requested_at",
+      "start_date"
     ]
   },
   {
@@ -5436,12 +6033,12 @@
       "user",
       "user_id",
       "user_agent",
-      "query",
-      "filename",
-      "requested_at",
+      "actor_is_bot",
       "created_at",
+      "filename",
       "operation_type",
-      "actor_is_bot"
+      "query",
+      "requested_at"
     ]
   },
   {
@@ -5471,11 +6068,16 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
+      "oauth_application_id",
       "operation_type",
-      "actor_is_bot"
+      "user_programmatic_access_name"
     ],
-    "docs_reference_titles": "/organizations/managing-organization-settings/managing-github-actions-settings-for-your-organization"
+    "docs_reference_titles": [
+      "/organizations/managing-organization-settings/managing-github-actions-settings-for-your-organization"
+    ]
   },
   {
     "action": "org.set_actions_cache_storage_policy",
@@ -5504,11 +6106,16 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
+      "oauth_application_id",
       "operation_type",
-      "actor_is_bot"
+      "user_programmatic_access_name"
     ],
-    "docs_reference_titles": "/organizations/managing-organization-settings/managing-github-actions-settings-for-your-organization"
+    "docs_reference_titles": [
+      "/organizations/managing-organization-settings/managing-github-actions-settings-for-your-organization"
+    ]
   },
   {
     "action": "org.set_actions_fork_pr_approvals_policy",
@@ -5537,11 +6144,17 @@
       "user",
       "user_id",
       "user_agent",
-      "policy",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "oauth_application_id",
+      "operation_type",
+      "policy",
+      "user_programmatic_access_name"
     ],
-    "docs_reference_titles": "/organizations/managing-organization-settings/disabling-or-limiting-github-actions-for-your-organization#requiring-approval-for-workflows-from-public-forks"
+    "docs_reference_titles": [
+      "Disabling or limiting GitHub Actions for your organization"
+    ]
   },
   {
     "action": "org.set_actions_private_fork_pr_approvals_policy",
@@ -5570,11 +6183,17 @@
       "user",
       "user_id",
       "user_agent",
-      "policy",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "oauth_application_id",
+      "operation_type",
+      "policy",
+      "user_programmatic_access_name"
     ],
-    "docs_reference_titles": "/organizations/managing-organization-settings/disabling-or-limiting-github-actions-for-your-organization#enabling-workflows-for-private-repository-forks"
+    "docs_reference_titles": [
+      "Disabling or limiting GitHub Actions for your organization"
+    ]
   },
   {
     "action": "org.set_actions_retention_limit",
@@ -5603,11 +6222,17 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_agent",
+      "actor_is_bot",
+      "created_at",
       "limit",
+      "oauth_application_id",
       "operation_type",
-      "created_at"
+      "user_programmatic_access_name"
     ],
-    "docs_reference_titles": "/organizations/managing-organization-settings/configuring-the-retention-period-for-github-actions-artifacts-and-logs-in-your-organization"
+    "docs_reference_titles": [
+      "Configuring the retention period for checks, workflow runs, commit statuses, artifacts, and logs in your organization"
+    ]
   },
   {
     "action": "org.set_default_workflow_permissions",
@@ -5636,10 +6261,17 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "default_workflow_permissions_value",
+      "oauth_application_id",
+      "operation_type",
+      "user_programmatic_access_name"
     ],
-    "docs_reference_titles": "/organizations/managing-organization-settings/disabling-or-limiting-github-actions-for-your-organization#setting-the-permissions-of-the-github_token-for-your-organization"
+    "docs_reference_titles": [
+      "Disabling or limiting GitHub Actions for your organization"
+    ]
   },
   {
     "action": "org.set_fork_pr_workflows_policy",
@@ -5668,11 +6300,17 @@
       "user",
       "user_id",
       "user_agent",
-      "policy",
+      "actor_is_agent",
+      "actor_is_bot",
+      "created_at",
+      "oauth_application_id",
       "operation_type",
-      "created_at"
+      "policy",
+      "user_programmatic_access_name"
     ],
-    "docs_reference_titles": "/organizations/managing-organization-settings/disabling-or-limiting-github-actions-for-your-organization#enabling-workflows-for-private-repository-forks"
+    "docs_reference_titles": [
+      "Disabling or limiting GitHub Actions for your organization"
+    ]
   },
   {
     "action": "org.set_workflow_permission_can_approve_pr",
@@ -5701,10 +6339,17 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "oauth_application_id",
+      "operation_type",
+      "user_programmatic_access_name",
+      "workflow_permission_can_approve_pr_value"
     ],
-    "docs_reference_titles": "/organizations/managing-organization-settings/disabling-or-limiting-github-actions-for-your-organization#preventing-github-actions-from-creating-or-approving-pull-requests"
+    "docs_reference_titles": [
+      "Disabling or limiting GitHub Actions for your organization"
+    ]
   },
   {
     "action": "org.update_member",
@@ -5733,10 +6378,14 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
+      "oauth_application_id",
       "old_permission",
+      "operation_type",
       "permission",
-      "operation_type"
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -5766,10 +6415,14 @@
       "user",
       "user_id",
       "user_agent",
-      "permission",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "visibility",
-      "operation_type"
+      "oauth_application_id",
+      "operation_type",
+      "permission",
+      "user_programmatic_access_name",
+      "visibility"
     ]
   },
   {
@@ -5799,11 +6452,14 @@
       "user",
       "user_id",
       "user_agent",
-      "permission",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "operation_type",
+      "permission"
     ],
-    "docs_reference_titles": "Setting permissions for adding outside collaborators"
+    "docs_reference_titles": [
+      "Setting permissions for adding outside collaborators"
+    ]
   },
   {
     "action": "pages_protected_domain.create",
@@ -5832,14 +6488,17 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
+      "created_at",
+      "domain",
+      "operation_type",
       "owner",
       "owner_type",
-      "domain",
-      "state",
-      "created_at",
-      "operation_type"
+      "state"
     ],
-    "docs_reference_titles": "/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages"
+    "docs_reference_titles": [
+      "Verifying your custom domain for GitHub Pages"
+    ]
   },
   {
     "action": "pages_protected_domain.delete",
@@ -5868,14 +6527,17 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
+      "created_at",
+      "domain",
+      "operation_type",
       "owner",
       "owner_type",
-      "domain",
-      "state",
-      "created_at",
-      "operation_type"
+      "state"
     ],
-    "docs_reference_titles": "/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages"
+    "docs_reference_titles": [
+      "Verifying your custom domain for GitHub Pages"
+    ]
   },
   {
     "action": "pages_protected_domain.verify",
@@ -5904,14 +6566,17 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
+      "created_at",
+      "domain",
+      "operation_type",
       "owner",
       "owner_type",
-      "domain",
-      "state",
-      "created_at",
-      "operation_type"
+      "state"
     ],
-    "docs_reference_titles": "/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages"
+    "docs_reference_titles": [
+      "Verifying your custom domain for GitHub Pages"
+    ]
   },
   {
     "action": "passkey.register",
@@ -5940,8 +6605,9 @@
       "user",
       "user_id",
       "user_agent",
-      "nickname",
+      "actor_is_bot",
       "created_at",
+      "nickname",
       "operation_type"
     ]
   },
@@ -5972,8 +6638,9 @@
       "user",
       "user_id",
       "user_agent",
-      "nickname",
+      "actor_is_bot",
       "created_at",
+      "nickname",
       "operation_type"
     ]
   },
@@ -6004,8 +6671,10 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
-      "created_at"
+      "actor_is_bot",
+      "created_at",
+      "oauth_application_id",
+      "operation_type"
     ]
   },
   {
@@ -6035,7 +6704,9 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
       "created_at",
+      "oauth_application_id",
       "operation_type"
     ]
   },
@@ -6066,8 +6737,9 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
-      "created_at"
+      "actor_is_bot",
+      "created_at",
+      "operation_type"
     ]
   },
   {
@@ -6097,13 +6769,18 @@
       "user",
       "user_id",
       "user_agent",
-      "user_programmatic_access_id",
-      "user_programmatic_access_name",
-      "repository_selection",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "operation_type",
+      "repositories",
+      "repository_selection",
+      "user_programmatic_access_id",
+      "user_programmatic_access_name"
     ],
-    "docs_reference_titles": "/organizations/managing-programmatic-access-to-your-organization/managing-requests-for-personal-access-tokens-in-your-organization"
+    "docs_reference_titles": [
+      "Managing requests for personal access tokens in your organization"
+    ]
   },
   {
     "action": "personal_access_token.access_revoked",
@@ -6132,13 +6809,19 @@
       "user",
       "user_id",
       "user_agent",
-      "user_programmatic_access_id",
-      "user_programmatic_access_name",
-      "repository_selection",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "oauth_application_id",
+      "operation_type",
+      "repositories",
+      "repository_selection",
+      "user_programmatic_access_id",
+      "user_programmatic_access_name"
     ],
-    "docs_reference_titles": "/organizations/managing-programmatic-access-to-your-organization/reviewing-and-revoking-personal-access-tokens-in-your-organization"
+    "docs_reference_titles": [
+      "Reviewing and revoking personal access tokens in your organization"
+    ]
   },
   {
     "action": "personal_access_token.create",
@@ -6167,10 +6850,11 @@
       "user",
       "user_id",
       "user_agent",
-      "user_programmatic_access_name",
-      "repository_selection",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "operation_type",
+      "repository_selection",
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -6200,9 +6884,10 @@
       "user",
       "user_id",
       "user_agent",
-      "user_programmatic_access_name",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "operation_type",
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -6232,11 +6917,14 @@
       "user",
       "user_id",
       "user_agent",
-      "user_programmatic_access_name",
       "created_at",
-      "operation_type"
+      "explanation",
+      "operation_type",
+      "user_programmatic_access_name"
     ],
-    "docs_reference_titles": "/code-security/getting-started/github-security-features#secret-scanning-alerts-for-users"
+    "docs_reference_titles": [
+      "GitHub security features"
+    ]
   },
   {
     "action": "personal_access_token.destroy",
@@ -6265,10 +6953,12 @@
       "user",
       "user_id",
       "user_agent",
-      "user_programmatic_access_name",
-      "explanation",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "explanation",
+      "oauth_application_id",
+      "operation_type",
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -6298,10 +6988,11 @@
       "user",
       "user_id",
       "user_agent",
-      "user_programmatic_access_name",
-      "repository_selection",
+      "actor_is_bot",
       "created_at",
       "operation_type",
+      "repository_selection",
+      "user_programmatic_access_name",
       "user_programmatic_access_request_id"
     ]
   },
@@ -6332,14 +7023,18 @@
       "user",
       "user_id",
       "user_agent",
-      "user_programmatic_access_id",
-      "user_programmatic_access_name",
-      "repository_selection",
+      "actor_is_bot",
       "created_at",
       "operation_type",
+      "repositories",
+      "repository_selection",
+      "user_programmatic_access_id",
+      "user_programmatic_access_name",
       "user_programmatic_access_request_id"
     ],
-    "docs_reference_titles": "/organizations/managing-programmatic-access-to-your-organization/managing-requests-for-personal-access-tokens-in-your-organization"
+    "docs_reference_titles": [
+      "Managing requests for personal access tokens in your organization"
+    ]
   },
   {
     "action": "personal_access_token.request_denied",
@@ -6368,13 +7063,17 @@
       "user",
       "user_id",
       "user_agent",
-      "user_programmatic_access_name",
-      "repository_selection",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
       "operation_type",
+      "repository_selection",
+      "user_programmatic_access_name",
       "user_programmatic_access_request_id"
     ],
-    "docs_reference_titles": "/organizations/managing-programmatic-access-to-your-organization/managing-requests-for-personal-access-tokens-in-your-organization"
+    "docs_reference_titles": [
+      "Managing requests for personal access tokens in your organization"
+    ]
   },
   {
     "action": "personal_access_token.update",
@@ -6403,12 +7102,16 @@
       "user",
       "user_id",
       "user_agent",
-      "user_programmatic_access_name",
-      "repository_selection",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "operation_type",
+      "pat_field_changed",
+      "repository_selection",
+      "user_programmatic_access_name"
     ],
-    "docs_reference_titles": "/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#fine-grained-personal-access-tokens"
+    "docs_reference_titles": [
+      "Managing your personal access tokens"
+    ]
   },
   {
     "action": "premium_runner.create",
@@ -6437,10 +7140,10 @@
       "user",
       "user_id",
       "user_agent",
-      "name",
-      "runner_group_id",
       "created_at",
-      "operation_type"
+      "name",
+      "operation_type",
+      "runner_group_id"
     ]
   },
   {
@@ -6501,10 +7204,10 @@
       "user",
       "user_id",
       "user_agent",
-      "name",
-      "runner_group_id",
       "created_at",
-      "operation_type"
+      "name",
+      "operation_type",
+      "runner_group_id"
     ]
   },
   {
@@ -6658,11 +7361,19 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
       "created_at",
+      "integration",
+      "marketplace_listing",
+      "oauth_application",
+      "oauth_application_id",
+      "operation_type",
       "owner",
-      "operation_type"
+      "team"
     ],
-    "docs_reference_titles": "Personalize your profile"
+    "docs_reference_titles": [
+      "Personalize your profile"
+    ]
   },
   {
     "action": "project.access",
@@ -6691,8 +7402,8 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
-      "created_at"
+      "created_at",
+      "operation_type"
     ]
   },
   {
@@ -6722,12 +7433,20 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
+      "oauth_application_id",
+      "operation_type",
       "project_id",
-      "project_kind"
+      "project_kind",
+      "project_name",
+      "public_project",
+      "user_programmatic_access_name"
     ],
-    "docs_reference_titles": "Closing a project (classic)"
+    "docs_reference_titles": [
+      "Planning and tracking with Projects"
+    ]
   },
   {
     "action": "project_collaborator.add",
@@ -6756,15 +7475,16 @@
       "user",
       "user_id",
       "user_agent",
-      "collaborator_type",
-      "collaborator",
-      "created_at",
-      "operation_type",
       "actor_is_bot",
-      "public_project",
+      "collaborator",
+      "collaborator_type",
+      "created_at",
+      "old_project_role",
+      "operation_type",
+      "project_id",
       "project_name",
       "project_role",
-      "old_project_role"
+      "public_project"
     ]
   },
   {
@@ -6794,10 +7514,16 @@
       "user",
       "user_id",
       "user_agent",
-      "collaborator_type",
+      "actor_is_bot",
       "collaborator",
+      "collaborator_type",
       "created_at",
-      "operation_type"
+      "old_project_role",
+      "operation_type",
+      "project_id",
+      "project_name",
+      "project_role",
+      "public_project"
     ]
   },
   {
@@ -6827,15 +7553,16 @@
       "user",
       "user_id",
       "user_agent",
-      "public_project",
-      "project_name",
-      "collaborator_type",
-      "project_role",
-      "old_project_role",
-      "project_id",
+      "actor_is_bot",
       "collaborator",
+      "collaborator_type",
       "created_at",
-      "operation_type"
+      "old_project_role",
+      "operation_type",
+      "project_id",
+      "project_name",
+      "project_role",
+      "public_project"
     ]
   },
   {
@@ -6865,8 +7592,12 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_agent",
+      "actor_is_bot",
+      "created_at",
+      "oauth_application_id",
       "operation_type",
-      "created_at"
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -6896,8 +7627,9 @@
       "user",
       "user_id",
       "user_agent",
+      "created_at",
       "operation_type",
-      "created_at"
+      "public_repo"
     ]
   },
   {
@@ -6927,10 +7659,16 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "oauth_application_id",
+      "operation_type",
+      "user_programmatic_access_name"
     ],
-    "docs_reference_titles": "/issues/planning-and-tracking-with-projects/understanding-fields"
+    "docs_reference_titles": [
+      "Understanding fields"
+    ]
   },
   {
     "action": "project_field.delete",
@@ -6959,10 +7697,17 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "oauth_application_id",
+      "operation_type",
+      "topic",
+      "user_programmatic_access_name"
     ],
-    "docs_reference_titles": "/issues/planning-and-tracking-with-projects/understanding-fields/deleting-custom-fields"
+    "docs_reference_titles": [
+      "Deleting custom fields"
+    ]
   },
   {
     "action": "project.link",
@@ -6991,8 +7736,8 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
-      "created_at"
+      "created_at",
+      "operation_type"
     ]
   },
   {
@@ -7022,13 +7767,20 @@
       "user",
       "user_id",
       "user_agent",
-      "project_id",
-      "operation_type",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
+      "oauth_application_id",
+      "operation_type",
+      "project_id",
       "project_kind",
-      "project_name"
+      "project_name",
+      "public_project",
+      "user_programmatic_access_name"
     ],
-    "docs_reference_titles": "Reopening a closed project (classic)"
+    "docs_reference_titles": [
+      "Planning and tracking with Projects"
+    ]
   },
   {
     "action": "project.rename",
@@ -7089,8 +7841,8 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
-      "created_at"
+      "created_at",
+      "operation_type"
     ]
   },
   {
@@ -7120,8 +7872,9 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
-      "created_at"
+      "actor_is_bot",
+      "created_at",
+      "operation_type"
     ]
   },
   {
@@ -7183,8 +7936,12 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_agent",
+      "actor_is_bot",
+      "created_at",
+      "oauth_application_id",
       "operation_type",
-      "created_at"
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -7214,10 +7971,16 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "oauth_application_id",
+      "operation_type",
+      "user_programmatic_access_name"
     ],
-    "docs_reference_titles": "/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/managing-your-views"
+    "docs_reference_titles": [
+      "Managing your views"
+    ]
   },
   {
     "action": "project_view.delete",
@@ -7246,10 +8009,16 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "oauth_application_id",
+      "operation_type",
+      "user_programmatic_access_name"
     ],
-    "docs_reference_titles": "/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/managing-your-views"
+    "docs_reference_titles": [
+      "Managing your views"
+    ]
   },
   {
     "action": "project.visibility_private",
@@ -7278,11 +8047,15 @@
       "user",
       "user_id",
       "user_agent",
-      "project_id",
+      "actor_is_bot",
       "created_at",
+      "oauth_application_id",
       "operation_type",
+      "project_id",
       "project_kind",
-      "project_name"
+      "project_name",
+      "public_project",
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -7312,11 +8085,15 @@
       "user",
       "user_id",
       "user_agent",
-      "project_id",
+      "actor_is_bot",
       "created_at",
+      "oauth_application_id",
       "operation_type",
+      "project_id",
       "project_kind",
-      "project_name"
+      "project_name",
+      "public_project",
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -7346,13 +8123,19 @@
       "user",
       "user_id",
       "user_agent",
-      "name",
-      "merge_queue_enforcement_level",
-      "public_repo",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "merge_queue_enforcement_level",
+      "name",
+      "oauth_application_id",
+      "operation_type",
+      "public_repo",
+      "user_programmatic_access_name"
     ],
-    "docs_reference_titles": "/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches#require-merge-queue"
+    "docs_reference_titles": [
+      "About protected branches"
+    ]
   },
   {
     "action": "public_key.create",
@@ -7381,14 +8164,21 @@
       "user",
       "user_id",
       "user_agent",
-      "read_only",
-      "operation_type",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "key",
       "fingerprint",
-      "title"
+      "key",
+      "oauth_application_id",
+      "operation_type",
+      "public_repo",
+      "read_only",
+      "title",
+      "user_programmatic_access_name"
     ],
-    "docs_reference_titles": "/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account"
+    "docs_reference_titles": [
+      "Adding a new SSH key to your GitHub account"
+    ]
   },
   {
     "action": "public_key.delete",
@@ -7417,15 +8207,22 @@
       "user",
       "user_id",
       "user_agent",
-      "fingerprint",
-      "read_only",
+      "actor_is_agent",
+      "actor_is_bot",
+      "created_at",
       "explanation",
+      "fingerprint",
       "key",
+      "oauth_application_id",
       "operation_type",
+      "public_repo",
+      "read_only",
       "title",
-      "created_at"
+      "user_programmatic_access_name"
     ],
-    "docs_reference_titles": "/authentication/keeping-your-account-and-data-secure/reviewing-your-ssh-keys"
+    "docs_reference_titles": [
+      "Reviewing your SSH keys"
+    ]
   },
   {
     "action": "public_key.unverification_failure",
@@ -7454,14 +8251,17 @@
       "user",
       "user_id",
       "user_agent",
-      "title",
-      "key",
-      "fingerprint",
-      "read_only",
       "created_at",
-      "operation_type"
+      "fingerprint",
+      "key",
+      "operation_type",
+      "public_repo",
+      "read_only",
+      "title"
     ],
-    "docs_reference_titles": "/authentication/connecting-to-github-with-ssh/managing-deploy-keys#deploy-keys"
+    "docs_reference_titles": [
+      "Managing deploy keys"
+    ]
   },
   {
     "action": "public_key.unverify",
@@ -7491,14 +8291,17 @@
       "user_id",
       "user_agent",
       "created_at",
-      "operation_type",
-      "title",
-      "key",
-      "read_only",
       "explanation",
-      "fingerprint"
+      "fingerprint",
+      "key",
+      "operation_type",
+      "public_repo",
+      "read_only",
+      "title"
     ],
-    "docs_reference_titles": "/authentication/connecting-to-github-with-ssh/managing-deploy-keys#deploy-keys"
+    "docs_reference_titles": [
+      "Managing deploy keys"
+    ]
   },
   {
     "action": "public_key.update",
@@ -7527,14 +8330,21 @@
       "user",
       "user_id",
       "user_agent",
-      "key",
-      "fingerprint",
-      "read_only",
-      "operation_type",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "title"
+      "fingerprint",
+      "key",
+      "oauth_application_id",
+      "operation_type",
+      "public_repo",
+      "read_only",
+      "title",
+      "user_programmatic_access_name"
     ],
-    "docs_reference_titles": "/authentication/connecting-to-github-with-ssh/managing-deploy-keys#deploy-keys"
+    "docs_reference_titles": [
+      "Managing deploy keys"
+    ]
   },
   {
     "action": "public_key.verification_failure",
@@ -7563,15 +8373,21 @@
       "user",
       "user_id",
       "user_agent",
-      "key",
-      "fingerprint",
-      "oauth_application_id",
-      "title",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
+      "fingerprint",
+      "key",
+      "oauth_application_id",
+      "operation_type",
+      "public_repo",
       "read_only",
-      "operation_type"
+      "title",
+      "user_programmatic_access_name"
     ],
-    "docs_reference_titles": "/authentication/connecting-to-github-with-ssh/managing-deploy-keys#deploy-keys"
+    "docs_reference_titles": [
+      "Managing deploy keys"
+    ]
   },
   {
     "action": "public_key.verify",
@@ -7600,14 +8416,21 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "key",
       "fingerprint",
+      "key",
+      "oauth_application_id",
+      "operation_type",
+      "public_repo",
+      "read_only",
       "title",
-      "read_only"
+      "user_programmatic_access_name"
     ],
-    "docs_reference_titles": "/authentication/connecting-to-github-with-ssh/managing-deploy-keys#deploy-keys"
+    "docs_reference_titles": [
+      "Managing deploy keys"
+    ]
   },
   {
     "action": "repo.access",
@@ -7636,12 +8459,19 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "visibility",
-      "previous_visibility"
+      "oauth_application_id",
+      "operation_type",
+      "previous_visibility",
+      "public_repo",
+      "user_programmatic_access_name",
+      "visibility"
     ],
-    "docs_reference_titles": "/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/setting-repository-visibility"
+    "docs_reference_titles": [
+      "Setting repository visibility"
+    ]
   },
   {
     "action": "repo.actions_enabled",
@@ -7670,10 +8500,21 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "integration",
+      "name",
+      "oauth_application_id",
+      "operation_type",
+      "public_repo",
+      "repository_selection",
+      "topic",
+      "user_programmatic_access_name"
     ],
-    "docs_reference_titles": "organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/reviewing-the-audit-log-for-your-organization#using-the-audit-log-api"
+    "docs_reference_titles": [
+      "Reviewing the audit log for your organization"
+    ]
   },
   {
     "action": "repo.add_member",
@@ -7702,12 +8543,19 @@
       "user",
       "user_id",
       "user_agent",
-      "visibility",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
+      "oauth_application_id",
       "operation_type",
-      "oauth_application_id"
+      "permission",
+      "public_repo",
+      "user_programmatic_access_name",
+      "visibility"
     ],
-    "docs_reference_titles": "Inviting collaborators to a personal repository"
+    "docs_reference_titles": [
+      "Inviting collaborators to a personal repository"
+    ]
   },
   {
     "action": "repo.add_topic",
@@ -7736,11 +8584,18 @@
       "user",
       "user_id",
       "user_agent",
-      "topic",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "oauth_application_id",
+      "operation_type",
+      "public_repo",
+      "topic",
+      "user_programmatic_access_name"
     ],
-    "docs_reference_titles": "/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/classifying-your-repository-with-topics"
+    "docs_reference_titles": [
+      "Classifying your repository with topics"
+    ]
   },
   {
     "action": "repo.advanced_security_disabled",
@@ -7769,11 +8624,19 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "actor_is_bot"
+      "oauth_application_id",
+      "operation_type",
+      "public_repo",
+      "topic",
+      "user_programmatic_access_name",
+      "visibility"
     ],
-    "docs_reference_titles": "/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-security-and-analysis-settings-for-your-repository"
+    "docs_reference_titles": [
+      "Managing security and analysis settings for your repository"
+    ]
   },
   {
     "action": "repo.advanced_security_enabled",
@@ -7802,12 +8665,19 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
+      "oauth_application_id",
+      "operation_type",
       "public_repo",
-      "actor_is_bot"
+      "topic",
+      "user_programmatic_access_name",
+      "visibility"
     ],
-    "docs_reference_titles": "/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-security-and-analysis-settings-for-your-repository"
+    "docs_reference_titles": [
+      "Managing security and analysis settings for your repository"
+    ]
   },
   {
     "action": "repo.archived",
@@ -7836,11 +8706,18 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
+      "oauth_application_id",
       "operation_type",
+      "public_repo",
+      "user_programmatic_access_name",
       "visibility"
     ],
-    "docs_reference_titles": "/repositories/archiving-a-github-repository"
+    "docs_reference_titles": [
+      "Archiving a GitHub repository"
+    ]
   },
   {
     "action": "repo.change_merge_setting",
@@ -7869,11 +8746,14 @@
       "user",
       "user_id",
       "user_agent",
-      "oauth_application_id",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
+      "oauth_application_id",
       "operation_type",
       "public_repo",
-      "actor_is_bot"
+      "user_programmatic_access_name",
+      "visibility"
     ]
   },
   {
@@ -7903,14 +8783,19 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_agent",
+      "actor_is_bot",
+      "category",
+      "created_at",
       "oauth_application_id",
       "operation_type",
-      "created_at",
       "public_repo",
       "tool",
-      "category"
+      "user_programmatic_access_name"
     ],
-    "docs_reference_titles": "/rest/code-scanning#delete-a-code-scanning-analysis-from-a-repository"
+    "docs_reference_titles": [
+      "REST API endpoints for code scanning"
+    ]
   },
   {
     "action": "repo.code_scanning_configuration_for_branch_deleted",
@@ -7939,14 +8824,17 @@
       "user",
       "user_id",
       "user_agent",
-      "tool",
+      "actor_is_bot",
       "branch",
       "category",
-      "public_repo",
       "created_at",
-      "operation_type"
+      "operation_type",
+      "public_repo",
+      "tool"
     ],
-    "docs_reference_titles": "Resolving code scanning alerts"
+    "docs_reference_titles": [
+      "Resolving code scanning alerts"
+    ]
   },
   {
     "action": "repo.config.disable_collaborators_only",
@@ -7975,10 +8863,17 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "oauth_application_id",
+      "operation_type",
+      "public_repo",
+      "topic",
+      "user_programmatic_access_name"
     ],
-    "docs_reference_titles": "/communities/moderating-comments-and-conversations/limiting-interactions-in-your-repository"
+    "docs_reference_titles": [
+      "Limiting interactions in your repository"
+    ]
   },
   {
     "action": "repo.config.disable_contributors_only",
@@ -8007,10 +8902,16 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
+      "created_at",
+      "oauth_application_id",
       "operation_type",
-      "created_at"
+      "public_repo",
+      "topic"
     ],
-    "docs_reference_titles": "/communities/moderating-comments-and-conversations/limiting-interactions-in-your-repository"
+    "docs_reference_titles": [
+      "Limiting interactions in your repository"
+    ]
   },
   {
     "action": "repo.config.disable_sockpuppet_disallowed",
@@ -8039,10 +8940,17 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "oauth_application_id",
+      "operation_type",
+      "public_repo",
+      "topic",
+      "user_programmatic_access_name"
     ],
-    "docs_reference_titles": "/communities/moderating-comments-and-conversations/limiting-interactions-in-your-repository"
+    "docs_reference_titles": [
+      "Limiting interactions in your repository"
+    ]
   },
   {
     "action": "repo.config.enable_collaborators_only",
@@ -8071,11 +8979,17 @@
       "user",
       "user_id",
       "user_agent",
-      "oauth_application_id",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "oauth_application_id",
+      "operation_type",
+      "public_repo",
+      "user_programmatic_access_name"
     ],
-    "docs_reference_titles": "/communities/moderating-comments-and-conversations/limiting-interactions-in-your-repository"
+    "docs_reference_titles": [
+      "Limiting interactions in your repository"
+    ]
   },
   {
     "action": "repo.config.enable_contributors_only",
@@ -8104,10 +9018,15 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
+      "created_at",
+      "oauth_application_id",
       "operation_type",
-      "created_at"
+      "public_repo"
     ],
-    "docs_reference_titles": "/communities/moderating-comments-and-conversations/limiting-interactions-in-your-repository"
+    "docs_reference_titles": [
+      "Limiting interactions in your repository"
+    ]
   },
   {
     "action": "repo.config.enable_sockpuppet_disallowed",
@@ -8136,10 +9055,16 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
+      "created_at",
+      "oauth_application_id",
       "operation_type",
-      "created_at"
+      "public_repo",
+      "user_programmatic_access_name"
     ],
-    "docs_reference_titles": "/communities/moderating-comments-and-conversations/limiting-interactions-in-your-repository"
+    "docs_reference_titles": [
+      "Limiting interactions in your repository"
+    ]
   },
   {
     "action": "repo.configure_self_hosted_jit_runner",
@@ -8168,12 +9093,17 @@
       "user",
       "user_id",
       "user_agent",
-      "oauth_application_id",
-      "public_repo",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "oauth_application_id",
+      "operation_type",
+      "public_repo",
+      "user_programmatic_access_name"
     ],
-    "docs_reference_titles": "/rest/actions/self-hosted-runners#create-configuration-for-a-just-in-time-runner-for-a-repository"
+    "docs_reference_titles": [
+      "REST API endpoints for self-hosted runners"
+    ]
   },
   {
     "action": "repo.create",
@@ -8202,16 +9132,20 @@
       "user",
       "user_id",
       "user_agent",
-      "visibility",
-      "operation_type",
-      "request_category",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
       "oauth_application_id",
-      "request_method",
+      "operation_type",
       "public_repo",
-      "actor_is_bot"
+      "request_category",
+      "request_method",
+      "user_programmatic_access_name",
+      "visibility"
     ],
-    "docs_reference_titles": "/repositories/creating-and-managing-repositories/creating-a-new-repository"
+    "docs_reference_titles": [
+      "Creating a new repository"
+    ]
   },
   {
     "action": "repo.create_actions_secret",
@@ -8240,11 +9174,19 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_agent",
+      "actor_is_bot",
+      "created_at",
       "key",
+      "oauth_application_id",
       "operation_type",
-      "created_at"
+      "public_repo",
+      "user_programmatic_access_name",
+      "visibility"
     ],
-    "docs_reference_titles": "Using secrets in GitHub Actions"
+    "docs_reference_titles": [
+      "Using secrets in GitHub Actions"
+    ]
   },
   {
     "action": "repo.create_actions_variable",
@@ -8273,13 +9215,19 @@
       "user",
       "user_id",
       "user_agent",
-      "key",
-      "visibility",
-      "public_repo",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "key",
+      "oauth_application_id",
+      "operation_type",
+      "public_repo",
+      "user_programmatic_access_name",
+      "visibility"
     ],
-    "docs_reference_titles": "Store information in variables"
+    "docs_reference_titles": [
+      "Store information in variables"
+    ]
   },
   {
     "action": "repo.create_integration_secret",
@@ -8308,12 +9256,16 @@
       "user",
       "user_id",
       "user_agent",
-      "key",
-      "visibility",
-      "integration",
-      "operation_type",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "public_repo"
+      "integration",
+      "key",
+      "oauth_application_id",
+      "operation_type",
+      "public_repo",
+      "user_programmatic_access_name",
+      "visibility"
     ]
   },
   {
@@ -8343,15 +9295,20 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
-      "request_category",
-      "visibility",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "request_method",
       "oauth_application_id",
-      "actor_is_bot"
+      "operation_type",
+      "public_repo",
+      "request_category",
+      "request_method",
+      "user_programmatic_access_name",
+      "visibility"
     ],
-    "docs_reference_titles": "/repositories/creating-and-managing-repositories/deleting-a-repository"
+    "docs_reference_titles": [
+      "Deleting a repository"
+    ]
   },
   {
     "action": "repo.pages_cname",
@@ -8380,11 +9337,17 @@
       "user",
       "user_id",
       "user_agent",
-      "visibility",
+      "actor_is_agent",
+      "actor_is_bot",
       "cname",
       "created_at",
+      "oauth_application_id",
+      "old_cname",
       "operation_type",
-      "old_cname"
+      "public_repo",
+      "topic",
+      "user_programmatic_access_name",
+      "visibility"
     ]
   },
   {
@@ -8414,9 +9377,15 @@
       "user",
       "user_id",
       "user_agent",
-      "visibility",
+      "actor_is_agent",
+      "actor_is_bot",
+      "created_at",
+      "oauth_application_id",
       "operation_type",
-      "created_at"
+      "public_repo",
+      "topic",
+      "user_programmatic_access_name",
+      "visibility"
     ]
   },
   {
@@ -8446,9 +9415,15 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "visibility",
-      "operation_type"
+      "oauth_application_id",
+      "operation_type",
+      "public_repo",
+      "topic",
+      "user_programmatic_access_name",
+      "visibility"
     ]
   },
   {
@@ -8478,9 +9453,15 @@
       "user",
       "user_id",
       "user_agent",
-      "visibility",
+      "actor_is_agent",
+      "actor_is_bot",
+      "created_at",
+      "oauth_application_id",
       "operation_type",
-      "created_at"
+      "public_repo",
+      "topic",
+      "user_programmatic_access_name",
+      "visibility"
     ]
   },
   {
@@ -8510,9 +9491,15 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "visibility",
-      "operation_type"
+      "oauth_application_id",
+      "operation_type",
+      "public_repo",
+      "topic",
+      "user_programmatic_access_name",
+      "visibility"
     ]
   },
   {
@@ -8542,9 +9529,15 @@
       "user",
       "user_id",
       "user_agent",
-      "visibility",
+      "actor_is_agent",
+      "actor_is_bot",
+      "created_at",
+      "oauth_application_id",
       "operation_type",
-      "created_at"
+      "public_repo",
+      "topic",
+      "user_programmatic_access_name",
+      "visibility"
     ]
   },
   {
@@ -8574,9 +9567,15 @@
       "user",
       "user_id",
       "user_agent",
-      "visibility",
+      "actor_is_agent",
+      "actor_is_bot",
+      "created_at",
+      "oauth_application_id",
       "operation_type",
-      "created_at"
+      "public_repo",
+      "topic",
+      "user_programmatic_access_name",
+      "visibility"
     ]
   },
   {
@@ -8606,10 +9605,12 @@
       "user",
       "user_id",
       "user_agent",
-      "visibility",
-      "public_repo",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "oauth_application_id",
+      "operation_type",
+      "public_repo",
+      "visibility"
     ]
   },
   {
@@ -8639,10 +9640,14 @@
       "user",
       "user_id",
       "user_agent",
-      "visibility",
-      "public_repo",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "oauth_application_id",
+      "operation_type",
+      "public_repo",
+      "user_programmatic_access_name",
+      "visibility"
     ]
   },
   {
@@ -8672,9 +9677,15 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_agent",
+      "actor_is_bot",
+      "created_at",
+      "oauth_application_id",
       "operation_type",
-      "visibility",
-      "created_at"
+      "public_repo",
+      "topic",
+      "user_programmatic_access_name",
+      "visibility"
     ]
   },
   {
@@ -8704,10 +9715,15 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_agent",
+      "actor_is_bot",
+      "created_at",
       "operation_type",
-      "created_at"
+      "public_repo"
     ],
-    "docs_reference_titles": "Adding self-hosted runners"
+    "docs_reference_titles": [
+      "Adding self-hosted runners"
+    ]
   },
   {
     "action": "repo.remove_actions_secret",
@@ -8736,11 +9752,18 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_agent",
+      "actor_is_bot",
+      "created_at",
       "key",
+      "oauth_application_id",
       "operation_type",
-      "created_at"
+      "public_repo",
+      "user_programmatic_access_name"
     ],
-    "docs_reference_titles": "Using secrets in GitHub Actions"
+    "docs_reference_titles": [
+      "Using secrets in GitHub Actions"
+    ]
   },
   {
     "action": "repo.remove_actions_variable",
@@ -8769,12 +9792,18 @@
       "user",
       "user_id",
       "user_agent",
-      "key",
-      "public_repo",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "key",
+      "oauth_application_id",
+      "operation_type",
+      "public_repo",
+      "user_programmatic_access_name"
     ],
-    "docs_reference_titles": "Store information in variables"
+    "docs_reference_titles": [
+      "Store information in variables"
+    ]
   },
   {
     "action": "repo.remove_integration_secret",
@@ -8803,11 +9832,15 @@
       "user",
       "user_id",
       "user_agent",
-      "key",
-      "integration",
-      "operation_type",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "public_repo"
+      "integration",
+      "key",
+      "oauth_application_id",
+      "operation_type",
+      "public_repo",
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -8837,11 +9870,18 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
+      "oauth_application_id",
       "operation_type",
+      "public_repo",
+      "user_programmatic_access_name",
       "visibility"
     ],
-    "docs_reference_titles": "Removing a collaborator from a personal repository"
+    "docs_reference_titles": [
+      "Removing a collaborator from a personal repository"
+    ]
   },
   {
     "action": "repo.remove_self_hosted_runner",
@@ -8870,10 +9910,17 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_agent",
+      "actor_is_bot",
+      "created_at",
+      "oauth_application_id",
       "operation_type",
-      "created_at"
+      "public_repo",
+      "user_programmatic_access_name"
     ],
-    "docs_reference_titles": "Removing self-hosted runners"
+    "docs_reference_titles": [
+      "Removing self-hosted runners"
+    ]
   },
   {
     "action": "repo.remove_topic",
@@ -8902,9 +9949,14 @@
       "user",
       "user_id",
       "user_agent",
-      "topic",
+      "actor_is_agent",
+      "actor_is_bot",
+      "created_at",
+      "oauth_application_id",
       "operation_type",
-      "created_at"
+      "public_repo",
+      "topic",
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -8934,12 +9986,19 @@
       "user",
       "user_id",
       "user_agent",
-      "old_name",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
+      "oauth_application_id",
+      "old_name",
       "operation_type",
+      "public_repo",
+      "user_programmatic_access_name",
       "visibility"
     ],
-    "docs_reference_titles": "/repositories/creating-and-managing-repositories/renaming-a-repository"
+    "docs_reference_titles": [
+      "Renaming a repository"
+    ]
   },
   {
     "action": "repo.restore",
@@ -8968,8 +10027,10 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
+      "created_at",
       "operation_type",
-      "created_at"
+      "public_repo"
     ]
   },
   {
@@ -8999,13 +10060,18 @@
       "user",
       "user_id",
       "user_agent",
-      "visibility",
-      "public_repo",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
+      "oauth_application_id",
       "operation_type",
-      "actor_is_bot"
+      "public_repo",
+      "user_programmatic_access_name",
+      "visibility"
     ],
-    "docs_reference_titles": "/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository"
+    "docs_reference_titles": [
+      "Managing GitHub Actions settings for a repository"
+    ]
   },
   {
     "action": "repo.set_actions_cache_storage_policy",
@@ -9034,13 +10100,18 @@
       "user",
       "user_id",
       "user_agent",
-      "visibility",
-      "public_repo",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
+      "oauth_application_id",
       "operation_type",
-      "actor_is_bot"
+      "public_repo",
+      "user_programmatic_access_name",
+      "visibility"
     ],
-    "docs_reference_titles": "/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository"
+    "docs_reference_titles": [
+      "Managing GitHub Actions settings for a repository"
+    ]
   },
   {
     "action": "repo.set_actions_fork_pr_approvals_policy",
@@ -9069,13 +10140,19 @@
       "user",
       "user_id",
       "user_agent",
-      "visibility",
-      "policy",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
+      "oauth_application_id",
       "operation_type",
-      "public_repo"
+      "policy",
+      "public_repo",
+      "user_programmatic_access_name",
+      "visibility"
     ],
-    "docs_reference_titles": "/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository#configuring-required-approval-for-workflows-from-public-forks"
+    "docs_reference_titles": [
+      "Managing GitHub Actions settings for a repository"
+    ]
   },
   {
     "action": "repo.set_actions_private_fork_pr_approvals_policy",
@@ -9104,13 +10181,19 @@
       "user",
       "user_id",
       "user_agent",
-      "visibility",
+      "actor_is_agent",
+      "actor_is_bot",
+      "created_at",
+      "oauth_application_id",
+      "operation_type",
       "policy",
       "public_repo",
-      "created_at",
-      "operation_type"
+      "user_programmatic_access_name",
+      "visibility"
     ],
-    "docs_reference_titles": "/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository#enabling-workflows-for-forks-of-private-repositories"
+    "docs_reference_titles": [
+      "Managing GitHub Actions settings for a repository"
+    ]
   },
   {
     "action": "repo.set_actions_retention_limit",
@@ -9139,12 +10222,19 @@
       "user",
       "user_id",
       "user_agent",
-      "visibility",
+      "actor_is_agent",
+      "actor_is_bot",
+      "created_at",
       "limit",
+      "oauth_application_id",
       "operation_type",
-      "created_at"
+      "public_repo",
+      "user_programmatic_access_name",
+      "visibility"
     ],
-    "docs_reference_titles": "/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository#configuring-the-retention-period-for-github-actions-artifacts-and-logs-in-your-repository"
+    "docs_reference_titles": [
+      "Managing GitHub Actions settings for a repository"
+    ]
   },
   {
     "action": "repo.set_default_workflow_permissions",
@@ -9173,12 +10263,19 @@
       "user",
       "user_id",
       "user_agent",
-      "visibility",
-      "public_repo",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "default_workflow_permissions_value",
+      "oauth_application_id",
+      "operation_type",
+      "public_repo",
+      "user_programmatic_access_name",
+      "visibility"
     ],
-    "docs_reference_titles": "/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository#setting-the-permissions-of-the-github_token-for-your-repository"
+    "docs_reference_titles": [
+      "Managing GitHub Actions settings for a repository"
+    ]
   },
   {
     "action": "repo.set_fork_pr_workflows_policy",
@@ -9207,12 +10304,19 @@
       "user",
       "user_id",
       "user_agent",
-      "visibility",
-      "policy",
+      "actor_is_agent",
+      "actor_is_bot",
+      "created_at",
+      "oauth_application_id",
       "operation_type",
-      "created_at"
+      "policy",
+      "public_repo",
+      "user_programmatic_access_name",
+      "visibility"
     ],
-    "docs_reference_titles": "/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository#enabling-workflows-for-private-repository-forks"
+    "docs_reference_titles": [
+      "Managing GitHub Actions settings for a repository"
+    ]
   },
   {
     "action": "repo.set_workflow_permission_can_approve_pr",
@@ -9241,12 +10345,19 @@
       "user",
       "user_id",
       "user_agent",
-      "visibility",
-      "public_repo",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "oauth_application_id",
+      "operation_type",
+      "public_repo",
+      "user_programmatic_access_name",
+      "visibility",
+      "workflow_permission_can_approve_pr_value"
     ],
-    "docs_reference_titles": "/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository#preventing-github-actions-from-creating-or-approving-pull-requests"
+    "docs_reference_titles": [
+      "Managing GitHub Actions settings for a repository"
+    ]
   },
   {
     "action": "repo.staff_unlock",
@@ -9275,8 +10386,10 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "operation_type",
+      "public_repo"
     ]
   },
   {
@@ -9306,11 +10419,15 @@
       "user",
       "user_id",
       "user_agent",
-      "public_repo",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "oauth_application_id",
+      "operation_type",
+      "public_repo"
     ],
-    "docs_reference_titles": "Accessing user-owned repositories in your enterprise"
+    "docs_reference_titles": [
+      "Accessing user-owned repositories in your enterprise"
+    ]
   },
   {
     "action": "repo.transfer",
@@ -9339,14 +10456,19 @@
       "user",
       "user_id",
       "user_agent",
-      "owner",
+      "actor_is_bot",
+      "created_at",
+      "oauth_application_id",
       "old_user",
       "operation_type",
-      "created_at",
-      "visibility",
-      "repo_was"
+      "owner",
+      "public_repo",
+      "repo_was",
+      "visibility"
     ],
-    "docs_reference_titles": "/repositories/creating-and-managing-repositories/transferring-a-repository"
+    "docs_reference_titles": [
+      "Transferring a repository"
+    ]
   },
   {
     "action": "repo.transfer_outgoing",
@@ -9375,11 +10497,13 @@
       "user",
       "user_id",
       "user_agent",
-      "new_nwo",
-      "visibility",
+      "actor_is_bot",
       "created_at",
+      "new_nwo",
+      "oauth_application_id",
       "operation_type",
-      "public_repo"
+      "public_repo",
+      "visibility"
     ]
   },
   {
@@ -9409,8 +10533,11 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
+      "actor_is_bot",
       "created_at",
+      "oauth_application_id",
+      "operation_type",
+      "public_repo",
       "visibility"
     ]
   },
@@ -9441,11 +10568,18 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
+      "oauth_application_id",
+      "operation_type",
+      "public_repo",
+      "user_programmatic_access_name",
       "visibility"
     ],
-    "docs_reference_titles": "/repositories/archiving-a-github-repository"
+    "docs_reference_titles": [
+      "Archiving a GitHub repository"
+    ]
   },
   {
     "action": "repo.update_actions_access_settings",
@@ -9474,11 +10608,11 @@
       "user",
       "user_id",
       "user_agent",
-      "visibility",
-      "policy",
-      "old_policy",
       "created_at",
-      "operation_type"
+      "old_policy",
+      "operation_type",
+      "policy",
+      "visibility"
     ]
   },
   {
@@ -9508,12 +10642,19 @@
       "user",
       "user_id",
       "user_agent",
-      "oauth_application_id",
+      "actor_is_agent",
+      "actor_is_bot",
+      "created_at",
       "key",
+      "oauth_application_id",
       "operation_type",
-      "created_at"
+      "public_repo",
+      "user_programmatic_access_name",
+      "visibility"
     ],
-    "docs_reference_titles": "Using secrets in GitHub Actions"
+    "docs_reference_titles": [
+      "Using secrets in GitHub Actions"
+    ]
   },
   {
     "action": "repo.update_actions_settings",
@@ -9542,13 +10683,21 @@
       "user",
       "user_id",
       "user_agent",
-      "visibility",
-      "operation_type",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
       "new_policy",
+      "oauth_application_id",
       "old_policy",
+      "operation_type",
+      "public_repo",
       "updated_access_policy",
-      "actor_is_bot"
+      "updated_allowed_types",
+      "updated_github_owned_allowed",
+      "updated_patterns",
+      "updated_verified_allowed",
+      "user_programmatic_access_name",
+      "visibility"
     ]
   },
   {
@@ -9578,13 +10727,19 @@
       "user",
       "user_id",
       "user_agent",
-      "key",
-      "visibility",
-      "public_repo",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "key",
+      "oauth_application_id",
+      "operation_type",
+      "public_repo",
+      "user_programmatic_access_name",
+      "visibility"
     ],
-    "docs_reference_titles": "Store information in variables"
+    "docs_reference_titles": [
+      "Store information in variables"
+    ]
   },
   {
     "action": "repo.update_default_branch",
@@ -9613,10 +10768,15 @@
       "user",
       "user_id",
       "user_agent",
-      "visibility",
-      "operation_type",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "actor_is_bot"
+      "oauth_application_id",
+      "operation_type",
+      "public_repo",
+      "topic",
+      "user_programmatic_access_name",
+      "visibility"
     ]
   },
   {
@@ -9646,12 +10806,16 @@
       "user",
       "user_id",
       "user_agent",
-      "key",
-      "visibility",
-      "integration",
-      "operation_type",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "public_repo"
+      "integration",
+      "key",
+      "oauth_application_id",
+      "operation_type",
+      "public_repo",
+      "user_programmatic_access_name",
+      "visibility"
     ]
   },
   {
@@ -9681,17 +10845,20 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "oauth_application_id",
-      "operation_type",
-      "visibility",
-      "old_permission",
-      "old_base_role",
-      "old_repo_permission",
-      "old_repo_base_role",
       "new_repo_base_role",
       "new_repo_permission",
-      "actor_is_bot"
+      "oauth_application_id",
+      "old_base_role",
+      "old_permission",
+      "old_repo_base_role",
+      "old_repo_permission",
+      "operation_type",
+      "public_repo",
+      "user_programmatic_access_name",
+      "visibility"
     ]
   },
   {
@@ -9721,9 +10888,11 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
+      "actor_is_bot",
+      "content_type",
       "created_at",
-      "content_type"
+      "operation_type",
+      "public_repo"
     ]
   },
   {
@@ -9753,9 +10922,11 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
       "content_type",
       "created_at",
-      "operation_type"
+      "operation_type",
+      "public_repo"
     ]
   },
   {
@@ -9785,10 +10956,13 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
       "created_at",
       "invitee",
+      "inviter",
+      "oauth_application_id",
       "operation_type",
-      "inviter"
+      "public_repo"
     ]
   },
   {
@@ -9818,10 +10992,15 @@
       "user",
       "user_id",
       "user_agent",
-      "inviter",
-      "operation_type",
+      "actor_is_agent",
+      "actor_is_bot",
+      "created_at",
       "invitee",
-      "created_at"
+      "inviter",
+      "oauth_application_id",
+      "operation_type",
+      "public_repo",
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -9851,10 +11030,15 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_agent",
+      "actor_is_bot",
+      "created_at",
       "invitee",
       "inviter",
-      "created_at",
-      "operation_type"
+      "oauth_application_id",
+      "operation_type",
+      "public_repo",
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -9884,10 +11068,13 @@
       "user",
       "user_id",
       "user_agent",
-      "invitee",
-      "operation_type",
+      "actor_is_bot",
       "created_at",
-      "inviter"
+      "invitee",
+      "inviter",
+      "oauth_application_id",
+      "operation_type",
+      "public_repo"
     ]
   },
   {
@@ -9917,19 +11104,25 @@
       "user",
       "user_id",
       "user_agent",
-      "name",
-      "public_repo",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
+      "name",
+      "oauth_application_id",
       "operation_type",
+      "public_repo",
+      "ruleset_bypass_actors",
+      "ruleset_conditions",
+      "ruleset_enforcement",
       "ruleset_id",
       "ruleset_name",
-      "ruleset_enforcement",
-      "ruleset_source_type",
       "ruleset_rules",
-      "ruleset_conditions",
-      "ruleset_bypass_actors"
+      "ruleset_source_type",
+      "user_programmatic_access_name"
     ],
-    "docs_reference_titles": "/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository"
+    "docs_reference_titles": [
+      "Creating rulesets for a repository"
+    ]
   },
   {
     "action": "repository_ruleset.destroy",
@@ -9958,18 +11151,25 @@
       "user",
       "user_id",
       "user_agent",
-      "name",
-      "public_repo",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
+      "name",
+      "oauth_application_id",
       "operation_type",
+      "public_repo",
+      "ruleset_bypass_actors",
+      "ruleset_conditions",
+      "ruleset_enforcement",
       "ruleset_id",
       "ruleset_name",
-      "ruleset_enforcement",
-      "ruleset_source_type",
       "ruleset_rules",
-      "ruleset_bypass_actors"
+      "ruleset_source_type",
+      "user_programmatic_access_name"
     ],
-    "docs_reference_titles": "/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/managing-rulesets-for-a-repository#deleting-a-ruleset"
+    "docs_reference_titles": [
+      "Managing rulesets for a repository"
+    ]
   },
   {
     "action": "repository_ruleset.update",
@@ -9998,28 +11198,33 @@
       "user",
       "user_id",
       "user_agent",
-      "old_name",
-      "public_repo",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
+      "oauth_application_id",
+      "old_name",
       "operation_type",
-      "ruleset_id",
-      "ruleset_name",
-      "ruleset_enforcement",
-      "ruleset_source_type",
-      "ruleset_rules_updated",
-      "ruleset_conditions_added",
-      "ruleset_conditions_deleted",
-      "ruleset_old_enforcement",
-      "ruleset_rules_added",
-      "ruleset_rules_deleted",
-      "ruleset_old_name",
-      "ruleset_conditions_updated",
+      "public_repo",
       "ruleset_bypass_actors_added",
       "ruleset_bypass_actors_deleted",
       "ruleset_bypass_actors_updated",
-      "actor_is_bot"
+      "ruleset_conditions_added",
+      "ruleset_conditions_deleted",
+      "ruleset_conditions_updated",
+      "ruleset_enforcement",
+      "ruleset_id",
+      "ruleset_name",
+      "ruleset_old_enforcement",
+      "ruleset_old_name",
+      "ruleset_rules_added",
+      "ruleset_rules_deleted",
+      "ruleset_rules_updated",
+      "ruleset_source_type",
+      "user_programmatic_access_name"
     ],
-    "docs_reference_titles": "/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/managing-rulesets-for-a-repository#editing-a-ruleset"
+    "docs_reference_titles": [
+      "Managing rulesets for a repository"
+    ]
   },
   {
     "action": "security_key.register",
@@ -10048,6 +11253,7 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
       "created_at",
       "operation_type"
     ]
@@ -10079,8 +11285,9 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
-      "created_at"
+      "actor_is_bot",
+      "created_at",
+      "operation_type"
     ]
   },
   {
@@ -10141,8 +11348,11 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "oauth_application_id",
+      "operation_type",
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -10203,9 +11413,9 @@
       "user",
       "user_id",
       "user_agent",
-      "sponsors_listing_id",
       "created_at",
-      "operation_type"
+      "operation_type",
+      "sponsors_listing_id"
     ]
   },
   {
@@ -10235,11 +11445,13 @@
       "user",
       "user_id",
       "user_agent",
-      "sponsors_listing_id",
+      "created_at",
       "operation_type",
-      "created_at"
+      "sponsors_listing_id"
     ],
-    "docs_reference_titles": "/sponsors/receiving-sponsorships-through-github-sponsors/managing-your-sponsorship-tiers"
+    "docs_reference_titles": [
+      "Managing your sponsorship tiers"
+    ]
   },
   {
     "action": "sponsors.fiscal_host_change",
@@ -10268,9 +11480,10 @@
       "user",
       "user_id",
       "user_agent",
-      "sponsors_listing_id",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "operation_type",
+      "sponsors_listing_id"
     ]
   },
   {
@@ -10300,10 +11513,17 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "operation_type",
+      "public_repo",
+      "topic",
+      "visibility"
     ],
-    "docs_reference_titles": "/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/displaying-a-sponsor-button-in-your-repository"
+    "docs_reference_titles": [
+      "Displaying a sponsor button in your repository"
+    ]
   },
   {
     "action": "sponsors.sponsor_sponsorship_cancel",
@@ -10332,10 +11552,15 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
-      "created_at"
+      "active",
+      "actor_is_bot",
+      "created_at",
+      "oauth_application_id",
+      "operation_type"
     ],
-    "docs_reference_titles": "Downgrading a sponsorship"
+    "docs_reference_titles": [
+      "Downgrading a sponsorship"
+    ]
   },
   {
     "action": "sponsors.sponsor_sponsorship_create",
@@ -10364,10 +11589,14 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
-      "created_at"
+      "active",
+      "actor_is_bot",
+      "created_at",
+      "operation_type"
     ],
-    "docs_reference_titles": "/sponsors/sponsoring-open-source-contributors/about-sponsorships-fees-and-taxes"
+    "docs_reference_titles": [
+      "About sponsorships, fees, and taxes"
+    ]
   },
   {
     "action": "sponsors.sponsor_sponsorship_payment_complete",
@@ -10397,10 +11626,13 @@
       "user_id",
       "user_agent",
       "active",
+      "actor_is_bot",
       "created_at",
       "operation_type"
     ],
-    "docs_reference_titles": "/sponsors/sponsoring-open-source-contributors/about-sponsorships-fees-and-taxes"
+    "docs_reference_titles": [
+      "About sponsorships, fees, and taxes"
+    ]
   },
   {
     "action": "sponsors.sponsor_sponsorship_preference_change",
@@ -10429,10 +11661,15 @@
       "user",
       "user_id",
       "user_agent",
+      "active",
+      "actor_is_bot",
       "created_at",
+      "oauth_application_id",
       "operation_type"
     ],
-    "docs_reference_titles": "/sponsors/sponsoring-open-source-contributors/managing-your-sponsorship"
+    "docs_reference_titles": [
+      "Managing your sponsorship"
+    ]
   },
   {
     "action": "sponsors.sponsor_sponsorship_tier_change",
@@ -10461,10 +11698,15 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
-      "created_at"
+      "active",
+      "actor_is_bot",
+      "created_at",
+      "operation_type"
     ],
-    "docs_reference_titles": "Upgrading a sponsorship, Downgrading a sponsorship"
+    "docs_reference_titles": [
+      "Upgrading a sponsorship",
+      "Downgrading a sponsorship"
+    ]
   },
   {
     "action": "sponsors.sponsored_developer_approve",
@@ -10493,10 +11735,14 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
+      "created_at",
       "operation_type",
-      "created_at"
+      "sponsors_listing_id"
     ],
-    "docs_reference_titles": "/sponsors/receiving-sponsorships-through-github-sponsors/setting-up-github-sponsors-for-your-personal-account"
+    "docs_reference_titles": [
+      "Setting up GitHub Sponsors for your personal account"
+    ]
   },
   {
     "action": "sponsors.sponsored_developer_create",
@@ -10525,10 +11771,15 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
+      "created_at",
+      "oauth_application_id",
       "operation_type",
-      "created_at"
+      "sponsors_listing_id"
     ],
-    "docs_reference_titles": "/sponsors/receiving-sponsorships-through-github-sponsors/setting-up-github-sponsors-for-your-personal-account"
+    "docs_reference_titles": [
+      "Setting up GitHub Sponsors for your personal account"
+    ]
   },
   {
     "action": "sponsors.sponsored_developer_disable",
@@ -10557,9 +11808,10 @@
       "user",
       "user_id",
       "user_agent",
-      "sponsors_listing_id",
+      "actor_is_bot",
+      "created_at",
       "operation_type",
-      "created_at"
+      "sponsors_listing_id"
     ]
   },
   {
@@ -10589,10 +11841,15 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
+      "created_at",
+      "oauth_application_id",
       "operation_type",
-      "created_at"
+      "sponsors_listing_id"
     ],
-    "docs_reference_titles": "/sponsors/receiving-sponsorships-through-github-sponsors/editing-your-profile-details-for-github-sponsors"
+    "docs_reference_titles": [
+      "Editing your profile details for GitHub Sponsors"
+    ]
   },
   {
     "action": "sponsors.sponsored_developer_redraft",
@@ -10621,8 +11878,10 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "operation_type",
+      "sponsors_listing_id"
     ]
   },
   {
@@ -10652,10 +11911,14 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
+      "created_at",
       "operation_type",
-      "created_at"
+      "sponsors_listing_id"
     ],
-    "docs_reference_titles": "/sponsors/receiving-sponsorships-through-github-sponsors/setting-up-github-sponsors-for-your-personal-account"
+    "docs_reference_titles": [
+      "Setting up GitHub Sponsors for your personal account"
+    ]
   },
   {
     "action": "sponsors.sponsored_developer_tier_description_update",
@@ -10684,10 +11947,15 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
+      "created_at",
       "operation_type",
-      "created_at"
+      "public_repo",
+      "sponsors_listing_id"
     ],
-    "docs_reference_titles": "/sponsors/receiving-sponsorships-through-github-sponsors/managing-your-sponsorship-tiers"
+    "docs_reference_titles": [
+      "Managing your sponsorship tiers"
+    ]
   },
   {
     "action": "sponsors.sponsored_developer_update_newsletter_send",
@@ -10716,10 +11984,13 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
-      "created_at"
+      "actor_is_bot",
+      "created_at",
+      "operation_type"
     ],
-    "docs_reference_titles": "/sponsors/receiving-sponsorships-through-github-sponsors/contacting-your-sponsors"
+    "docs_reference_titles": [
+      "Contacting your sponsors"
+    ]
   },
   {
     "action": "sponsors.sponsors_patreon_user_create",
@@ -10748,12 +12019,15 @@
       "user",
       "user_id",
       "user_agent",
-      "patreon_email",
-      "patreon_username",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "operation_type",
+      "patreon_email",
+      "patreon_username"
     ],
-    "docs_reference_titles": "/sponsors/receiving-sponsorships-through-github-sponsors/enabling-sponsorships-through-patreon#linking-your-patreon-account-to-your-github-account"
+    "docs_reference_titles": [
+      "Enabling sponsorships through Patreon"
+    ]
   },
   {
     "action": "sponsors.sponsors_patreon_user_destroy",
@@ -10782,12 +12056,15 @@
       "user",
       "user_id",
       "user_agent",
-      "patreon_email",
-      "patreon_username",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "operation_type",
+      "patreon_email",
+      "patreon_username"
     ],
-    "docs_reference_titles": "Unlinking your Patreon account from GitHub"
+    "docs_reference_titles": [
+      "Unlinking your Patreon account from GitHub"
+    ]
   },
   {
     "action": "sponsors.update_tier_repository",
@@ -10816,9 +12093,11 @@
       "user",
       "user_id",
       "user_agent",
-      "sponsors_listing_id",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "operation_type",
+      "public_repo",
+      "sponsors_listing_id"
     ]
   },
   {
@@ -10848,9 +12127,11 @@
       "user",
       "user_id",
       "user_agent",
-      "sponsors_listing_id",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "operation_type",
+      "public_repo",
+      "sponsors_listing_id"
     ]
   },
   {
@@ -10880,10 +12161,15 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
+      "created_at",
+      "oauth_application_id",
       "operation_type",
-      "created_at"
+      "sponsors_listing_id"
     ],
-    "docs_reference_titles": "/sponsors/receiving-sponsorships-through-github-sponsors/setting-up-github-sponsors-for-your-personal-account"
+    "docs_reference_titles": [
+      "Setting up GitHub Sponsors for your personal account"
+    ]
   },
   {
     "action": "sponsors.withdraw_agreement_signature",
@@ -10912,9 +12198,9 @@
       "user",
       "user_id",
       "user_agent",
-      "sponsors_listing_id",
       "created_at",
-      "operation_type"
+      "operation_type",
+      "sponsors_listing_id"
     ]
   },
   {
@@ -10944,11 +12230,14 @@
       "user",
       "user_id",
       "user_agent",
-      "title",
-      "public_repo",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
+      "oauth_application_id",
       "operation_type",
-      "actor_is_bot"
+      "public_repo",
+      "title",
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -10978,11 +12267,14 @@
       "user",
       "user_id",
       "user_agent",
-      "title",
-      "public_repo",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
+      "oauth_application_id",
       "operation_type",
-      "actor_is_bot"
+      "public_repo",
+      "title",
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -11012,11 +12304,14 @@
       "user",
       "user_id",
       "user_agent",
-      "title",
-      "public_repo",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
+      "oauth_application_id",
       "operation_type",
-      "actor_is_bot"
+      "public_repo",
+      "title",
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -11046,11 +12341,14 @@
       "user",
       "user_id",
       "user_agent",
-      "title",
-      "public_repo",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
+      "oauth_application_id",
       "operation_type",
-      "actor_is_bot"
+      "public_repo",
+      "title",
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -11080,10 +12378,12 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
-      "created_at"
+      "created_at",
+      "operation_type"
     ],
-    "docs_reference_titles": "Maintaining ownership continuity of your personal account's repositories"
+    "docs_reference_titles": [
+      "Maintaining ownership continuity of your personal account's repositories"
+    ]
   },
   {
     "action": "successor_invitation.cancel",
@@ -11112,10 +12412,12 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
-      "created_at"
+      "created_at",
+      "operation_type"
     ],
-    "docs_reference_titles": "Maintaining ownership continuity of your personal account's repositories"
+    "docs_reference_titles": [
+      "Maintaining ownership continuity of your personal account's repositories"
+    ]
   },
   {
     "action": "successor_invitation.create",
@@ -11144,10 +12446,12 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
-      "created_at"
+      "created_at",
+      "operation_type"
     ],
-    "docs_reference_titles": "Maintaining ownership continuity of your personal account's repositories"
+    "docs_reference_titles": [
+      "Maintaining ownership continuity of your personal account's repositories"
+    ]
   },
   {
     "action": "successor_invitation.decline",
@@ -11176,10 +12480,13 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
-      "created_at"
+      "created_at",
+      "oauth_application_id",
+      "operation_type"
     ],
-    "docs_reference_titles": "Maintaining ownership continuity of your personal account's repositories"
+    "docs_reference_titles": [
+      "Maintaining ownership continuity of your personal account's repositories"
+    ]
   },
   {
     "action": "successor_invitation.destroy",
@@ -11208,8 +12515,8 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
-      "created_at"
+      "created_at",
+      "operation_type"
     ]
   },
   {
@@ -11239,10 +12546,13 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
-      "created_at"
+      "created_at",
+      "oauth_application_id",
+      "operation_type"
     ],
-    "docs_reference_titles": "Maintaining ownership continuity of your personal account's repositories"
+    "docs_reference_titles": [
+      "Maintaining ownership continuity of your personal account's repositories"
+    ]
   },
   {
     "action": "trusted_device.register",
@@ -11271,8 +12581,8 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
-      "created_at"
+      "created_at",
+      "operation_type"
     ]
   },
   {
@@ -11302,8 +12612,8 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
-      "created_at"
+      "created_at",
+      "operation_type"
     ]
   },
   {
@@ -11457,8 +12767,8 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
-      "created_at"
+      "created_at",
+      "operation_type"
     ]
   },
   {
@@ -11488,8 +12798,9 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
-      "created_at"
+      "actor_is_bot",
+      "created_at",
+      "operation_type"
     ]
   },
   {
@@ -11519,8 +12830,8 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
-      "created_at"
+      "created_at",
+      "operation_type"
     ]
   },
   {
@@ -11550,10 +12861,13 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
       "created_at",
       "operation_type"
     ],
-    "docs_reference_titles": "/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication"
+    "docs_reference_titles": [
+      "Configuring two-factor authentication"
+    ]
   },
   {
     "action": "two_factor_authentication.disabled",
@@ -11582,10 +12896,13 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
       "created_at",
       "operation_type"
     ],
-    "docs_reference_titles": "Disabling two-factor authentication for your personal account"
+    "docs_reference_titles": [
+      "Disabling two-factor authentication for your personal account"
+    ]
   },
   {
     "action": "two_factor_authentication.enabled",
@@ -11614,10 +12931,13 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
-      "created_at"
+      "actor_is_bot",
+      "created_at",
+      "operation_type"
     ],
-    "docs_reference_titles": "Configuring two-factor authentication"
+    "docs_reference_titles": [
+      "Configuring two-factor authentication"
+    ]
   },
   {
     "action": "two_factor_authentication.password_reset_fallback_sms",
@@ -11646,8 +12966,8 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
-      "created_at"
+      "created_at",
+      "operation_type"
     ]
   },
   {
@@ -11677,8 +12997,9 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
-      "created_at"
+      "actor_is_bot",
+      "created_at",
+      "operation_type"
     ]
   },
   {
@@ -11708,10 +13029,13 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
       "created_at",
       "operation_type"
     ],
-    "docs_reference_titles": "/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication"
+    "docs_reference_titles": [
+      "Configuring two-factor authentication"
+    ]
   },
   {
     "action": "two_factor_authentication.sign_in_fallback_sms",
@@ -11740,8 +13064,8 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
-      "created_at"
+      "created_at",
+      "operation_type"
     ]
   },
   {
@@ -11802,11 +13126,16 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
+      "actor_is_bot",
+      "created_at",
       "email",
-      "created_at"
+      "oauth_application_id",
+      "operation_type",
+      "user_programmatic_access_name"
     ],
-    "docs_reference_titles": "Adding an email address to your GitHub account"
+    "docs_reference_titles": [
+      "Adding an email address to your GitHub account"
+    ]
   },
   {
     "action": "user.async_delete",
@@ -11835,6 +13164,7 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
       "created_at",
       "operation_type"
     ]
@@ -11866,8 +13196,10 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
+      "created_at",
       "operation_type",
-      "created_at"
+      "query_phrase"
     ]
   },
   {
@@ -11897,9 +13229,12 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
       "blocked_user",
+      "created_at",
+      "oauth_application_id",
       "operation_type",
-      "created_at"
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -11929,8 +13264,9 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
-      "created_at"
+      "actor_is_bot",
+      "created_at",
+      "operation_type"
     ]
   },
   {
@@ -11960,10 +13296,16 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
+      "created_at",
+      "oauth_application_id",
       "operation_type",
-      "created_at"
+      "public_repo",
+      "user_programmatic_access_name"
     ],
-    "docs_reference_titles": "Managing access to other repositories within your codespace"
+    "docs_reference_titles": [
+      "Managing access to other repositories within your codespace"
+    ]
   },
   {
     "action": "user.codespaces_trusted_repo_access_revoked",
@@ -11992,10 +13334,13 @@
       "user",
       "user_id",
       "user_agent",
+      "created_at",
       "operation_type",
-      "created_at"
+      "topic"
     ],
-    "docs_reference_titles": "Managing access to other repositories within your codespace"
+    "docs_reference_titles": [
+      "Managing access to other repositories within your codespace"
+    ]
   },
   {
     "action": "user.create",
@@ -12024,9 +13369,11 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
+      "created_at",
       "email",
-      "operation_type",
-      "created_at"
+      "oauth_application_id",
+      "operation_type"
     ]
   },
   {
@@ -12056,11 +13403,14 @@
       "user",
       "user_id",
       "user_agent",
-      "key",
-      "visibility",
-      "integration",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "integration",
+      "key",
+      "oauth_application_id",
+      "operation_type",
+      "user_programmatic_access_name",
+      "visibility"
     ]
   },
   {
@@ -12090,9 +13440,11 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
       "created_at",
+      "oauth_application_id",
       "operation_type",
-      "oauth_application_id"
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -12122,8 +13474,9 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
-      "created_at"
+      "actor_is_bot",
+      "created_at",
+      "operation_type"
     ]
   },
   {
@@ -12153,8 +13506,8 @@
       "user",
       "user_id",
       "user_agent",
-      "oauth_application_id",
       "created_at",
+      "oauth_application_id",
       "operation_type"
     ]
   },
@@ -12216,6 +13569,7 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
       "created_at",
       "operation_type"
     ]
@@ -12247,8 +13601,9 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
-      "created_at"
+      "actor_is_bot",
+      "created_at",
+      "operation_type"
     ]
   },
   {
@@ -12278,13 +13633,14 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
-      "created_at"
+      "actor_is_bot",
+      "created_at",
+      "operation_type"
     ]
   },
   {
     "action": "user.disable_collaborators_only",
-    "description": "N/A",
+    "description": "The interaction limit for collaborators only was disabled for a personal account.",
     "docs_reference_links": "N/A",
     "fields": [
       "@timestamp",
@@ -12309,13 +13665,15 @@
       "user",
       "user_id",
       "user_agent",
+      "created_at",
+      "oauth_application_id",
       "operation_type",
-      "created_at"
+      "user_programmatic_access_name"
     ]
   },
   {
     "action": "user.disable_contributors_only",
-    "description": "N/A",
+    "description": "The interaction limit for prior contributors only was disabled for a personal account.",
     "docs_reference_links": "N/A",
     "fields": [
       "@timestamp",
@@ -12340,13 +13698,14 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
-      "created_at"
+      "created_at",
+      "oauth_application_id",
+      "operation_type"
     ]
   },
   {
     "action": "user.disable_sockpuppet_disallowed",
-    "description": "N/A",
+    "description": "The interaction limit for existing users only was disabled for a personal account.",
     "docs_reference_links": "N/A",
     "fields": [
       "@timestamp",
@@ -12371,8 +13730,10 @@
       "user",
       "user_id",
       "user_agent",
+      "created_at",
+      "oauth_application_id",
       "operation_type",
-      "created_at"
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -12402,9 +13763,9 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
       "created_at",
-      "operation_type",
-      "actor_is_bot"
+      "operation_type"
     ]
   },
   {
@@ -12434,15 +13795,24 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
       "created_at",
-      "operation_type",
-      "actor_is_bot"
+      "operation_type"
     ],
-    "docs_reference_titles": "An, GitHub Help Documentation, managed, user, unclaimed, an, email, address."
+    "docs_reference_titles": [
+      "An",
+      "GitHub Help Documentation",
+      "managed",
+      "user",
+      "unclaimed",
+      "GitHub Help Documentation",
+      "email",
+      "address."
+    ]
   },
   {
     "action": "user.enable_collaborators_only",
-    "description": "N/A",
+    "description": "The interaction limit for collaborators only was enabled for a personal account.",
     "docs_reference_links": "N/A",
     "fields": [
       "@timestamp",
@@ -12467,13 +13837,15 @@
       "user",
       "user_id",
       "user_agent",
+      "created_at",
+      "oauth_application_id",
       "operation_type",
-      "created_at"
+      "user_programmatic_access_name"
     ]
   },
   {
     "action": "user.enable_contributors_only",
-    "description": "N/A",
+    "description": "The interaction limit for prior contributors only was enabled for a personal account.",
     "docs_reference_links": "N/A",
     "fields": [
       "@timestamp",
@@ -12498,13 +13870,15 @@
       "user",
       "user_id",
       "user_agent",
+      "created_at",
+      "oauth_application_id",
       "operation_type",
-      "created_at"
+      "user_programmatic_access_name"
     ]
   },
   {
     "action": "user.enable_sockpuppet_disallowed",
-    "description": "N/A",
+    "description": "The interaction limit for existing users only was enabled for a personal account.",
     "docs_reference_links": "N/A",
     "fields": [
       "@timestamp",
@@ -12529,8 +13903,10 @@
       "user",
       "user_id",
       "user_agent",
+      "created_at",
+      "oauth_application_id",
       "operation_type",
-      "created_at"
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -12560,8 +13936,9 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
-      "created_at"
+      "actor_is_bot",
+      "created_at",
+      "operation_type"
     ]
   },
   {
@@ -12591,11 +13968,14 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
+      "actor_is_bot",
+      "created_at",
       "email",
-      "created_at"
+      "operation_type"
     ],
-    "docs_reference_titles": "/authentication/keeping-your-account-and-data-secure/updating-your-github-access-credentials"
+    "docs_reference_titles": [
+      "Updating your GitHub access credentials"
+    ]
   },
   {
     "action": "user.grant_github_developer",
@@ -12655,10 +14035,13 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
       "created_at",
       "operation_type"
     ],
-    "docs_reference_titles": "Manage visibility settings for private contributions"
+    "docs_reference_titles": [
+      "Manage visibility settings for private contributions"
+    ]
   },
   {
     "action": "user.login",
@@ -12687,8 +14070,9 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
+      "actor_is_bot",
       "created_at",
+      "operation_type",
       "passkey_nickname"
     ]
   },
@@ -12719,6 +14103,7 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
       "created_at",
       "operation_type"
     ]
@@ -12750,8 +14135,9 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
-      "created_at"
+      "actor_is_bot",
+      "created_at",
+      "operation_type"
     ]
   },
   {
@@ -12844,9 +14230,12 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
+      "actor_is_bot",
       "created_at",
-      "email"
+      "email",
+      "oauth_application_id",
+      "operation_type",
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -12876,10 +14265,13 @@
       "user",
       "user_id",
       "user_agent",
-      "key",
-      "integration",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "integration",
+      "key",
+      "oauth_application_id",
+      "operation_type",
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -12909,8 +14301,11 @@
       "user",
       "user_id",
       "user_agent",
-      "old_login",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
+      "oauth_application_id",
+      "old_login",
       "operation_type"
     ]
   },
@@ -12941,6 +14336,7 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
       "created_at",
       "operation_type"
     ]
@@ -12972,6 +14368,7 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
       "created_at",
       "operation_type"
     ]
@@ -13003,10 +14400,13 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
-      "created_at"
+      "actor_is_bot",
+      "created_at",
+      "operation_type"
     ],
-    "docs_reference_titles": "Manage visibility settings for private contributions"
+    "docs_reference_titles": [
+      "Manage visibility settings for private contributions"
+    ]
   },
   {
     "action": "user.sign_in_from_unrecognized_device",
@@ -13035,8 +14435,9 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
-      "created_at"
+      "actor_is_bot",
+      "created_at",
+      "operation_type"
     ]
   },
   {
@@ -13066,6 +14467,7 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
       "created_at",
       "operation_type"
     ]
@@ -13097,11 +14499,15 @@
       "user",
       "user_id",
       "user_agent",
-      "message",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "limited_availability",
       "emoji",
-      "operation_type"
+      "limited_availability",
+      "message",
+      "oauth_application_id",
+      "operation_type",
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -13131,13 +14537,17 @@
       "user",
       "user_id",
       "user_agent",
-      "limited_availability",
-      "message",
+      "actor_is_bot",
       "created_at",
       "emoji",
+      "limited_availability",
+      "message",
+      "oauth_application_id",
       "operation_type"
     ],
-    "docs_reference_titles": "Personalize your profile"
+    "docs_reference_titles": [
+      "Personalize your profile"
+    ]
   },
   {
     "action": "user.suspend",
@@ -13166,9 +14576,10 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
+      "created_at",
       "oauth_application_id",
-      "operation_type",
-      "created_at"
+      "operation_type"
     ]
   },
   {
@@ -13198,8 +14609,8 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
-      "created_at"
+      "created_at",
+      "operation_type"
     ]
   },
   {
@@ -13229,8 +14640,9 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
-      "created_at"
+      "actor_is_bot",
+      "created_at",
+      "operation_type"
     ]
   },
   {
@@ -13260,8 +14672,9 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
-      "created_at"
+      "actor_is_bot",
+      "created_at",
+      "operation_type"
     ]
   },
   {
@@ -13291,8 +14704,9 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
-      "created_at"
+      "actor_is_bot",
+      "created_at",
+      "operation_type"
     ]
   },
   {
@@ -13322,8 +14736,9 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
-      "created_at"
+      "actor_is_bot",
+      "created_at",
+      "operation_type"
     ]
   },
   {
@@ -13353,8 +14768,9 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
-      "created_at"
+      "actor_is_bot",
+      "created_at",
+      "operation_type"
     ]
   },
   {
@@ -13384,6 +14800,7 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
       "created_at",
       "operation_type"
     ]
@@ -13415,10 +14832,13 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
       "created_at",
       "operation_type"
     ],
-    "docs_reference_titles": "/authentication/securing-your-account-with-two-factor-authentication-2fa/accessing-github-using-two-factor-authentication"
+    "docs_reference_titles": [
+      "Accessing GitHub using two-factor authentication"
+    ]
   },
   {
     "action": "user.unblock_user",
@@ -13447,9 +14867,12 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
       "blocked_user",
+      "created_at",
+      "oauth_application_id",
       "operation_type",
-      "created_at"
+      "user_programmatic_access_name"
     ]
   },
   {
@@ -13479,9 +14902,10 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
+      "created_at",
       "oauth_application_id",
-      "operation_type",
-      "created_at"
+      "operation_type"
     ]
   },
   {
@@ -13511,11 +14935,14 @@
       "user",
       "user_id",
       "user_agent",
-      "key",
-      "visibility",
-      "integration",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "integration",
+      "key",
+      "oauth_application_id",
+      "operation_type",
+      "user_programmatic_access_name",
+      "visibility"
     ]
   },
   {
@@ -13545,6 +14972,7 @@
       "user",
       "user_id",
       "user_agent",
+      "actor_is_bot",
       "created_at",
       "operation_type"
     ]
@@ -13576,13 +15004,20 @@
       "user",
       "user_id",
       "user_agent",
-      "workflow_run_id",
-      "run_number",
-      "operation_type",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "public_repo"
+      "oauth_application_id",
+      "operation_type",
+      "public_repo",
+      "run_number",
+      "topic",
+      "user_programmatic_access_name",
+      "workflow_run_id"
     ],
-    "docs_reference_titles": "Reviewing deployments"
+    "docs_reference_titles": [
+      "Reviewing deployments"
+    ]
   },
   {
     "action": "workflows.bypass_protection_rules",
@@ -13611,11 +15046,12 @@
       "user",
       "user_id",
       "user_agent",
-      "workflow_run_id",
-      "run_number",
-      "public_repo",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "operation_type",
+      "public_repo",
+      "run_number",
+      "workflow_run_id"
     ]
   },
   {
@@ -13645,11 +15081,13 @@
       "user",
       "user_id",
       "user_agent",
-      "workflow_run_id",
-      "run_number",
-      "public_repo",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "operation_type"
+      "operation_type",
+      "public_repo",
+      "run_number",
+      "workflow_run_id"
     ]
   },
   {
@@ -13679,15 +15117,27 @@
       "user",
       "user_id",
       "user_agent",
-      "operation_type",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "workflow_run_id",
-      "started_at",
+      "event",
       "head_branch",
       "head_sha",
-      "trigger_id"
+      "name",
+      "oauth_application_id",
+      "operation_type",
+      "public_repo",
+      "run_number",
+      "started_at",
+      "topic",
+      "trigger_id",
+      "user_programmatic_access_name",
+      "workflow_id",
+      "workflow_run_id"
     ],
-    "docs_reference_titles": "Deleting a workflow run"
+    "docs_reference_titles": [
+      "Deleting a workflow run"
+    ]
   },
   {
     "action": "workflows.disable_workflow",
@@ -13716,11 +15166,14 @@
       "user",
       "user_id",
       "user_agent",
-      "workflow_id",
-      "operation_type",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
+      "oauth_application_id",
+      "operation_type",
       "public_repo",
-      "actor_is_bot"
+      "user_programmatic_access_name",
+      "workflow_id"
     ]
   },
   {
@@ -13750,10 +15203,14 @@
       "user",
       "user_id",
       "user_agent",
-      "workflow_id",
-      "operation_type",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "public_repo"
+      "oauth_application_id",
+      "operation_type",
+      "public_repo",
+      "user_programmatic_access_name",
+      "workflow_id"
     ]
   },
   {
@@ -13783,11 +15240,11 @@
       "user",
       "user_id",
       "user_agent",
-      "public_repo",
-      "workflow_id",
+      "actor_is_bot",
       "created_at",
       "operation_type",
-      "actor_is_bot"
+      "public_repo",
+      "workflow_id"
     ]
   },
   {
@@ -13817,13 +15274,19 @@
       "user",
       "user_id",
       "user_agent",
-      "workflow_run_id",
-      "run_number",
-      "operation_type",
+      "actor_is_agent",
+      "actor_is_bot",
       "created_at",
-      "public_repo"
+      "oauth_application_id",
+      "operation_type",
+      "public_repo",
+      "run_number",
+      "user_programmatic_access_name",
+      "workflow_run_id"
     ],
-    "docs_reference_titles": "Reviewing deployments"
+    "docs_reference_titles": [
+      "Reviewing deployments"
+    ]
   },
   {
     "action": "workflows.unpin_workflow",
@@ -13852,11 +15315,11 @@
       "user",
       "user_id",
       "user_agent",
-      "public_repo",
-      "workflow_id",
+      "actor_is_bot",
       "created_at",
       "operation_type",
-      "actor_is_bot"
+      "public_repo",
+      "workflow_id"
     ]
   }
 ]

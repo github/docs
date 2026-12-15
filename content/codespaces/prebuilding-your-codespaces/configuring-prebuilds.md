@@ -5,9 +5,11 @@ intro: You can configure your project to prebuild a codespace automatically each
 versions:
   fpt: '*'
   ghec: '*'
-type: how_to
 permissions: People with admin access to a repository can configure prebuilds for the repository.
 product: '{% data reusables.gated-features.codespaces-repo %}'
+contentType: how-tos
+category:
+  - Speed up codespace creation with prebuilds
 ---
 
 You can set up a prebuild configuration for the combination of a specific branch of your repository with a specific dev container configuration file.
@@ -25,14 +27,14 @@ You can set up prebuilds in any repository owned by a personal account. The preb
 > [!NOTE]
 > {% data reusables.codespaces.prebuilds-billing-for-forks %} See [AUTOTITLE](/billing/concepts/product-billing/github-codespaces#how-costs-are-assigned-to-a-billable-account).
 
-For repositories owned by an organization, you can set up prebuilds if the organization is on a {% data variables.product.prodname_team %} or {% data variables.product.prodname_enterprise %} plan. Additionally, you must have added a payment method and set a spending limit for {% data variables.product.prodname_github_codespaces %} on the organization account or its parent enterprise. See [AUTOTITLE](/billing/managing-billing-for-your-products/managing-billing-for-github-codespaces/managing-the-spending-limit-for-github-codespaces#managing-the-github-codespaces-spending-limit-for-your-organization-account) and [AUTOTITLE](/get-started/learning-about-github/githubs-plans).
+For repositories owned by an organization, you can set up prebuilds if the organization is on a {% data variables.product.prodname_team %} or {% data variables.product.prodname_enterprise %} plan. Additionally, you must have added a payment method and set a spending limit for {% data variables.product.prodname_github_codespaces %} on the organization account or its parent enterprise. See [AUTOTITLE](/billing/how-tos/set-up-budgets#managing-budgets-for-your-organization-or-enterprise) and [AUTOTITLE](/get-started/learning-about-github/githubs-plans).
 
 ## Configuring prebuilds
 
 {% data reusables.codespaces.accessing-prebuild-configuration %}
 1. In the "Prebuild configuration" section of the page, click **Set up prebuild**.
 
-   ![Screenshot of the "Prebuild configuration" section of the "Codespaces" settings page, showing the "Set up prebuilds" button.](/assets/images/help/codespaces/prebuilds-set-up.png)
+   ![Screenshot of the "Prebuild configuration" section of the "Codespaces" settings page, showing the "Set up prebuild" button.](/assets/images/help/codespaces/prebuilds-set-up.png)
 
 1. Choose the branch for which you want to set up prebuilds.
 
@@ -61,13 +63,13 @@ For repositories owned by an organization, you can set up prebuilds if the organ
 
    * **Scheduled** - With this setting, you can have your prebuilds updated on a custom schedule that's defined by you. This can reduce consumption of {% data variables.product.prodname_actions %} minutes, however, with this option, codespaces may be created that do not use the latest dev container configuration changes.
 
-   ![Screenshot of the "Prebuild triggers" settings. The "Scheduled" option is selected and set to "Every day" at "1pm" and "3:30pm."](/assets/images/help/codespaces/prebuilds-triggers.png)
+   ![Screenshot of the "Prebuild triggers" settings. The "Scheduled" option is selected and set to "Every day" at "1:00 PM" and "3:30 AM."](/assets/images/help/codespaces/prebuilds-triggers.png)
 
-1. Optionally, select **Reduce prebuild available to only specific regions** to create prebuilds only in specified regions. Select the regions in which you want prebuilds to be available.
+1. Optionally, select **Reduce prebuild availability to only specific regions** to create prebuilds only in specified regions. Select the regions in which you want prebuilds to be available.
 
    By default, prebuilds are created in all of the available regions, incurring storage charges per prebuild.
 
-   ![Screenshot of the "Region availability" settings. "Reduce prebuild available to only specific regions" is selected with two regions selected.](/assets/images/help/codespaces/prebuilds-regions.png)
+   ![Screenshot of the "Region availability" settings. "Reduce prebuild availability to only specific regions" is selected with two regions selected.](/assets/images/help/codespaces/prebuilds-regions.png)
 
    > [!NOTE]
    > * The prebuild in each region incurs individual storage charges. You should, therefore, only enable prebuilds for regions in which you know they'll be used.
@@ -81,14 +83,14 @@ For repositories owned by an organization, you can set up prebuilds if the organ
 
    If you set the number of prebuild versions to save to 1, {% data variables.product.prodname_github_codespaces %} will only save the latest version of the prebuild and will delete the older version each time the template is updated. This means you will not get a prebuilt codespace if you go back to an older dev container configuration.
 
-   There is a storage cost associated with each prebuild version that's retained. For example, if you are generating prebuilds in 4 regions and retaining 2 versions, you will be charged for storage of up to 8 prebuilds. See [AUTOTITLE](/billing/managing-billing-for-your-products/managing-billing-for-github-codespaces/about-billing-for-github-codespaces#codespaces-pricing).
+   There is a storage cost associated with each prebuild version that's retained. For example, if you are generating prebuilds in 4 regions and retaining 2 versions, you will be charged for storage of up to 8 prebuilds. See [AUTOTITLE](/billing/concepts/product-billing/github-codespaces#pricing).
 
 1. Optionally, add users or teams to notify when the prebuild workflow run fails for this configuration. You can begin typing a username, team name, or full name, then click the name once it appears to add them to the list. The users or teams you add will receive an email when prebuild failures occur, containing a link to the workflow run logs to help with further investigation.
 
    ![Screenshot of the "Failure notifications" setting. The team named "octocat-team" has been added.](/assets/images/help/codespaces/prebuilds-failure-notification-setting.png)
 
    > [!NOTE]
-   > People will only receive notifications of failed prebuilds if they have enabled notifications for failed Actions workflows in their personal settings. See [AUTOTITLE](/account-and-profile/managing-subscriptions-and-notifications-on-github/setting-up-notifications/configuring-notifications#github-actions-notification-options).
+   > People will only receive notifications of failed prebuilds if they have enabled notifications for failed Actions workflows in their personal settings. See [AUTOTITLE](/actions/concepts/workflows-and-actions/notifications-for-workflow-runs).
 
 1. Optionally, at the bottom of the page, click **Show advanced options**.
 
@@ -102,7 +104,7 @@ For repositories owned by an organization, you can set up prebuilds if the organ
 
 After you create a prebuild configuration it is listed on the {% data variables.product.prodname_github_codespaces %} page of your repository settings. A {% data variables.product.prodname_actions %} workflow is queued and then run to create prebuilds in the regions you specified, based on the branch and dev container configuration file you selected.
 
-![Screenshot of the list of prebuild configurations. One prebuild is listed, labeled "Currently running." To the right of it is a "See output" button.](/assets/images/help/codespaces/prebuild-configs-list.png)
+![Screenshot of the list of prebuild configurations. One prebuild is listed, labeled "Currently Running." To the right of it is a "See output" button.](/assets/images/help/codespaces/prebuild-configs-list.png)
 
 For information about editing and deleting prebuild configurations, see [AUTOTITLE](/codespaces/prebuilding-your-codespaces/managing-prebuilds).
 

@@ -1,0 +1,153 @@
+name: Close PRs for issues without help wanted
+
+# docs-internal mirrors workflows to github/docs, so enforce this rule only in the public repo.
+on:
+  pull_request_target:
+    types: [opened, edited, reopened, synchronize]
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+jobs:
+  close-without-help-wanted-issue:
+    if: >-
+      ${{
+        github.repository == 'github/docs' &&
+        github.event.pull_request.state == 'open'
+      }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Close the pull request if a linked issue opened by someone else lacks the help wanted label
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const { owner, repo } = context.repo
+            const pull_number = context.payload.pull_request.number
+
+            const { repository } = await github.graphql(
+              `query($owner: String!, $repo: String!, $number: Int!) {
+                repository(owner: $owner, name: $repo) {
+                  pullRequest(number: $number) {
+                    state
+                    body
+                    author {
+                      login
+                    }
+                    closingIssuesReferences(first: 100) {
+                      nodes {
+                        number
+                        repository {
+                          nameWithOwner
+                        }
+                        author {
+                          login
+                        }
+                        labels(first: 100) {
+                          nodes {
+                            name
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }`,
+              { owner, repo, number: pull_number },
+            )
+
+            const pullRequest = repository?.pullRequest
+            if (!pullRequest) {
+              throw new Error(`Pull request #${pull_number} was not found`)
+            }
+            if (pullRequest.state !== 'OPEN') {
+              console.log(`Pull request #${pull_number} is no longer open`)
+              return
+            }
+
+            const closingIssues = pullRequest.closingIssuesReferences.nodes.map(issue => ({
+              number: issue.number,
+              repository: issue.repository.nameWithOwner,
+              author: issue.author?.login,
+              labels: issue.labels.nodes.map(label => label.name),
+            }))
+
+            // GitHub doesn't link issues when the keyword and reference are on separate lines
+            // (for example, "Closes:" followed by "#123" on the next line), so parse the body too.
+            const MAX_BODY_LOOKUPS = 10
+            const currentRepository = `${owner}/${repo}`.toLowerCase()
+            const linkedNumbers = new Set(
+              closingIssues
+                .filter(issue => issue.repository.toLowerCase() === currentRepository)
+                .map(issue => issue.number),
+            )
+            // Skip HTML comments, fenced code, and inline code, which GitHub also ignores.
+            const body = (pullRequest.body || '')
+              .replace(/<!--[\s\S]*?-->/g, '')
+              .replace(/^ {0,3}(`{3,}|~{3,})[\s\S]*?^ {0,3}\1/gm, '')
+              .replace(/`[^`\n]*`/g, '')
+            const keywordReference = new RegExp(
+              String.raw`\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\b\s*(?::\s*)?` +
+                String.raw`(?:#|https://github\.com/${owner}/${repo}/issues/)(\d+)`,
+              'gi',
+            )
+            let lookups = 0
+            let skippedLookups = 0
+            for (const [, number] of body.matchAll(keywordReference)) {
+              const issue_number = Number(number)
+              if (linkedNumbers.has(issue_number)) continue
+              linkedNumbers.add(issue_number)
+              if (lookups >= MAX_BODY_LOOKUPS) {
+                skippedLookups++
+                continue
+              }
+              lookups++
+              try {
+                const { data: issue } = await github.rest.issues.get({ owner, repo, issue_number })
+                if (issue.pull_request) continue
+                closingIssues.push({
+                  number: issue.number,
+                  author: issue.user?.login,
+                  labels: issue.labels.map(label => (typeof label === 'string' ? label : label.name)),
+                })
+              } catch (error) {
+                if (error.status !== 404 && error.status !== 410) throw error
+                console.log(`Issue #${issue_number} referenced in the body was not found`)
+              }
+            }
+
+            if (!closingIssues.length && !skippedLookups) {
+              console.log(`Pull request #${pull_number} has no closing issue references`)
+              return
+            }
+
+            const pullRequestAuthor = pullRequest.author?.login?.toLowerCase()
+            const issuesWithoutHelpWanted = closingIssues.filter(issue =>
+              !issue.labels.some(label => label.toLowerCase() === 'help wanted') &&
+              (!pullRequestAuthor || issue.author?.toLowerCase() !== pullRequestAuthor),
+            )
+            if (!issuesWithoutHelpWanted.length) {
+              if (skippedLookups) {
+                core.setFailed(
+                  `Checked ${MAX_BODY_LOOKUPS} issue references from the pull request body but skipped ${skippedLookups} more. Review the linked issues manually.`,
+                )
+                return
+              }
+              console.log('Every linked issue has the help wanted label or was opened by the pull request author')
+              return
+            }
+
+            await github.rest.issues.createComment({
+              owner,
+              repo,
+              issue_number: pull_number,
+              body: "> [!WARNING]\n> **This pull request was closed automatically.**\n>\n> Please don't raise pull requests against an existing issue that another user has raised until it's been marked with a `help wanted` label. We need to properly assess all issues before we can accept community contributions, and determine whether it's something we need to fix internally, or how many articles are affected and what the scope of the fix will be. For now, we're going to close this pull request.",
+            })
+
+            await github.rest.pulls.update({
+              owner,
+              repo,
+              pull_number,
+              state: 'closed',
+            })

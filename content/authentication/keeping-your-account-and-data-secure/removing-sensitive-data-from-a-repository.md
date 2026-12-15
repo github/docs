@@ -13,13 +13,15 @@ versions:
   ghes: '*'
   ghec: '*'
 shortTitle: Remove sensitive data
+category:
+  - Manage access credentials
 ---
 
 ## About removing sensitive data from a repository
 
 When altering your repository's history using tools like `git-filter-repo`, it's crucial to understand the implications.  Rewriting history requires careful coordination with collaborators to successfully execute, and has a number of side effects that must be managed.
 
-It is important to note that if the sensitive data you need to remove is a secret (e.g. password/token/credential), as is often the case, then as a first step you need to revoke and/or rotate that secret.  Once the secret is revoked or rotated, it can no longer be used for access, and that may be sufficient to solve your problem.  Going through the extra steps to rewrite the history and remove the secret may not be warranted.
+If the sensitive data is a secret, such as a password, token, or credential, first revoke or rotate the secret. Once the secret has been revoked or rotated and can no longer be used for access, you generally don't need to rewrite repository history. If you receive notifications from a secret scanning tool, mark the secret as revoked and leave it in place.
 
 ## Side effects of rewriting history
 
@@ -34,6 +36,8 @@ There are numerous side effects to rewriting history; these include:
  * **Lost signatures on commits and tags**: Signatures for commits or tags depend on commit hashes; since commit hashes are modified by history rewrites, signatures would no longer be valid and many history rewriting tools (including `git-filter-repo`) will simply remove the signatures.  In fact, `git-filter-repo` will remove commit signatures and tag signatures for commits that pre-date the sensitive data removal as well.  (Technically one can workaround this with the `--refs` option to `git-filter-repo` if needed, but then you will need to be careful to ensure you specify all refs that have sensitive data in their history and that include the commits that introduced the sensitive data in your range).
  * **Leading others directly to the sensitive data**: Git was designed with cryptographic checks built into commit identifiers so that nefarious individuals could not break into a server and modify history without being noticed.  That's helpful from a security perspective, but from a sensitive data perspective it means that expunging sensitive data is a very involved process of coordination; it further means that when you do modify history, clueful users with an existing clone will notice the history divergence and can use it to quickly and easily find the sensitive data still in their clone that you removed from the central repository.
 
+For these reasons, we only recommend rewriting repository history for data that can't be revoked or rotated, such as personal data or intellectual property.
+
 ## About sensitive data exposure
 
 Removing sensitive data from a repository involves four high-level steps:
@@ -46,10 +50,10 @@ Removing sensitive data from a repository involves four high-level steps:
 If you only rewrite your history and force push it, the commits with sensitive data may still be accessible elsewhere:
 
 * In any clones or forks of your repository
-* Directly via their SHA-1 hashes in cached views on {% data variables.product.github %}
+* Directly via their commit hashes in cached views on {% data variables.product.github %}
 * Through any pull requests that reference them
 
-You cannot remove sensitive data from other users' clones of your repository; you will have to send them the instructions from [Make sure other copies are cleaned up: clones of colleagues](https://htmlpreview.github.io/?https://github.com/newren/git-filter-repo/blob/docs/html/git-filter-repo.html#_make_sure_other_copies_are_cleaned_up_clones_of_colleagues) in the `git-filter-repo` manual to have them do so themselves.  However, you can permanently remove cached views and references to the sensitive data in pull requests on {% data variables.product.github %} by contacting {% data variables.contact.contact_support %}.
+You cannot remove sensitive data from other users' clones of your repository; you will have to send them the instructions from [Make sure other copies are cleaned up: clones of colleagues](https://htmlpreview.github.io/?https://github.com/newren/git-filter-repo/blob/docs/html/git-filter-repo.html#_make_sure_other_copies_are_cleaned_up_clones_of_colleagues) in the `git-filter-repo` manual to have them do so themselves. 
 
 {% ifversion fpt or ghec %}
 
@@ -63,7 +67,7 @@ Consider these limitations and challenges in your decision to rewrite your repos
 
 ## Purging a file from your local repository's history using git-filter-repo
 
-1. Install the latest release of [the `git-filter-repo` tool](https://github.com/newren/git-filter-repo). You need a version with the `--sensitive-data-removal` flag, meaning at least version 2.47.  You can install `git-filter-repo` manually or by using a package manager. For example, to install the tool with HomeBrew, use the `brew install` command.
+1. Install the latest release of [the `git-filter-repo` tool](https://github.com/newren/git-filter-repo). You need a version with the `--sensitive-data-removal` flag, meaning at least version 2.47.  You can install `git-filter-repo` manually or by using a package manager. For example, to install the tool with Homebrew, use the `brew install` command.
 
    ```shell
    brew install git-filter-repo
@@ -130,32 +134,35 @@ Consider these limitations and challenges in your decision to rewrite your repos
 
 ## Fully removing the data from {% data variables.product.github %}
 
-After using `git-filter-repo` to remove the sensitive data and pushing your changes to {% data variables.product.github %}, you must take a few more steps to fully remove the data from {% data variables.product.github %}.
+After you use `git-filter-repo` to remove the sensitive data and push your changes to {% data variables.product.github %}, commits are still reachable to users who know the commit SHA.
 
-1. Contact {% data variables.contact.contact_support %}, and provide the following information:
+If the data can't be revoked or otherwise rendered non-sensitive, contact {% data variables.contact.contact_support %} and provide the following information:
 
-    * The owner and repository name in question (e.g. YOUR-USERNAME/YOUR-REPOSITORY).
-{%- ifversion fpt or ghec %}
-    * The number of affected pull requests, found in the previous step. This is used by Support to verify you understand how much will be affected.
-{%- endif %}
-{%- ifversion ghes %}
-    * The number of affected pull requests, found in the previous step. This is used by your site administrator to verify you understand how much will be affected.
-{%- endif %}
-    * The First Changed Commit(s) reported by `git-filter-repo` (Look for `NOTE: First Changed Commit(s)` in its output.)
-    * If `NOTE: There were LFS Objects Orphaned by this rewrite` appears in the git-filter-repo output (right after the First Changed Commit), then mention you had LFS Objects Orphaned and upload the named file to the ticket as well.
+* The owner and repository name in question (e.g. YOUR-USERNAME/YOUR-REPOSITORY).
+* The number of affected pull requests, found in the previous step. This is used by {% ifversion fpt or ghec %}Support{% else %}your site administrator{% endif %} to verify you understand how much will be affected.
+* The First Changed Commit(s) reported by `git-filter-repo` (Look for `NOTE: First Changed Commit(s)` in its output.)
+* If `NOTE: There were LFS Objects Orphaned by this rewrite` appears in the `git-filter-repo` output immediately after the First Changed Commit, mention the orphaned objects in the ticket and upload the named file.
+* The general type of data and why these commits need to be removed so we can identify the best process for the situation. However, don't share any specific data values or commit contents in a Support ticket.
 
-    {% ifversion fpt or ghec %}If you have successfully cleaned up all references other than PRs, and no forks have references to the sensitive data, Support will then:{% endif %}
-    {% ifversion ghes %}If you have successfully cleaned up all references other than PRs, and no forks have references to the sensitive data, your site administrator will then:{% endif %}
+{% ifversion fpt or ghec %}
+Support will then provide further guidance on the remaining steps required.
+{% endif %}
+{% ifversion ghes %}
+If you have successfully cleaned up all references other than PRs, and no forks have references to the sensitive data, your site administrator will then:
 
-    * Dereference or delete any affected PRs on {% data variables.product.github %}.
-    * Run a garbage collection on the server to expunge the sensitive data from storage.
-    * Remove cached views.
-    * If LFS Objects are involved, delete and/or purge the orphaned LFS objects.
+* Dereference or delete any affected pull requests on {% data variables.product.github %}. Deleting an entire pull request removes its conversation, reviews, and diffs.
 
-    {% ifversion ghes %}For more information about how site administrators can remove unreachable Git objects, see [AUTOTITLE](/admin/configuration/configuring-your-enterprise/command-line-utilities#ghe-repo-gc). For more information about how site administrators can identify reachable commits, see [Identifying reachable commits](#identifying-reachable-commits).{% endif %}{% ifversion fpt or ghec %}
-     >[!IMPORTANT] {% data variables.contact.github_support %} won't remove non-sensitive data, and will only assist in the removal of sensitive data in cases where we determine that the risk can't be mitigated by rotating affected credentials.{% endif %}
+  {% ifversion fpt or ghec %}{% data variables.contact.github_support %} may offer to remove only a pull request's internal references ("dereferencing"). This can preserve the pull request body and comment history while making affected historical diffs inaccessible. Dereferencing does not remove sensitive data quoted in retained bodies or comments.{% endif %}
 
-1. Collaborators must [rebase](https://git-scm.com/book/en/v2/Git-Branching-Rebasing), _not_ merge, any branches they created off of your old (tainted) repository history. One merge commit could reintroduce some or all of the tainted history that you just went to the trouble of purging.  They may need to take additional steps as well; see [Make sure other copies are cleaned up: clones of colleagues](https://htmlpreview.github.io/?https://github.com/newren/git-filter-repo/blob/docs/html/git-filter-repo.html#_make_sure_other_copies_are_cleaned_up_clones_of_colleagues) in the `git-filter-repo` manual.
+* Run a garbage collection on the server to expunge the sensitive data from storage.
+* Remove cached views.
+* If LFS Objects are involved, delete and/or purge the orphaned LFS objects.
+
+For more information about how site administrators can remove unreachable Git objects, see [AUTOTITLE](/admin/administering-your-instance/administering-your-instance-from-the-command-line/command-line-utilities#ghe-repo-gc). For more information about how site administrators can identify reachable commits, see [Identifying reachable commits](#identifying-reachable-commits).
+{% endif %}{% ifversion fpt or ghec %}
+> [!IMPORTANT] {% data variables.contact.github_support %} won't remove non-sensitive data, and will only assist in the removal of sensitive data in cases where we determine that the risk can't be mitigated by rotating affected credentials.{% endif %}
+
+Collaborators must [rebase](https://git-scm.com/book/en/v2/Git-Branching-Rebasing), _not_ merge, any branches they created off of your old (tainted) repository history. One merge commit could reintroduce some or all of the tainted history that you just went to the trouble of purging.  They may need to take additional steps as well; see [Make sure other copies are cleaned up: clones of colleagues](https://htmlpreview.github.io/?https://github.com/newren/git-filter-repo/blob/docs/html/git-filter-repo.html#_make_sure_other_copies_are_cleaned_up_clones_of_colleagues) in the `git-filter-repo` manual.
 
 {% ifversion ghes %}
 
@@ -197,7 +204,7 @@ Once garbage collection has successfully removed the commit, you'll want to brow
 
 ## Avoiding accidental commits in the future
 
-Preventing contributors from making accidental commits can help you prevent sensitive information from being exposed. For more information see [AUTOTITLE](/code-security/getting-started/best-practices-for-preventing-data-leaks-in-your-organization).
+Preventing contributors from making accidental commits can help you prevent sensitive information from being exposed. For more information see [AUTOTITLE](/code-security/tutorials/secure-your-organization/prevent-data-leaks).
 
 There are a few things you can do to avoid committing or pushing things that should not be shared:
 
@@ -208,10 +215,10 @@ There are a few things you can do to avoid committing or pushing things that sho
 * Avoid the catch-all commands `git add .` and `git commit -a` on the command line—use `git add filename` and `git rm filename` to individually stage files, instead.
 * Use `git add --interactive` to individually review and stage changes within each file.
 * Use `git diff --cached` to review the changes that you have staged for commit. This is the exact diff that `git commit` will produce as long as you don't use the `-a` flag.
-* Enable push protection for your repository to detect and prevent pushes which contain hardcoded secrets from being committed to your codebase. For more information, see [AUTOTITLE](/code-security/secret-scanning/introduction/about-push-protection).
+* Enable push protection for your repository to detect and prevent pushes which contain hardcoded secrets from being committed to your codebase. For more information, see [AUTOTITLE](/code-security/concepts/secret-security/push-protection).
 
 ## Further reading
 
 * [`git-filter-repo` man page](https://htmlpreview.github.io/?https://github.com/newren/git-filter-repo/blob/docs/html/git-filter-repo.html), especially the "Sensitive Data Removal" subsection of the "DISCUSSION" section.
 * [Pro Git: Git Tools - Rewriting History](https://git-scm.com/book/en/v2/Git-Tools-Rewriting-History)
-* [AUTOTITLE](/code-security/secret-scanning/introduction/about-secret-scanning)
+* [AUTOTITLE](/code-security/concepts/secret-security/secret-scanning)

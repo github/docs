@@ -6,6 +6,8 @@ permissions: '{% data reusables.copilot.usage-metrics-permissions %}'
 versions:
   feature: copilot
 contentType: how-tos
+docsTeamMetrics:
+  - copilot-usage-metrics
 allowTitleToDifferFromFilename: true
 redirect_from:
   - /copilot/how-tos/administer-copilot/manage-for-enterprise/view-code-generation
@@ -34,7 +36,3 @@ For a detailed list of available metrics and definitions, see [AUTOTITLE](/copil
 
 {% data reusables.copilot.access-copilot-metrics-dashboard %}
 1. In the left sidebar, click **Code generation**.
-
-## Next steps
-
-To learn how to interpret the data in each chart and act on usage trends, see [AUTOTITLE](/copilot/reference/interpret-copilot-metrics).
