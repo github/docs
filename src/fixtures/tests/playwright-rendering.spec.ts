@@ -2393,6 +2393,27 @@ test.describe('test nav at different viewports', () => {
     await expect(tooltip).toBeHidden()
   })
 
+  for (const colorScheme of ['light', 'dark'] as const) {
+    test(`icon button tooltip text meets 4.5:1 contrast in ${colorScheme} mode`, async ({
+      page,
+    }) => {
+      await page.emulateMedia({ colorScheme })
+      await page.setViewportSize({ width: 1400, height: 700 })
+      await page.goto('/get-started/foo/bar')
+      await expect(page.locator('html')).toHaveAttribute('data-color-mode', colorScheme)
+
+      const toggle = page.getByRole('button', { name: 'Collapse sidebar' })
+      const tooltip = page.locator(`[id="${await toggle.getAttribute('aria-labelledby')}"]`)
+      await toggle.focus()
+      await expect(tooltip).toBeVisible()
+      const { color, backgroundColor } = await tooltip.evaluate((element) => {
+        const style = getComputedStyle(element)
+        return { color: style.color, backgroundColor: style.backgroundColor }
+      })
+      expect(contrastRatio(color, backgroundColor)).toBeGreaterThanOrEqual(4.5)
+    })
+  }
+
   for (const { name, width } of [
     { name: 'medium viewports - 768-1011', width: 1000 },
     { name: 'small viewports - 544-767', width: 555 },
