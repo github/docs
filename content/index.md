@@ -88,6 +88,7 @@ children:
   - nonprofit
   - mos-diner
   - ignite26
+  - github-noodles
 childGroups:
   - name: Get started
     octicon: RocketIcon
@@ -107,6 +108,7 @@ childGroups:
       - pull-requests
       - discussions
       - integrations
+      - github-noodles
   - name: GitHub Copilot
     octicon: CopilotIcon
     children:

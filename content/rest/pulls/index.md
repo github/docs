@@ -12,6 +12,7 @@ versions:
   ghec: '*'
 children:
   - /agent-merge
+  - /artifacts
   - /comments
   - /copilot-code-review
   - /pulls

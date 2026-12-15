@@ -36,6 +36,7 @@ Thorough reviews go beyond reading the diff top to bottom. {% data variables.pro
 * **Review one file at a time**, mark each file as **Viewed** to collapse it, and use the progress bar to track how much of the pull request you've covered.
 * **Assess security and dependencies.** Dependency review shows how a pull request changes dependencies and whether it introduces known vulnerabilities, and code scanning surfaces alerts on the proposed changes.
 {% ifversion fpt or ghec %}
+* **Check the Artifacts tab** for supporting evidence and confirm which commit an artifact describes before relying on its conclusions. Pull request artifacts are in {% data variables.release-phases.public_preview %}. See [AUTOTITLE](/pull-requests/how-tos/review-pull-requests/adding-artifacts-to-a-pull-request#viewing-artifacts).
 * **Automate reviews with {% data variables.product.prodname_copilot_short %}.** {% data variables.product.prodname_copilot_short %} can perform automated code reviews on a pull request, comment on specific lines, and suggest changes, helping you catch common issues before a human reviewer looks at the code.
 {% endif %}
 

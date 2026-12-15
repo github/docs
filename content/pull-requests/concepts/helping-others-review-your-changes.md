@@ -32,6 +32,19 @@ A clear title and description help reviewers understand the problem, the approac
 
 Guidance is especially helpful when a pull request touches many files or requires a specific review order. For example, you can point reviewers to the most important files first or explain what type of feedback would be most useful. You can also use {% data variables.product.prodname_copilot %} to generate a summary of your pull request.
 
+{% ifversion fpt or ghec %}
+
+### Share evidence with pull request artifacts
+
+> [!NOTE]
+> Pull request artifacts are in {% data variables.release-phases.public_preview %}. For more information, see [AUTOTITLE](/pull-requests/reference/pull-request-artifacts).
+
+Pull request artifacts give reviewers one place to find evidence about a change, such as screenshots, diagrams, test results, or code review summaries. People, apps, workflows, and agents can publish artifacts to a pull request's **Artifacts** tab, instead of spreading that evidence across conversation comments.
+
+An artifact can be associated with a specific commit, so reviewers can tell which version of the change it describes. 
+
+{% endif %}
+
 ### Review your own pull request first
 
 Reviewing your own pull request before asking others to review it helps you catch mistakes early. It also shows reviewers that the pull request is ready for their attention.

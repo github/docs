@@ -7889,7 +7889,7 @@
         },
         {
           "name": "planningStatuses",
-          "description": "<p>The planning statuses issues in the organization's repositories can be in, or\nnull when issue statuses aren't available. Planning statuses are returned in\ndisplay order. Issue statuses are in public preview and subject to change.\nThey're rolling out gradually, so they might not be available in your\nrepositories yet.</p>",
+          "description": "<p>The planning statuses issues in the organization's repositories can be in.\nPlanning statuses are returned in display order. Issue statuses are in public\npreview and subject to change.</p>",
           "type": "PlanningStatusConnection",
           "id": "planningstatusconnection",
           "href": "/graphql/reference/issues#object-planningstatusconnection",

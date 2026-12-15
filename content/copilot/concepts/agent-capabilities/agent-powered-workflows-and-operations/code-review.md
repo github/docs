@@ -1,9 +1,9 @@
 ---
-title: GitHub Copilot code review
+title: Agentic code review
 shortTitle: Code review
 allowTitleToDifferFromFilename: true
-intro: '{% data variables.product.prodname_copilot_short %} reviews your pull requests, identifies issues, and suggests fixes you can apply in a couple of clicks.'
-product: '{% data reusables.copilot.plans.permission-paid-plans-cfi %}'
+intro: 'Use {% data variables.product.prodname_copilot %} for agentic code review locally or in the cloud to identify issues and suggest fixes you can apply directly to your work.'
+product: '{% data reusables.copilot.plans.permission-paid-plans-cfi %}<br><a href="https://github.com/settings/copilot/code_review?utm_source=ccr-docs-cta-enable-ccr-discount&utm_medium=docs&utm_campaign=github-copilot-day-during-post-event-dec-2026" target="_blank" class="btn btn-primary mt-3 mr-3 no-underline"><span>Enable Agentic code review</span> {% octicon "link-external" height:16 %}</a>'
 versions:
   feature: copilot
 redirect_from:
@@ -19,27 +19,39 @@ category:
   - Move review earlier and make it smarter
 ---
 
+<!-- expires 2026-12-31 -->
+> [!NOTE]
+> {% data reusables.copilot.code-review.promotional-discount %}
+<!-- end expires 2026-12-31 -->
+
 ## Introduction
 
 {% data variables.copilot.copilot_code-review_short %} reviews code written in any language, and provides feedback. It reviews your code from multiple angles to identify issues and suggest fixes. You can apply suggested changes with a couple of clicks.
 
-This article provides an overview of {% data variables.copilot.copilot_code-review_short %}. To learn how to request a code review from {% data variables.product.prodname_copilot_short %}, see [AUTOTITLE](/copilot/how-tos/use-copilot-agents/request-a-code-review/use-code-review).
-
 ## Availability
 
-{% data variables.copilot.copilot_code-review_short %} is supported in:
+{% data variables.copilot.copilot_code-review_short %} is supported on the following surfaces. To learn how to request a code review on each surface, see the links below.
 
-* {% data variables.product.prodname_dotcom_the_website %}
-* {% data variables.product.prodname_cli %}
-* {% data variables.product.prodname_mobile %}
-* {% data variables.product.prodname_vscode_shortname %}
-* {% data variables.product.prodname_vs %}
-* Xcode
-* JetBrains IDEs
-* Azure DevOps
+* {% data variables.product.prodname_dotcom_the_website %}, see [AUTOTITLE](/copilot/how-tos/copilot-on-github/use-copilot-agents/copilot-code-review).
+* {% data variables.product.prodname_cli %}. For the cloud experience, see [AUTOTITLE](/copilot/how-tos/use-copilot-agents/use-code-review?tool=cli). For local reviews, see [Local code review](#local-code-review).
+* {% data variables.copilot.github_copilot_app %}. For the cloud experience, use the CLI instructions linked above. For local reviews, see [Local code review](#local-code-review).
+* {% data variables.product.prodname_mobile %}, see [AUTOTITLE](/copilot/how-tos/use-copilot-agents/use-code-review?tool=mobile).
+* {% data variables.product.prodname_vscode_shortname %}, see [AUTOTITLE](/copilot/how-tos/use-copilot-agents/use-code-review?tool=vscode). For local reviews, see [Local code review](#local-code-review).
+* {% data variables.product.prodname_vs %}, see [AUTOTITLE](/copilot/how-tos/use-copilot-agents/use-code-review?tool=visualstudio). For local reviews, see [Local code review](#local-code-review).
+* Xcode, see [AUTOTITLE](/copilot/how-tos/use-copilot-agents/use-code-review?tool=xcode). For local reviews, see [Local code review](#local-code-review).
+* JetBrains IDEs, see [AUTOTITLE](/copilot/how-tos/use-copilot-agents/use-code-review?tool=jetbrains). For local reviews, see [Local code review](#local-code-review).
+* Azure DevOps, see [Get started with {% data variables.copilot.copilot_code-review_short %} for pull requests](https://learn.microsoft.com/en-us/azure/devops/repos/git/copilot-code-reviews?view=azure-devops) in the Microsoft Learn documentation.
 
 > [!NOTE]
 > If you receive {% data variables.product.prodname_copilot_short %} from an organization, your organization must enable the **{% data variables.copilot.copilot_code-review_short %}** option in the {% data variables.product.prodname_copilot_short %} policy settings. This applies to reviews on {% data variables.product.prodname_dotcom_the_website %} or in {% data variables.product.prodname_mobile %}. See [AUTOTITLE](/copilot/how-tos/administer-copilot/manage-for-organization/manage-policies).
+
+## Local code review
+
+You can ask {% data variables.product.prodname_copilot_short %} to review your local code changes before you commit them or open a pull request. You can start a local review in the surfaces below, using the `/review` slash command.
+
+* **{% data variables.copilot.copilot_cli_short %}**: Reviews your code changes. You can add a prompt, path, or file pattern to narrow the review. See [AUTOTITLE](/copilot/how-tos/copilot-cli/use-copilot-cli/agentic-code-review).
+* **{% data variables.copilot.github_copilot_app %}**: Reviews the changes in your current session. See [AUTOTITLE](/copilot/reference/github-copilot-app-reference/slash-commands).
+* **In your IDE**: Reviews the changes in your current session. See [AUTOTITLE](/copilot/how-tos/copilot-in-your-ide/use-copilot-agents/agentic-code-review).
 
 ## {% data variables.copilot.copilot_code-review_short %} without a {% data variables.product.prodname_copilot_short %} license
 
@@ -107,6 +119,11 @@ The following table shows the estimated {% data variables.product.prodname_ai_cr
 Repository and organization administrators can set the default review effort level for automatic code reviews. For configuration steps, see [AUTOTITLE](/copilot/how-tos/copilot-on-github/set-up-copilot/configure-code-review#customizing-copilot-code-review-1).
 
 ## Code review usage and billing
+
+<!-- expires 2026-12-31 -->
+> [!NOTE]
+> {% data reusables.copilot.code-review.promotional-discount %}
+<!-- end expires 2026-12-31 -->
 
 Each time {% data variables.product.prodname_copilot_short %} reviews a pull request or reviews code in your IDE, the interaction consumes {% data variables.product.prodname_ai_credits_short %}. The amount depends on the model used and the number of tokens processed.
 
@@ -186,6 +203,24 @@ For full instructions, see [AUTOTITLE](/copilot/how-tos/copilot-on-github/set-up
 > [!NOTE]
 > Unless {% data variables.product.prodname_copilot_short %} has been configured to review each push to a pull request, it will only review a pull request once. If you make changes to the pull request after it has been automatically reviewed and you want {% data variables.product.prodname_copilot_short %} to re-review it, you can request this manually. Click the {% octicon "sync" aria-label="Re-request review" %} button next to {% data variables.product.prodname_copilot_short %}'s name in the **Reviewers** menu.
 
+## {% data variables.product.prodname_secret_protection_ai_scan %}
+
+The **{% data variables.product.prodname_secret_protection_ai_scan %}** setting enables secret detection in {% data variables.copilot.copilot_code-review_short %}. When a review runs, the scan uses known patterns to detect credentials with recognizable formats. It also uses large language models and {% data variables.product.github %}'s purpose-built model to identify secrets without recognizable formats, such as passwords and credentials in connection strings. The scan checks added lines in pull request changes and reports findings in review comments.
+
+{% data reusables.copilot.secret-detection-billing %} Secret detection does not require a separate plan, but you need access to {% data variables.copilot.copilot_code-review_short %}.
+
+Once you enable the setting, secret detection runs at all review effort levels (Lite, Balanced, and Max), including when Adaptive selects the effort level. The setting remains opt in.
+
+For enablement steps, see [AUTOTITLE](/copilot/how-tos/copilot-on-github/set-up-copilot/configure-code-review#enabling-secret-protection-ai-scan).
+
+### Estimated secret detection consumption
+
+The following table shows the estimated {% data variables.product.prodname_ai_credits_short %} consumption of the secret detection component of a {% data variables.copilot.copilot_code-review_short %} review. This consumption is in addition to the review consumption in [Estimated consumption](#estimated-consumption).
+
+{% data reusables.copilot.secret-detection-code-review-estimate %}
+
+{% data reusables.copilot.secret-detection-estimated-consumption %}
+
 ## Review effort level
 
 {% data variables.copilot.copilot_code-review_short %} offers several review effort levels:
@@ -196,17 +231,17 @@ For full instructions, see [AUTOTITLE](/copilot/how-tos/copilot-on-github/set-up
 
 You can select **Adaptive** to let {% data variables.product.prodname_copilot_short %} choose Lite, Balanced, or Max based on the complexity and risk of your pull request. Adaptive never picks a level above the maximum review effort level set for your enterprise, organization, or repository. Unless you set a different default, the review effort level defaults to Balanced, not Adaptive.
 
-> [!NOTE] Max review effort level and Adaptive are currently in {% data variables.release-phases.public_preview %} and subject to change.
+> [!NOTE] Adaptive is currently in {% data variables.release-phases.public_preview %} and subject to change.
 
-Alternatively, you can choose an effort level yourself: 
+Alternatively, you can choose an effort level yourself:
 
-* Use Max for high-risk or release-critical pull requests that need the most thorough review. 
-* Use Balanced for security-sensitive code, multi-service pull requests, or repositories with strict quality standards. 
+* Use Max for high-risk or release-critical pull requests that need the most thorough review.
+* Use Balanced for security-sensitive code, multi-service pull requests, or repositories with strict quality standards.
 * Use Lite for routine changes where fast feedback is more important than exhaustive analysis.
 
 Higher effort levels consume more {% data variables.product.prodname_ai_credits_short %}. On average, a review costs an estimated {% data variables.copilot.copilot_code_review_lite_average_cost %} with Lite, {% data variables.copilot.copilot_code_review_balanced_average_cost %} with Balanced, and {% data variables.copilot.copilot_code_review_max_average_cost %} with Max. For typical ranges, see [Estimated consumption](#estimated-consumption).
 
-You can select an effort level or Adaptive when requesting a review in the pull request, under the **Reviewers** section where {% data variables.product.prodname_copilot_short %} appears as a reviewer. 
+You can select an effort level or Adaptive when requesting a review in the pull request, under the **Reviewers** section where {% data variables.product.prodname_copilot_short %} appears as a reviewer.
 
 You can also set an effort level or set Adaptive as the default {% data variables.product.prodname_copilot_short %} review effort in your {% data variables.copilot.copilot_code-review_short %} settings. Organization owners can set a default {% data variables.product.prodname_copilot_short %} review effort for automatic code reviews in their organization. Repository administrators can override the organization default for a specific repository.
 
@@ -256,7 +291,7 @@ You can configure MCP servers in your repository settings. Repository MCP config
 
 ## Dependency scans
 
-On {% data variables.product.prodname_dotcom_the_website %}, repository administrators and organization owners can enable scans for dependencies added or changed in pull requests. The scans are in preview and are off by default.
+On {% data variables.product.prodname_dotcom_the_website %}, repository administrators and organization owners can enable scans for dependencies added or changed in pull requests. The scans are off by default.
 
 * **Dependency vulnerabilities** checks for {% data variables.product.company_short %}-reviewed advisories in the {% data variables.product.prodname_advisory_database %}. Low-severity advisories are not reported.
 * **License compliance** checks licenses against a built-in set of commonly allowed open source licenses, not your enterprise's license policy. If a ruleset with the **Require license compliance results before merging** condition applies to the pull request's base branch, this scan does not run.
@@ -325,5 +360,4 @@ For more information, see [AUTOTITLE](/copilot/responsible-use/agents).
 
 ## Next steps
 
-* [AUTOTITLE](/copilot/how-tos/use-copilot-agents/request-a-code-review/use-code-review)
 * [AUTOTITLE](/copilot/how-tos/copilot-on-github/set-up-copilot/configure-code-review)

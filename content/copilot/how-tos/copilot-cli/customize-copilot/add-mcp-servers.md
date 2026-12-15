@@ -49,8 +49,8 @@ For installation instructions, available tools, and URLs for specific MCP server
 ### Using the `/mcp add` command
 
 1. In interactive mode, enter `/mcp add`. A configuration form is displayed. Use <kbd>Tab</kbd> to navigate between fields.
-1. Next to **Server Name**, enter a unique name for the MCP server. This is the name you will use to refer to the server.
-1. Next to **Server Type**, select a type by pressing the corresponding number. The following types are available:
+1. Next to **Name**, enter a unique name for the MCP server. This is the name you will use to refer to the server.
+1. Next to **Type**, select a type by pressing the corresponding number. The following types are available:
 
    * **STDIO**: starts a local process and communicates over standard input/output (`stdin`/`stdout`). This is the standard MCP protocol type name, so it's compatible with {% data variables.product.prodname_vscode_shortname %}, the {% data variables.copilot.copilot_cloud_agent %}, and other MCP clients.
    * **HTTP** or **SSE**: connects to a remote MCP server. **HTTP** uses the Streamable HTTP transport. **SSE** uses the legacy HTTP with Server-Sent Events transport, which is deprecated in the MCP specification but still supported for backwards compatibility. <!-- markdownlint-disable-line GHD046 -->
@@ -68,7 +68,7 @@ For installation instructions, available tools, and URLs for specific MCP server
      * Next to **HTTP Headers**, optionally specify HTTP headers as JSON. For example, `{"CONTEXT7_API_KEY": "YOUR-API-KEY"}`.
 
 1. Next to **Tools**, specify which tools from the server should be available. Enter `*` to include all tools, or provide a comma-separated list of tool names (no quotes needed). The default is `*`.
-1. Press <kbd>Ctrl</kbd>+<kbd>S</kbd> to save the configuration. The MCP server is added and available immediately without restarting the CLI.
+1. Press <kbd>Ctrl</kbd>+<kbd>S</kbd> to save the configuration. If prompted, follow the authentication steps. The MCP server is added and available immediately without restarting the CLI.
 
 ### Using the `copilot mcp add` subcommand
 
@@ -205,6 +205,8 @@ The `.vscode/mcp.json` file for {% data variables.product.prodname_vscode_shortn
 ### Searching and installing from the registry
 
 You can discover and install MCP servers directly from the [{% data variables.product.github %} MCP Registry](https://github.com/mcp) using the `/mcp search` command in interactive mode. This lets you browse available servers, view their details, and install them without manually filling out the configuration form.
+
+You must be signed in to search the registry. If you aren't signed in, enter `/login` first.
 
 If your organization has configured a custom MCP registry URL, `/mcp search` connects to that registry instead of the default {% data variables.product.github %} registry.
 

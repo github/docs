@@ -4,6 +4,29 @@
       {
         "title": "The GraphQL schema includes these changes:",
         "changes": [
+          "<p>Type <code>SetPullRequestStatusInput</code> was added</p>",
+          "<p>Input field <code>clientMutationId</code> of type <code>String</code> was added to input object type <code>SetPullRequestStatusInput</code></p>",
+          "<p>Input field <code>pullRequestId</code> of type <code>ID!</code> was added to input object type <code>SetPullRequestStatusInput</code></p>",
+          "<p>Input field <code>statusId</code> of type <code>ID!</code> was added to input object type <code>SetPullRequestStatusInput</code></p>",
+          "<p>Type <code>SetPullRequestStatusPayload</code> was added</p>",
+          "<p>Field <code>clientMutationId</code> was added to object type <code>SetPullRequestStatusPayload</code></p>",
+          "<p>Field <code>pullRequest</code> was added to object type <code>SetPullRequestStatusPayload</code></p>",
+          "<p>Field <code>setPullRequestStatus</code> was added to object type <code>Mutation</code></p>",
+          "<p>Argument <code>input: SetPullRequestStatusInput!</code> added to field <code>Mutation.setPullRequestStatus</code></p>",
+          "<p>Field <code>planningStatus</code> was added to object type <code>PullRequest</code></p>",
+          "<p>Field <code>viewerCanSetPlanningStatus</code> was added to object type <code>PullRequest</code></p>"
+        ]
+      }
+    ],
+    "previewChanges": [],
+    "upcomingChanges": [],
+    "date": "2026-12-15"
+  },
+  {
+    "schemaChanges": [
+      {
+        "title": "The GraphQL schema includes these changes:",
+        "changes": [
           "<p>Type <code>ArchivedEvent</code> was added</p>",
           "<p><code>ArchivedEvent</code> object implements <code>Node</code> interface</p>",
           "<p>Field <code>actor</code> was added to object type <code>ArchivedEvent</code></p>",

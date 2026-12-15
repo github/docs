@@ -3,7 +3,7 @@ title: Creating automations with Copilot cloud agent
 shortTitle: Create cloud automations
 allowTitleToDifferFromFilename: true
 intro: 'Create and manage {% data variables.copilot.copilot_automations %} to run {% data variables.copilot.copilot_cloud_agent %} on a schedule, in response to events in a repository, or programmatically via the API.'
-product: '{% data reusables.gated-features.copilot-automations %}<br><a href="https://github.com/features/copilot/plans?ref_product=copilot&ref_type=purchase&ref_style=button&utm_source=docs-create-cca-automations&utm_medium=docs&utm_campaign=msbuild-2026" target="_blank" class="btn btn-primary mt-3 mr-3 no-underline"><span>Sign up for {% data variables.product.prodname_copilot_short %}</span> {% octicon "link-external" height:16 %}</a>'
+product: '{% data reusables.gated-features.copilot-automations %}<br><a href="https://github.com/features/copilot/plans?ref_product=copilot&ref_type=purchase&ref_style=button&utm_source=gh-automations-docs-signup&utm_medium=docs&utm_campaign=github-copilot-day-during-post-event-dec-2026" target="_blank" class="btn btn-primary mt-3 mr-3 no-underline"><span>Sign up for {% data variables.product.prodname_copilot_short %}</span> {% octicon "link-external" height:16 %}</a>'
 versions:
   feature: copilot
 contentType: how-tos
@@ -77,8 +77,8 @@ Group members with the same ownership share persistent artifact storage, while a
    * **Whether activity from {% data variables.product.prodname_copilot_short %} in the cloud can trigger this {% data variables.copilot.copilot_automation %}**: From the **Can be triggered by** dropdown, pick **Anyone except {% data variables.product.prodname_copilot_short %} in the cloud** to ignore events triggered by {% data variables.product.prodname_copilot_short %}, including {% data variables.copilot.copilot_automations %}. Pick **Anyone** to listen for all events, including events triggered by {% data variables.product.prodname_copilot_short %}.
    * **Whether users with only read access to the repository can trigger this {% data variables.copilot.copilot_automation %}**: By default, {% data variables.copilot.copilot_automations %} ignore activity from users who don't have write access to the repository. Uncheck the **Ignore events triggered by users without write access to this repository** box to listen for these events. Depending on your repository configuration, the **Ignore events triggered by users without write access to this repository** option may be locked in an enabled state.
 
-> [!NOTE]
-> Some events created by {% data variables.product.prodname_github_apps %} cannot trigger automations. An app-authored label, assignment, closure, comment, and review events are filtered out, regardless of the app's repository permissions. Granting the app write access does not allow the event to trigger automations.
+   > [!NOTE]
+   > Some events created by {% data variables.product.prodname_github_apps %} cannot trigger automations. An app-authored label, assignment, closure, comment, and review events are filtered out, regardless of the app's repository permissions. Granting the app write access does not allow the event to trigger automations.
 
 1. In the **prompt** field, describe the task you want {% data variables.product.prodname_copilot_short %} to perform each time the {% data variables.copilot.copilot_automation %} runs.
 
@@ -87,9 +87,9 @@ Group members with the same ownership share persistent artifact storage, while a
 1. Optionally, select the **model** and **reasoning level** you want {% data variables.product.prodname_copilot_short %} to use. See [AUTOTITLE](/copilot/how-tos/use-copilot-agents/cloud-agent/changing-the-ai-model).
 1. Select the **tools** {% data variables.product.prodname_copilot_short %} can use when the {% data variables.copilot.copilot_automation %} runs, such as pushing changes, updating issue labels, or creating a pull request.
 
-    You can select {% data variables.product.github %} tools, and tools from any MCP servers configured in the repository's MCP settings. To make an external system's tools available, a repository administrator must first configure its MCP server for the repository. See [AUTOTITLE](/copilot/how-tos/copilot-on-github/customize-copilot/configure-mcp-servers).
+   You can select {% data variables.product.github %} tools, and tools from any MCP servers configured in the repository's MCP settings. To make an external system's tools available, a repository administrator must first configure its MCP server for the repository. See [AUTOTITLE](/copilot/how-tos/copilot-on-github/customize-copilot/configure-mcp-servers).
 
-    Select only the tools the task requires. The tools you select control what actions {% data variables.product.prodname_copilot_short %} can take in your repository. Optionally, you can use the **Suggest tools** button to ask {% data variables.product.prodname_copilot_short %} to suggest tools based on your prompt. See [AUTOTITLE](/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/about-automations#tools-and-actions).
+   Select only the tools the task requires. The tools you select control what actions {% data variables.product.prodname_copilot_short %} can take in your repository. Optionally, you can use the **Suggest tools** button to ask {% data variables.product.prodname_copilot_short %} to suggest tools based on your prompt. See [AUTOTITLE](/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/about-automations#tools-and-actions).
 
 1. Optionally, under **AI credit limits**, set limits on how many {% data variables.product.prodname_ai_credits_short %} the {% data variables.copilot.copilot_automation %} can consume. See [Setting {% data variables.product.prodname_ai_credits_short %} limits](#setting-ai-credits-limits).
 1. Save the {% data variables.copilot.copilot_automation %} by clicking **Create automation**.
@@ -131,6 +131,13 @@ From the **{% data variables.copilot.copilot_automations_cap %}** pane in a repo
 * Delete an {% data variables.copilot.copilot_automation %} you no longer need.
 
 To see all of your {% data variables.copilot.copilot_automations %} across every repository, and navigate to manage each one, use the {% data variables.copilot.copilot_automations_cap %} view at the user level.
+
+## Sharing and copying {% data variables.copilot.copilot_automations %}
+
+You can reuse an {% data variables.copilot.copilot_automation %} in another repository. In the **{% data variables.copilot.copilot_automations_cap %}** pane, next to the {% data variables.copilot.copilot_automation %}, click {% octicon "kebab-horizontal" aria-label="Automation options" %}, then choose one of the following options:
+
+* **Copy** to another repository: Pick a repository, click **Next**, and review the details before you create the copy.
+* **Share** with a share link: Click **Copy share link** and send the link to someone. When they open the link, they pick a repository, click **Next**, and review the details before they create their own copy. The share link takes a snapshot of the automation, so if you make changes to the automation after sharing and want to share those updates, you will have to create a new link.
 
 ## See it in action
 

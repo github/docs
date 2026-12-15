@@ -153,6 +153,8 @@ The number of {% data variables.product.prodname_ai_credits_short %} a review co
 
 {% data reusables.copilot.code-review.estimated-consumption %}
 
+If you enable {% data variables.product.prodname_secret_protection_ai_scan %} for {% data variables.copilot.copilot_code-review_short %}, the {% data variables.product.prodname_secret_scanning %} component consumes additional {% data variables.product.prodname_secret_protection %} {% data variables.product.prodname_ai_credits_short %}. For an estimate, see [AUTOTITLE](/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review#estimated-secret-detection-consumption).
+
 {% data variables.product.prodname_actions %} minutes are attributed to the repository, and from there to the enterprise or cost center where applicable. For requests associated with organization members who have paid {% data variables.product.prodname_copilot_short %} licenses, {% data variables.product.prodname_ai_credits_short %} are charged to the member or organization, depending on how the **Choose how members with a {% data variables.product.prodname_copilot_short %} license are billed** policy is configured.
 
 If the person associated with a review does not have a {% data variables.product.prodname_copilot_short %} seat, usage is billed to the enterprise or cost center instead. For pull requests authored by {% data variables.copilot.copilot_cloud_agent %}, usage is attributed first to the human co-author associated with the change. If the co-author cannot be billed, usage is billed directly to the organization. For pull requests authored by other bots, or when a bot requests the review, usage is also billed directly to the organization. These pull requests are eligible for agentic review.
