@@ -1177,6 +1177,70 @@ test.describe('search dialog', () => {
     )
   }
 
+  test('announces the result count politely once results load', async ({ page }) => {
+    test.setTimeout(15000)
+    await mockSearch(page)
+    await page.goto('/get-started/foo/bar')
+    await turnOffExperimentsInPage(page)
+
+    await page.getByTestId('toggle-search').click()
+    const region = page.getByTestId('search-result-count-announcement')
+    await expect(region).toHaveAttribute('aria-live', 'polite')
+    await page.getByTestId('overlay-search-input').fill('foo')
+    await expect(region).toHaveText('Search Docs: 2 results found', { timeout: 5000 })
+  })
+
+  test('announces the result count once after typing pauses', async ({ page }) => {
+    test.setTimeout(20000)
+    await mockSearch(page)
+    await page.goto('/get-started/foo/bar')
+    await turnOffExperimentsInPage(page)
+
+    await page.getByTestId('toggle-search').click()
+    const region = page.getByTestId('search-result-count-announcement')
+    await region.evaluate((el) => {
+      const seen: string[] = []
+      ;(window as unknown as { __countAnnouncements: string[] }).__countAnnouncements = seen
+      new MutationObserver(() => {
+        if (el.textContent) seen.push(el.textContent)
+      }).observe(el, { subtree: true, childList: true, characterData: true })
+    })
+
+    // Each keystroke loads results, and the count waits until typing stops.
+    await page.getByTestId('overlay-search-input').pressSequentially('foobar', { delay: 300 })
+    await expect(region).toHaveText('Search Docs: 2 results found', { timeout: 5000 })
+    await page.waitForTimeout(1500)
+    expect(
+      await page.evaluate(
+        () => (window as unknown as { __countAnnouncements: string[] }).__countAnnouncements,
+      ),
+    ).toEqual(['Search Docs: 2 results found'])
+  })
+
+  test('still announces "No results found" when a query has no results', async ({ page }) => {
+    test.setTimeout(15000)
+    await page.route('**/api/search/combined-search/v1**', (route) =>
+      route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          aiAutocompleteSuggestions: { meta: {}, hits: [] },
+          generalSearchResults: { meta: { found: { value: 0 } }, hits: [] },
+        }),
+      }),
+    )
+    await page.goto('/get-started/foo/bar')
+    await turnOffExperimentsInPage(page)
+
+    await page.getByTestId('toggle-search').click()
+    await page.getByTestId('overlay-search-input').fill('zzzz')
+    await expect(page.getByRole('dialog').locator('[aria-live="assertive"]')).toHaveText(
+      'Search Docs: No results found',
+    )
+    await page.waitForTimeout(1500)
+    await expect(page.getByTestId('search-result-count-announcement')).toHaveText('')
+  })
+
   test('asking Copilot and going back never flashes "No results found"', async ({ page }) => {
     await page.route('**/api/ai-search/v1', (route) =>
       route.fulfill({
