@@ -30,7 +30,7 @@ If you will pay by credit card or PayPal, you can create an enterprise account a
 
    <a href="https://github.com/account/enterprises/new?ref_product=ghec&ref_type=trial&ref_style=button&ref_plan=enterprise&utm_source=set-up-enterprise-business-article-enterprise-account-trial&utm_medium=docs&utm_campaign=universe-2026" target="_blank" class="btn btn-primary mt-3 mr-3 no-underline"><span>Set up a trial of {% data variables.product.prodname_ghe_cloud %}</span> {% octicon "link-external" height:16 aria-label="link-external" %}</a>
 
-1. End the trial immediately and add a credit card or PayPal as a payment method. This is required because trial enterprises cannot sign up for {% data variables.copilot.copilot_business_short %}. However, with the setup described in this article, you will **not** pay for {% data variables.product.prodname_ghe_cloud %} licenses even when the trial has ended.
+1. Immediately convert the trial to paid by clicking **Activate paid Enterprise** and add a credit card or PayPal as a payment method. This is required because trial enterprises cannot sign up for {% data variables.copilot.copilot_business_short %}. However, with the setup described in this article, you will **not** pay for {% data variables.product.prodname_ghe_cloud %} licenses even when the trial has ended.
 
 ## Add users to your enterprise
 
