@@ -10,6 +10,18 @@ environments:
       profile: general
       region: iad
 
+  # Additive Azure Central US target. IAD (production) keeps receiving every
+  # deploy so it can keep serving and act as the rollback target.
+  # gc-cus-02 has no general-profile clusters, so this uses dotcom.
+  - name: gc-cus-02
+    namespace: docs-internal-production
+    secret_environment: production
+    require_pipeline: true
+    timeout: 1200
+    cluster_selector:
+      profile: dotcom
+      site: gc-cus-02
+
   # All 15 evergreen staging environments must contain the same configs.
   - name: staging-balsam
     require_pipeline: false
@@ -221,10 +233,20 @@ pipelines:
     timeout: 1800
     stages:
       - name: full_production
-        kind: deployment
+        kind: concurrent_group
         config:
-          environment: production
           timeout: 1800
+        stages:
+          - name: production
+            kind: deployment
+            config:
+              environment: production
+              timeout: 1800
+          - name: gc-cus-02
+            kind: deployment
+            config:
+              environment: gc-cus-02
+              timeout: 1800
 
 notifications:
   slack_channels:
