@@ -18,6 +18,7 @@
     "benchmark-pages": "tsx src/workflows/benchmark-pages.ts",
     "build": "next build --webpack",
     "check-content-type": "tsx src/workflows/check-content-type.ts",
+    "check-regional-deployments": "tsx src/workflows/check-regional-deployments.ts",
     "clone-early-access": "./src/early-access/scripts/clone-locally",
     "clone-translations": "./src/languages/scripts/clone-translations.sh",
     "content-changes-table-comment": "tsx src/workflows/content-changes-table-comment.ts",

@@ -49,7 +49,7 @@ export const IconButton = ({
   if (!withTooltip) return button
 
   return (
-    <Tooltip type="label" text={ariaLabel} direction={tooltipDirection}>
+    <Tooltip type="label" text={ariaLabel} direction={tooltipDirection} className={styles.tooltip}>
       {button}
     </Tooltip>
   )

@@ -47,8 +47,8 @@ jobs:
             const TEAMS = [
               { id: 325922, name: 'github/technical-content', paths: '*' },
               {
-                id: null,
-                name: 'github/GHES-RELEASES-TEAM',
+                id: 21129399,
+                name: 'github/ghes-patch-release-notes-mergers',
                 label: 'GHES release notes',
                 // Matches data/release-notes/enterprise-server/3-23/0-rc1.yml and data/reusables/release-notes/large-adoc-files-issue.md.
                 paths: [
