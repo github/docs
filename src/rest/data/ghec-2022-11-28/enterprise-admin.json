@@ -5159,7 +5159,7 @@
           "default": false
         }
       ],
-      "descriptionHTML": "<p>Revokes all credential authorizations for all organizations within the enterprise.\nThis includes any guest, outside, or repository collaborators.</p>\n<p>For Enterprise Managed User (EMU) enterprises, you can optionally also destroy all\ncredentials (PATs v1, PATs v2, and SSH keys) owned by enterprise members by setting\nthe <code>revoke_credentials</code> parameter to <code>true</code>.</p>\n<p>This operation is performed asynchronously. A background job will be queued to process\nthe revocations.</p>\n<div class=\"ghd-alert ghd-alert-attention\" data-container=\"alert\"><p class=\"ghd-alert-title\"><svg version=\"1.1\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" class=\"octicon mr-2\" aria-hidden><path d=\"M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z\"></path></svg>Warning</p>\n<p>\nIf you use a personal access token to call this endpoint, that token may also be\nrevoked or destroyed as part of this operation.</p>\n</div>\n<p>The authenticated user must be an enterprise owner or have the <code>write_enterprise_credentials</code> permission to use this endpoint.</p>\n<p>OAuth app tokens and personal access tokens (classic) need the <code>admin:enterprise</code> scope to use this endpoint.</p>",
+      "descriptionHTML": "<p>Revokes all credential authorizations for all organizations within the enterprise.\nThis includes any guest, outside, or repository collaborators.</p>\n<p>For Enterprise Managed User (EMU) enterprises, you can optionally also destroy all\ncredentials (PATs v1, PATs v2, and SSH keys) owned by enterprise members by setting\nthe <code>revoke_credentials</code> parameter to <code>true</code>.</p>\n<p>This operation is performed asynchronously. A background job will be queued to process\nthe revocations.</p>\n<p>Only one enterprise-wide credential revocation or deletion operation can be queued\nor running at a time. Conflicting requests return <code>409 Conflict</code>.\nThis covers the parent job; deferred audit or cleanup work may continue after it finishes.</p>\n<div class=\"ghd-alert ghd-alert-attention\" data-container=\"alert\"><p class=\"ghd-alert-title\"><svg version=\"1.1\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" class=\"octicon mr-2\" aria-hidden><path d=\"M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z\"></path></svg>Warning</p>\n<p>\nIf you use a personal access token to call this endpoint, that token may also be\nrevoked or destroyed as part of this operation.</p>\n</div>\n<p>The authenticated user must be an enterprise owner or have the <code>write_enterprise_credentials</code> permission to use this endpoint.</p>\n<p>OAuth app tokens and personal access tokens (classic) need the <code>admin:enterprise</code> scope to use this endpoint.</p>",
       "codeExamples": [
         {
           "request": {
@@ -5210,8 +5210,16 @@
           "description": "<p>Resource not found</p>"
         },
         {
+          "httpStatusCode": "409",
+          "description": "<p>An enterprise-wide credential operation is already queued or running</p>"
+        },
+        {
           "httpStatusCode": "422",
           "description": "<p>Validation error - The <code>revoke_credentials</code> option is only available for EMU enterprises</p>"
+        },
+        {
+          "httpStatusCode": "503",
+          "description": "<p>Credential operation admission is temporarily unavailable</p>"
         }
       ],
       "previews": [],
@@ -5264,7 +5272,7 @@
           "default": false
         }
       ],
-      "descriptionHTML": "<p>Revokes a single credential type (for example, classic personal access tokens)\nacross all organizations within the enterprise. This removes the sign-in\nauthorizations for that credential type for every member of the enterprise.</p>\n<p>For Enterprise Managed User (EMU) enterprises, you can optionally also destroy the\nactual credentials of that type owned by enterprise members by setting the\n<code>revoke_credentials</code> parameter to <code>true</code>.</p>\n<p>This operation is performed asynchronously. A background job will be queued to process\nthe revocations.</p>\n<div class=\"ghd-alert ghd-alert-attention\" data-container=\"alert\"><p class=\"ghd-alert-title\"><svg version=\"1.1\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" class=\"octicon mr-2\" aria-hidden><path d=\"M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z\"></path></svg>Warning</p>\n<p>\nIf you use a personal access token to call this endpoint, that token may also be\nrevoked or destroyed as part of this operation.</p>\n</div>\n<p>The authenticated user must be an enterprise owner or have the <code>write_enterprise_credentials</code> permission to use this endpoint.</p>\n<p>OAuth app tokens and personal access tokens (classic) need the <code>admin:enterprise</code> scope to use this endpoint.</p>",
+      "descriptionHTML": "<p>Revokes a single credential type (for example, classic personal access tokens)\nacross all organizations within the enterprise. This removes the sign-in\nauthorizations for that credential type for every member of the enterprise.</p>\n<p>For Enterprise Managed User (EMU) enterprises, you can optionally also destroy the\nactual credentials of that type owned by enterprise members by setting the\n<code>revoke_credentials</code> parameter to <code>true</code>.</p>\n<p>This operation is performed asynchronously. A background job will be queued to process\nthe revocations.</p>\n<p>Only one operation submitted through this endpoint or the revoke-all endpoint can be\nqueued or running for an enterprise at a time. Conflicting requests return <code>409 Conflict</code>.\nThis covers the parent job; deferred audit or cleanup work may continue after it finishes.</p>\n<div class=\"ghd-alert ghd-alert-attention\" data-container=\"alert\"><p class=\"ghd-alert-title\"><svg version=\"1.1\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" class=\"octicon mr-2\" aria-hidden><path d=\"M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z\"></path></svg>Warning</p>\n<p>\nIf you use a personal access token to call this endpoint, that token may also be\nrevoked or destroyed as part of this operation.</p>\n</div>\n<p>The authenticated user must be an enterprise owner or have the <code>write_enterprise_credentials</code> permission to use this endpoint.</p>\n<p>OAuth app tokens and personal access tokens (classic) need the <code>admin:enterprise</code> scope to use this endpoint.</p>",
       "codeExamples": [
         {
           "request": {
@@ -5316,8 +5324,16 @@
           "description": "<p>Resource not found</p>"
         },
         {
+          "httpStatusCode": "409",
+          "description": "<p>An enterprise-wide credential operation is already queued or running</p>"
+        },
+        {
           "httpStatusCode": "422",
           "description": "<p>Validation error - The <code>credential_type</code> is missing or invalid, or <code>revoke_credentials</code> is not available for this enterprise</p>"
+        },
+        {
+          "httpStatusCode": "503",
+          "description": "<p>Credential operation admission is temporarily unavailable</p>"
         }
       ],
       "previews": [],
@@ -17699,7 +17715,7 @@
                       },
                       {
                         "title": "code_quality",
-                        "description": "Choose which severity levels of code quality results should block pull request merges. When configured, a code quality analysis must be done on the pull request before the changes can be merged.",
+                        "description": "Choose which severity levels of code quality findings block pull request merges. When Code Quality is enabled, merges wait for analysis to finish, and findings at or above the selected severity must be fixed or dismissed. If Code Quality isn't enabled on the repository, this rule has no effect.",
                         "type": "object",
                         "required": [
                           "type"
@@ -17716,7 +17732,7 @@
                             "properties": {
                               "severity": {
                                 "type": "string",
-                                "description": "The lowest severity level at which code quality reviews need to be resolved before commits can be merged.",
+                                "description": "The lowest severity of code quality findings that must be fixed or dismissed before merging. \"All\" also includes findings without a severity.",
                                 "enum": [
                                   "errors",
                                   "warnings",
@@ -17733,7 +17749,7 @@
                       },
                       {
                         "title": "code_coverage",
-                        "description": "Enforce minimum line coverage thresholds on pull requests. This rule evaluates uploaded coverage data but does not wait for coverage uploads. To ensure coverage is evaluated before merging, make each status check associated with a coverage upload a required status check.",
+                        "description": "Block pull request merges when line coverage is below a minimum or drops more than an allowed amount compared to the default branch. This rule doesn't wait for coverage uploads: if no coverage data exists for the latest commit, the merge isn't blocked. To make sure coverage is evaluated, make the status checks that upload coverage required. Changes must be merged through a pull request.",
                         "type": "object",
                         "required": [
                           "type"
@@ -19278,7 +19294,7 @@
                       },
                       {
                         "title": "code_quality",
-                        "description": "Choose which severity levels of code quality results should block pull request merges. When configured, a code quality analysis must be done on the pull request before the changes can be merged.",
+                        "description": "Choose which severity levels of code quality findings block pull request merges. When Code Quality is enabled, merges wait for analysis to finish, and findings at or above the selected severity must be fixed or dismissed. If Code Quality isn't enabled on the repository, this rule has no effect.",
                         "type": "object",
                         "required": [
                           "type"
@@ -19295,7 +19311,7 @@
                             "properties": {
                               "severity": {
                                 "type": "string",
-                                "description": "The lowest severity level at which code quality reviews need to be resolved before commits can be merged.",
+                                "description": "The lowest severity of code quality findings that must be fixed or dismissed before merging. \"All\" also includes findings without a severity.",
                                 "enum": [
                                   "errors",
                                   "warnings",
@@ -19312,7 +19328,7 @@
                       },
                       {
                         "title": "code_coverage",
-                        "description": "Enforce minimum line coverage thresholds on pull requests. This rule evaluates uploaded coverage data but does not wait for coverage uploads. To ensure coverage is evaluated before merging, make each status check associated with a coverage upload a required status check.",
+                        "description": "Block pull request merges when line coverage is below a minimum or drops more than an allowed amount compared to the default branch. This rule doesn't wait for coverage uploads: if no coverage data exists for the latest commit, the merge isn't blocked. To make sure coverage is evaluated, make the status checks that upload coverage required. Changes must be merged through a pull request.",
                         "type": "object",
                         "required": [
                           "type"
@@ -22394,7 +22410,7 @@
                       },
                       {
                         "title": "code_quality",
-                        "description": "Choose which severity levels of code quality results should block pull request merges. When configured, a code quality analysis must be done on the pull request before the changes can be merged.",
+                        "description": "Choose which severity levels of code quality findings block pull request merges. When Code Quality is enabled, merges wait for analysis to finish, and findings at or above the selected severity must be fixed or dismissed. If Code Quality isn't enabled on the repository, this rule has no effect.",
                         "type": "object",
                         "required": [
                           "type"
@@ -22411,7 +22427,7 @@
                             "properties": {
                               "severity": {
                                 "type": "string",
-                                "description": "The lowest severity level at which code quality reviews need to be resolved before commits can be merged.",
+                                "description": "The lowest severity of code quality findings that must be fixed or dismissed before merging. \"All\" also includes findings without a severity.",
                                 "enum": [
                                   "errors",
                                   "warnings",
@@ -22428,7 +22444,7 @@
                       },
                       {
                         "title": "code_coverage",
-                        "description": "Enforce minimum line coverage thresholds on pull requests. This rule evaluates uploaded coverage data but does not wait for coverage uploads. To ensure coverage is evaluated before merging, make each status check associated with a coverage upload a required status check.",
+                        "description": "Block pull request merges when line coverage is below a minimum or drops more than an allowed amount compared to the default branch. This rule doesn't wait for coverage uploads: if no coverage data exists for the latest commit, the merge isn't blocked. To make sure coverage is evaluated, make the status checks that upload coverage required. Changes must be merged through a pull request.",
                         "type": "object",
                         "required": [
                           "type"

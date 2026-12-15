@@ -3611,6 +3611,9 @@
         "permissions": [
           {
             "\"Administration\" organization permissions": "write"
+          },
+          {
+            "\"Rulesets\" organization permissions": "read"
           }
         ]
       }
