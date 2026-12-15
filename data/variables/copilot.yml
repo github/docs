@@ -72,6 +72,9 @@ copilot_code_review_lite_average_cost: '$0.25 USD'
 copilot_code_review_balanced_average_cost: '$1.50 USD'
 copilot_code_review_max_average_cost: '$10 USD'
 
+## Secret scanning in on-demand security reviews
+secret_scanning_on_demand_default_date: 'January 29, 2027'
+
 ## Copilot in the cloud (replacement for Copilot Chat and Copilot cloud agent)
 copilot_in_the_cloud: 'GitHub Copilot in the cloud'
 copilot_in_the_cloud_short: 'Copilot in the cloud'

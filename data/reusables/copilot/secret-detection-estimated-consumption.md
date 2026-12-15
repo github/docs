@@ -1,0 +1,5 @@
+These figures are estimates only and cover the {% data variables.product.prodname_secret_scanning %} component of a review. They are not a range for the total consumption of the review. The estimates assume one scan of 1 to 5 different files, each submitted once with up to 1 MiB of scanned content.
+
+{% data variables.product.prodname_secret_scanning_caps %} rounds the scanned content of each file up to a whole MiB. Each whole MiB uses 2 {% data variables.product.prodname_ai_credits_short %} (1 {% data variables.product.prodname_ai_credit_singular %} = {% data variables.product.prodname_ai_credits_value %}). For example, a 1.5 MiB file counts as 2 MiB and uses 4 {% data variables.product.prodname_ai_credits_short %} ($0.04 USD), and 10 files of up to 1 MiB each use 20 {% data variables.product.prodname_ai_credits_short %} ($0.20 USD).
+
+Consumption depends on the amount of content and the number of files scanned, not on the number of secrets found. Actual consumption can fall outside these ranges and can change.

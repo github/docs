@@ -8,6 +8,7 @@ children:
   - /enable-copilot
   - /configure-access-to-ai-models
   - /configure-code-review
+  - /configure-agent-merge
   - /configure-runners
 contentType: how-tos
 ---
