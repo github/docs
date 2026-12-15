@@ -64,6 +64,25 @@ For more information about the `/meta` endpoint, see [AUTOTITLE](/rest/meta/meta
 
 {% data variables.product.company_short %}'s IP address ranges for enterprises on {% data variables.enterprise.data_residency_site %} depend on your chosen region.
 
+### Australia
+
+| Ranges for egress traffic | Ranges for ingress traffic |
+|--------------------------|---------------------------|
+| 20.5.34.240/28           | 4.237.73.192/28           |
+| 20.5.146.128/28          | 20.5.226.112/28           |
+| 68.218.155.16/28         | 20.248.163.176/28         |
+
+### Brazil
+
+| Ranges for egress traffic | Ranges for ingress traffic |
+| ------------------------- | -------------------------- |
+| 20.195.204.32/28 | 74.163.242.32/28 |
+| 4.203.104.176/28 | 191.235.201.0/28 |
+| 74.163.242.16/28 | 4.228.219.192/28 |
+| 51.59.49.16/28 | {% octicon "dash" aria-label="No additional ingress range" %} |
+| 51.59.49.32/28 | {% octicon "dash" aria-label="No additional ingress range" %} |
+| 51.59.25.0/28 | {% octicon "dash" aria-label="No additional ingress range" %} |
+
 ### The EU
 
 | Ranges for egress traffic | Ranges for ingress traffic |
@@ -75,13 +94,13 @@ For more information about the `/meta` endpoint, see [AUTOTITLE](/rest/meta/meta
 | 74.241.131.48/28         | 20.240.220.192/28         |
 | 20.240.211.176/28        | 20.240.211.208/28         |
 
-### Australia
+### Japan
 
 | Ranges for egress traffic | Ranges for ingress traffic |
-|--------------------------|---------------------------|
-| 20.5.34.240/28           | 4.237.73.192/28           |
-| 20.5.146.128/28          | 20.5.226.112/28           |
-| 68.218.155.16/28         | 20.248.163.176/28         |
+|--------------------------|-----------------------------|
+| 74.226.88.192/28         | 74.226.88.240/28            |
+| 40.81.180.112/28         | 40.81.176.224/28            |
+| 4.190.169.192/28         | 4.190.169.240/28            |
 
 ### US
 
@@ -91,14 +110,6 @@ For more information about the `/meta` endpoint, see [AUTOTITLE](/rest/meta/meta
 | 135.233.115.208/28       | 48.214.149.96/28          |
 | 20.118.27.192/28         | 172.202.123.176/28        |
 
-### Japan
-
-| Ranges for egress traffic | Ranges for ingress traffic |
-|--------------------------|-----------------------------|
-| 74.226.88.192/28         | 74.226.88.240/28            |
-| 40.81.180.112/28         | 40.81.176.224/28            |
-| 4.190.169.192/28         | 4.190.169.240/28            |
-
 ## {% data variables.product.prodname_copilot %}
 
 Most {% data variables.product.prodname_copilot %} services require access to your enterprise's subdomain on {% data variables.enterprise.data_residency_site %} and its subdomains. For more information, see [AUTOTITLE](/copilot/reference/copilot-allowlist-reference#copilot-on-ghecom).
@@ -106,14 +117,6 @@ Most {% data variables.product.prodname_copilot %} services require access to yo
 ## Supported regions for Azure private networking
 
 {% data variables.product.company_short %} deploys your runners in the same Azure region as the subnet you connect them to. Because of this, your subnet must be in one of the supported regions. If you use Azure private networking for {% data variables.product.company_short %}-hosted runners, the supported Azure regions on {% data variables.enterprise.data_residency_site %} differ from those on {% data variables.product.prodname_dotcom_the_website %}.
-
-### Supported regions in the EU
-
-| Runner type | Supported regions |
-| ----------- | ----------------- |
-| x64 | `francecentral`, `swedencentral` |
-| arm64 | `francecentral` |
-| GPU | `italynorth`, `swedencentral` |
 
 ### Supported regions in Australia
 
@@ -123,13 +126,21 @@ Most {% data variables.product.prodname_copilot %} services require access to yo
 | arm64 | `australiaeast`, `australiacentral` |
 | GPU | `australiaeast`, `australiacentral` |
 
-### Supported regions in the US
+### Supported regions in Brazil
 
 | Runner type | Supported regions |
 | ----------- | ----------------- |
-| x64 | `centralus`, `eastus2`, `westus3` |
-| arm64 | `centralus`, `eastus2`, `westus3` |
-| GPU | `centralus`, `eastus2`, `westus3` |
+| x64 | `brazilsouth` |
+| arm64 | `brazilsouth` |
+| GPU | `brazilsouth` |
+
+### Supported regions in the EU
+
+| Runner type | Supported regions |
+| ----------- | ----------------- |
+| x64 | `francecentral`, `swedencentral` |
+| arm64 | `francecentral` |
+| GPU | `italynorth`, `swedencentral` |
 
 ### Supported regions in Japan
 
@@ -139,7 +150,42 @@ Most {% data variables.product.prodname_copilot %} services require access to yo
 | arm64 | `japaneast`, `japanwest` |
 | GPU | `japaneast` |
 
+### Supported regions in the US
+
+| Runner type | Supported regions |
+| ----------- | ----------------- |
+| x64 | `centralus`, `eastus2`, `westus3` |
+| arm64 | `centralus`, `eastus2`, `westus3` |
+| GPU | `centralus`, `eastus2`, `westus3` |
+
 ### IP ranges for Azure private networking
+
+#### Australia
+
+Actions IPs:
+* 4.147.140.77
+* 20.53.114.78
+
+Australia region:
+* 4.237.73.144/28
+* 4.237.73.192/28
+* 20.5.226.96/28
+* 20.5.226.112/28
+* 20.248.163.160/28
+* 20.248.163.176/28
+
+#### Brazil
+
+Actions IPs:
+* 4.203.3.201
+
+Brazil region:
+* 74.163.242.32/28
+* 74.163.90.112/28
+* 191.235.201.0/28
+* 191.233.3.64/28
+* 4.228.219.192/28
+* 4.228.67.208/28
 
 #### EU
 
@@ -162,20 +208,6 @@ EU region:
 * 20.240.220.176/28
 * 20.240.211.208/28
 * 20.240.211.224/28
-
-#### Australia
-
-Actions IPs:
-* 4.147.140.77
-* 20.53.114.78
-
-Australia region:
-* 4.237.73.144/28
-* 4.237.73.192/28
-* 20.5.226.96/28
-* 20.5.226.112/28
-* 20.248.163.160/28
-* 20.248.163.176/28
 
 #### Japan
 
