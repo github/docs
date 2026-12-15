@@ -6,7 +6,7 @@ name: Remove issues with open PRs from the review board
 on:
   workflow_dispatch:
   schedule:
-    - cron: '20 16 * * 1' # Mondays at 16:20 UTC.
+    - cron: '20 16 * * 1-5' # Weekdays at 16:20 UTC.
 
 permissions:
   contents: read
