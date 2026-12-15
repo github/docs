@@ -21,7 +21,7 @@ For metered products such as {% data variables.product.prodname_actions %}, {% d
 
 {% ifversion fpt or ghec %}
 
-The bundled {% data variables.product.prodname_ai_credits_short %} budget controls metered spending across all AI-credit SKUs. You can also create a SKU-level budget for **Code Security AI Credits** to control spending on {% data variables.product.prodname_ai_scan %} and agentic autofix.
+The {% data variables.billing.ai_credits_budget %} controls metered spending across all AI-credit SKUs. You can also create a SKU-level budget for **Code Security AI Credits** to control spending on {% data variables.product.prodname_ai_scan %} and agentic autofix.
 
 When no Code Security AI Credits quota remains because of a hard budget, {% data variables.product.prodname_ai_scan %} cannot produce findings and agentic autofix cannot start a session. Usage resumes when the limiting budget is increased or a new billing cycle begins.
 
