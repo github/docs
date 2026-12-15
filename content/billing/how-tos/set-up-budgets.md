@@ -49,7 +49,7 @@ For {% data variables.product.prodname_copilot_short %} under usage-based billin
 
 For {% data variables.product.prodname_AS %} AI features, choose the budget that matches the spending you want to control:
 
-* Use a **Bundled {% data variables.product.prodname_ai_credits_short %} budget** to set one spending limit across all features that use {% data variables.product.prodname_ai_credits_short %}. If **Stop usage when budget limit is reached** is enabled, usage by another product can exhaust this budget and stop {% data variables.product.prodname_ai_scan %} and agentic autofix.
+* Use an **{% data variables.billing.ai_credits_budget %}** to set one spending limit across all features that use {% data variables.product.prodname_ai_credits_short %}. If **Stop usage when budget limit is reached** is enabled, usage by another product can exhaust this budget and stop {% data variables.product.prodname_ai_scan %} and agentic autofix.
 * Use a **Code Security AI Credits** SKU-level budget to set an independent spending limit for {% data variables.product.prodname_ai_scan %} and agentic autofix.
 
 Usually, choose one of these budgets as your primary control. If both hard budgets apply, exhausting either budget blocks further Code Security AI Credits usage.
@@ -70,12 +70,11 @@ The personal-account guidance for Code Security AI Credits does not apply to rep
 
 1. Click **Budgets and alerts**.
 1. To create a new budget, click **New budget**.
-1. Under "Budget Type" select **Product-level budget**, **SKU-level budget**, or **Bundled {% data variables.product.prodname_ai_credits_short %} budget**.
+1. Under "Budget Type" select **{% data variables.billing.ai_credits_budget %}**, **Product-level budget**, or **SKU-level budget**.
 
+   * To limit spending across all AI-credit SKUs, select **{% data variables.billing.ai_credits_budget %}**.
    * To limit spending at a Product-level, in "Product-level budget" choose a product from the dropdown, for example: {% data variables.product.prodname_codespaces %}.
-   * To limit spending at a SKU-level, in "SKU-level budget" choose a Product and then a SKU, for example: {% data variables.product.prodname_codespaces %} and {% data variables.product.prodname_codespaces %} storage.
-   * To limit spending across all AI-credit SKUs, select **Bundled {% data variables.product.prodname_ai_credits_short %} budget**.
-   * To limit spending for one SKU, select **SKU-level budget**. Examples include {% data variables.product.prodname_copilot_short %} {% data variables.product.prodname_ai_credits_short %}, {% data variables.product.prodname_spark_short %} {% data variables.product.prodname_ai_credits_short %}, {% data variables.copilot.copilot_cloud_agent %}, and Code Security AI Credits.
+   * To limit spending at a SKU level, in "SKU-level budget" choose a product and a SKU. Examples include {% data variables.product.prodname_codespaces %} storage, {% data variables.product.prodname_copilot_short %} {% data variables.product.prodname_ai_credits_short %}, {% data variables.product.prodname_spark_short %} {% data variables.product.prodname_ai_credits_short %}, {% data variables.copilot.copilot_cloud_agent %}, and Code Security AI Credits.
 
 1. Under "Budget scope", set the scope of spending for this budget.
 1. Under "Budget", set a budget amount.
@@ -109,7 +108,7 @@ You can set budgets and receive alerts when your usage of a product or license t
 * **Enterprise budget scopes**:
   * Metered products: the whole enterprise, a single organization, a single repository, or a single cost center
   * Enterprise licenses (metered): the whole enterprise or a single cost center
-  * {% data variables.product.prodname_ai_credits_short %} (bundled): the whole enterprise, a single organization, a single cost center, or per user
+  * {% data variables.billing.ai_credits_budget %}: the whole enterprise, a single organization, a single cost center, or per user
 
 ### Viewing budgets
 
@@ -126,18 +125,18 @@ If you are an organization owner, enterprise owner, or billing manager, all of y
 As the owner of an enterprise or organization account, or as a billing manager, you can set a budget at the account level, or at any level below this.
 
 1. In the "Budgets and alerts" view, click **New budget**.
-1. Under "Budget Type" select **Product-level budget**, **SKU-level budget**, or **Bundled {% data variables.product.prodname_ai_credits_short %} budget**.
+1. Under "Budget Type" select **{% data variables.billing.ai_credits_budget %}**, **Product-level budget**, or **SKU-level budget**.
 
+   * **{% data variables.billing.ai_credits_budget %}**: Limits total overage spending across all SKUs that consume {% data variables.product.prodname_ai_credits_short %}, including {% data variables.product.prodname_copilot_short %}, {% data variables.copilot.copilot_cloud_agent %}, {% data variables.product.prodname_spark_short %}, and {% data variables.product.prodname_AS %} AI features. Each SKU uses the shared {% data variables.product.prodname_ai_credits_short %} allowance before generating overage. After the allowance is exhausted, overage from every SKU counts toward the applicable **All {% data variables.product.prodname_ai_credits_short %}** budget. To also limit overage for a specific SKU, create a SKU-level budget for that SKU. Available where overage spend is enabled.
    * **Product-level budget**: Limits spending on a single product (for example, {% data variables.product.prodname_codespaces %}).
    * **SKU-level budget**: Limits spending on a specific SKU within a product, such as {% data variables.product.prodname_secret_protection %} {% data variables.product.prodname_ai_credits_short %} or {% data variables.product.prodname_GH_secret_protection %} within {% data variables.product.prodname_GHAS %}. For {% data variables.product.prodname_ai_scan %} and agentic autofix, select {% data variables.product.prodname_AS %} and the **Code Security AI Credits** SKU.
-   * **Bundled {% data variables.product.prodname_ai_credits_short %} budget**: Limits total overage spending across all SKUs that consume {% data variables.product.prodname_ai_credits_short %}, including {% data variables.product.prodname_copilot_short %}, {% data variables.copilot.copilot_cloud_agent %}, {% data variables.product.prodname_spark_short %}, and {% data variables.product.prodname_AS %} AI features. Each SKU uses the shared {% data variables.product.prodname_ai_credits_short %} allowance before generating overage. After the allowance is exhausted, overage from every SKU counts toward the applicable **All {% data variables.product.prodname_ai_credits_short %}** budget. To also limit overage for a specific SKU, create a SKU-level budget for that SKU. Available where overage spend is enabled.
 
 1. Under "Budget scope", set the scope of spending for this budget.
 
    * **Enterprise**: Tracks spending across all organizations, repositories, and cost centers in the enterprise.
    * **Organization**: Tracks spending for all repositories in the organization.
    * **Cost center**: Tracks spending for a single cost center.
-   * **Users**: Sets a per-user budget. Available when you select **Bundled {% data variables.product.prodname_ai_credits_short %} budget** as the budget type.
+   * **Users**: Sets a per-user budget. Available when you select **{% data variables.billing.ai_credits_budget %}** as the budget type.
      * Leave the user field empty to create a universal budget that applies to all {% data variables.product.prodname_copilot_short %}-licensed users.
      * Select a cost center to create a user-level budget that applies to every user in that cost center. This sets one per-user amount for all current and future members, and overrides the universal budget for them.
      * Select a specific user to create an individual budget that overrides both the universal budget and any cost center user-level budget for that user.
