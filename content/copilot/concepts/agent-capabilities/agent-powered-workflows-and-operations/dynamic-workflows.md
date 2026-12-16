@@ -184,7 +184,7 @@ The limits are prioritized in the order shown above. If you specify a limit in y
 
 The concurrent-subagent limit makes additional subagents wait until others finish. Reaching it does not stop the workflow.
 
-The other limits can stop a run, but its status and saved results are kept so that you can resume it later. When you resume a run that stopped at a limit, increase that limit to allow more work. The new limit is a total for the run, including usage before it stopped, not a fresh allowance.
+The other limits can stop a run, but its status and saved results are kept so that you can resume it later. When you resume a run that stopped at a limit, set the new limit above both the previous limit and the amount already used. The new limit is a total for the run, not a fresh allowance.
 
 ### Preventing unexpected {% data variables.product.prodname_ai_credit_singular %} usage
 

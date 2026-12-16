@@ -1,7 +1,7 @@
 ---
 title: Coverage and requirements for Copilot usage metrics
 shortTitle: Coverage and requirements
-intro: 'Check which activity {% data variables.product.prodname_copilot_short %} usage metrics include and which IDE versions are required for detailed reporting.'
+intro: 'Check which activity {% data variables.product.prodname_copilot_short %} usage metrics include and which client versions are required for detailed reporting.'
 permissions: '{% data reusables.copilot.usage-metrics-permissions %}'
 versions:
   feature: copilot
@@ -70,3 +70,20 @@ Missing data can't be backfilled, because activity from affected versions doesn'
 Some of this activity was counted as {% data variables.copilot.copilot_cli_short %} activity instead, which can inflate {% data variables.copilot.copilot_cli_short %} metrics. This clears up as developers update the affected IDEs, but earlier {% data variables.copilot.copilot_cli_short %} metrics can't be corrected. {% data variables.copilot.copilot_cli_short %} users don't need to update.
 
 This issue affects only how activity is attributed in usage metrics. Billing is not affected.
+
+## {% data variables.copilot.copilot_cli_short %} and {% data variables.copilot.github_copilot_app_short %} requirements
+
+Older versions may omit events that usage metrics rely on or attribute activity to the wrong client.
+
+| Client | Minimum product version |
+|:--|:--|
+| {% data variables.copilot.copilot_cli_short %} | 1.0.97 |
+| {% data variables.copilot.github_copilot_app_short %} | 1.1.30 |
+
+Keep {% data variables.copilot.copilot_cli_short %} and the {% data variables.copilot.github_copilot_app_short %} current, and use device management tooling to enforce these minimum versions where possible. These minimums are separate from the IDE attribution issue above, which doesn't require {% data variables.copilot.copilot_cli_short %} updates.
+
+These minimums address known telemetry issues but don't guarantee complete reporting.
+
+In per-user reports, CLI and app metrics include `last_known_cli_version` and `last_known_app_version` when available. Use these fields to identify developers who need to update.
+
+Missing versions are unknown, not zero usage or evidence that a user is below the minimum. Updating clients does not recover missing historical telemetry.

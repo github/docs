@@ -5,6 +5,7 @@ intro: 'Configure local sandboxing for your sessions in the {% data variables.co
 versions:
   feature: copilot
 children:
+  - /inspecting-and-testing-copilots-work-in-a-cloud-sandbox
   - /enabling-or-disabling-cloud-sandboxes-for-your-organization
   - /using-local-sandboxing
   - /configuring-local-sandbox-settings

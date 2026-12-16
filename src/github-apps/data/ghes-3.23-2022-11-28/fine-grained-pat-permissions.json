@@ -324,7 +324,7 @@
         "subcategory": "bypass-requests",
         "verb": "get",
         "requestPath": "/orgs/{org}/bypass-requests/push-rules",
-        "additional-permissions": false,
+        "additional-permissions": true,
         "access": "write"
       },
       {
@@ -486,7 +486,7 @@
         "subcategory": "rules",
         "verb": "get",
         "requestPath": "/orgs/{org}/rulesets",
-        "additional-permissions": false,
+        "additional-permissions": true,
         "access": "write"
       },
       {
@@ -522,7 +522,7 @@
         "subcategory": "rules",
         "verb": "get",
         "requestPath": "/orgs/{org}/rulesets/{ruleset_id}",
-        "additional-permissions": false,
+        "additional-permissions": true,
         "access": "write"
       },
       {

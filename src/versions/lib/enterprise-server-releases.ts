@@ -32,7 +32,7 @@ export const nextNext = '3.25'
 export const supported = ['3.23', '3.22', '3.21', '3.20', '3.19']
 
 // Use the release number during an active RC; use null outside RC.
-export const releaseCandidate = '3.23'
+export const releaseCandidate = null
 
 // Deprecated releases from 3.0 onward use functional redirects.
 // Add a newly archived release here and update the archival process.

@@ -27,6 +27,7 @@ const primerHouseComponents = [
   { name: 'UnderlineNav', replacement: '@/frame/components/ui/UnderlineNav' },
   { name: 'Link', replacement: '@/frame/components/Link' },
   { name: 'Spinner', replacement: '@/frame/components/ui/Spinner' },
+  { name: 'TextInput', replacement: 'a plain <input> or @primer/react-brand TextInput' },
 ]
 
 // Vitest only runs `src/<area>/**/tests/**/*.test.{ts,tsx}`, so test calls anywhere else are skipped silently.

@@ -1668,6 +1668,105 @@
     },
     {
       "serverUrl": "https://api.github.com",
+      "verb": "post",
+      "requestPath": "/repos/{owner}/{repo}/code-scanning/agentic-autofixes",
+      "title": "Send code scanning alerts to agentic autofix",
+      "category": "code-scanning",
+      "subcategory": "code-scanning",
+      "parameters": [
+        {
+          "name": "owner",
+          "description": "<p>The account owner of the repository. The name is not case sensitive.</p>",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "repo",
+          "description": "<p>The name of the repository without the <code>.git</code> extension. The name is not case sensitive.</p>",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "bodyParameters": [
+        {
+          "type": "array of integers",
+          "name": "alert_numbers",
+          "description": "<p>The numbers of the code scanning alerts to fix in a single agentic autofix session.</p>",
+          "isRequired": true
+        }
+      ],
+      "descriptionHTML": "<p>Starts a single agentic autofix session that attempts to fix all of the given code scanning alerts together, in the same way as selecting multiple alerts and assigning them to Copilot from the alert list. You can send up to 25 alerts in a single request.</p>\n<p>The session runs asynchronously. A successful response means that the session was queued, not that the alerts have been fixed.</p>\n<p>Users must have write access to the repository and permission to manage code scanning alerts. GitHub App tokens and fine-grained personal access tokens require write access to both the \"Contents\" and \"Code scanning alerts\" repository permissions.</p>\n<p>OAuth app tokens and personal access tokens (classic) need the <code>repo</code> scope to use this endpoint with private or public repositories, or the <code>public_repo</code> scope to use this endpoint with only public repositories.</p>",
+      "codeExamples": [
+        {
+          "request": {
+            "contentType": "application/json",
+            "description": "Example",
+            "acceptHeader": "application/vnd.github.v3+json",
+            "bodyParameters": {
+              "alert_numbers": [
+                1,
+                3,
+                5
+              ]
+            },
+            "parameters": {
+              "owner": "OWNER",
+              "repo": "REPO"
+            }
+          },
+          "response": {
+            "statusCode": "202",
+            "description": "<p>The agentic autofix session was queued.</p>"
+          }
+        }
+      ],
+      "statusCodes": [
+        {
+          "httpStatusCode": "202",
+          "description": "<p>The agentic autofix session was queued.</p>"
+        },
+        {
+          "httpStatusCode": "400",
+          "description": "<p>Bad Request</p>"
+        },
+        {
+          "httpStatusCode": "403",
+          "description": "<p>Response if the repository is archived or if GitHub Advanced Security is not enabled for this repository</p>"
+        },
+        {
+          "httpStatusCode": "404",
+          "description": "<p>Resource not found</p>"
+        },
+        {
+          "httpStatusCode": "422",
+          "description": "<p>Validation failed, or the endpoint has been spammed.</p>"
+        },
+        {
+          "httpStatusCode": "503",
+          "description": "<p>Service unavailable</p>"
+        }
+      ],
+      "previews": [],
+      "progAccess": {
+        "userToServerRest": true,
+        "serverToServer": true,
+        "fineGrainedPat": true,
+        "permissions": [
+          {
+            "\"Code scanning alerts\" repository permissions": "write",
+            "\"Contents\" repository permissions": "write"
+          }
+        ]
+      }
+    },
+    {
+      "serverUrl": "https://api.github.com",
       "verb": "get",
       "requestPath": "/repos/{owner}/{repo}/code-scanning/ai-scan",
       "title": "Get AI Scan enablement for a repository",

@@ -73,6 +73,15 @@ export function correctTranslatedContentStrings(
     '{%$1 data variables.$2$3',
   )
 
+  content = content.replace(/\{%(-?)\s*data\s+variaables\./g, '{%$1 data variables.')
+  content = content.replace(/\{%(-?)\s*data\s+variablescopilot\./g, '{%$1 data variables.copilot.')
+
+  content = content.replace(
+    /(\{%-?\s*(?:ifversion|elsif)\s+)((?:(?!%\})[^\n])*?\s(?:\|\||&&)\s(?:(?!%\})[^\n])*?)(\s*-?%\})/g,
+    (_match, open: string, condition: string, close: string) =>
+      `${open}${condition.replace(/\s\|\|\s/g, ' or ').replace(/\s&&\s/g, ' and ')}${close}`,
+  )
+
   content = content.replace(
     /\{%(-?)\s*data\s+(?:variables|reusables)(?:\.\s*[A-Za-z0-9_-]+)+(?=\s*-?%\})/g,
     (path) => path.replace(/\.\s+/g, '.'),

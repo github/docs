@@ -21,5 +21,6 @@ children:
   - /simplify-inheritance-hierarchies
   - /fix-database-deadlocks
   - /translate-code
+  - /migrate-cicd-workflows
 contentType: tutorials
 ---

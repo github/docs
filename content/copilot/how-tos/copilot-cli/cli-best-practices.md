@@ -341,6 +341,8 @@ Pair with {% data variables.copilot.copilot_cli_short %} to develop tests.
 * ``/review Use {% data variables.copilot.claude_opus_55 %} and {% data variables.copilot.gpt_53_codex %} to review the changes in my current branch against `main`. Focus on potential bugs and security issues.``
 * Triage high-severity findings first, validate your fixes, then continue through your normal pull request review workflow.
 
+To include {% data variables.product.github %} {% data variables.product.prodname_secret_scanning %} detectors in a security review, enable `aiSecretDetection` with `/settings aiSecretDetection on`. Starting {% data variables.copilot.secret_scanning_on_demand_default_date %}, {% data variables.product.prodname_secret_scanning %} will be on by default for eligible on-demand security reviews. For more information, see [AUTOTITLE](/copilot/how-tos/use-copilot-agents/use-secret-scanning-in-security-review).
+
 ### Git operations
 
 {% data variables.product.prodname_copilot_short %} excels at Git workflows:
