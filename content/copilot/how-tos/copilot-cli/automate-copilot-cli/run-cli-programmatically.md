@@ -147,12 +147,16 @@ echo "Required Node version: $result"
 ### Use in a conditional
 
 ```bash copy
-if copilot -p 'Does this project have any TypeScript errors? Reply only YES or NO.' -s \
-  | grep -qi "no"; then
-  echo "No type errors found."
-else
-  echo "Type errors detected."
+if ! result=$(copilot -p 'Does this project have any TypeScript errors? Reply only YES or NO.' -s); then
+  echo "Could not check for type errors." >&2
+  exit 1
 fi
+
+case "$result" in
+  NO) echo "No type errors reported." ;;
+  YES) echo "Type errors reported." ;;
+  *) echo "Expected YES or NO from Copilot." >&2; exit 1 ;;
+esac
 ```
 
 ### Process multiple files

@@ -18,7 +18,7 @@ Most {% data variables.product.prodname_cli %} commands act on your behalf on {%
 * For scripts and automation, provide a token through an environment variable.
 * For workflows, use the token that {% data variables.product.prodname_actions %} provides.
 
-You can also opt in to expiring credentials that refresh automatically, which reduce the risk of a leaked token.
+When you sign in interactively, {% data variables.product.prodname_cli %} requests expiring credentials that refresh automatically by default, which reduce the risk of a leaked token.
 
 ## Signing in interactively
 
@@ -84,37 +84,43 @@ To configure Git for a single host instead of all authenticated hosts, use the `
 
 ## Using expiring, refreshable tokens
 
-By default, {% data variables.product.prodname_cli %} authenticates with a long-lived token that does not expire. If such a token is leaked, it grants access until you manually revoke it.
+A long-lived token that does not expire grants access until you manually revoke it, so a leaked token remains a risk indefinitely.
 
-Expiring tokens reduce that risk. When you opt in, {% data variables.product.prodname_cli %} stores an expiring access token together with a rotating refresh token. The access token expires within hours, and {% data variables.product.prodname_cli %} automatically exchanges the refresh token for a new one whenever a fresh access token is needed. You stay authenticated without signing in again, while a leaked access token becomes unusable within hours instead of lasting indefinitely.
+Expiring tokens reduce that risk. With expiring credentials, {% data variables.product.prodname_cli %} stores an expiring access token together with a rotating refresh token. The access token expires within hours, and {% data variables.product.prodname_cli %} automatically exchanges the refresh token for a new one whenever a fresh access token is needed. You stay authenticated without signing in again, while a leaked access token becomes unusable within hours instead of lasting indefinitely.
 
-This behavior is opt-in and backward compatible. If you do not opt in, nothing changes, and existing sign-ins and manually supplied tokens continue to work as before.
+Starting with {% data variables.product.prodname_cli %} version v2.108.0, `gh auth login` requests expiring credentials by default when you sign in through the browser or device flow. Versions v2.103.0 to v2.107.0 support expiring credentials as an opt-in.
 
-### Opting in
+Tokens that you supply with `gh auth login --with-token` or through an environment variable are not affected, and existing sign-ins keep working as they are. To switch an existing sign-in to an expiring token, sign out with `gh auth logout` and then sign in again with `gh auth login`. Signing out also revokes your current token, so any copies of it stop working.
 
-Expiring tokens require {% data variables.product.prodname_cli %} version v2.103.0 or later.
+### Availability
 
 {% ifversion oauth-token-expiration %}
 Expiring tokens are available on {% ifversion fpt or ghec %}{% data variables.product.prodname_dotcom_the_website %} and {% data variables.product.prodname_ghe_cloud %}{% else %}{% data variables.product.prodname_ghe_server %}{% endif %}. For more information about how expiring OAuth tokens and refresh tokens work, see [AUTOTITLE](/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps#expiring-access-tokens).
 {% else %}
-Expiring tokens are not available in this version of {% data variables.product.prodname_ghe_server %}. Opting in falls back to the existing non-expiring behavior.
+Expiring tokens are not available in this version of {% data variables.product.prodname_ghe_server %}. When you sign in, {% data variables.product.prodname_cli %} displays a warning and uses a non-expiring token instead.
 {% endif %}
 
-To request expiring credentials, add the `--expiring` flag when you sign in.
+Whether you receive expiring credentials depends on server support. If the server does not support them, {% data variables.product.prodname_cli %} falls back to a normal, non-expiring token and displays an informational message.
+
+To check whether your current token is an expiring one, run `gh auth status`. For more information, see [Checking authentication status](#checking-authentication-status).
+
+### Opting out
+
+You may need a non-expiring token, for example if a tool reads your token once and keeps using it, or if you share the same {% data variables.product.prodname_cli %} configuration across several machines or containers. To sign in with a non-expiring token, add the `--no-expiring` flag.
 
 ```shell
-gh auth login --expiring
+gh auth login --no-expiring
 ```
 
-Whether you receive expiring credentials depends on server support. The `--expiring` flag requests them. If the server does not support them, {% data variables.product.prodname_cli %} falls back to a normal, non-expiring token and displays an informational message.
-
-After you opt in, {% data variables.product.prodname_cli %} refreshes the credential for you whenever it is needed, so there is nothing new to run day to day.
-
-To opt in for every sign-in without passing the flag each time, enable the setting:
+To opt out for every sign-in without passing the flag each time, disable the setting:
 
 ```shell
-gh config set expiring_credentials enabled
+gh config set expiring_credentials disabled
 ```
+
+To request expiring credentials for a single sign-in while the setting is disabled, use `gh auth login --no-expiring=false`.
+
+The `--expiring` flag of `gh auth login` no longer has any effect, including `--expiring=false`. Use `--no-expiring` instead.
 
 ### Using expiring tokens with Git
 
@@ -132,11 +138,13 @@ gh auth token
 
 For an expiring credential, {% data variables.product.prodname_cli %} refreshes the access token if needed before printing it, so the token you receive is valid. To read the token for a specific host, use the `--hostname` flag. To print the current token without refreshing it, use the `--no-refresh` flag.
 
+Because an expiring access token is short-lived, run `gh auth token` each time a script or tool needs a token, instead of storing its output and reusing it.
+
 ## Refreshing or adding scopes
 
 Over time, a command may require additional scopes that your credentials do not yet have.
 
-If you use expiring tokens, pass the `--expiring` flag (or enable the `expiring_credentials` setting) when you run `gh auth refresh`. Otherwise, changing scopes can replace your expiring credential with a non-expiring one.
+`gh auth refresh` keeps the kind of your current token, so an expiring token stays expiring and a non-expiring token stays non-expiring. To switch kinds, pass `--expiring` or `--expiring=false` to `gh auth refresh`. The `expiring_credentials` setting only applies to `gh auth login`.
 
 To change the scopes on your existing credentials, use the following command.
 

@@ -404,7 +404,7 @@ In `{% data variables.copilot.managed_setting_file %}`, use a JSON Boolean, for 
 
 In {% data variables.product.prodname_vscode_shortname %}, these granular permission rules apply to {% data variables.product.prodname_copilot_short %} sessions that use Agent Host. The `permissions.disableBypassPermissionsMode` setting has broader {% data variables.product.prodname_vscode_shortname %} support and isn't limited to Agent Host.
 
-The `permissions.deny`, `permissions.ask`, and `permissions.allow` keys use **deny > ask > allow** precedence. If an MDM-managed, server-managed, or file-based source defines any permission rule—or if any applicable source declares an `allow` list—an unmatched supported operation defaults to requiring approval. Otherwise, it follows the ordinary permission flow.
+The `permissions.deny`, `permissions.ask`, and `permissions.allow` keys use **deny > ask > allow** precedence. If an MDM-managed, server-managed, or file-based source sets any of these keys—or if any applicable source declares an `allow` list—an unmatched supported operation defaults to requiring approval. This includes a key set to an empty list. An empty `allow` list matches no operations, so every supported operation requires approval. Otherwise, it follows the ordinary permission flow.
 
 * `deny` blocks specific operations, regardless of whether they also match an `ask` or `allow` rule. A deny rule set by any managed settings source blocks the operation for all users regardless of rules in the other sources.
 * `ask` requires fresh, one-time approval before a specific operation can proceed, even if the operation would otherwise be allowed. A managed `ask` rule can't be satisfied by bypass mode (also known as allow-all or YOLO mode), an auto-approval setting, a hook or other approval shortcut, or a grant persisted from an earlier approval. The same operation prompts again the next time it's requested.
@@ -419,7 +419,7 @@ Rules use the following selectors:
 | `Edit(...)` | File write and edit paths, matched the same way as `Read(...)`. `Write(...)` is an alias for `Edit(...)`. |
 | `Domain(...)` | Network origins. A bare host defaults to HTTPS, and host matching is case-insensitive. Use `*.` to include subdomains; for example, `*.example.com` matches both example.com and its subdomains. |
 
-Each subkey is overridable for enterprise teams. Set the enterprise value to `{ "overridable": <VALUE> }`, replacing `<VALUE>` with the rule array. Then use the regular syntax to define replacement rules in each enterprise team's file.
+Each subkey is overridable for enterprise teams. Set the enterprise value to `{ "overridable": <VALUE> }`, replacing `<VALUE>` with the rule array. Then use the regular syntax to define replacement rules in each enterprise team's file. An overridable default, including an empty list, applies to every user without a team value. To apply rules only to an enterprise team's members, omit the key from `{% data variables.copilot.managed_setting_file %}` and set it only in the team's file. See [AUTOTITLE](/copilot/how-tos/administer-copilot/manage-for-enterprise/use-managed-settings/scope-and-test-settings-for-teams).
 
 ### disableBypassPermissionsMode
 

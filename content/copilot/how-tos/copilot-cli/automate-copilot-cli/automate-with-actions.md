@@ -166,7 +166,7 @@ This example uses several options after the CLI prompt:
 
 * `--allow-tool='shell(git:*)'` allows {% data variables.product.prodname_copilot_short %} to run Git commands to analyze the repository history. This is necessary to generate the summary of recent changes.
 * `--allow-tool='write'` allows {% data variables.product.prodname_copilot_short %} to write the generated summary to a file on the runner.
-* `--no-ask-user` prevents the CLI from prompting for user input, which is important when running in an automated workflow where there is no user to respond to requests for additional input.
+* `--no-ask-user` disables the interactive question form. {% data variables.product.prodname_copilot_short %} can still ask questions in its text replies.
 
 ## Next steps
 
