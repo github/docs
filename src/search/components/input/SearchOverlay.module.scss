@@ -33,7 +33,6 @@ $mutedTextColor: var(--fgColor-muted, var(--color-fg-muted, #656d76));
   align-items: center;
 
   background-color: searchVariables.$searchScrimColor;
-  backdrop-filter: blur(25px);
 
   // `[data-color-mode]:not(html)` in frame/stylesheets/index.scss clears nested theme
   // backgrounds at specificity (0,1,1), so a bare `.scrim` loses and the dim disappears.
@@ -44,18 +43,22 @@ $mutedTextColor: var(--fgColor-muted, var(--color-fg-muted, #656d76));
   overflow-y: auto;
   overscroll-behavior: contain;
 
-  @include breakpoint(md) {
+  @include searchVariables.card {
     justify-content: center;
     padding: searchVariables.$searchDialogGutter;
+    // The full-screen sheet covers the scrim, so a blur there costs GPU and shows nothing.
+    backdrop-filter: blur(25px);
   }
 }
 
-// Full-bleed below `md`. From `md` up, the Figma's floating card.
+// A full-screen sheet on phones and short screens. Otherwise, the Figma's floating card.
 .dialog {
   width: 100%;
   min-height: 100%;
   // Without a cap, the scrim scrolls the overflow and pushes the pinned footer off-screen.
   max-height: 100%;
+  // The card's 16px inset, so the field, headings, rows, and footer share one left edge.
+  padding: 0 searchVariables.$searchSheetInset 16px;
 
   display: flex;
   flex-direction: column;
@@ -68,7 +71,7 @@ $mutedTextColor: var(--fgColor-muted, var(--color-fg-muted, #656d76));
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
-  @include breakpoint(md) {
+  @include searchVariables.card {
     max-width: searchVariables.$searchDialogMaxWidth;
     min-height: 0;
     max-height: calc(100vh - #{searchVariables.$searchDialogGutter} * 2);
@@ -83,8 +86,16 @@ $mutedTextColor: var(--fgColor-muted, var(--color-fg-muted, #656d76));
     overflow-y: auto;
   }
 
+  // Full-bleed on the sheet, so it reads as the bottom edge of the search bar.
   .dividerTopMargin {
+    width: auto;
     margin: 0;
+    margin-inline: -(searchVariables.$searchSheetInset);
+
+    @include searchVariables.card {
+      width: 100%;
+      margin: 0;
+    }
   }
 }
 
@@ -98,17 +109,24 @@ $mutedTextColor: var(--fgColor-muted, var(--color-fg-muted, #656d76));
 
 // Presentational only: aria-label names each group, and a listbox can't own a heading element.
 .groupHeading {
-  padding: 24px 0;
+  // On the sheet, closer to its own rows than to the group above it.
+  padding: 20px 0 8px;
   font-family: inherit;
   font-size: 14px;
   font-weight: 700;
   line-height: 1.2;
   color: var(--brand-color-text-muted);
+
+  @include searchVariables.card {
+    padding: 24px 0;
+  }
 }
 
-// The first heading already has the dialog's 24px flex gap above it.
+// On the card, the first heading already has the dialog's 24px flex gap above it.
 [role="group"]:first-child > .groupHeading {
-  padding-top: 0;
+  @include searchVariables.card {
+    padding-top: 0;
+  }
 }
 
 .option {
@@ -116,9 +134,10 @@ $mutedTextColor: var(--fgColor-muted, var(--color-fg-muted, #656d76));
   display: flex;
   align-items: center;
   gap: 16px;
-  min-height: 56px;
+  // 48px on the sheet: still a comfortable touch target, and more rows fit above the keyboard.
+  min-height: 48px;
   // Figma insets AI rows 4px, but that puts text 2px off the active ring, so all rows use 8px.
-  padding: 16px 8px;
+  padding: 12px 8px;
   cursor: pointer;
 
   font-family: inherit;
@@ -129,6 +148,11 @@ $mutedTextColor: var(--fgColor-muted, var(--color-fg-muted, #656d76));
   line-height: 1.5;
   letter-spacing: 0.16px;
   color: var(--brand-color-text-default);
+
+  @include searchVariables.card {
+    min-height: 56px;
+    padding: 16px 8px;
+  }
 
   & + & {
     @include dashedRule;
@@ -184,6 +208,16 @@ $optionActiveFill: rgba(129, 139, 152, 0.15);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+
+  // Two lines on the sheet: a phone fits about 35 characters, which cuts most Copilot
+  // questions before the words that tell them apart.
+  @include searchVariables.sheet {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
 }
 
 .optionTrailing {
@@ -202,10 +236,10 @@ $optionActiveFill: rgba(129, 139, 152, 0.15);
   align-items: center;
   width: 100%;
   min-height: 40px;
-  // Below `md` the dialog is full-bleed, so the header keeps its own inset.
-  padding: 12px 14px 0 14px;
+  // On the sheet the dialog sets the side inset; this centers the field in a 56px bar.
+  padding: 8px 0;
 
-  @include breakpoint(md) {
+  @include searchVariables.card {
     padding: 0;
   }
 }
@@ -225,11 +259,12 @@ $optionActiveFill: rgba(129, 139, 152, 0.15);
   flex-shrink: 0;
 
   width: 100%;
-  // Below `md` the dialog has no flex `gap`, so this adds 12px under the view-all link.
-  padding: 12px 16px 13px 16px;
+  // The sheet has no flex `gap`, so this adds 12px under the view-all link.
+  // The dialog sets the side and bottom inset.
+  padding: 12px 0 0;
   // No border-top: Figma closes the card with space, not a rule.
 
-  @include breakpoint(md) {
+  @include searchVariables.card {
     padding: 0;
   }
 }
@@ -262,9 +297,10 @@ $optionActiveFill: rgba(129, 139, 152, 0.15);
   overflow-y: scroll;
 
   // Put the 12px scrollbar lane in the card's right padding, so rows line up with the header
-  // and footer. Only WebKit/Blink reserve the lane, and only `md` and up has padding for it.
+  // and footer. Only WebKit/Blink reserve the lane. The sheet skips this: phones draw overlay
+  // scrollbars that take no room, so widening would push rows into the sheet's padding.
   @supports selector(::-webkit-scrollbar) {
-    @include breakpoint(md) {
+    @include searchVariables.card {
       // Widen instead of a negative margin, which can't grow a box with an explicit width.
       width: calc(100% + 12px);
       max-width: calc(100% + 12px);
@@ -372,8 +408,11 @@ $optionActiveFill: rgba(129, 139, 152, 0.15);
   border: 0;
 }
 
+// On the sheet the dialog's inset already lines the error banner up with the rows.
 .overlayPadding {
-  padding: 0 16px 0 16px;
+  @include searchVariables.card {
+    padding: 0 16px 0 16px;
+  }
 }
 
 .askAILabel {
