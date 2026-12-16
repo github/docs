@@ -17,7 +17,7 @@ category:
   - Set up runners
 ---
 
-A self-hosted runner is a system that you deploy and manage to execute jobs from {% data variables.product.prodname_actions %} on {% data variables.product.github %}.
+A self-hosted runner is a system that you deploy and manage to execute jobs from {% data variables.product.prodname_actions %} on your own infrastructure.
 
 Self-hosted runners:
 

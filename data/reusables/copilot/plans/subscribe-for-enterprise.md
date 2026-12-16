@@ -1,8 +1,10 @@
 **Enterprise owners** can set up {% data variables.product.prodname_copilot_short %} and control access across their enterprise. Activation depends on the plan:
 
-* For **{% data variables.product.prodname_copilot_short %} access**, your enterprise must work with a {% data variables.product.github %} or Microsoft account team. Check eligibility and activation or transition options in [AUTOTITLE](/copilot/get-started/whats-changing-with-github-enterprise-and-copilot). Contact your account team to activate a new enterprise or transition an existing enterprise.
+* For **{% data variables.product.prodname_copilot_short %} access**, contact your {% data variables.product.github %} or Microsoft account team to activate access for a new enterprise or an existing enterprise without a {% data variables.copilot.copilot_business_short %} or {% data variables.copilot.copilot_enterprise_short %} plan. If your enterprise already uses {% data variables.copilot.copilot_business_short %} or {% data variables.copilot.copilot_enterprise_short %}, see [AUTOTITLE](/copilot/get-started/whats-changing-with-github-enterprise-and-copilot) to check eligibility and learn how to schedule a transition.
 
 * For **{% data variables.copilot.copilot_business_short %} or {% data variables.copilot.copilot_enterprise_short %} on {% data variables.product.prodname_dotcom_the_website %}**, if you pay by credit card or PayPal, you can [subscribe here](https://github.com/github-copilot/purchase?ref_product=copilot&ref_type=purchase&ref_style=button&utm_source=reusable-subscribe-enterprise-doc-purchase&utm_medium=docs&utm_campaign=universe-2026).
+
+   Self-service sign up for {% data variables.copilot.copilot_business_short %} and {% data variables.copilot.copilot_enterprise_short %} can roll out gradually, even for paid enterprises. If you see "{% data variables.product.prodname_copilot_short %} activation isn't currently available for this enterprise," check back later. This notice will disappear when activation becomes available for your enterprise.
 
    >[!NOTE] If you are currently in a trial of {% data variables.product.prodname_ghe_cloud %}, you must convert to a paid enterprise before you can purchase {% data variables.product.prodname_copilot %}.
 

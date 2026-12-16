@@ -2,6 +2,7 @@
 import express, { Request, Response } from 'express'
 
 import FailBot from '@/observability/lib/failbot'
+import { toError } from '@/observability/lib/to-error'
 import catchMiddlewareError from '@/observability/middleware/catch-middleware-error'
 import { generalSearchRoute } from '@/search/lib/routes/general-search-route'
 import { aiSearchAutocompleteRoute } from '@/search/lib/routes/ai-search-autocomplete-route'
@@ -29,9 +30,24 @@ export async function handleGetSearchResultsError(
   options: unknown,
 ) {
   const errorMessage = error instanceof Error ? error.message : String(error)
-  if (process.env.NODE_ENV === 'development') {
-    logger.error('Error calling getSearchResults', { options, error })
+  const isDevelopment = process.env.NODE_ENV === 'development'
+  // Skip writing a JSON 500 after any response has already started.
+  if (!res.headersSent) {
+    // Elasticsearch errors can include internal hosts and ports, so only show them locally.
+    res.status(500).json({ error: isDevelopment ? errorMessage : 'Internal server error' })
   } else {
+    logger.warn('Response headers already sent; unable to send error response.', {
+      url: req.url,
+      message: errorMessage,
+    })
+  }
+
+  if (isDevelopment) {
+    logger.error('Error calling getSearchResults', { options, error })
+    return
+  }
+  // Report after responding, since Failbot delivery can take about 30 seconds.
+  try {
     const extra: Record<string, unknown> =
       options && typeof options === 'object' && !Array.isArray(options)
         ? Object.fromEntries(
@@ -45,14 +61,11 @@ export async function handleGetSearchResultsError(
     const errorForReport = error instanceof Error ? error : new Error(errorMessage)
     const reports = FailBot.report(errorForReport, extra)
     if (reports) await Promise.all(reports)
-  }
-  // Skip writing a JSON 500 after any response has already started.
-  if (!res.headersSent) {
-    res.status(500).json({ error: errorMessage })
-  } else {
-    logger.warn('Response headers already sent; unable to send error response.', {
-      url: req.url,
-      message: errorMessage,
+  } catch (reportError) {
+    // Building the report can throw, such as JSON.stringify on circular options.
+    logger.warn('Failed to report search error to Failbot', {
+      path: req.path,
+      error: toError(reportError),
     })
   }
 }

@@ -145,7 +145,7 @@
 | `sponsors`  | Contains events related to sponsor buttons (see [AUTOTITLE](/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/displaying-a-sponsor-button-in-your-repository)). |
 | {% endif %} |
 | {% ifversion ghec or ghes %} |
-| `ssh_certificate_authority` | Contains activities related to a SSH certificate authority in an organization or enterprise. |
+| `ssh_certificate_authority` | Contains activities related to an SSH certificate authority in an organization or enterprise. |
 | `ssh_certificate_requirement` | Contains activities related to requiring members use SSH certificates to access organization resources. |
 | {% endif %} |
 | {% ifversion sso-redirect %} |

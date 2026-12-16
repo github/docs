@@ -352,9 +352,9 @@ on:
 {% ifversion issue-status-webhooks %}
 
 > [!NOTE]
-> {% data reusables.issues.issue-statuses-preview %}
+> {% data reusables.issues.issue-status-webhooks-preview %}
 
-You can also run a workflow when the status of an issue changes. A workflow that uses the `status_changed` activity type runs whenever an issue's status changes, including when an issue is created, closed, or reopened. In the workflow, the following properties of the `github.event` context describe the change.
+You can also run a workflow when the status of an issue changes. A workflow that uses the `status_changed` activity type runs whenever an issue's status changes. This includes status changes caused by creating, closing, reopening, or assigning an issue, or by changes to a linked pull request. In the workflow, the following properties of the `github.event` context describe the change.
 
 * `github.event.status` contains the status the issue changed to.
 * `github.event.changes.status.from` contains the previous status, or `null` if the issue didn't have one.
@@ -364,8 +364,6 @@ For more information, see [AUTOTITLE](/issues/tracking-your-work-with-issues/usi
 
 > [!IMPORTANT]
 > {% data reusables.issues.status-changed-workflows-without-types %}
-
-{% data reusables.issues.status-changed-editor-validation %}
 
 To match one status, use its ID. You can find the ID of a status in the `status` object of a `status_changed` payload. For example, if the ID of the In review status is `8`, the following workflow runs when an issue moves to In review.
 
@@ -925,7 +923,7 @@ on:
 > ```yaml
 > jobs:
 >     job_name:
->         if: ${{ github.event.registry_package.package_version.container_metadata.tag.name != '' }}
+>         if: {% raw %}${{ github.event.registry_package.package_version.container_metadata.tag.name != '' }}{% endraw %}
 > ```
 
 Runs your workflow when activity related to {% data variables.product.prodname_registry %} occurs in your repository. For more information, see [{% data variables.product.prodname_registry %} Documentation](/packages).
@@ -1145,6 +1143,8 @@ on: workflow_dispatch
 ### Providing inputs
 
 You can configure custom-defined input properties, default input values, and required inputs for the event directly in your workflow. When you trigger the event, you can provide the `ref` and any `inputs`. When the workflow runs, you can access the input values in the `inputs` context. For more information, see [AUTOTITLE](/actions/reference/workflows-and-actions/contexts).
+
+For the supported input types, see [`on.workflow_dispatch.inputs.<input_id>.type`](/actions/reference/workflows-and-actions/workflow-syntax#onworkflow_dispatchinputsinput_idtype).
 
 {% data reusables.actions.inputs-vs-github-event-inputs %}
 

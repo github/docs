@@ -3611,6 +3611,9 @@
         "permissions": [
           {
             "\"Administration\" organization permissions": "write"
+          },
+          {
+            "\"Rulesets\" organization permissions": "read"
           }
         ]
       }
@@ -15572,6 +15575,9 @@
         "permissions": [
           {
             "\"Administration\" organization permissions": "write"
+          },
+          {
+            "\"Rulesets\" organization permissions": "read"
           }
         ]
       }
@@ -15819,6 +15825,9 @@
         "permissions": [
           {
             "\"Administration\" organization permissions": "write"
+          },
+          {
+            "\"Rulesets\" organization permissions": "read"
           }
         ]
       }
@@ -17313,6 +17322,9 @@
         "permissions": [
           {
             "\"Administration\" organization permissions": "write"
+          },
+          {
+            "\"Rulesets\" organization permissions": "read"
           }
         ]
       }
@@ -21441,6 +21453,9 @@
         "permissions": [
           {
             "\"Administration\" organization permissions": "write"
+          },
+          {
+            "\"Rulesets\" organization permissions": "read"
           }
         ]
       }

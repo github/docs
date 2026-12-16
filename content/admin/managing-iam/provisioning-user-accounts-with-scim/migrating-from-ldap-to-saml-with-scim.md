@@ -155,6 +155,6 @@ For all remaining users who aren't yet provisioned via SCIM:
 
 ## 4. Update team and organization membership
 
-After your migration, if you previously used LDAP group synchronization to control team memberships, you can replace those team mappings with SCIM groups. If reusing existing an team, you will need to remove all team members prior to linking an IdP group.
+After your migration, if you previously used LDAP group synchronization to control team memberships, you can replace those team mappings with SCIM groups. If reusing an existing team, you will need to remove all team members prior to linking an IdP group.
 
 For more information, see [AUTOTITLE](/admin/managing-iam/provisioning-user-accounts-with-scim/managing-team-memberships-with-identity-provider-groups).

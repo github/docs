@@ -196,7 +196,7 @@ function validateFileInputs(oldPath: string, newPath: string, isFolder: boolean)
     }
   }
 
-  if (!path.resolve(newPath).startsWith(CONTENT_ROOT)) {
+  if (!path.resolve(newPath).startsWith(CONTENT_ROOT + path.sep)) {
     const relativeRoot = path.relative('.', CONTENT_ROOT)
     console.error(chalk.red(`New path does not start with '${relativeRoot}'`))
     process.exit(1)

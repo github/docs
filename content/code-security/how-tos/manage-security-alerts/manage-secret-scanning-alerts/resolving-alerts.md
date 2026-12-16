@@ -28,9 +28,6 @@ Once a secret has been committed to a repository, you should consider the secret
 
 ### Fixing alerts for secrets in {% data variables.product.prodname_actions %} workflow logs
 
-> [!NOTE]
-> Detection of secrets in {% data variables.product.prodname_actions %} workflow logs is in {% data variables.release-phases.public_preview %} and is subject to change.
-
 When a secret is detected in a {% data variables.product.prodname_actions %} workflow log, follow these steps in order.
 
 1. Review the alert and linked job log to identify the credential and the source of the exposure. The secret may have been printed by the workflow, an action, or another dependency.

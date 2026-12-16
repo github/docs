@@ -53,4 +53,4 @@ jobs:
           DELETED_FILES: ${{ steps.changed_files.outputs.deleted_files }}
           # Space-separated oldPath,newPath pairs; the test checks each old path like a deleted file.
           RENAMED_FILES: ${{ steps.changed_files.outputs.all_old_new_renamed_files }}
-        run: npm test -- src/content-render/tests/render-changed-and-deleted-files.ts
+        run: npm test -- src/content-render/tests/render-changed-and-deleted-files.test.ts

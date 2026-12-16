@@ -43,6 +43,16 @@ Many scripts are called from GitHub Actions workflows in `.github/workflows/`. T
 3. Require `GITHUB_TOKEN` environment variable
 4. Post results as PR comments or update PR/issue metadata
 
+Jobs that run only in `github/docs-internal` install npm packages through CFS with
+`.github/actions/node-npm-setup-cfs`. Shared jobs use `.github/actions/node-npm-setup`.
+
+GitHub employees install locally through [`gh cfs`](https://github.com/github/gh-cfs):
+
+```shell
+gh cfs -- npm ci --ignore-scripts
+npx husky src/workflows/husky
+```
+
 ### Internal documentation feedback
 
 `.github/workflows/docs-feedback-internal.yml` runs only in `github/docs`, even

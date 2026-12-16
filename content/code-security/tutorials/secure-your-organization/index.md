@@ -19,5 +19,6 @@ children:
   - /protect-against-threats
   - /prepare-for-a-security-incident
   - /respond-to-a-security-incident
+  - /supply-chain-compromise
 ---
 

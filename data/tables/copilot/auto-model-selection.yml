@@ -7,97 +7,64 @@
 #    - others
 # 2. Within each provider group, alphabetically by model name.
 #
-# This file defines which AI models are available for Copilot cloud agent
-# and Copilot Chat.
-# It is used to generate the model availability table.
+# This file defines which AI models are supported by Copilot Auto model
+# selection and Copilot Fusion.
+# It is used to generate the supported models table.
+# All listed models are supported in Copilot cloud agent, Copilot Chat,
+# Copilot CLI, and the GitHub Copilot app.
 #
 # Column keys:
 # - name: The model name.
-# - cloud_agent: Availability for Copilot cloud agent.
-# - chat: Availability for Copilot Chat.
-# - cli: Availability for Copilot CLI.
-# - app: Availability for GitHub Copilot app.
+# - provider: The model provider, in Title Case.
 
 # OpenAI
 
 - name: GPT-5.6 Luna
-  cloud_agent: true
-  chat: true
-  cli: true
-  app: true
+  provider: OpenAI
 
 - name: GPT-5.6 Sol
-  cloud_agent: true
-  chat: true
-  cli: true
-  app: true
+  provider: OpenAI
 
 - name: GPT-6 Astra
-  cloud_agent: true
-  chat: true
-  cli: true
-  app: true
+  provider: OpenAI
 
 - name: GPT-6 Luna
-  cloud_agent: true
-  chat: true
-  cli: true
-  app: true
+  provider: OpenAI
 
 - name: GPT-6 Sol
-  cloud_agent: true
-  chat: true
-  cli: true
-  app: true
+  provider: OpenAI
 
 - name: GPT-6.1 Sol
-  cloud_agent: true
-  chat: true
-  cli: true
-  app: true
+  provider: OpenAI
+
+- name: GPT-6.1 Terra
+  provider: OpenAI
+
+- name: GPT-6.2 Astra
+  provider: OpenAI
+
+- name: GPT-6.2 Sol
+  provider: OpenAI
+
+- name: GPT-6.3 Astra
+  provider: OpenAI
 
 # Anthropic
-- name: Claude Haiku 4.5
-  cloud_agent: true
-  chat: true
-  cli: true
-  app: true
-
 - name: Claude Opus 5.5
-  cloud_agent: true
-  chat: true
-  cli: true
-  app: true
+  provider: Anthropic
 
 - name: Claude Sonnet 5
-  cloud_agent: true
-  chat: true
-  cli: true
-  app: true
+  provider: Anthropic
 
 - name: Claude Sonnet 5.5
-  cloud_agent: true
-  chat: true
-  cli: true
-  app: true
-
-# Google
-- name: Gemini 3.8 Flash
-  cloud_agent: true
-  chat: true
-  cli: true
-  app: true
+  provider: Anthropic
 
 # Microsoft
 - name: MAI-Code-1.1-Flash
-  cloud_agent: true
-  chat: true
-  cli: true
-  app: true
+  provider: Microsoft
 
-# TODOCS: Confirm the Auto surfaces for MAI Code 2 Flash. The registry has no GitHub Copilot app flag for this model.
+- name: MAI Code 2
+  provider: Microsoft
+
 - name: MAI Code 2 Flash
-  cloud_agent: true
-  chat: true
-  cli: true
-  app: true
+  provider: Microsoft

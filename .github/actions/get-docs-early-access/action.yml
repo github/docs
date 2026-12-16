@@ -24,6 +24,7 @@ runs:
         repository: github/docs-early-access
         token: ${{ inputs.token }}
         path: docs-early-access
+        persist-credentials: false
         ref: ${{ steps.check-early-access.outputs.branch }}
 
     - name: Merge docs-early-access repo's folders

@@ -169,6 +169,10 @@
         {
           "httpStatusCode": "200",
           "description": "<p>Success</p>"
+        },
+        {
+          "httpStatusCode": "503",
+          "description": "<p>Service unavailable</p>"
         }
       ],
       "previews": [],
@@ -366,7 +370,7 @@
                       },
                       "budget_entity_name": {
                         "type": "string",
-                        "description": "The name of the entity for the budget (enterprise does not require a name)."
+                        "description": "For organization scope, the organization login; for repository scope, the owner/repository name; and for cost_center and multi_user_cost_center scopes, the cost center UUID. Enterprise scope does not include a name."
                       },
                       "user": {
                         "type": "string",
@@ -375,6 +379,22 @@
                       "consumed_amount": {
                         "type": "number",
                         "description": "The amount consumed for a user-scoped budget, or for a multi-user budget when filtering by user."
+                      },
+                      "budget_thresholds": {
+                        "type": "object",
+                        "description": "The number of users who reached each consumption threshold, keyed by threshold percentage.",
+                        "additionalProperties": {
+                          "type": "object",
+                          "properties": {
+                            "userCount": {
+                              "type": "integer",
+                              "description": "The number of users who reached this consumption threshold."
+                            }
+                          },
+                          "required": [
+                            "userCount"
+                          ]
+                        }
                       },
                       "budget_product_sku": {
                         "type": "string",
@@ -569,7 +589,7 @@
                       },
                       "budget_entity_name": {
                         "type": "string",
-                        "description": "The name of the entity for the budget (enterprise does not require a name)."
+                        "description": "For organization scope, the organization login; for repository scope, the owner/repository name; and for cost_center and multi_user_cost_center scopes, the cost center UUID. Enterprise scope does not include a name."
                       },
                       "user": {
                         "type": "string",
@@ -578,6 +598,22 @@
                       "consumed_amount": {
                         "type": "number",
                         "description": "The amount consumed for a user-scoped budget, or for a multi-user budget when filtering by user."
+                      },
+                      "budget_thresholds": {
+                        "type": "object",
+                        "description": "The number of users who reached each consumption threshold, keyed by threshold percentage.",
+                        "additionalProperties": {
+                          "type": "object",
+                          "properties": {
+                            "userCount": {
+                              "type": "integer",
+                              "description": "The number of users who reached this consumption threshold."
+                            }
+                          },
+                          "required": [
+                            "userCount"
+                          ]
+                        }
                       },
                       "budget_product_sku": {
                         "type": "string",
@@ -718,7 +754,7 @@
         {
           "type": "boolean",
           "name": "prevent_further_usage",
-          "description": "<p>Whether to prevent additional spending once the budget is exceeded. For <code>user</code> and <code>multi_user_customer</code> scopes, this must be <code>true</code>.</p>",
+          "description": "<p>Whether to prevent additional spending once the budget is exceeded. Set to <code>false</code> for an alerting-only budget, including user-level scopes.</p>",
           "isRequired": true
         },
         {
@@ -857,6 +893,14 @@
                     "budget_entity_name": {
                       "type": "string",
                       "description": "The name of the entity to apply the budget to"
+                    },
+                    "user": {
+                      "type": "string",
+                      "description": "The user login when the budget is scoped to a single user (`user` scope)."
+                    },
+                    "consumed_amount": {
+                      "type": "number",
+                      "description": "The consumed amount for the specified user within the budget. Only included for `user`-scoped budgets."
                     },
                     "budget_amount": {
                       "type": "integer",
@@ -1043,7 +1087,7 @@
                 },
                 "budget_entity_name": {
                   "type": "string",
-                  "description": "The name of the entity to apply the budget to"
+                  "description": "For organization scope, the organization login; for repository scope, the owner/repository name; and for cost_center and multi_user_cost_center scopes, the cost center UUID."
                 },
                 "user": {
                   "type": "string",
@@ -1097,6 +1141,20 @@
                 "consumed_amount": {
                   "type": "number",
                   "description": "The current usage amount counted toward the budget. How usage is calculated may vary by budget type."
+                },
+                "budget_thresholds": {
+                  "type": "object",
+                  "description": "The logins of users who reached each consumption threshold, keyed by threshold percentage.",
+                  "additionalProperties": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "has_next_page": {
+                  "type": "boolean",
+                  "description": "Whether additional user states are available for the budget thresholds."
                 }
               },
               "required": [
@@ -1187,7 +1245,7 @@
         {
           "type": "boolean",
           "name": "prevent_further_usage",
-          "description": "<p>Whether to prevent additional spending once the budget is exceeded. For budgets with <code>user</code> or <code>multi_user_customer</code> scope, this must remain <code>true</code>.</p>"
+          "description": "<p>Whether to prevent additional spending once the budget is exceeded. Set to <code>false</code> for an alerting-only budget, including user-level scopes.</p>"
         },
         {
           "type": "object",
@@ -1950,7 +2008,7 @@
         {
           "type": "boolean",
           "name": "ai_credit_pool_enabled",
-          "description": "<p>Whether the cost center draws from the AI credit pool.</p>\n<p>This can only be enabled for cost centers that contain only user or team resources.</p>\n<ul>\n<li><code>false</code> — no cap; the cost center draws from the shared enterprise pool.</li>\n<li><code>true</code> — the cost center is capped at an amount derived from its members' license entitlements.</li>\n</ul>"
+          "description": "<p>Whether the cost center draws from the AI credit pool.</p>\n<p>This can only be enabled for cost centers that contain only user or team resources.</p>\n<p>It can't be enabled for enterprises on Copilot pay-as-you-go billing.</p>\n<ul>\n<li><code>false</code> — no cap; the cost center draws from the shared enterprise pool.</li>\n<li><code>true</code> — the cost center is capped at an amount derived from its members' license entitlements.</li>\n</ul>"
         }
       ],
       "descriptionHTML": "<p>Creates a new cost center for an enterprise. Enterprise owners and billing managers can create cost centers. A custom role holder with fine-grained write access to enterprise billing can also create cost centers. An installation access token for a GitHub App installed on the enterprise with write access to enterprise billing can create cost centers in the enterprise.</p>",
@@ -2969,7 +3027,7 @@
         {
           "type": "boolean",
           "name": "ai_credit_pool_enabled",
-          "description": "<p>Whether the cost center draws from the AI credit pool.</p>\n<p>This can only be enabled for cost centers that contain only user or team resources.</p>\n<ul>\n<li><code>false</code> — no cap; the cost center draws from the shared enterprise pool.</li>\n<li><code>true</code> — the cost center is capped at an amount derived from its members' license entitlements.</li>\n</ul>"
+          "description": "<p>Whether the cost center draws from the AI credit pool.</p>\n<p>This can only be enabled for cost centers that contain only user or team resources.</p>\n<p>It can't be enabled for enterprises on Copilot pay-as-you-go billing.</p>\n<ul>\n<li><code>false</code> — no cap; the cost center draws from the shared enterprise pool.</li>\n<li><code>true</code> — the cost center is capped at an amount derived from its members' license entitlements.</li>\n</ul>"
         }
       ],
       "descriptionHTML": "<p>Updates an existing cost center. Enterprise owners and billing managers can update any cost center, and organization owners can update cost centers associated with resources they administer. A custom role holder with fine-grained write access to enterprise billing can also update cost centers. An installation access token for a GitHub App installed on the enterprise with write access to enterprise billing can update any cost center in the enterprise.</p>",
@@ -3769,7 +3827,7 @@
             "description": "<p>Response when getting a billing AI credit usage report</p>",
             "example": {
               "timePeriod": {
-                "year": 2025
+                "year": 2026
               },
               "enterprise": "GitHub",
               "usageItems": [
@@ -3784,7 +3842,13 @@
                   "discountQuantity": 0,
                   "discountAmount": 0,
                   "netQuantity": 100,
-                  "netAmount": 1
+                  "netAmount": 1,
+                  "tokenInput": 300,
+                  "tokenOutput": 120,
+                  "tokenImageInput": 0,
+                  "tokenImageOutput": 0,
+                  "tokenCacheRead": 80,
+                  "tokenCacheWrite": 20
                 }
               ]
             },
@@ -3896,6 +3960,42 @@
                       "netAmount": {
                         "type": "number",
                         "description": "Net amount of the usage line item."
+                      },
+                      "tokenInput": {
+                        "type": "integer",
+                        "format": "int64",
+                        "minimum": 0,
+                        "description": "Raw input tokens, without pricing or discount adjustments."
+                      },
+                      "tokenOutput": {
+                        "type": "integer",
+                        "format": "int64",
+                        "minimum": 0,
+                        "description": "Raw output tokens, without pricing or discount adjustments."
+                      },
+                      "tokenImageInput": {
+                        "type": "integer",
+                        "format": "int64",
+                        "minimum": 0,
+                        "description": "Raw image input tokens, without pricing or discount adjustments."
+                      },
+                      "tokenImageOutput": {
+                        "type": "integer",
+                        "format": "int64",
+                        "minimum": 0,
+                        "description": "Raw image output tokens, without pricing or discount adjustments."
+                      },
+                      "tokenCacheRead": {
+                        "type": "integer",
+                        "format": "int64",
+                        "minimum": 0,
+                        "description": "Raw cache read tokens, without pricing or discount adjustments."
+                      },
+                      "tokenCacheWrite": {
+                        "type": "integer",
+                        "format": "int64",
+                        "minimum": 0,
+                        "description": "Raw cache creation tokens, excluding extended cache creation."
                       }
                     },
                     "required": [
@@ -4893,6 +4993,10 @@
           "description": "<p>List of usage report exports</p>"
         },
         {
+          "httpStatusCode": "400",
+          "description": "<p>Bad Request</p>"
+        },
+        {
           "httpStatusCode": "401",
           "description": "<p>Requires authentication</p>"
         },
@@ -5237,6 +5341,10 @@
         {
           "httpStatusCode": "200",
           "description": "<p>Usage report export details</p>"
+        },
+        {
+          "httpStatusCode": "400",
+          "description": "<p>Bad Request</p>"
         },
         {
           "httpStatusCode": "401",

@@ -37,10 +37,10 @@ sections:
           REST API version `2026-03-10` is available on {% data variables.product.prodname_ghe_server %}. This is the first calendar-based breaking-change version and introduces breaking changes across several REST API endpoints. For more information about the breaking changes, see [AUTOTITLE](/rest/about-the-rest-api/breaking-changes?apiVersion=2026-03-10). Requests that do not specify the `X-GitHub-Api-Version: 2026-03-10` header will continue to use the `2022-11-28` version. With the release of `2026-03-10`, the `2022-11-28` version has entered its closing down period and will be retired in the next enterprise server release after `2028-03-10`. We recommend planning your migration ahead of this date to avoid any disruption. For more information, see [AUTOTITLE](/rest/about-the-rest-api/api-versions).
         # https://github.com/github/releases/issues/7511
         - |
-          Organization administrators can now see enterprise teams in API responses for endpoints that involve team interactions, such as listing all teams in an organization. Previously, only enterprise administrators could view enterprise teams through the API. This feature is in public preview and subject to change. For details, see the [changelog](https://github.blog/changelog/2026-02-23-enterprise-team-support-in-organization-apis/).
+          Organization administrators can now see enterprise teams in API responses for endpoints that involve team interactions, such as listing all teams in an organization. Previously, only enterprise administrators could view enterprise teams through the API. This feature is in public preview and subject to change. For details, see the [changelog](https://blog.github.com/changelog/2026-02-23-enterprise-team-support-in-organization-apis/).
         # https://github.com/github/releases/issues/7504
         - |
-          Organization owners can manage enterprise teams more securely by using GitHub Apps with fine-grained permissions on the Enterprise Teams API endpoints, instead of relying on {% data variables.product.pat_v1_plural %}. This feature is in public preview and subject to change. For details, see the [changelog](https://github.blog/changelog/2026-02-09-github-apps-can-now-utilize-public-preview-enterprise-teams-apis-via-fine-grained-permissions/).
+          Organization owners can manage enterprise teams more securely by using GitHub Apps with fine-grained permissions on the Enterprise Teams API endpoints, instead of relying on {% data variables.product.pat_v1_plural %}. This feature is in public preview and subject to change. For details, see the [changelog](https://blog.github.com/changelog/2026-02-09-github-apps-can-now-utilize-public-preview-enterprise-teams-apis-via-fine-grained-permissions/).
         # https://github.com/github/releases/issues/4366
         - |
           The workflow dispatch API endpoint now returns metadata, including the run ID, in the response, allowing developers to map a dispatch request to a workflow run. Previously, the endpoint only returned an HTTP response code, requiring extensive API polling or custom solutions to correlate dispatch requests with their resulting workflow runs.
@@ -49,7 +49,7 @@ sections:
       notes:
         # https://github.com/github/releases/issues/7681
         - |
-          New audit log events are now generally available to give security teams visibility into changes to {% data variables.product.prodname_dependabot %} settings. For details, see the [changelog](https://github.blog/changelog/2026-02-10-track-additional-dependabot-configuration-changes-in-audit-logs/).
+          New audit log events are now generally available to give security teams visibility into changes to {% data variables.product.prodname_dependabot %} settings. For details, see the [changelog](https://blog.github.com/changelog/2026-02-10-track-additional-dependabot-configuration-changes-in-audit-logs/).
 
     - heading: Code scanning
       notes:
@@ -78,7 +78,7 @@ sections:
       notes:    
         # https://github.com/github/releases/issues/8228
         - |
-          Organization owners and enterprise administrators can designate specific roles, teams, and GitHub apps as exempt from secret scanning push protection enforcement. When an exempt actor pushes content containing secrets, push protection is silently skipped with no blocks, prompts, or bypass requests. This supports trusted automation like migration bots and service accounts that need to push at high volume without push protection friction, while keeping enforcement in place for all other contributors. For details, see the [changelog](https://github.blog/changelog/2026-03-17-push-protection-exemptions-for-apps-teams-and-roles/).
+          Organization owners and enterprise administrators can designate specific roles, teams, and GitHub apps as exempt from secret scanning push protection enforcement. When an exempt actor pushes content containing secrets, push protection is silently skipped with no blocks, prompts, or bypass requests. This supports trusted automation like migration bots and service accounts that need to push at high volume without push protection friction, while keeping enforcement in place for all other contributors. For details, see the [changelog](https://blog.github.com/changelog/2026-03-17-push-protection-exemptions-for-apps-teams-and-roles/).
         # https://github.com/github/releases/issues/6813
         - |
           Site administrators and security managers benefit from several improvements to fine-grained permissions for {% data variables.product.prodname_secret_scanning %}:
@@ -88,7 +88,7 @@ sections:
           * Enterprise teams, roles, and apps can be added as bypass reviewers from security configurations.
           * Enterprise owners and enterprise security managers can edit any custom patterns, regardless of whether they created them.
 
-          For details, see the [changelog](https://github.blog/changelog/2025-12-16-enterprise-governance-and-policy-improvements-for-secret-scanning-now-generally-available/).
+          For details, see the [changelog](https://blog.github.com/changelog/2025-12-16-enterprise-governance-and-policy-improvements-for-secret-scanning-now-generally-available/).
         # https://github.com/github/releases/issues/6411
         - |
           {% data variables.product.prodname_secret_scanning_caps %} includes new and updated patterns for the default pattern set, improving detection coverage across different secret types. Updates include new patterns, expanded validators for more secret types, and more secret scanning detectors included in the default set for push protection. For details, see the changelog. 
@@ -100,28 +100,28 @@ sections:
           Organization owners and security managers can assign {% data variables.product.prodname_dependabot %} alerts to specific users, bringing clear ownership and accountability to vulnerability remediation. Assignees help teams route work, track progress at alert-level granularity, and standardize triage across all security signals.
         # https://github.com/github/releases/issues/7523
         - |
-          {% data variables.product.prodname_dependabot %} can automatically group version updates by dependency name across multiple directories in a monorepo, consolidating redundant pull requests into a single pull request per dependency. This reduces PR noise and simplifies maintenance for teams managing monorepos with shared dependencies across many services. For details, see the [changelog](https://github.blog/changelog/2026-02-24-dependabot-can-group-updates-by-dependency-name-across-multiple-directories/).
+          {% data variables.product.prodname_dependabot %} can automatically group version updates by dependency name across multiple directories in a monorepo, consolidating redundant pull requests into a single pull request per dependency. This reduces PR noise and simplifies maintenance for teams managing monorepos with shared dependencies across many services. For details, see the [changelog](https://blog.github.com/changelog/2026-02-24-dependabot-can-group-updates-by-dependency-name-across-multiple-directories/).
         # https://github.com/github/releases/issues/7258
         - |
           {% data variables.product.prodname_dependabot %} natively supports pre-commit, a popular multi-language framework for managing Git hooks. {% data variables.product.prodname_dependabot %} automatically detects `.pre-commit-config.yaml` files and creates pull requests to update the pinned versions of pre-commit hook repositories, eliminating the need to manually run `pre-commit autoupdate` or track new releases of configured hooks.
         # https://github.com/github/releases/issues/7148
         - |
-          {% data variables.product.prodname_dependabot %} can authenticate with private package registries using OpenID Connect (OIDC) tokens, eliminating the need to store and rotate long-lived credentials as repository secrets. OIDC-based authentication is supported for registries hosted on AWS CodeArtifact, Azure DevOps Artifacts, and JFrog Artifactory. For more information, see [AUTOTITLE](/code-security/how-tos/secure-your-supply-chain/manage-your-dependency-security/configuring-access-to-private-registries-for-dependabot#using-oidc-for-authentication). For details, see the [changelog](https://github.blog/changelog/2026-02-03-dependabot-now-supports-oidc-authentication/).
+          {% data variables.product.prodname_dependabot %} can authenticate with private package registries using OpenID Connect (OIDC) tokens, eliminating the need to store and rotate long-lived credentials as repository secrets. OIDC-based authentication is supported for registries hosted on AWS CodeArtifact, Azure DevOps Artifacts, and JFrog Artifactory. For more information, see [AUTOTITLE](/code-security/how-tos/secure-your-supply-chain/manage-your-dependency-security/configuring-access-to-private-registries-for-dependabot#using-oidc-for-authentication). For details, see the [changelog](https://blog.github.com/changelog/2026-02-03-dependabot-now-supports-oidc-authentication/).
         # https://github.com/github/releases/issues/7146
         - |
           {% data variables.product.prodname_dependabot %} security updates now support the uv package manager for Python projects. Users who manage Python dependencies with uv can receive automatic security updates from {% data variables.product.prodname_dependabot %}.
         # https://github.com/github/releases/issues/7132
         - |
-          {% data variables.product.prodname_dependabot %} version updates now support the OpenTofu ecosystem. Users who manage infrastructure with OpenTofu can receive automated pull requests to keep their dependencies up to date. For details, see the [changelog](https://github.blog/changelog/2025-12-16-dependabot-version-updates-now-support-opentofu/).
+          {% data variables.product.prodname_dependabot %} version updates now support the OpenTofu ecosystem. Users who manage infrastructure with OpenTofu can receive automated pull requests to keep their dependencies up to date. For details, see the [changelog](https://blog.github.com/changelog/2025-12-16-dependabot-version-updates-now-support-opentofu/).
         # https://github.com/github/releases/issues/7015
         - |
-          Organization owners and security managers can configure delegated dismissal controls for {% data variables.product.prodname_dependabot %} alerts, similar to the existing controls for {% data variables.product.prodname_code_scanning %} and {% data variables.product.prodname_secret_scanning %} alerts. This increases accountability across development teams, prevents unauthorized alert closures, and improves the ability to manage alerts at scale. Delegated alert dismissals for {% data variables.product.prodname_dependabot %} are now generally available. For more information, see [AUTOTITLE](/code-security/dependabot/dependabot-alerts/viewing-and-updating-dependabot-alerts). For details, see the [changelog](https://github.blog/changelog/2025-12-19-you-can-now-require-reviews-before-closing-dependabot-alerts-with-delegated-alert-dismissal/).
+          Organization owners and security managers can configure delegated dismissal controls for {% data variables.product.prodname_dependabot %} alerts, similar to the existing controls for {% data variables.product.prodname_code_scanning %} and {% data variables.product.prodname_secret_scanning %} alerts. This increases accountability across development teams, prevents unauthorized alert closures, and improves the ability to manage alerts at scale. Delegated alert dismissals for {% data variables.product.prodname_dependabot %} are now generally available. For more information, see [AUTOTITLE](/code-security/dependabot/dependabot-alerts/viewing-and-updating-dependabot-alerts). For details, see the [changelog](https://blog.github.com/changelog/2025-12-19-you-can-now-require-reviews-before-closing-dependabot-alerts-with-delegated-alert-dismissal/).
         # https://github.com/github/releases/issues/6983
         - |
-          {% data variables.product.prodname_dependabot %} version updates now support the Bazel ecosystem. Users with Bazel projects that use `MODULE.bazel` (bzlmod) can enable automated dependency updates through {% data variables.product.prodname_dependabot %}. For more information, see [AUTOTITLE](/code-security/dependabot/dependabot-version-updates/about-dependabot-version-updates). For details, see the [changelog](https://github.blog/changelog/2025-12-16-dependabot-version-updates-now-support-bazel/).
+          {% data variables.product.prodname_dependabot %} version updates now support the Bazel ecosystem. Users with Bazel projects that use `MODULE.bazel` (bzlmod) can enable automated dependency updates through {% data variables.product.prodname_dependabot %}. For more information, see [AUTOTITLE](/code-security/dependabot/dependabot-version-updates/about-dependabot-version-updates). For details, see the [changelog](https://blog.github.com/changelog/2025-12-16-dependabot-version-updates-now-support-bazel/).
         # https://github.com/github/releases/issues/6832
         - |
-          {% data variables.product.prodname_dependabot %} version updates now support the Julia ecosystem. Users can configure {% data variables.product.prodname_dependabot %} to keep Julia dependencies up to date automatically. For more information, see [AUTOTITLE](/code-security/dependabot/dependabot-version-updates/about-dependabot-version-updates). For details, see the [changelog](https://github.blog/changelog/2025-12-16-dependabot-version-updates-now-support-julia/).
+          {% data variables.product.prodname_dependabot %} version updates now support the Julia ecosystem. Users can configure {% data variables.product.prodname_dependabot %} to keep Julia dependencies up to date automatically. For more information, see [AUTOTITLE](/code-security/dependabot/dependabot-version-updates/about-dependabot-version-updates). For details, see the [changelog](https://blog.github.com/changelog/2025-12-16-dependabot-version-updates-now-support-julia/).
     
     - heading: GitHub Actions
       notes:
@@ -154,13 +154,13 @@ sections:
       notes:
         # https://github.com/github/releases/issues/6789
         - |
-          Enterprise owners can apply custom properties to organizations, allowing them to associate organizations with metadata such as regions or compliance requirements and target them in rulesets. For details, see the [changelog](https://github.blog/changelog/2026-01-13-organization-custom-properties-now-generally-available/). [Updated: 2026-08-04]
+          Enterprise owners can apply custom properties to organizations, allowing them to associate organizations with metadata such as regions or compliance requirements and target them in rulesets. For details, see the [changelog](https://blog.github.com/changelog/2026-01-13-organization-custom-properties-now-generally-available/). [Updated: 2026-08-04]
         # https://github.com/github/releases/issues/7596
         - |
-          Organization owners can require that contributors explicitly select a value for required custom properties when creating a repository, rather than relying on a default value. This ensures repositories meet organizational policy requirements at creation time, improving adoption of rulesets and accuracy of property values. For more information, see [AUTOTITLE](/organizations/managing-organization-settings/managing-custom-properties-for-repositories-in-your-organization). For details, see the [changelog](https://github.blog/changelog/2026-02-17-custom-properties-and-rule-insights-improvements/).
+          Organization owners can require that contributors explicitly select a value for required custom properties when creating a repository, rather than relying on a default value. This ensures repositories meet organizational policy requirements at creation time, improving adoption of rulesets and accuracy of property values. For more information, see [AUTOTITLE](/organizations/managing-organization-settings/managing-custom-properties-for-repositories-in-your-organization). For details, see the [changelog](https://blog.github.com/changelog/2026-02-17-custom-properties-and-rule-insights-improvements/).
         # https://github.com/github/releases/issues/7590
         - |
-          The capability for enterprise owners to define custom organization roles at the enterprise level that apply consistently across all downstream organizations is now generally available. These enterprise-defined roles cannot be altered by organization administrators, enabling centralized role-based access control standards. Enterprise owners can create roles through the UI or the organization role assignment API. For more information, see [AUTOTITLE](/admin/managing-accounts-and-repositories/managing-roles-in-your-enterprise/create-custom-roles) and the [changelog](https://github.blog/changelog/2026-02-23-enterprise-defined-custom-organization-roles-are-generally-available/).
+          The capability for enterprise owners to define custom organization roles at the enterprise level that apply consistently across all downstream organizations is now generally available. These enterprise-defined roles cannot be altered by organization administrators, enabling centralized role-based access control standards. Enterprise owners can create roles through the UI or the organization role assignment API. For more information, see [AUTOTITLE](/admin/managing-accounts-and-repositories/managing-roles-in-your-enterprise/create-custom-roles) and the [changelog](https://blog.github.com/changelog/2026-02-23-enterprise-defined-custom-organization-roles-are-generally-available/).
         # https://github.com/github/releases/issues/7190
         - |
           Organization owners can control who can request {% data variables.product.prodname_github_app %} installations for their organization. Three options are available: allow all installation requests, allow requests from organization members only, or disable all installation requests entirely. Previously, organizations could only disable requests from outside collaborators. For more information, see [AUTOTITLE](/organizations/managing-programmatic-access-to-your-organization/limiting-oauth-app-and-github-app-access-requests).
@@ -201,16 +201,16 @@ sections:
       notes:
         # https://github.com/github/releases/issues/5245
         - |
-          The hierarchy view in projects, previously in public preview, is now generally available. Users can visualize and work with sub-issues directly within their projects, making it easier to manage work and understand the full scope of epics and initiatives. For details, see the [changelog](https://github.blog/changelog/2026-01-15-hierarchy-view-now-available-in-github-projects/).
+          The hierarchy view in projects, previously in public preview, is now generally available. Users can visualize and work with sub-issues directly within their projects, making it easier to manage work and understand the full scope of epics and initiatives. For details, see the [changelog](https://blog.github.com/changelog/2026-01-15-hierarchy-view-now-available-in-github-projects/).
         # https://github.com/github/releases/issues/7237
         - |
-          Users can import items into a project based on a repository issues query. This makes it easier to get started with a project by providing more flexibility and control over which items are added. For details, see the [changelog](https://github.blog/changelog/2026-02-19-github-projects-import-items-based-on-a-query-and-hierarchy-view-improvements/).
+          Users can import items into a project based on a repository issues query. This makes it easier to get started with a project by providing more flexibility and control over which items are added. For details, see the [changelog](https://blog.github.com/changelog/2026-02-19-github-projects-import-items-based-on-a-query-and-hierarchy-view-improvements/).
 
     - heading: GitHub Discussions
       notes:
         # https://github.com/github/releases/issues/5488
         - |
-          Repository administrators can post in {% data variables.product.prodname_discussions %} using an anonymous "Admin" alias, helping protect their personal identity. For details, see the [changelog](https://github.blog/changelog/2025-12-11-post-as-admin-now-available-in-github-discussions/).
+          Repository administrators can post in {% data variables.product.prodname_discussions %} using an anonymous "Admin" alias, helping protect their personal identity. For details, see the [changelog](https://blog.github.com/changelog/2025-12-11-post-as-admin-now-available-in-github-discussions/).
 
     - heading: Pull requests
       notes:

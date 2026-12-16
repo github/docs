@@ -1,5 +1,6 @@
 // Forward at most 500 chars to cse-copilot because 15k-60k pasted inputs
 // caused timeouts and no-answer responses.
+// Elasticsearch search routes reject longer queries too, because query cost grows with length.
 export const MAX_QUERY_LENGTH = 500
 
 // Azure Responsible AI input filtering returns this detail.code for expected

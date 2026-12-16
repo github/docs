@@ -54,16 +54,16 @@ The following files are designed to be edited by you directly, or managed throug
 
 ### `settings.json`
 
-This is the primary configuration file for {% data variables.copilot.copilot_cli_short %}. Within a session, you can use the interactive `/settings` command to change specific values, or run `/settings KEY VALUE` to set a single value. See [AUTOTITLE](/copilot/how-tos/copilot-cli/customize-copilot/change-settings). Alternatively, you can edit the `settings.json` file directly in a text editor. The file supports JSON with comments (JSONC).
+This is the primary configuration file for {% data variables.copilot.copilot_cli_short %}. In a local interactive session, `/settings` opens a configuration dashboard where you can browse areas and search for settings. You can also run `/settings KEY VALUE` to set a single user setting. See [AUTOTITLE](/copilot/how-tos/copilot-cli/customize-copilot/change-settings). Alternatively, you can edit the `settings.json` file directly in a text editor. The file supports JSON with comments (JSONC).
 
 By default, this file is located in the `~/.copilot` directory, which is the user-level configuration directory. It contains global user-level defaults for all repositories. You can change the location of this directory by setting the `COPILOT_HOME` environment variable to a different path.
 
 > [!NOTE]
 > User-editable settings are stored in `settings.json`. These settings were originally stored in `config.json`. Any user settings in `config.json` are ignored. That file is used to store internal state, such as installed plugins and trusted folders.
 
-If `settings.json` fails to read, parse, or validate, {% data variables.copilot.copilot_cli_short %} ignores the invalid values and shows a startup warning on the timeline directing you to the **Problems** tab of the `/settings` command. Open that tab to see the specific error, then fix the reported issue to restore the affected settings.
+If `settings.json` fails to read, parse, or validate, {% data variables.copilot.copilot_cli_short %} ignores the invalid values and shows a startup warning on the timeline. Run `/settings` and select **Problems** under **Maintenance**, or enter `/config problems`, to see the specific error. Press <kbd>Enter</kbd> to move into the problems list. Select a problem and press <kbd>Ctrl</kbd>+<kbd>E</kbd> to open its source file, then fix the reported issue to restore the affected settings.
 
-If `settings.json` contains a top-level key that isn't a recognized setting (for example, a typo), {% data variables.copilot.copilot_cli_short %} lists it in the **Problems** tab of the `/settings` command instead of on the timeline or in stderr. The tab's label shows a count (for example, `Problems (2)`) when any configuration scope has an issue. `$schema` is tolerated and never reported.
+If `settings.json` contains a top-level key that isn't a recognized setting (for example, a typo), {% data variables.copilot.copilot_cli_short %} lists it in **Problems** instead of on the timeline or in stderr. `$schema` is tolerated and never reported.
 
 If `~/.copilot/settings.json` is a symlink—for example, to sync settings through a dotfiles repository—writes from the `/settings` command follow the symlink and update its target instead of replacing the symlink with a regular file.
 
@@ -88,6 +88,28 @@ Store additional personal instruction files here as `*.instructions.md` files. T
 
 Defines MCP (Model Context Protocol) servers available at the user level. These servers are available in all your sessions, regardless of which project directory you're in. Project-level MCP configurations (in `.mcp.json` or `.github/mcp.json`) take precedence over user-level definitions when server names conflict.
 
+Server definitions are keyed by server name inside a top-level `mcpServers` object:
+
+```json
+{
+  "mcpServers": {
+    "my-server": {
+      "command": "npx",
+      "args": ["-y", "@example/mcp-server"],
+      "tools": ["*"]
+    }
+  }
+}
+```
+
+Configuration values support shell-style environment variable expansion.
+
+| Syntax | Description |
+|--------|-------------|
+| `$VAR` | Expands to the value of the `VAR` environment variable. |
+| `${VAR}` | Expands to the value of the `VAR` environment variable. |
+| `${VAR:-default}` | Expands to the value of `VAR`, or `default` if the variable is undefined. |
+
 For more information, see [AUTOTITLE](/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers).
 
 ### `lsp-config.json`
@@ -105,7 +127,7 @@ By default, this file is located at `~/.copilot/providers.json`. Override its lo
 Models in this file are available alongside the models provided by your {% data variables.product.prodname_copilot_short %} subscription. After editing the file manually, restart {% data variables.copilot.copilot_cli_short %} to load your changes. For setup instructions, see [AUTOTITLE](/copilot/how-tos/copilot-cli/customize-copilot/add-llm-models).
 
 > [!WARNING]
-> API keys, bearer tokens, and header values in this file are stored as plain text. Do not commit the file to a repository or share it without removing credentials. Values such as `$MY_API_KEY` are literal strings, not references to environment variables.
+> API keys, bearer tokens, and header values in this file are stored as plain text. Do not commit the file to a repository or share it without removing credentials. To keep an API key out of the file, use `apiKeyCommand`. Values such as `$MY_API_KEY` are literal strings, not references to environment variables.
 
 #### Provider configuration structure
 
@@ -134,6 +156,7 @@ Each entry in `providers` accepts the following fields. Only `name` and `baseUrl
 | `providers[].wireApi` | String | No | `"completions"` | The API format for OpenAI and Azure connections: `"completions"` for Chat Completions or `"responses"` for the Responses API. Ignored for Anthropic. |
 | `providers[].transport` | String | No | `"http"` | Accepts `"http"` or `"websockets"`. WebSockets require `"type": "openai"` and `"wireApi": "responses"`, and the provider must support that transport. |
 | `providers[].apiKey` | String | Provider-dependent | Unset | The provider's API key. Can be omitted for an unauthenticated local server. |
+| `providers[].apiKeyCommand` | String | No | Unset | A command that prints the provider's API key. The CLI runs it with your shell before each request to this provider, so the key does not have to be stored in this file. The command must exit with status 0 within 30 seconds, and its output, with surrounding whitespace removed, is used as the API key. The CLI does not ask a provider that uses `apiKeyCommand` for its list of models, so declare its models in `models`. |
 | `providers[].bearerToken` | String | Provider-dependent | Unset | A bearer token, without the `Bearer ` prefix. Takes precedence over `apiKey` when both are set. This is a static token, not a token-refresh command. |
 | `providers[].headers` | Object | No | Unset | Additional HTTP headers, with header names as keys and strings as values. |
 | `providers[].headers.<header-name>` | String | No | Unset | The value of a header, for example `"X-Project": "my-project"`. Use `apiKey` or `bearerToken` for standard provider authentication. |
@@ -143,7 +166,7 @@ Each entry in `providers` accepts the following fields. Only `name` and `baseUrl
 | `providers[].modelProvider` | String | No | Inferred from the connection | A provider label used only for telemetry. Recognized values are `"openai"`, `"anthropic"`, `"azure_openai"`, `"ollama"`, `"lm_studio"`, `"foundry_local"`, and `"llama_cpp"`. Does not change the connection protocol or model behavior. |
 | `providers[].hasBearerTokenProvider` | Boolean | No | `false` | Indicates that an application using the SDK supplies tokens through a callback. Omit this when configuring the CLI manually. Setting it to `true` in this file does not register a token provider. |
 
-The named-provider file does not support `apiKeyCommand`. Do not put credentials or token-refresh commands in `metadata` or `localModel.args`.
+Do not put credentials or token-refresh commands in `metadata` or `localModel.args`.
 
 #### Local model server settings
 
@@ -392,6 +415,8 @@ For more information, see [AUTOTITLE](/copilot/how-tos/copilot-cli/customize-cop
 
 Store user-level extension files here. Extensions in this directory are available across sessions.
 
+The `extensions.enabled` setting controls whether extensions are enabled or disabled. Enabling extensions loads them and lets the agent manage them, subject to activation, trust, and permission requirements. Previous **Load Only** settings migrate to disabled, and the CLI displays a one-time notice.
+
 You can create files in this directory manually, or scaffold an extension and then edit the generated file.
 
 ## Automatically managed files
@@ -408,6 +433,8 @@ Stores internal application state that is managed automatically by the CLI, incl
 ### `permissions-config.json`
 
 Stores your saved tool and directory permission decisions, organized by project location. When you approve a tool or grant access to a directory for the current location, the CLI records the decision here so you aren't prompted again in the same repository or directory.
+
+When a user extension in `~/.copilot/extensions/` requests permission to launch, you can approve it for the current repository, for any folder under the repository's parent folder, or for every repository or folder. Broader approvals are saved in the `cross_location_approvals` section of `permissions-config.json`.
 
 > [!NOTE]
 > If you want to reset permissions for a project, you can delete the relevant entry from this file. However, editing the file while a session is running may cause unexpected behavior. The CLI automatically removes entries whose location path no longer exists on disk.
@@ -598,7 +625,7 @@ Approve one MCP tool, memory writes, and extension permission access:
 
 Contains session history data, organized by session ID in subdirectories. Each session directory stores an event log (`events.jsonl`) and workspace artifacts (plans, checkpoints, tracked files). This data enables session resume (`--resume` or `--continue`).
 
-Deleting files from this directory only removes local copies. If you have synced sessions to your {% data variables.product.github %} account, the synced data is stored separately and is not affected by local file deletion. You can delete or hide synced sessions from {% data variables.product.prodname_dotcom_the_website %}. For more information, see [AUTOTITLE](/copilot/concepts/security-governance-and-network-settings/session-data#deleting-session-data).
+Deleting files from this directory only removes local copies. If you have synced sessions to your {% data variables.product.github %} account, the synced data is stored separately and is not affected by local file deletion. To delete a local session and its synced copy, use `/session delete` in the CLI and choose **Delete local and synced data** when prompted. You can also delete synced sessions in the CLI's session picker or on {% data variables.product.prodname_dotcom_the_website %}. For instructions, see [AUTOTITLE](/copilot/how-tos/copilot-cli/use-copilot-cli/chronicle#deleting-sessions).
 
 ### `command-history-state/`
 
@@ -700,6 +727,8 @@ Settings are applied in this order (later overrides earlier):
 
 MDM managed settings load at startup and merge with user settings as a policy baseline. For most keys, user settings can override that baseline. For `permissions.disableBypassPermissionsMode`, an MDM value of `"disable"` always wins. Managed `sandbox` settings are another exception. Instead of being overridable, each managed `sandbox` value sets a floor that you cannot relax. If your own setting is more permissive, the managed value wins. The `sandbox.failIfUnavailable` setting can only be set by an administrator. For more information, see [MDM managed settings](#mdm-managed-settings).
 
+Managed `strictPluginOnlyCustomization` restrictions also cannot be relaxed by user, repository, or local settings.
+
 | Scope | Location | Purpose |
 |-------|----------|---------|
 | User | `~/.copilot/settings.json` | Global defaults for all repositories. Use the `COPILOT_HOME` environment variable to specify an alternative path. |
@@ -712,10 +741,13 @@ Repository defaults are optional: set `enabledPlugins` entries to `false` in rep
 
 ### User settings (`~/.copilot/settings.json`)
 
-These settings apply across all your sessions and repositories. You can use the `/settings` slash command to run an interactive dialog, or use specific slash commands to update individual values, or edit this file directly.
+These settings apply across all your sessions and repositories. Use the **User** scope in the `/settings` dashboard, use inline settings commands, or edit this file directly.
+
+Only settings with a public description can be changed with `/settings KEY VALUE`. Array and record settings, and some security-sensitive keys such as `statusLine.command`, must be edited through the dialog or directly in `settings.json`.
 
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
+| `aiSecretDetection` | `boolean` | `false` | Enable {% data variables.product.github %} {% data variables.product.prodname_secret_scanning %} detectors when running the `security-review` agent. When enabled, the scan uses provider patterns and a fine-tuned model to detect secrets in current changes. The default changes to `true` for eligible on-demand security reviews on {% data variables.copilot.secret_scanning_on_demand_default_date %}. See [AUTOTITLE](/copilot/how-tos/use-copilot-agents/use-secret-scanning-in-security-review#billing-notice-for-on-demand-security-reviews). |
 | `allowedUrls` | `string[]` | `[]` | URLs or domains allowed without prompting. Supports exact URLs, domain patterns, and wildcard subdomains (for example, `"*.github.com"`). |
 | `askUser` | `boolean` | `true` | Allow the agent to ask clarifying questions. Set to `false` for fully autonomous operation. Can also be set with `--no-ask-user`. |
 | `autoTier` | `"efficiency"` \| `"balance"` \| `"intelligence"` | unset | Default Auto routing tier for new conversations when the selected model is `auto`. See the `/model` slash command. `"fast"` is no longer selectable and falls back to `"balance"` with a warning if set. |
@@ -727,10 +759,10 @@ These settings apply across all your sessions and repositories. You can use the 
 | `beepOnSchedule` | `boolean` | `true` | Play an audible beep when a scheduled `/every` or `/after` run finishes. |
 | `colorMode` | `"default"` \| `"github"` \| `"dim"` \| `"high-contrast"` \| `"colorblind"` | `"github"` | Deprecated alias for `theme`. Prefer `theme`. | <!-- markdownlint-disable-line GHD046 -->
 | `commandHistoryMaxSize` | `number` | `50` | Maximum number of recent commands retained for input history and reverse search. Must be an integer between `1` and `1000`. |
-| `compactPaste` | `boolean` | `true` | Collapse large pastes (more than 10 lines) into compact tokens. |
+| `compactPaste` | `boolean` | `true` | Collapse large pastes (more than 10 lines) into compact tokens. In shell mode or after a leading slash command, pastes are inserted in full. |
 | `companyAnnouncements` | `string[]` | `[]` | Custom messages shown randomly on startup. One message is randomly selected each time the CLI starts. Useful for team announcements or reminders. |
 | `connectors` | `boolean` | `true` | Enable {% data variables.product.prodname_copilot_short %} Connectors when available. Set to `false` to disable. |
-| `continueOnAutoMode` | `boolean` | `false` | Automatically switch to auto mode when rate-limited. When `true`, eligible rate limit errors trigger an automatic switch to auto mode and retry. Does not apply to global rate limits or BYOK providers. |
+| `continueOnAutoMode` | `boolean` | `false` | Automatically switch to auto mode and retry when a per-model, weekly, or integration rate limit is reached. Also applies to {% data variables.product.prodname_copilot_short %} rate limit errors without a specific code. Does not apply to global rate limits or BYOK providers. |
 | `copyOnSelect` | `boolean` | `true` (macOS), `false` (other) | Automatically copy mouse-selected text to the system clipboard. |
 | `customAgents.defaultLocalOnly` | `boolean` | `false` | Only use local custom agents (no remote organization or enterprise agents). |
 | `defaultMode` | `"interactive"` \| `"plan"` \| `"autopilot"` | `"interactive"` | The agent mode that new interactive sessions start in. The `--mode`, `--autopilot`, and `--plan` options take precedence. Resumed sessions keep their own mode, and the setting is ignored for `-p`/`--prompt`, `--server`, and `--acp` runs. |
@@ -758,9 +790,10 @@ These settings apply across all your sessions and repositories. You can use the 
 | `mergeStrategy` | `"rebase"` \| `"merge"` | — | How `/pr fix conflicts`, `/pr fix all`, `/pr auto`, and `/pr agentmerge` bring the base branch into your pull request branch. `"rebase"` rebases and force-pushes with `--force-with-lease`. `"merge"` pushes a merge commit. When unset, `/pr fix` commands ask each time and `/pr auto` lets the agent choose. |
 | `model` | `string` | varies | AI model to use. Set to `"auto"` to let {% data variables.product.prodname_copilot_short %} pick the best available model automatically. Managed by the `/model` slash command. |
 | `mouse` | `boolean` | `true` | Enable mouse support. Can also be set with `--mouse` or `--no-mouse`. |
-| `permissions.disableBypassPermissionsMode` | `string` | — | Set to `"disable"` to block all allow-all options (`--allow-all-tools`, `--allow-all-paths`, `--allow-all-urls`, `--allow-all`, `--yolo`). This setting does not block {% data variables.copilot.assisted_permissions %}, which are controlled separately. Other values are treated as an alias of `"disable"` and a warning is written to the log. See [AUTOTITLE](/copilot/reference/copilot-cli-reference/cli-command-reference#restricting-the-allow-all-options). |
+| `permissions.disableBypassPermissionsMode` | `string` | — | Set to `"disable"` to block all allow-all options (`--allow-all-tools`, `--allow-all-paths`, `--allow-all-urls`, `--allow-all`, `--yolo`). This setting does not block {% data variables.copilot.assisted_permissions %}, which are controlled separately. Set to `"allow-auto-only"` to block full allow-all escalation while still permitting `/allow-all auto`. Unrecognized values are treated as an alias of `"disable"` and a warning is written to the log. See [AUTOTITLE](/copilot/reference/copilot-cli-reference/cli-command-reference#restricting-the-allow-all-options). |
 | `pinnedPrompts` | `boolean` | `true` | Pin the current section's user prompt just below the top bar while scrolling the timeline, so it stays clear which request the visible output belongs to. CLI UI only—has no effect on prompts sent to the model. |
 | `powershellFlags` | `string[]` | `["-NoProfile", "-NoLogo"]` | Flags passed to PowerShell on startup. On Windows, the CLI prefers PowerShell 7+ (`pwsh`) and falls back to Windows PowerShell (`powershell.exe`) when `pwsh` is unavailable. Windows only. |
+| `programmaticToolCalling` | `boolean` | `false` | Turn on {% data variables.copilot.copilot_ptc %}, which lets {% data variables.product.prodname_copilot_short %} call tools from a short program that it writes. Takes effect after you restart {% data variables.copilot.copilot_cli_short %}. Can't be set in repository settings. See [AUTOTITLE](/copilot/concepts/prompting-and-context/programmatic-tool-calling). |
 | `proxyKerberosServicePrincipal` | `string` | unset | Service principal name (SPN) for Kerberos/Negotiate proxy authentication, overriding the derived `HTTP/<proxy-host>`. |
 | `proxyUrl` | `string` | unset | Proxy URL for HTTP(S) requests (for example, `http://proxy.corp.example:3128`). Must use an `http`, `https`, or SOCKS scheme, include a host, and use a port from 1 to 65535. Invalid values are rejected when saved. Overridden by the `HTTP_PROXY` or `HTTPS_PROXY` environment variables (any casing). |
 | `remoteSessions` | `boolean` | `false` | Enable remote control by default for interactive sessions when remote control is available. Use `/remote on` or `/remote off` to change remote control for the current session. This is separate from the `remoteExport` setting for session syncing. |
@@ -776,6 +809,7 @@ These settings apply across all your sessions and repositories. You can use the 
 | `sandbox.userPolicy.network.allowOutbound` | `boolean` | `true` | Allow connections to public and private networks, subject to host rules. Host-local access is controlled separately by `allowLocalNetwork`. CIDR grants do not override these controls. |
 | `sandbox.userPolicy.network.allowLocalNetwork` | `boolean` | `false` | Control host-local access, such as connections to local development servers. Private IP ranges follow outbound and host rules rather than granting localhost access. The effect on sandboxed commands depends on the operating system. On supported Windows hosts, enabling this setting also allows connections to the host's localhost. Older Windows versions keep localhost blocked even with this setting enabled. Windows proxying and host rules require this to be `true`. |
 | `sandbox.userPolicy.network.proxy` | `object` | unset | Route sandboxed network traffic through an HTTP(S) proxy. Fields: `url` (required), `username` (optional), `password` (optional). The URL must not contain credentials. Configure credentials in the `/sandbox` dialog's **Network** tab, which masks the password field. Literal passwords use the OS credential store when available, with a local file fallback. `settings.json` holds a secret reference. The password can instead be a whole-field `${VAR}` or `$VAR` environment-variable reference. Proxy enforcement differs by platform, as described below. |
+| `sandbox.userPolicy.network.extraCaCertificates` | `string[]` | unset | Absolute paths to public CA certificate PEM files trusted in addition to system roots by the sandbox's local proxy and supported sandboxed processes. Managed paths add trust to the user's list and cannot be removed by the user. See [Trusting additional CA certificates](/copilot/how-tos/cloud-and-local-sandboxes/configuring-local-sandbox-settings#trusting-additional-ca-certificates). |
 | `sandbox.userPolicy.network.allowedHosts` | `string[]` | `[]` | Destinations a sandboxed command is allowed to reach. Entries are exact hostnames, IP addresses, IPv4 or IPv6 CIDR blocks (such as `10.0.0.0/8` or `fd00::/8`), or `*.example.com` for subdomains but not the root domain (`*` matches every host). Do not include URLs or ports. Empty lists add no restriction. A non-empty list blocks unmatched destinations, except for `localhost`, `127.0.0.1`, and `::1` when outbound and local network access are both enabled. These automatic entries do not change your saved list. Explicit deny rules and device-managed allowlists still apply. Configure from the `/sandbox` dialog's **Network** tab under **Host rules**. |
 | `sandbox.userPolicy.network.blockedHosts` | `string[]` | `[]` | Destinations a sandboxed command is denied from reaching. Accepts hostnames, IP addresses, IPv4 or IPv6 CIDR blocks, and wildcards as described for `allowedHosts`. Deny rules take precedence, including CIDR denials against allowed hostnames' resolved addresses. Denying a domain also denies its subdomains. Configure from the `/sandbox` dialog's **Network** tab under **Host rules**. |
 | `sandbox.userPolicy.filesystem.readonlyPaths` | `string[]` | `[]` | Additional file or directory paths that sandboxed commands can read but not modify. |
@@ -784,11 +818,12 @@ These settings apply across all your sessions and repositories. You can use the 
 | `sandbox.userPolicy.seatbelt.keychainAccess` | `boolean` | `false` | macOS only. Grant sandboxed commands access to the system keychain. Configurable only in `settings.json`, not through `/sandbox` or `/settings`. |
 | `screenReader` | `boolean` | `false` | Enable screen reader optimizations. Changes require a restart. The `--screen-reader` option enables this mode for one session only and offers to save it to your settings. |
 | `scrollbar` | `boolean` | `true` | Show the scrollbar in scrollable views. Set to `false` to hide it and use the full terminal width. |
+| `sessionDirectoryTool` | `boolean` | `false` | Allow the agent to change the directory its tools run in without starting a new session. Also available under **Settings** > **Session management tools**. |
 | `shellShortcut` | `boolean` | `true` | Let a lone `$` at the prompt, followed by <kbd>Enter</kbd>, open an interactive shell rooted at the session's working directory (activates only for a local, trusted, idle session on a real TTY). User- or managed-scoped only—not repo-overridable. |
 | `showReasoning` | `boolean` | None | Show model reasoning in the timeline. You can set this with `/config` or `/settings`, or toggle it with <kbd>Ctrl</kbd>+<kbd>T</kbd>. Your preference is saved across sessions. |
 | `showTimestamps` | `boolean` | `true` | Show dim `HH:mm` timestamps next to your messages in the timeline. Assistant replies and tool calls do not get timestamps. |
 | `showTipsOnStartup` | `boolean` | `true` | Show a random command tip when the CLI starts. |
-| `sidebar` | `boolean` | `true` | Enable the current-session sidebar. Set to `false` to disable it entirely, hiding the composer hint and the <kbd>←</kbd> open gesture. See [AUTOTITLE](/copilot/reference/copilot-cli-reference/cli-command-reference#sidebar-and-sessions-tab-shortcuts). |
+| `sidebar.enabled` | `boolean` | `true` | Enable the sessions sidebar. Set to `false` to disable it entirely, hiding the composer hint and the <kbd>←</kbd> open gesture. See [AUTOTITLE](/copilot/reference/copilot-cli-reference/cli-command-reference#sidebar-and-sessions-tab-shortcuts). |
 | `skillDirectories` | `string[]` | `[]` | Additional directories to search for custom skill definitions (in addition to `~/.copilot/skills/`). |
 | `statusLine` | `object` | — | Custom status line display. `type`: must be `"command"`. `command`: path to an executable script that receives session JSON on stdin and prints status content to stdout. `padding`: optional number of left-padding spaces. `refreshInterval`: optional integer number of seconds (`1`–`2147483`) to re-run the command on a timer instead of only on events; omit it to refresh only when the session state changes. If the command fails to spawn, exits non-zero, or fails to receive the status JSON on stdin, the CLI logs a warning once per continuous failure episode and leaves the status line blank instead of failing silently. Run with `--log-level all` to see the underlying error detail. |
 | `stayInAutopilot` | `boolean` | `true` | Remain in autopilot mode after each task completes. When enabled, the next prompt you enter after a task completes is also handled in autopilot mode. For more information, see [AUTOTITLE](/copilot/how-tos/copilot-cli/use-copilot-cli/use-autopilot-mode). |
@@ -834,9 +869,45 @@ Destinations matching the host's `NO_PROXY` bypass only this inherited upstream 
 
 On macOS and Linux, the sandbox restricts direct connections so programs cannot avoid the proxy. On Windows, the sandbox relies on programs honoring the proxy settings. As a result, programs that ignore the proxy settings on Windows can connect directly and get around your host rules. Windows proxying and host rules also require a supported host and `allowLocalNetwork: true`, which permits private-network access. On Linux, proxy settings reject IPv6 address literals other than the `[::]` dual-stack wildcard. Use an IPv4 endpoint or a hostname with IPv4 support.
 
+On macOS, sandboxed commands can open direct TCP connections to local ports, such as a build daemon or test server they started, only when outbound connections are allowed and no host rules (`allowedHosts` or `blockedHosts`) apply. When host rules apply, localhost is reachable only through the local proxy as an HTTP request. Direct TCP connections to localhost are blocked.
+
 Sandbox settings are user-level or enterprise-managed. They are not repository-overridable. For configuration steps and network limitations, see [AUTOTITLE](/copilot/how-tos/cloud-and-local-sandboxes/configuring-local-sandbox-settings).
 
 Sandboxing is powered by [Microsoft eXecution Container (MXC)](https://github.com/microsoft/mxc?utm_source=cli-config-directory-reference-article-microsoft-mxc&utm_medium=docs&utm_campaign=universe-2026), which provides platform-specific containment backends. {% data variables.copilot.copilot_cli_short %} uses Seatbelt on macOS, Bubblewrap on Linux, and ProcessContainer on Windows.
+
+#### Proxy client certificates
+
+When an `https://` proxy configured through `proxyUrl`, `HTTPS_PROXY`, or `HTTP_PROXY` requests a client certificate, the CLI automatically selects an operating-system-managed identity for mutual TLS (mTLS). No certificate path, private key, or passphrase setting is required, and private keys remain in the platform store.
+
+| Platform | Identity source |
+|----------|-----------------|
+| Windows | Current user's `MY` certificate store |
+| macOS | User Keychain search list, including a preferred identity for the proxy host |
+| Linux (glibc) | Chromium-compatible NSS database and its configured PKCS#11 modules |
+| Linux (musl) and other platforms | Unsupported. Ordinary proxy behavior is unchanged. |
+
+Client identity selection applies only to `https://` proxies, not direct requests, `NO_PROXY` matches, or `http://` proxies. The CLI reads the platform store on every request, so certificate rotation or smart-card insertion does not require a restart.
+
+#### PowerShell startup flags
+
+The `powershellFlags` setting controls flags passed before the runtime's own flags. Removing `-NoProfile`, for example by setting `["-NoLogo"]`, loads your PowerShell profile, including its aliases, modules, and functions. This can slow startup, produce unexpected output, or change shell behavior.
+
+An empty array loads the profile and shows the PowerShell version banner. You can also add `-Sta` for single-threaded apartment mode for COM interoperability, or `-ExecutionPolicy`, followed by `Bypass`, to change the execution policy.
+
+Do not include flags that conflict with the runtime's command execution, lifecycle, or output handling:
+
+| Flags | Conflict |
+|-------|----------|
+| `-Command`, `-c`, `-CommandWithArgs`, `-cwa` | Replace or conflict with the runtime's command |
+| `-File`, `-f` | Execute a script file instead of the runtime's command |
+| `-EncodedCommand`, `-e` | Replace the command source with Base64-encoded input |
+| `-NoExit`, `-noe` | Prevent runtime-managed shutdown |
+| `-NonInteractive`, `-noni` | Suppress runtime-managed prompts |
+| `-InputFormat`, `-OutputFormat` | Change serialization and break text-based output parsing |
+| `-ServerMode`, `-SSHServerMode` | Start a remoting endpoint instead of a shell |
+| `-Help`, `-?`, `-Version` | Print information and exit instead of running commands |
+
+The runtime uses `-NoExit -Command` for interactive sessions and `-Command` for one-shot execution.
 
 ### Repository settings (`.github/copilot/settings.json`)
 
@@ -906,7 +977,9 @@ IT administrators can push baseline policy using Mobile Device Management (MDM) 
 
 Managed settings apply uniformly across every session-hosting mode—interactive, `-p`, `--acp`, `--ahp-host`, and `--server`—so enterprise MCP, permission, and plugin policy can't be bypassed by starting a session through a different entry point.
 
-{% data variables.copilot.copilot_cli_short %} also loads server-managed settings at startup, in addition to MDM. Device-managed (MDM) and server-managed settings are resolved **per key**: MDM's value wins for any key it sets, and the server's value fills in keys MDM leaves unset. This lets an organization set some policy via MDM (for example, `permissions`) while still receiving other managed defaults (for example, `model`) from the server.
+{% data variables.copilot.copilot_cli_short %} also loads server-managed settings at startup, in addition to MDM. Except for keys with restrictive composition rules, MDM and server-managed settings are resolved **per key**: MDM's value wins for any key it sets, and the server's value fills in keys MDM leaves unset. This lets an organization set some policy via MDM while still receiving other managed defaults, such as `model`, from the server.
+
+For `strictPluginOnlyCustomization`, restrictions are combined across native MDM, administrator-deployed `managed-settings.json` files, server-managed settings, and policy-helper settings. A category restricted by any source stays restricted. Setting the key to `false` or a narrower array in another source cannot remove that restriction.
 
 Long-running sessions re-fetch and re-apply managed settings hourly, so policy changes—for example, an organization enabling `permissions.disableBypassPermissionsMode`—take effect without restarting the session.
 
@@ -948,6 +1021,7 @@ Only the following keys are supported in MDM managed settings.
 | Key | Description |
 |-----|-------------|
 | `allowedMcpServers` | Allowlist of MCP servers users may load, matched by `serverUrl`, `serverCommand`, or `serverName`. Trusted first-party servers (for example, the built-in {% data variables.product.github %} MCP server) are always exempt. Leaving this key unset allows all non-default servers; an empty array denies all of them. See [Managed MCP server allow/deny list](#managed-mcp-server-allowdeny-list). |
+| `allowManagedMcpServersOnly` | Set to `true` to prevent user or workspace allowlists from broadening the managed MCP server allowlist. Servers from managed or force-enabled plugins and any fixed managed-MCP deployment remain eligible. Deny rules still apply, and trusted first-party servers remain exempt. |
 | `autoTier` | Set a default Auto routing tier (`"efficiency"`, `"balance"`, or `"intelligence"`) for sessions with `model` set to `auto`. A bare string strictly locks the tier, overriding user and repository settings and hiding it from `/settings`. Use `{"overridable": "TIER"}` instead to set an organization default that users and repositories may still override. `"fast"` is no longer selectable and falls back to `"balance"` with a warning. |
 | `communication.support.url` | Absolute `http` or `https` URL of an organization help page. Informational only. Clients can link to it wherever they would otherwise tell users to contact their administrator. The whole `communication` block is taken from the highest-priority channel that supplies it. |
 | `deniedMcpServers` | Denylist of MCP servers that must never load, matched the same way as `allowedMcpServers`. A matching non-default server is blocked regardless of the allowlist—deny always wins. See [Managed MCP server allow/deny list](#managed-mcp-server-allowdeny-list). |
@@ -964,12 +1038,14 @@ Only the following keys are supported in MDM managed settings.
 | `sandbox.sandboxLspServers` | Boolean, defaults to `true`. When sandboxing is enabled, language servers start under the session's sandbox policy. Set to `false` to run language servers outside the sandbox, subject to the managed sandbox policy floor. |
 | `shellShortcut` | Force-enable or force-disable the `$` interactive shell shortcut for all users. A managed value always overrides the user's own `shellShortcut` setting. |
 | `strictKnownMarketplaces` | Restrict plugins to an allowlist of known marketplaces (a JSON array of marketplace specs). The allowlist also governs built-in marketplaces once set—an empty array (`[]`) hides and blocks every marketplace, including built-ins, not just user- or repository-added ones. |
+| `strictPluginOnlyCustomization` | Require selected customization categories to come from eligible plugins or managed settings. Restrictions combine across managed sources and cannot be relaxed by user or repository settings. See [`strictPluginOnlyCustomization`](/copilot/reference/enterprise-administrators/enterprise-managed-settings#strictpluginonlycustomization). |
+| `allowManagedHooksOnly` | Restrict hook sources to enterprise-managed hooks and hooks from plugins required by managed policy. For hook-specific restrictions, see [AUTOTITLE](/copilot/reference/hooks-reference#managed-hook-restrictions). |
 | `telemetry` | Push baseline OpenTelemetry export configuration: `enabled`, `endpoint`, `protocol`, `headers`, `resourceAttributes`, `captureContent`, `lockCaptureContent`, `serviceName`, and `headersProvider`. See [AUTOTITLE](/copilot/reference/enterprise-administrators/opentelemetry-reference). |
 
 > [!NOTE]
 > * `policyHelper.path` accepts an absolute path, a home-relative path (`~/...`), or a bare program name resolved from `PATH`. Other relative forms are rejected. The registration is accepted and validated, but the runtime doesn't yet invoke the helper—helper execution ships in a future release.
 > * When `remoteControl.mode` is `"requireSSO"`, list the allowed organizations in `remoteControl.githubDotComOrganizations`. The client must be SSO-authorized for at least one listed {% data variables.product.prodname_dotcom_the_website %} organization—it no longer needs to be authorized for all of them.
-> * Set `permissions.disableBypassPermissionsMode` to `"disable"` in MDM managed settings to block allow-all options at the device level. Account switches cannot override this policy. If an unrecognized value is set, the CLI logs the issue and enforces `"disable"` as a fail-closed default. See [AUTOTITLE](/copilot/reference/copilot-cli-reference/cli-command-reference#restricting-the-allow-all-options).
+> * Set `permissions.disableBypassPermissionsMode` to `"disable"` in MDM managed settings to block allow-all options at the device level. Account switches cannot override this policy. Set it to `"allow-auto-only"` to block full allow-all escalation while still permitting `/allow-all auto`. If an unrecognized value is set, the CLI logs the issue and enforces `"disable"` as a fail-closed default. See [AUTOTITLE](/copilot/reference/copilot-cli-reference/cli-command-reference#restricting-the-allow-all-options).
 > * Most managed keys lock the entire row: a local edit is silently overridden by the managed value on the next load. `enabledPlugins` and `extraKnownMarketplaces` are the exception—the managed layer merges these maps with your own entries field-by-field instead of replacing them outright. This means the lock applies **per entry**, not to the whole key: a plugin or marketplace pinned by a managed policy can't be re-enabled, disabled, or repointed locally, but other entries in the same map remain fully user-controlled.
 > * `sandbox.learningMode` is Windows-only and can only be set through native MDM (for example, through Intune or the registry)—a `managed-settings.json` file value is ignored. On a host with denial capture, set it to `"allow"` to start sandboxed shell commands in record-and-allow mode instead of the default record-and-deny mode, recording each filesystem or process access and allowing it rather than refusing it (network policy is still enforced). This lets an administrator observe what a cohort's commands need before locking them down; it is not a containment mode. The status line shows `sandbox relaxed` and shell calls show `(sandbox relaxed)` while it applies. A `deny` value (the default), or removing the key, returns the cohort to the ordinary enforced sandbox, and `deny` from any managed channel always wins over `allow`. User settings and SDK hosts cannot set this key.
 
@@ -1045,7 +1121,7 @@ Each entry identifies a server by exactly one of the following matchers.
 
 Rules:
 
-* **Trusted first-party servers** (for example, the built-in {% data variables.product.github %} MCP server) are always exempt from both lists.
+* **Trusted first-party servers** (for example, the built-in {% data variables.product.github %} MCP server) are always exempt from both lists. Your account's {% data variables.product.prodname_copilot_short %} MCP policy still applies. If that policy disables MCP, the built-in {% data variables.product.github %} MCP server does not start.
 * **Unset `allowedMcpServers`** allows all non-default servers; an **empty array** blocks all of them (deny-all).
 * **Unset or empty `deniedMcpServers`** blocks nothing.
 * **Deny always wins**—a server matching `deniedMcpServers` is blocked even if it also matches `allowedMcpServers`.

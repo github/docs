@@ -15,6 +15,7 @@ children:
   - /copilot-memory
   - /copilot-dreaming
   - /prompt-files
+  - /programmatic-tool-calling
   - /repository-indexing
   - /spaces
 contentType: concepts

@@ -28,13 +28,20 @@ concurrency:
 
 jobs:
   index-autocomplete-elasticsearch:
+    permissions:
+      contents: read
+      id-token: write
     if: ${{ github.repository == 'github/docs-internal' }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
 
-      - uses: ./.github/actions/node-npm-setup
+      - uses: ./.github/actions/node-npm-setup-cfs
+        with:
+          registry: ${{ vars.CFS_NPM_REGISTRY }}
+          tenant-id: ${{ vars.CFS_GITHUBAZURE_TENANT_ID }}
+          reader-client-id: ${{ vars.CFS_GITHUBAZURE_READER_CLIENT_ID }}
 
       - uses: ./.github/actions/setup-elasticsearch
         if: ${{ github.event_name == 'pull_request' }}
@@ -44,6 +51,7 @@ jobs:
           token: ${{ secrets.DOCS_BOT_PAT_BASE }}
           repository: github/docs-internal-data
           path: docs-internal-data
+          persist-credentials: false
 
       - name: Check that Elasticsearch is accessible
         if: ${{ github.event_name == 'pull_request' }}

@@ -36,7 +36,7 @@ You can send a prompt immediately with the default settings, or configure the se
 1. In the prompt box, describe what you want {% data variables.product.prodname_copilot_short %} to do. Include the outcome you want and any constraints.
 
    > [!TIP]
-   > You can also use slash commands in your prompt to perform specific actions, such as `/rubber-duck` to get an second opinion, `/security-review` to review a repository for vulnerabilities, or `/usage` to display usage information for your session.
+   > You can also use slash commands in your prompt to perform specific actions, such as `/rubber-duck` to get a second opinion, `/security-review` to review a repository for vulnerabilities, or `/usage` to display usage information for your session.
 
 1. Optionally, click **{% octicon "plus" aria-hidden="true" aria-label="plus" %} Attach** to give {% data variables.product.prodname_copilot_short %} references for your request.
 

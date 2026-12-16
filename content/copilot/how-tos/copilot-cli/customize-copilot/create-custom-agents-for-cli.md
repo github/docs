@@ -26,7 +26,7 @@ For more information, see [AUTOTITLE](/copilot/concepts/customizations/custom-ag
 
 ## Creating a {% data variables.copilot.copilot_custom_agent_short %}
 
-Each {% data variables.copilot.copilot_custom_agent_short %} is defined by a Markdown file with an `.agent.md` extension. You can create these files yourself, or you can add them from within the CLI, as described in the following steps.
+Each {% data variables.copilot.copilot_custom_agent_short %} is defined by a Markdown file with an `.agent.md` or `.md` extension. If you write the file yourself, include a `description` in the YAML frontmatter. You can also create the file from within the CLI, as described in the following steps.
 
 1. In interactive mode, enter `/agent`.
 1. Press <kbd>N</kbd> to create a new agent.
@@ -67,7 +67,7 @@ Each {% data variables.copilot.copilot_custom_agent_short %} is defined by a Mar
    * Try again
    * Quit
 
-   If you choose to review the content, the agent file is opened in your default editor. You can review and make changes before continuing the agent creation process in the CLI.
+   If you choose to review the content, a preview of the agent file is opened in your default application. Changes to the preview are not applied to the agent file. To make changes, edit the agent file after you create it.
 
    To complete the creation process, choose **Continue**.
 
@@ -85,9 +85,9 @@ Each {% data variables.copilot.copilot_custom_agent_short %} is defined by a Mar
 
 1. Choose which tools your {% data variables.copilot.copilot_custom_agent_short %} should have access to.
 
-   By default, {% data variables.copilot.custom_agents_short %} have access to all tools. If you restrict an agent's access, a `tools` specification is added to the agent file.
+   By default, {% data variables.copilot.custom_agents_short %} have access to all available tools. If you restrict an agent's access, a `tools` specification is added to the agent file. The CLI can still add default tools to a restricted list. For delegated subagents, add `strict-tools-list: true` to the agent's frontmatter to omit those defaults. This setting does not suppress default tools when you select the agent for the main session. When an agent runs as a subagent, it cannot use the `ask_user` tool, even if you selected it.
 
-1. Restart the CLI to load your new {% data variables.copilot.copilot_custom_agent_short %}.
+1. Reopen `/agent` to load your new {% data variables.copilot.copilot_custom_agent_short %}.
 
 ## Using a {% data variables.copilot.copilot_custom_agent_short %}
 
@@ -110,7 +110,7 @@ Each {% data variables.copilot.copilot_custom_agent_short %} is defined by a Mar
 
 * **By inference**
 
-  Use a prompt that will trigger the use of a particular agent based on the description in the agent file. For example:
+  Use a prompt that's likely to trigger the use of a particular agent based on the description in the agent file. For example:
 
   ```copilot
   Check all TypeScript files in or under the src directory for potential security problems
@@ -122,7 +122,7 @@ Each {% data variables.copilot.copilot_custom_agent_short %} is defined by a Mar
   seccheck /src/app/validator.go
   ```
 
-  {% data variables.product.prodname_copilot_short %} will automatically infer the agent you want to use.
+  {% data variables.product.prodname_copilot_short %} will typically infer and use the agent you want.
 
 * **Programmatically**
 
@@ -170,7 +170,7 @@ First, add a locally hosted model to the CLI. See [AUTOTITLE](/copilot/how-tos/c
 
    `include-custom-instructions: true` keeps your repository's instructions in effect for the subagent.
 
-1. Restart the CLI to load the agent. In a session using a cloud model, explicitly delegate a bounded task:
+1. In a session using a cloud model, open `/agent` to load the agent, then close the picker without selecting it. Explicitly delegate a bounded task:
 
    ```copilot
    Use the local-coder agent to add an empty-input test for
@@ -200,7 +200,7 @@ Review the change and flag anything that violates the repository's conventions.
 ```
 
 > [!NOTE]
-|> This setting only affects the agent when it runs as a subagent. A {% data variables.copilot.copilot_custom_agent_short %} that you select yourself—with `--agent` or `/agent`—follows your repository's custom instructions by default, unless you use `--no-custom-instructions`. In that case, no agent receives repository custom instructions.
+> This setting only affects the agent when it runs as a subagent. A {% data variables.copilot.copilot_custom_agent_short %} that you select yourself—with `--agent` or `/agent`—follows your repository's custom instructions by default, unless you use `--no-custom-instructions`. In that case, no agent receives repository custom instructions.
 
 For more information, including how this setting interacts with the `--no-custom-instructions` option, see [AUTOTITLE](/copilot/reference/copilot-cli-reference/cli-command-reference#repository-custom-instructions-for-subagents).
 

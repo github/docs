@@ -4,8 +4,8 @@
    {% mac %}
 
    ```shell
-   $ pbcopy < ~/.ssh/id_ed25519.pub
-   # Copies the contents of the id_ed25519.pub file to your clipboard
+   $ pbcopy < ~/.ssh/id_ecdsa.pub
+   # Copies the contents of the id_ecdsa.pub file to your clipboard
    ```
 
    > [!TIP]
@@ -15,8 +15,8 @@
    {% windows %}
 
    ```shell
-   $ clip < ~/.ssh/id_ed25519.pub
-   # Copies the contents of the id_ed25519.pub file to your clipboard
+   $ clip < ~/.ssh/id_ecdsa.pub
+   # Copies the contents of the id_ecdsa.pub file to your clipboard
    ```
 
    > [!NOTE]
@@ -24,16 +24,16 @@
    > * On newer versions of Windows that use the {% data variables.product.prodname_windows_terminal %}, or anywhere else that uses the PowerShell command line, you may receive a `ParseError` stating that `The '&lt;' operator is reserved for future use.` In this case, the following alternative `clip` command should be used:
    >
    > ```shell
-   > $ cat ~/.ssh/id_ed25519.pub | clip
-   > # Copies the contents of the id_ed25519.pub file to your clipboard
+   > $ cat ~/.ssh/id_ecdsa.pub | clip
+   > # Copies the contents of the id_ecdsa.pub file to your clipboard
    > ```
 
    {% endwindows %}
    {% linux %}
 
    ```shell
-   $ cat ~/.ssh/id_ed25519.pub
-   # Then select and copy the contents of the id_ed25519.pub file
+   $ cat ~/.ssh/id_ecdsa.pub
+   # Then select and copy the contents of the id_ecdsa.pub file
    # displayed in the terminal to your clipboard
    ```
 

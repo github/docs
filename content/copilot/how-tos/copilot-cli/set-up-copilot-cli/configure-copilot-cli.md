@@ -24,11 +24,11 @@ This article shows you how to set trusted directories, configure access for tool
 
 ## Setting trusted directories
 
-Trusted directories control where {% data variables.copilot.copilot_cli_short %} can read, modify, and execute files. Trusting a directory has security implications, see [Security considerations](/copilot/concepts/copilot-surfaces/copilot-cli#security-considerations).
+Trusting a directory lets {% data variables.copilot.copilot_cli_short %} load project configuration, such as project MCP server settings. Folder trust is separate from [path permissions](#setting-path-permissions) and sandboxing. For more information, see [Security considerations](/copilot/concepts/copilot-surfaces/copilot-cli#security-considerations).
 
 ### Choosing to trust a directory
 
-When you start a {% data variables.copilot.copilot_cli %} session, you'll be asked to confirm that you trust the files in, and below, the directory from which you launched the CLI.
+When you start an interactive {% data variables.copilot.copilot_cli %} session in a directory that isn't already trusted, you'll be asked to confirm that you trust the files in, and below, that directory.
 
 You can choose to trust the current directory for:
 
@@ -75,19 +75,19 @@ In manual approval mode, {% data variables.product.prodname_copilot_short %} ask
    Create a new file called README.md with a project description
    ```
 
-1. If the tool is not already allowed, choose from the approval options:
+1. If the tool is not already allowed, choose from the available approval options:
 
-   * `1. Yes`
+   * `Yes`
 
       Choose this option to allow {% data variables.product.prodname_copilot_short %} to run this particular command, this time only. The next time it needs to use this tool, it will ask you again.
 
-   * `2. Yes, and approve TOOL for the rest of the running session`
+   * `Yes, and don't ask again ...`
 
-      Choose this option to allow {% data variables.product.prodname_copilot_short %} to use this tool for the duration of the currently running session. It will ask for your approval again in new sessions, or if you resume the current session in the future. If you choose this option, you are allowing {% data variables.product.prodname_copilot_short %} to use this tool in any way it thinks is appropriate.
+      Choose this option to allow the specified commands, MCP tool, or file operations in the current repository or directory without asking again, including in future sessions. Depending on the request, you may instead see an option to approve the tool for the rest of the running session.
 
-      For example, if {% data variables.product.prodname_copilot_short %} asks you to allow it to run the command `rm ./this-file.txt`, and you choose option 2, then {% data variables.product.prodname_copilot_short %} can run any `rm` command (for example, `rm -rf ./*`) during the current run of this session, without asking for your approval.
+      For example, if {% data variables.product.prodname_copilot_short %} asks you to allow it to run the command `rm ./this-file.txt`, and you approve `rm` for the repository, then {% data variables.product.prodname_copilot_short %} can run any `rm` command (for example, `rm -rf ./*`) while working in that repository, without asking for your approval.
 
-   * `3. No, and tell Copilot what to do differently (Esc)`
+   * `No, and tell Copilot what to do differently (Esc)`
 
       Choose this option to cancel the proposed command and instruct {% data variables.product.prodname_copilot_short %} to try a different approach.
 
@@ -169,7 +169,7 @@ Use `'write'` to allow or deny tools—other than shell commands—permission to
 
 #### Allowing or denying MCP server tools
 
-Use `'MCP_SERVER_NAME'` to allow or deny a specific tool from the specified MCP server.
+Use `'MCP_SERVER_NAME(TOOL_NAME)'` to allow or deny a specific tool from the specified MCP server.
 
 * For example, to prevent {% data variables.product.prodname_copilot_short %} from using the tool called `tool_name` from the MCP server called `My-MCP-Server`, use:
 
@@ -226,9 +226,11 @@ Path permissions apply to shell commands, file operations (create, edit, view), 
 
 To disable path verification and allow access to any path, use the `--allow-all-paths` option when starting {% data variables.copilot.copilot_cli_short %}.
 
-### Disallowing access to the temp directory
+<a name="disallowing-access-to-the-temp-directory"></a>
 
-To disallow access to the temp directory, use `--disallow-temp-dir`.
+### Removing automatic access to the temp directory
+
+To prevent the CLI from automatically granting access to the system temp directory, use `--disallow-temp-dir`. This doesn't deny access granted by other path permissions.
 
 ## Setting URL permissions
 

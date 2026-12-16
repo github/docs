@@ -19,7 +19,7 @@
         },
         {
           "name": "type",
-          "description": "<p>Specifies the types of repositories you want returned. <code>internal</code> is not yet supported when a GitHub App calls this endpoint with an installation access token.</p>",
+          "description": "<p>Specifies the types of repositories you want returned.</p>\n<ul>\n<li><code>all</code>: All repositories the caller can access in the organization.</li>\n<li><code>public</code>: Public repositories.</li>\n<li><code>private</code>: Private repositories.</li>\n<li><code>forks</code>: Repositories that are forks of another repository.</li>\n<li><code>sources</code>: Repositories that are not forks.</li>\n<li><code>member</code>: Repositories that the authenticated user has access to through direct collaboration or organization permissions, such as team membership or organization ownership.</li>\n<li><code>internal</code>: Internal repositories.</li>\n</ul>\n<p>These filters can overlap. For example, a fork can be public or private, and either a fork or a source repository can be returned by <code>member</code>. Only one <code>type</code> value can be specified per request. All results are subject to the caller's access permissions.</p>\n<p>For more information, see \"<a href=\"https://docs.github.com/enterprise-server@3.22/repositories/creating-and-managing-repositories/about-repositories#repository-terminology\">Repository terminology</a>.\"</p>\n<p><code>internal</code> is not yet supported when a GitHub App calls this endpoint with an installation access token.</p>",
           "in": "query",
           "required": false,
           "schema": {
@@ -14275,6 +14275,11 @@
           "description": "<p>The new name to be given to the repository.</p>"
         },
         {
+          "type": "object",
+          "name": "custom_properties",
+          "description": "<p>Custom property values to set when the transfer does not require approval from the new owner. The keys are custom property names, and the values are the corresponding custom property values.</p>"
+        },
+        {
           "type": "array of integers",
           "name": "team_ids",
           "description": "<p>ID of the team or teams to add to the repository. Teams can only be added to organization-owned repositories.</p>"
@@ -14293,7 +14298,11 @@
                 12,
                 345
               ],
-              "new_name": "octorepo"
+              "new_name": "octorepo",
+              "custom_properties": {
+                "environment": "production",
+                "team": "octoengineering"
+              }
             },
             "parameters": {
               "owner": "OWNER",
@@ -15348,7 +15357,21 @@
       "codeExamples": [
         {
           "request": {
-            "description": "Example",
+            "description": "Example 1: Status Code 202",
+            "acceptHeader": "application/vnd.github.v3+json",
+            "parameters": {
+              "owner": "OWNER",
+              "repo": "REPO"
+            }
+          },
+          "response": {
+            "statusCode": "202",
+            "description": "<p>Accepted. Dependabot alerts are being restored asynchronously.</p>"
+          }
+        },
+        {
+          "request": {
+            "description": "Example 2: Status Code 204",
             "acceptHeader": "application/vnd.github.v3+json",
             "parameters": {
               "owner": "OWNER",
@@ -15362,6 +15385,10 @@
         }
       ],
       "statusCodes": [
+        {
+          "httpStatusCode": "202",
+          "description": "<p>Accepted. Dependabot alerts are being restored asynchronously.</p>"
+        },
         {
           "httpStatusCode": "204",
           "description": "<p>No Content</p>"
@@ -26358,6 +26385,9 @@
         "permissions": [
           {
             "\"Contents\" repository permissions": "write"
+          },
+          {
+            "\"Rulesets\" repository permissions": "read"
           }
         ]
       }
@@ -26682,6 +26712,9 @@
         "permissions": [
           {
             "\"Contents\" repository permissions": "write"
+          },
+          {
+            "\"Rulesets\" repository permissions": "read"
           }
         ]
       }
@@ -35654,6 +35687,9 @@
         "permissions": [
           {
             "\"Administration\" repository permissions": "read"
+          },
+          {
+            "\"Rulesets\" repository permissions": "read"
           }
         ]
       }
@@ -35911,6 +35947,9 @@
         "permissions": [
           {
             "\"Administration\" repository permissions": "read"
+          },
+          {
+            "\"Rulesets\" repository permissions": "read"
           }
         ]
       }
@@ -39061,6 +39100,9 @@
         "permissions": [
           {
             "\"Metadata\" repository permissions": "read"
+          },
+          {
+            "\"Rulesets\" repository permissions": "read"
           }
         ],
         "allowsPublicRead": true
@@ -43114,6 +43156,9 @@
         "permissions": [
           {
             "\"Metadata\" repository permissions": "read"
+          },
+          {
+            "\"Rulesets\" repository permissions": "read"
           }
         ],
         "allowsPublicRead": true

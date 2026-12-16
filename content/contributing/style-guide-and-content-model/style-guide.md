@@ -165,6 +165,17 @@ In considering when to use a CTA, ask the following questions:
 
 We should only use a CTA when the answer to both questions is yes.
 
+### Where to place a CTA
+
+Place a CTA as close as possible to the step where the reader completes the task it supports. A CTA anchored to a procedural step helps people act on what they just learned. In a conceptual article, place the CTA where the reader is ready to act, typically at the end.
+
+* **Procedural articles:** Include a CTA at the step where it saves the reader effort, such as linking directly to the settings page the step describes.
+* **Conceptual articles:** Point the reader to one clear next step, usually the related procedure. See [AUTOTITLE](/contributing/style-guide-and-content-model/concepts-content-type).
+
+A CTA can take several forms, such as a direct link to a product or feature, a {% data variables.product.prodname_copilot_short %} prompt the reader can run, or a link to start a free trial.
+
+Only use a CTA URL that works for everyone on that version. Don't add a CTA when the URL must include an enterprise, organization, or repository name, such as `https://github.com/ORG/REPO/settings`.
+
 ### How is a CTA different from a link?
 
 A CTA is an explicit direction to the user to take an immediate action, such as “Try Copilot for free” or “Create your own repository”. A CTA in our documentation should only lead people to a {% data variables.product.company_short %}-owned domain.

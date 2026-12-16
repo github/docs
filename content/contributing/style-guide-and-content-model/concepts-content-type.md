@@ -28,6 +28,7 @@ For the conceptual content template, see [AUTOTITLE](/contributing/writing-for-g
 * Describe in plain language what the feature, product, or topic is.
 * Describe its purpose and why it’s useful to the reader.
 * Share use cases or examples.
+* End with one clear next step, usually a link to the related procedure. For example, an "About pull requests" article points to "Creating a pull request." Place it where the reader is ready to act, typically at the end of the article.
 
 ## Titles for conceptual content
 

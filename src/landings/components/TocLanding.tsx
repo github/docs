@@ -1,12 +1,10 @@
 import { useRouter } from 'next/router'
 
 import { useTocLandingContext } from '@/frame/components/context/TocLandingContext'
-import { useTranslation } from '@/languages/components/useTranslation'
 import { DefaultLayout } from '@/frame/components/DefaultLayout'
 import { TableOfContents } from '@/landings/components/TableOfContents'
 import { ArticleTitle } from '@/frame/components/article/ArticleTitle'
 import { MarkdownContent } from '@/frame/components/ui/MarkdownContent'
-import { ArticleList } from '@/landings/components/ArticleList'
 import { ArticleGridLayout } from '@/frame/components/article/ArticleGridLayout'
 import { PermissionsStatement } from '@/frame/components/ui/PermissionsStatement'
 import { Lead } from '@/frame/components/ui/Lead'
@@ -22,12 +20,10 @@ export const TocLanding = () => {
     tocItems,
     productCallout,
     variant,
-    featuredLinks,
     renderedPage,
     renderedPageHast,
     permissions,
   } = useTocLandingContext()
-  const { t } = useTranslation('toc')
 
   return (
     <DefaultLayout>
@@ -47,23 +43,6 @@ export const TocLanding = () => {
           <div className="border-bottom border-xl-0 pb-4 mb-5 pb-xl-2 mb-xl-2" />
 
           <div className={variant === 'expanded' ? 'mt-5' : 'mt-2'}>
-            {featuredLinks?.gettingStarted && featuredLinks?.popular && (
-              <div className="pb-8 container-xl">
-                <div className="gutter gutter-xl-spacious clearfix">
-                  <div className="col-12 col-lg-6 mb-md-4 mb-lg-0 float-left">
-                    <ArticleList
-                      title={t('getting_started')}
-                      articles={featuredLinks.gettingStarted}
-                    />
-                  </div>
-
-                  <div className="col-12 col-lg-6 float-left">
-                    <ArticleList title={t('popular')} articles={featuredLinks.popular} />
-                  </div>
-                </div>
-              </div>
-            )}
-
             {(renderedPage || renderedPageHast) && (
               <div id="article-contents" data-article-body className="mb-5">
                 <MarkdownContent hast={renderedPageHast ?? undefined}>

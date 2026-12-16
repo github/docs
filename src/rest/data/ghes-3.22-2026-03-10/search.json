@@ -3006,6 +3006,14 @@
                           "percent_completed"
                         ]
                       },
+                      "parent_issue_url": {
+                        "description": "URL to get the parent issue of this issue, if it is a sub-issue",
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "format": "uri"
+                      },
                       "issue_dependencies_summary": {
                         "title": "Issue Dependencies Summary",
                         "type": "object",
@@ -5835,6 +5843,14 @@
                           "completed",
                           "percent_completed"
                         ]
+                      },
+                      "parent_issue_url": {
+                        "description": "URL to get the parent issue of this issue, if it is a sub-issue",
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "format": "uri"
                       },
                       "issue_dependencies_summary": {
                         "title": "Issue Dependencies Summary",

@@ -37,6 +37,10 @@ permissions:
 
 jobs:
   sync-docs:
+    permissions:
+      contents: write
+      pull-requests: write
+      id-token: write
     name: 'Sync SDK docs'
     if: github.repository == 'github/docs-internal'
     runs-on: ubuntu-latest
@@ -85,7 +89,11 @@ jobs:
           echo "Fetched copilot-sdk@${SDK_SHA::7}"
 
       - name: Set up Node and dependencies
-        uses: ./.github/actions/node-npm-setup
+        uses: ./.github/actions/node-npm-setup-cfs
+        with:
+          registry: ${{ vars.CFS_NPM_REGISTRY }}
+          tenant-id: ${{ vars.CFS_GITHUBAZURE_TENANT_ID }}
+          reader-client-id: ${{ vars.CFS_GITHUBAZURE_READER_CLIENT_ID }}
 
       - name: Install mermaid-cli
         run: npm install -g @mermaid-js/mermaid-cli@11

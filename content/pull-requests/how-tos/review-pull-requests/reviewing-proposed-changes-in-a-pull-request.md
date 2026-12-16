@@ -98,7 +98,7 @@ To change the format of the diff view in this tab, click {% octicon "gear" aria-
 
 Before you submit your review, your line comments are _pending_ and only visible to you. You can edit pending comments anytime before you submit your review. To cancel a pending review, including all of its pending comments, click **Submit review**, then click **Discard review**.
 
-![Screenshot of the comment field for a review. The "Abandon review" button is outlined in dark orange.](/assets/images/help/pull_requests/abandon-review-button.png)
+![Screenshot of the comment field for a review. The "Discard review" button is outlined in dark orange.](/assets/images/help/pull_requests/abandon-review-button.png)
 {% endwebui %}
 
 {% ifversion fpt or ghec %}

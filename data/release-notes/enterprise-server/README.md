@@ -43,4 +43,4 @@ The release notes page has a custom design with CSS in `stylesheets/release-note
 
 The schema that validates the YAML data lives in `src/content-linter/lib/release-notes-schema.ts`. See the schema file to find out the required and optional properties.
 
-The schema is exercised by a test in `src/content-linter/tests/lint-files.ts`. The test will fail if the data does not pass validation.
+The schema is exercised by a test in `src/content-linter/tests/lint-files.test.ts`. The test will fail if the data does not pass validation.

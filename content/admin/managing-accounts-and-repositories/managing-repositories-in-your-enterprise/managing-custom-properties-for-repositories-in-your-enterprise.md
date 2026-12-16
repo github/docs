@@ -31,7 +31,7 @@ After you define a custom property, users can set a value for that property in r
 
 People with read permissions to a repository can view the custom property values for that repository.
 
-Additionally, organization owners can search for repositories in their organization by custom property values. See [AUTOTITLE](/organizations/managing-organization-settings/managing-custom-properties-for-repositories-in-your-organization#searching-and-filtering-repositories-by-custom-property-values).
+Additionally, organization owners can search for repositories in their organization by custom property values. See [AUTOTITLE](/organizations/managing-organization-settings/managing-custom-properties-for-repositories-in-your-organization#searching-and-filtering-repositories-by-custom-properties-values).
 
 {% ifversion ghec %}
 ## About custom property suggestions

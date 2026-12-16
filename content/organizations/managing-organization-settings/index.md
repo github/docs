@@ -10,6 +10,7 @@ versions:
   ghes: '*'
   ghec: '*'
 children:
+  - /organization-and-enterprise-account-limits
   - /verifying-or-approving-a-domain-for-your-organization
   - /renaming-an-organization
   - /transferring-organization-ownership
@@ -55,4 +56,3 @@ children:
   - /sync-external-custom-properties
 shortTitle: Manage organization settings
 ---
-

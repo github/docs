@@ -2106,7 +2106,7 @@
       {
         "type": "object or null",
         "name": "status",
-        "description": "<p>The status of the issue, or <code>null</code> if it has none. Issue statuses are in preview and only available to accounts enrolled in the preview.</p>",
+        "description": "<p>The status of the issue, or <code>null</code> if it has none. Issue statuses are in public preview and subject to change.</p>",
         "childParamsGroups": [
           {
             "type": "integer",
@@ -3538,7 +3538,7 @@
       {
         "type": "object or null",
         "name": "status",
-        "description": "<p>The status of the issue, or <code>null</code> if it has none. Issue statuses are in preview and only available to accounts enrolled in the preview.</p>",
+        "description": "<p>The status of the issue, or <code>null</code> if it has none. Issue statuses are in public preview and subject to change.</p>",
         "childParamsGroups": [
           {
             "type": "integer",
@@ -5630,7 +5630,7 @@
       {
         "type": "object or null",
         "name": "status",
-        "description": "<p>The status of the issue, or <code>null</code> if it has none. Issue statuses are in preview and only available to accounts enrolled in the preview.</p>",
+        "description": "<p>The status of the issue, or <code>null</code> if it has none. Issue statuses are in public preview and subject to change.</p>",
         "childParamsGroups": [
           {
             "type": "integer",
@@ -7714,7 +7714,7 @@
       {
         "type": "object or null",
         "name": "status",
-        "description": "<p>The status of the issue, or <code>null</code> if it has none. Issue statuses are in preview and only available to accounts enrolled in the preview.</p>",
+        "description": "<p>The status of the issue, or <code>null</code> if it has none. Issue statuses are in public preview and subject to change.</p>",
         "childParamsGroups": [
           {
             "type": "integer",
@@ -10196,7 +10196,7 @@
       {
         "type": "object or null",
         "name": "status",
-        "description": "<p>The status of the issue, or <code>null</code> if it has none. Issue statuses are in preview and only available to accounts enrolled in the preview.</p>",
+        "description": "<p>The status of the issue, or <code>null</code> if it has none. Issue statuses are in public preview and subject to change.</p>",
         "childParamsGroups": [
           {
             "type": "integer",
@@ -12619,7 +12619,7 @@
       {
         "type": "object or null",
         "name": "status",
-        "description": "<p>The status of the issue, or <code>null</code> if it has none. Issue statuses are in preview and only available to accounts enrolled in the preview.</p>",
+        "description": "<p>The status of the issue, or <code>null</code> if it has none. Issue statuses are in public preview and subject to change.</p>",
         "childParamsGroups": [
           {
             "type": "integer",
@@ -15052,7 +15052,7 @@
       {
         "type": "object or null",
         "name": "status",
-        "description": "<p>The status of the issue, or <code>null</code> if it has none. Issue statuses are in preview and only available to accounts enrolled in the preview.</p>",
+        "description": "<p>The status of the issue, or <code>null</code> if it has none. Issue statuses are in public preview and subject to change.</p>",
         "childParamsGroups": [
           {
             "type": "integer",
@@ -17388,7 +17388,7 @@
       {
         "type": "object or null",
         "name": "status",
-        "description": "<p>The status of the issue, or <code>null</code> if it has none. Issue statuses are in preview and only available to accounts enrolled in the preview.</p>",
+        "description": "<p>The status of the issue, or <code>null</code> if it has none. Issue statuses are in public preview and subject to change.</p>",
         "childParamsGroups": [
           {
             "type": "integer",
@@ -19669,7 +19669,7 @@
       {
         "type": "object or null",
         "name": "status",
-        "description": "<p>The status of the issue, or <code>null</code> if it has none. Issue statuses are in preview and only available to accounts enrolled in the preview.</p>",
+        "description": "<p>The status of the issue, or <code>null</code> if it has none. Issue statuses are in public preview and subject to change.</p>",
         "childParamsGroups": [
           {
             "type": "integer",
@@ -21751,7 +21751,7 @@
       {
         "type": "object or null",
         "name": "status",
-        "description": "<p>The status of the issue, or <code>null</code> if it has none. Issue statuses are in preview and only available to accounts enrolled in the preview.</p>",
+        "description": "<p>The status of the issue, or <code>null</code> if it has none. Issue statuses are in public preview and subject to change.</p>",
         "childParamsGroups": [
           {
             "type": "integer",
@@ -23605,7 +23605,7 @@
           {
             "type": "object or null",
             "name": "status",
-            "description": "<p>The status of the issue, or <code>null</code> if it has none. Issue statuses are in preview and only available to accounts enrolled in the preview.</p>",
+            "description": "<p>The status of the issue, or <code>null</code> if it has none. Issue statuses are in public preview and subject to change.</p>",
             "childParamsGroups": [
               {
                 "type": "integer",
@@ -26446,7 +26446,7 @@
       {
         "type": "object or null",
         "name": "status",
-        "description": "<p>The status of the issue, or <code>null</code> if it has none. Issue statuses are in preview and only available to accounts enrolled in the preview.</p>",
+        "description": "<p>The status of the issue, or <code>null</code> if it has none. Issue statuses are in public preview and subject to change.</p>",
         "childParamsGroups": [
           {
             "type": "integer",
@@ -29127,7 +29127,7 @@
       {
         "type": "object or null",
         "name": "status",
-        "description": "<p>The status of the issue, or <code>null</code> if it has none. Issue statuses are in preview and only available to accounts enrolled in the preview.</p>",
+        "description": "<p>The status of the issue, or <code>null</code> if it has none. Issue statuses are in public preview and subject to change.</p>",
         "childParamsGroups": [
           {
             "type": "integer",
@@ -31351,7 +31351,7 @@
       {
         "type": "object or null",
         "name": "status",
-        "description": "<p>The status of the issue, or <code>null</code> if it has none. Issue statuses are in preview and only available to accounts enrolled in the preview.</p>",
+        "description": "<p>The status of the issue, or <code>null</code> if it has none. Issue statuses are in public preview and subject to change.</p>",
         "childParamsGroups": [
           {
             "type": "integer",
@@ -33655,7 +33655,7 @@
       {
         "type": "object or null",
         "name": "status",
-        "description": "<p>The status of the issue, or <code>null</code> if it has none. Issue statuses are in preview and only available to accounts enrolled in the preview.</p>",
+        "description": "<p>The status of the issue, or <code>null</code> if it has none. Issue statuses are in public preview and subject to change.</p>",
         "childParamsGroups": [
           {
             "type": "integer",
@@ -35772,7 +35772,7 @@
           {
             "type": "object or null",
             "name": "status",
-            "description": "<p>The status of the issue, or <code>null</code> if it has none. Issue statuses are in preview and only available to accounts enrolled in the preview.</p>",
+            "description": "<p>The status of the issue, or <code>null</code> if it has none. Issue statuses are in public preview and subject to change.</p>",
             "childParamsGroups": [
               {
                 "type": "integer",
@@ -38759,7 +38759,7 @@
       {
         "type": "object or null",
         "name": "status",
-        "description": "<p>The status of the issue, or <code>null</code> if it has none. Issue statuses are in preview and only available to accounts enrolled in the preview.</p>",
+        "description": "<p>The status of the issue, or <code>null</code> if it has none. Issue statuses are in public preview and subject to change.</p>",
         "childParamsGroups": [
           {
             "type": "integer",
@@ -40995,7 +40995,7 @@
       {
         "type": "object or null",
         "name": "status",
-        "description": "<p>The status of the issue, or <code>null</code> if it has none. Issue statuses are in preview and only available to accounts enrolled in the preview.</p>",
+        "description": "<p>The status of the issue, or <code>null</code> if it has none. Issue statuses are in public preview and subject to change.</p>",
         "childParamsGroups": [
           {
             "type": "integer",
@@ -43409,7 +43409,7 @@
       {
         "type": "object or null",
         "name": "status",
-        "description": "<p>The status of the issue, or <code>null</code> if it has none. Issue statuses are in preview and only available to accounts enrolled in the preview.</p>",
+        "description": "<p>The status of the issue, or <code>null</code> if it has none. Issue statuses are in public preview and subject to change.</p>",
         "childParamsGroups": [
           {
             "type": "integer",
@@ -45646,7 +45646,7 @@
       {
         "type": "object or null",
         "name": "status",
-        "description": "<p>The status of the issue, or <code>null</code> if it has none. Issue statuses are in preview and only available to accounts enrolled in the preview.</p>",
+        "description": "<p>The status of the issue, or <code>null</code> if it has none. Issue statuses are in public preview and subject to change.</p>",
         "childParamsGroups": [
           {
             "type": "integer",
@@ -47927,7 +47927,7 @@
       {
         "type": "object or null",
         "name": "status",
-        "description": "<p>The status of the issue, or <code>null</code> if it has none. Issue statuses are in preview and only available to accounts enrolled in the preview.</p>",
+        "description": "<p>The status of the issue, or <code>null</code> if it has none. Issue statuses are in public preview and subject to change.</p>",
         "childParamsGroups": [
           {
             "type": "integer",
@@ -50159,7 +50159,7 @@
       {
         "type": "object or null",
         "name": "status",
-        "description": "<p>The status of the issue, or <code>null</code> if it has none. Issue statuses are in preview and only available to accounts enrolled in the preview.</p>",
+        "description": "<p>The status of the issue, or <code>null</code> if it has none. Issue statuses are in public preview and subject to change.</p>",
         "childParamsGroups": [
           {
             "type": "integer",
@@ -52395,7 +52395,7 @@
       {
         "type": "object or null",
         "name": "status",
-        "description": "<p>The status of the issue, or <code>null</code> if it has none. Issue statuses are in preview and only available to accounts enrolled in the preview.</p>",
+        "description": "<p>The status of the issue, or <code>null</code> if it has none. Issue statuses are in public preview and subject to change.</p>",
         "childParamsGroups": [
           {
             "type": "integer",

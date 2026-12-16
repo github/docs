@@ -12,6 +12,9 @@ permissions:
 
 jobs:
   delete-orphan-translation-files:
+    permissions:
+      contents: write
+      id-token: write
     if: github.repository == 'github/docs-internal'
     runs-on: ubuntu-latest
     strategy:
@@ -59,7 +62,11 @@ jobs:
           token: ${{ secrets.DOCS_BOT_PAT_BASE }}
           path: ${{ matrix.language_dir }}
 
-      - uses: ./.github/actions/node-npm-setup
+      - uses: ./.github/actions/node-npm-setup-cfs
+        with:
+          registry: ${{ vars.CFS_NPM_REGISTRY }}
+          tenant-id: ${{ vars.CFS_GITHUBAZURE_TENANT_ID }}
+          reader-client-id: ${{ vars.CFS_GITHUBAZURE_READER_CLIENT_ID }}
 
       - name: Delete orphan files
         run: |

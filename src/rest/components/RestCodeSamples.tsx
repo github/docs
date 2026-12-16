@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useRef, FormEvent } from 'react'
-import { SegmentedControl } from '@primer/react'
 import { FormControl, Select } from '@primer/react-brand'
 import { CheckIcon, CopyIcon, InfoIcon } from '@primer/octicons-react'
 import { announce } from '@primer/live-region-element'
@@ -18,6 +17,7 @@ import {
 } from '@/rest/components/get-rest-code-samples'
 import { HighlightedCode } from '@/frame/components/HighlightedCode'
 import { IconButton } from '@/frame/components/ui/IconButton'
+import { SegmentedControl } from '@/frame/components/ui/SegmentedControl'
 import styles from './RestCodeSamples.module.scss'
 import { RestMethod } from './RestMethod'
 import type { Operation, ExampleT } from './types'
@@ -157,13 +157,15 @@ export function RestCodeSamples({ operation, slug, heading }: Props) {
         <div className="border-top d-inline-flex flex-justify-between width-full flex-items-center pt-2">
           <div className="d-inline-flex ml-2">
             <SegmentedControl
-              className={styles.segmentedControl}
+              className="mb-2"
               aria-label={`Example language selector for ${operation.title}`}
-              // Pass onChange so Primer follows `selected` after the cookie restores the language.
-              onChange={(index: number) => handleLanguageSelection(languageSelectOptions[index])}
             >
               {languageSelectOptions.map((optionKey) => (
-                <SegmentedControl.Button key={optionKey} selected={optionKey === selectedLanguage}>
+                <SegmentedControl.Button
+                  key={optionKey}
+                  selected={optionKey === selectedLanguage}
+                  onClick={() => handleLanguageSelection(optionKey)}
+                >
                   {t(`code_sample_options.${optionKey}`)}
                 </SegmentedControl.Button>
               ))}
@@ -207,12 +209,15 @@ export function RestCodeSamples({ operation, slug, heading }: Props) {
       <div className="border rounded-1 pt-2">
         {displayedExample.response.schema ? (
           <SegmentedControl
-            className={cx(styles.segmentedControl, 'mx-2')}
+            className="mx-2 mb-2"
             aria-label={`Example response format selector for ${operation.title}`}
-            onChange={(index: number) => handleResponseSelection(responseSelectOptions[index])}
           >
             {responseSelectOptions.map((optionKey) => (
-              <SegmentedControl.Button key={optionKey} selected={optionKey === selectedResponse}>
+              <SegmentedControl.Button
+                key={optionKey}
+                selected={optionKey === selectedResponse}
+                onClick={() => handleResponseSelection(optionKey)}
+              >
                 {t(`response_options.${optionKey}`)}
               </SegmentedControl.Button>
             ))}

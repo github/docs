@@ -102,6 +102,8 @@ When you participate in certain programs, {% data variables.product.prodname_dot
 
 Achievements celebrate specific events and actions that happen on {% data variables.product.prodname_dotcom %}. They will appear as small badges listed in the sidebar of your profile. Clicking or hovering on an achievement will show a detailed view that hints at how the achievement was earned, with a short description and links to the contributing events. The event links will only be visible to users that have access to the repository or organization that the event took place in. Event links will appear inaccessible to all users without access.
 
+Achievements are awarded automatically, and {% data variables.product.github %} intentionally does not publish specific eligibility criteria. If an achievement or tier appears to be missing or incorrect, {% data variables.contact.github_support %} cannot manually grant or adjust it. For questions or feedback about achievements, see {% data variables.contact.community_support_forum %}.
+
 To stop private contributions from counting toward your Achievements, or to turn off Achievements entirely, see [AUTOTITLE](/account-and-profile/how-tos/contribution-settings/manage-visibility-settings-for-private-contributions-and-achievements).
 
 > [!NOTE]

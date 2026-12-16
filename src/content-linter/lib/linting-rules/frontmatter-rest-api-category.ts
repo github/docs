@@ -1,6 +1,6 @@
 import fs from 'fs'
 import path from 'path'
-import matter from '@gr2m/gray-matter'
+import matter from '@/frame/lib/gray-matter'
 import { addError } from 'markdownlint-rule-helpers'
 
 import { getFrontmatter } from '../helpers/utils'

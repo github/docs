@@ -1,9 +1,11 @@
 name: Check for Spammy PRs
 
-# Flags low-value public PRs and closes PRs with non-main targets or emoji titles.
+# Flags low-value public PRs and closes PRs with non-main targets, emoji titles, or Code of Conduct agreement titles.
 # Maintainers add the skip-spammy-check label to exempt a PR.
+# PRs already labeled invalid are skipped to avoid duplicate closing comments within each check.
 
 on:
+  # Closed PRs still fire `edited`, so both jobs skip closed PRs before starting a runner.
   pull_request_target:
     types: [opened, edited, reopened, synchronize]
 
@@ -13,8 +15,8 @@ permissions:
 
 jobs:
   emoji-title-check:
-    name: Close PRs with emoji titles
-    if: github.repository == 'github/docs'
+    name: Close PRs with emoji or Code of Conduct agreement titles
+    if: github.repository == 'github/docs' && github.event.pull_request.state == 'open'
     concurrency:
       group: ${{ github.workflow }}-emoji-title-${{ github.event.pull_request.number }}
       cancel-in-progress: false
@@ -35,12 +37,18 @@ jobs:
 
             // Text-default symbols need an emoji selector; plain digits, #, and * need a keycap.
             const hasEmoji = /\p{Emoji_Presentation}(?!\uFE0E)|\p{Extended_Pictographic}\uFE0F|[#*0-9]\uFE0F?\u20E3/u.test(current.title)
-            if (!hasEmoji) {
+            // Contributors sometimes paste the issue form's Code of Conduct checkbox text as the title.
+            const isCocAgreement = /i\s+have\s+read\s+and\s+agree\s+to\s+the\s+github\s+docs\s+project['’]?s?\s+code\s+of\s+conduct/i.test(current.title)
+            if (!hasEmoji && !isCocAgreement) {
               return
             }
 
             if (current.labels.some(label => label.name.toLowerCase() === 'skip-spammy-check')) {
               core.info('Skipping because the pull request has the skip-spammy-check label.')
+              return
+            }
+            if (current.labels.some(label => label.name.toLowerCase() === 'invalid')) {
+              core.info('Skipping because the pull request is already labeled invalid.')
               return
             }
 
@@ -58,15 +66,23 @@ jobs:
 
             await github.rest.issues.createComment({
               ...params,
-              body: 'Closing because the title contains emoji. Please remove the emoji and open a new PR.',
+              body: hasEmoji
+                ? 'Closing because the title contains emoji. Please remove the emoji and open a new PR.'
+                : "This pull request may have been opened accidentally. I'm going to close it now, but feel free to check out our [contribution guidelines](https://docs.github.com/en/contributing), or raise an issue.",
             })
 
   spammy-pr-check:
     name: Label spammy PRs and reject non-main targets
     if: >
       github.repository == 'github/docs' && github.event_name == 'pull_request_target' &&
+      github.event.pull_request.state == 'open' &&
       github.event.pull_request.user.login != 'docs-bot' &&
-      !contains(github.event.pull_request.labels.*.name, 'skip-spammy-check')
+      !contains(github.event.pull_request.labels.*.name, 'skip-spammy-check') &&
+      !contains(github.event.pull_request.labels.*.name, 'invalid')
+    # Serialize runs per PR so a later run sees the invalid label an earlier run added.
+    concurrency:
+      group: ${{ github.workflow }}-spammy-pr-${{ github.event.pull_request.number }}
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     steps:
       - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3
@@ -177,6 +193,10 @@ jobs:
               })
               if (currentLabels.some(label => label.name.toLowerCase() === 'skip-spammy-check')) {
                 core.info('Skipping because the pull request has the skip-spammy-check label.')
+                return
+              }
+              if (currentLabels.some(label => label.name.toLowerCase() === 'invalid')) {
+                core.info('Skipping because the pull request is already labeled invalid.')
                 return
               }
 

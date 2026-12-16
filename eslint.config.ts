@@ -13,6 +13,78 @@ import prettierPlugin from 'eslint-plugin-prettier'
 import prettier from 'eslint-config-prettier'
 import globals from 'globals'
 import customRules from 'eslint-plugin-custom-rules'
+import type { Linter } from 'eslint'
+
+// Primer React components that have a house or Brand replacement, so new code can't reintroduce them.
+const primerHouseComponents = [
+  { name: 'ActionMenu', replacement: 'ActionMenu from @primer/react-brand' },
+  { name: 'ActionList', replacement: 'ActionMenu from @primer/react-brand' },
+  { name: 'VisuallyHidden', replacement: 'the visually-hidden class' },
+  { name: 'IconButton', replacement: '@/frame/components/ui/IconButton' },
+  { name: 'Banner', replacement: '@/frame/components/ui/Banner' },
+  { name: 'Flash', replacement: '@/frame/components/ui/Banner' },
+  { name: 'SegmentedControl', replacement: '@/frame/components/ui/SegmentedControl' },
+  { name: 'UnderlineNav', replacement: '@/frame/components/ui/UnderlineNav' },
+  { name: 'Link', replacement: '@/frame/components/Link' },
+  { name: 'Spinner', replacement: '@/frame/components/ui/Spinner' },
+  { name: 'TextInput', replacement: 'a plain <input> or @primer/react-brand TextInput' },
+]
+
+// Vitest only runs `src/<area>/**/tests/**/*.test.{ts,tsx}`, so test calls anywhere else are skipped silently.
+const vitestTestFileMessage =
+  'Vitest only runs src/<area>/**/tests/**/*.test.{ts,tsx} files, so tests anywhere else never run. Rename or move this file.'
+
+// Flat config replaces rule options per block instead of merging them,
+// so file overrides call this with an allow list to keep every other ban.
+function restrictedImports(allow: string[] = []): Linter.RuleEntry {
+  return [
+    'error',
+    {
+      paths: [
+        ...primerHouseComponents
+          .filter(({ name }) => !allow.includes(name))
+          .map(({ name, replacement }) => ({
+            name: '@primer/react',
+            importNames: [name],
+            message: `Use ${replacement} instead. Docs replaces Primer React with house and Primer Brand components.`,
+          })),
+        {
+          name: '@primer/react/experimental',
+          message:
+            'Do not use Primer React experimental components. Build a local component with Primer Brand tokens instead.',
+        },
+        ...(allow.includes('@gr2m/gray-matter')
+          ? []
+          : [
+              {
+                name: '@gr2m/gray-matter',
+                message:
+                  'Import from @/frame/lib/gray-matter instead. It stops frontmatter from running JavaScript.',
+              },
+            ]),
+        ...(allow.includes('vitest')
+          ? []
+          : [
+              {
+                name: 'vitest',
+                importNames: ['describe', 'it', 'test', 'suite'],
+                allowTypeImports: true,
+                message: vitestTestFileMessage,
+              },
+            ]),
+      ],
+      patterns: allow.includes('vitest')
+        ? []
+        : [
+            {
+              regex: '(^|/)conditional-runs(\\.[jt]s)?$',
+              allowTypeImports: true,
+              message: vitestTestFileMessage,
+            },
+          ],
+    },
+  ]
+}
 
 export default [
   {
@@ -122,6 +194,8 @@ export default [
           message: 'Use res.safeRedirect() instead of res.redirect() to prevent open redirects.',
         },
       ],
+
+      'no-restricted-imports': restrictedImports(),
     },
   },
 
@@ -260,6 +334,22 @@ export default [
         'error',
         { nav: ['navigation'], ul: ['list'], ol: ['list'], li: ['listitem'] },
       ],
+    },
+  },
+
+  // The wrapper is the only file that may import gray-matter directly.
+  {
+    files: ['src/frame/lib/gray-matter.ts'],
+    rules: {
+      'no-restricted-imports': restrictedImports(['@gr2m/gray-matter']),
+    },
+  },
+
+  // Only files Vitest runs may define tests. conditional-runs.ts wraps describe and test for them.
+  {
+    files: ['src/*/**/tests/**/*.test.{ts,tsx}', 'src/tests/helpers/conditional-runs.ts'],
+    rules: {
+      'no-restricted-imports': restrictedImports(['vitest']),
     },
   },
 

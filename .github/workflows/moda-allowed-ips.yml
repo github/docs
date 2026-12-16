@@ -37,11 +37,12 @@ jobs:
           echo "Got a list of Fastly IP addresses: $ips"
 
           echo "Updating the list of allowed IPs in Moda config..."
-          # Update the Kustomize source and the generated file together.
+          # Update the Kustomize source and both generated production-region files together.
           # The moda-linter check fails if they don't match.
           for file in \
             config/kustomize/overlays/production/services/webapp.yaml \
-            config/kubernetes/production/services/webapp.yaml
+            config/kubernetes/production/services/webapp.yaml \
+            config/kubernetes/gc-cus-02/services/webapp.yaml
           do
             yq -i ".metadata.annotations[\"moda.github.net/allowed-ips\"] = \"$ips\"" "$file"
           done

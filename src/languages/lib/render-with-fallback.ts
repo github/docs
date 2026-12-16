@@ -86,7 +86,9 @@ export function createTranslationFallbackComment(error: Error, property: string)
     errorDetails.push(`msg="Content became empty after rendering"`)
   }
 
-  return `<!-- ${errorDetails.join(' ')} -->`
+  // A "--" in a broken link or message could end the comment early and leak the rest as markup.
+  const commentText = errorDetails.join(' ').replace(/-(?=-)/g, '- ')
+  return `<!-- ${commentText} -->`
 }
 
 // getEnglishPage resolves the request page, so pages rendered with the request

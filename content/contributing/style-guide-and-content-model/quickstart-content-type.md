@@ -29,6 +29,8 @@ Contents of quickstarts:
   * Clearly states prerequisites and prior knowledge needed
   * States what someone will accomplish or build
 * Procedural sections
+  * Lead with task completion. Get the reader to their first working result as early as possible.
+  * When the first step is a command, such as an install command, place it near the top in a code block. Make it copyable and runnable as written whenever possible, and clearly identify any values that readers must replace.
   * Based on the quickstart's audience, the steps can be less explicit and formal than those used in procedural content. You do not have to use existing reusables to form these steps if the audience doesn’t require that level of detail.
   * Link out to other articles or resources rather than replicating them, to avoid interrupting the flow of information.
   * Give visual cues. Use code blocks and screenshots heavily to help reassure people that they are performing the correct actions.

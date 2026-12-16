@@ -1,8 +1,8 @@
 name: Check for Spammy Issues
 
-# Closes low-value public issues and issues with emoji titles in github/docs.
+# Closes low-value public issues and issues with emoji or Code of Conduct agreement titles in github/docs.
 # GitHub employees, docs-bot, and the skip-spammy-check label are exempt.
-# Add skip-spammy-check before reopening an issue whose title still contains emoji.
+# Add skip-spammy-check before reopening an issue whose title still matches.
 
 on:
   issues:
@@ -42,10 +42,12 @@ jobs:
             const titleHasUrl = urlRegex.test(issue.title)
             // Text-default symbols need an emoji selector; plain digits, #, and * need a keycap.
             const titleHasEmoji = /\p{Emoji_Presentation}(?!\uFE0E)|\p{Extended_Pictographic}\uFE0F|[#*0-9]\uFE0F?\u20E3/u.test(issue.title)
+            // Contributors sometimes paste the issue form's Code of Conduct checkbox text as the title.
+            const titleIsCocAgreement = /i\s+have\s+read\s+and\s+agree\s+to\s+the\s+github\s+docs\s+project['’]?s?\s+code\s+of\s+conduct/i.test(issue.title)
             // Keep the existing non-emoji heuristics limited to newly opened issues.
             const hasOtherSpam = context.payload.action === 'opened' &&
               (titleWordCount < titleWordCountMin || titleHasUrl)
-            if (!titleHasEmoji && !hasOtherSpam) {
+            if (!titleHasEmoji && !titleIsCocAgreement && !hasOtherSpam) {
               return
             }
 

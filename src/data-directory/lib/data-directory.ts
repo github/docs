@@ -5,7 +5,7 @@ import walk from 'walk-sync'
 import { loadYaml } from '@/frame/lib/load-yaml'
 import { isRegExp, setWith } from 'lodash-es'
 import filenameToKey from './filename-to-key'
-import matter from '@gr2m/gray-matter'
+import matter from '@/frame/lib/gray-matter'
 
 interface DataDirectoryOptions {
   preprocess?: (content: string) => string

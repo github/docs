@@ -46,11 +46,13 @@ docsTeamMetrics:
 
 {% data reusables.copilot.copilot-in-the-cloud-policy %}
 
-## What if I already set policies for {% data variables.copilot.copilot_cloud_agent %} and {% data variables.copilot.copilot_chat_dotcom_short %}?
+<a id="what-if-i-already-set-policies-for-copilot-cloud-agent-and-copilot-chat-in-github"></a>
 
-The individual policies for {% data variables.copilot.copilot_cloud_agent %}, {% data variables.copilot.copilot_chat_dotcom_short %}, and {% data variables.copilot.copilot_mobile_short %} have been replaced by the **{% data variables.copilot.copilot_in_the_cloud_short %}** policy. If you previously opted a repository out of {% data variables.copilot.copilot_cloud_agent %}, that repository exclusion is carried over to the new experience.
+## How your existing settings were migrated
 
-Be aware that coverage of other policies and enterprise managed settings is different for the unified surface. Check that your governance settings still meet your needs. See [AUTOTITLE](/copilot/reference/supported-surfaces-for-policies) and [AUTOTITLE](/copilot/reference/enterprise-administrators/enterprise-managed-settings#supported-keys).
+{% data reusables.copilot.copilot-in-the-cloud-policy-migration %}
+
+To check which controls apply to your deployment, see [Controls for security and governance](/copilot/get-started/whats-changing-with-copilot-in-the-cloud#controls-for-security-and-governance).
 
 ## Prerequisites
 
@@ -63,13 +65,13 @@ Before enabling {% data variables.copilot.copilot_in_the_cloud_short %}, you may
 {% data reusables.enterprise-accounts.copilot-features-and-clients %}
 1. Select a global policy for {% data variables.copilot.copilot_in_the_cloud_short %}, then communicate your decision with your organizations.
 
-   > [!TIP] If you select **Enabled for selected organizations**, click **Manage organizations**, then **Select organizations**. In the "{% data variables.copilot.copilot_in_the_cloud_short %}" dialog, select the organizations to enable, then click **Save**. To select organizations based on custom properties instead, use the REST API. See [AUTOTITLE](/rest/copilot/copilot-coding-agent-management#selecting-organizations-with-custom-properties).
+   If you select **Enabled for selected organizations**, click **Manage organizations**, then **Select organizations**. In the "{% data variables.copilot.copilot_in_the_cloud_short %}" dialog, select the organizations to enable, then click **Save**.
 
-1. By default, the feature will be available in all repositories in selected organizations. If there are repositories where the cloud agent should be blocked for all users, tell organization owners to configure this setting. See [AUTOTITLE](/copilot/how-tos/administer-copilot/manage-for-organization/add-copilot-cloud-agent#disabling-or-enabling-copilot-cloud-agent-in-your-repositories).
+1. Ask organization owners to review **Repository access** in the selected organizations. A repository must be included for people to chat about it or delegate work there. See [Configuring repository access](/copilot/how-tos/administer-copilot/manage-for-organization/manage-copilot-in-the-cloud#disabling-the-cloud-agent-in-your-repositories).
 
 ## Configuring permissions for tool calls
 
-By default, cloud sessions run in interactive mode with assisted tool approvals. This gives users the best balance between control and ease of use. Users can also enable "allow-all" mode unless your enterprise has blocked this option.
+By default, cloud sandbox sessions run in interactive mode with assisted tool approvals. Users can also enable "allow-all" mode unless your enterprise has blocked this option.
 
 To disable "allow-all" mode or assisted approval, or configure permissions for specific operations, you can use your enterprise's `{% data variables.copilot.managed_setting_file %}` file. See [AUTOTITLE](/copilot/how-tos/administer-copilot/manage-for-enterprise/use-managed-settings/get-started).
 
@@ -82,7 +84,7 @@ You can enable third-party MCP servers for your enterprise.
 {% data reusables.enterprise-accounts.view-mcp-policies %}
 1. Set a policy for **MCP servers in {% data variables.product.prodname_copilot_short %}**.
 
-For more granular settings, you can configure an allowlist or denylist in your enterprise's `{% data variables.copilot.managed_setting_file %}` file. See [AUTOTITLE](/copilot/how-tos/administer-copilot/manage-mcp-usage/configure-enterprise-allowlist).
+For cloud sandbox sessions, you can restrict which servers can run with an allowlist or denylist in your enterprise's `{% data variables.copilot.managed_setting_file %}` file. These lists do not apply to sessions running on {% data variables.product.prodname_actions %}. See [AUTOTITLE](/copilot/how-tos/administer-copilot/manage-mcp-usage/configure-enterprise-allowlist).
 
 Organization owners can configure the firewall for their organization to determine which external hosts and URLs the cloud agent can access. For more information, see [AUTOTITLE](/copilot/how-tos/copilot-on-github/customize-copilot/customize-the-firewall).
 
@@ -91,6 +93,8 @@ Organization owners can configure the firewall for their organization to determi
 {% data reusables.copilot.agent-env-enterprise %}
 
 {% data reusables.copilot.agent-env-support-caveat %}
+
+For the default environment by entry point, see [Where {% data variables.product.prodname_copilot_short %} uses cloud sandboxes](/copilot/concepts/security-governance-and-network-settings/about-cloud-sandboxes#where-copilot-uses-cloud-sandboxes). Check the column for that environment in [AUTOTITLE](/copilot/reference/supported-surfaces-for-policies) and [Client support by key](/copilot/reference/enterprise-administrators/enterprise-managed-settings#client-support-by-key).
 
 Enabling the **{% data variables.copilot.copilot_in_the_cloud_short %}** policy automatically makes cloud sandboxes available to users, and cloud sandboxes cannot be disabled separately. See [AUTOTITLE](/copilot/how-tos/cloud-and-local-sandboxes/enabling-or-disabling-cloud-sandboxes-for-your-organization).
 

@@ -14,6 +14,10 @@ permissions:
 
 jobs:
   lint-entire-content-data:
+    permissions:
+      contents: read
+      issues: write
+      id-token: write
     name: Lint entire content and data directories
     if: github.repository == 'github/docs-internal'
     runs-on: ubuntu-latest
@@ -25,7 +29,11 @@ jobs:
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
 
       - name: Set up Node and dependencies
-        uses: ./.github/actions/node-npm-setup
+        uses: ./.github/actions/node-npm-setup-cfs
+        with:
+          registry: ${{ vars.CFS_NPM_REGISTRY }}
+          tenant-id: ${{ vars.CFS_GITHUBAZURE_TENANT_ID }}
+          reader-client-id: ${{ vars.CFS_GITHUBAZURE_READER_CLIENT_ID }}
 
       - name: Run content linter
         id: linting-content-data

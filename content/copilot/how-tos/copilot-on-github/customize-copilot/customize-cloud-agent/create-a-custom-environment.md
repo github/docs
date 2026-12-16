@@ -9,11 +9,16 @@ category:
   - Configure Copilot
 ---
 
+> [!NOTE]
+> Custom environments are in {% data variables.release-phases.public_preview %} and subject to change.
+
 As an alternative to using {% data variables.product.prodname_actions %} or cloud sandboxes managed by {% data variables.product.github %}, you can provide a custom environment for {% data variables.product.prodname_copilot %} sessions. A custom environment is a Linux machine or codespace running the {% data variables.product.prodname_copilot_short %} host, `copilotd`.
 
 You create the host and register it with your {% data variables.product.github %} account. You can then select it as an environment in a client that supports custom environments. Registration makes an existing host available to clients.
 
-You need a {% data variables.product.prodname_copilot_short %} license and access to custom environments. You are responsible for the machine, its workspace and tools, and keeping the host running and up to date. Closing a client connection does not stop the host or the machine.
+A custom environment is for a single user. Only you can start sessions on a machine or codespace that you register, and others can't share it.
+
+Custom environments are available with all {% data variables.product.prodname_copilot_short %} plans and are enabled by default. You are responsible for the machine, its workspace and tools, and keeping the host running and up to date. Closing a client connection does not stop the host or the machine.
 
 ## Using a Linux machine
 
@@ -21,7 +26,7 @@ Use {% data variables.copilot.copilot_cli_short %} to run and register the host 
 
 ### 1. Prepare the host
 
-You need a Linux machine and npm or Homebrew to install the prerelease version of {% data variables.copilot.copilot_cli_short %}. For installation requirements and other installation methods, see [AUTOTITLE](/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli).
+You need a Linux machine and npm or Homebrew to install the prerelease version of {% data variables.copilot.copilot_cli_short %}. During the {% data variables.release-phases.public_preview %}, custom environments require the prerelease version. For installation requirements and other installation methods, see [AUTOTITLE](/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli).
 
 1. On the machine you want to use, prepare the workspace and install the tools and dependencies that your agent sessions need.
 1. Install the prerelease version of {% data variables.copilot.copilot_cli_short %} with npm:
@@ -55,7 +60,7 @@ The host registers as an environment owned by the account you authenticate with.
 1. Start the environment host. Replace `HOST-NAME` with a name that you will recognize in the environment selector.
 
    ```shell
-   copilot --environment-host "HOST-NAME"
+   copilot --host-environment "HOST-NAME"
    ```
 
    The command starts the host and registers the machine under the name you chose. Keep the host running so that clients can connect to it.
@@ -65,7 +70,7 @@ The host registers as an environment owned by the account you authenticate with.
 Connect from a client that supports selecting registered environments.
 
 1. Sign in to the client with the same {% data variables.product.github %} account you used to register the host.
-1. Open **Environments** and select the host by the name you registered.
+1. Before you create a session, open **Environments** and select the host by the name you registered.
 
    The client connects to the running host, where your agent sessions execute.
 
@@ -121,7 +126,7 @@ The feature starts `copilotd` and registers the codespace automatically when the
 Use a client that supports selecting registered environments. The token used to sign in to the client must include the `codespace` scope.
 
 1. Sign in to the client with the {% data variables.product.github %} account that owns the codespace.
-1. Open **Environments** and select the codespace.
+1. Before you create a session, open **Environments** and select the codespace.
 
    If the codespace is stopped, connecting wakes it and starts `copilotd` automatically.
 

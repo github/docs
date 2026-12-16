@@ -458,6 +458,8 @@ export function LinkPreviewPopover() {
         !link.classList.contains('heading-link') &&
         !pathname.startsWith('/public/') &&
         !pathname.startsWith('/assets/') &&
+        // API responses, such as the copy-markdown menu's article body link, aren't articles.
+        !pathname.startsWith('/api/') &&
         // Skip ToolPicker links such as data-tool="vscode".
         !link.dataset.tool &&
         !link.dataset.platform

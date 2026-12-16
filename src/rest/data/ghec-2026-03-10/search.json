@@ -2595,7 +2595,7 @@
                     "type": "object",
                     "properties": {
                       "status": {
-                        "description": "The status of the issue, or `null` if it has none. Issue statuses are in preview and only available to accounts enrolled in the preview.",
+                        "description": "The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change.",
                         "type": [
                           "object",
                           "null"
@@ -3080,6 +3080,14 @@
                           "completed",
                           "percent_completed"
                         ]
+                      },
+                      "parent_issue_url": {
+                        "description": "URL to get the parent issue of this issue, if it is a sub-issue",
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "format": "uri"
                       },
                       "issue_dependencies_summary": {
                         "title": "Issue Dependencies Summary",
@@ -5452,7 +5460,7 @@
                     "type": "object",
                     "properties": {
                       "status": {
-                        "description": "The status of the issue, or `null` if it has none. Issue statuses are in preview and only available to accounts enrolled in the preview.",
+                        "description": "The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change.",
                         "type": [
                           "object",
                           "null"
@@ -5937,6 +5945,14 @@
                           "completed",
                           "percent_completed"
                         ]
+                      },
+                      "parent_issue_url": {
+                        "description": "URL to get the parent issue of this issue, if it is a sub-issue",
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "format": "uri"
                       },
                       "issue_dependencies_summary": {
                         "title": "Issue Dependencies Summary",

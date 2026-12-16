@@ -26,7 +26,7 @@ Access control is available for project sites published from a private or intern
 Privately published sites are available at a different subdomain than publicly published sites. This ensures that your {% data variables.product.prodname_pages %} site is secure from the moment it's published:
 
 * Every subdomain of `*.pages.github.io` is automatically secured with a TLS certificate, and HSTS is enforced so that browsers always serve the page over HTTPS.
-* Each privately published site uses a unique subdomain, so other repositories in your organization cannot publish content on the same origin as the site. This protects your site from [cookie tossing](https://github.blog/2013-04-09-yummy-cookies-across-domains/). This is also why {% data variables.product.prodname_pages %} sites are not hosted on the `github.com` domain.
+* Each privately published site uses a unique subdomain, so other repositories in your organization cannot publish content on the same origin as the site. This protects your site from [cookie tossing](https://blog.github.com/2013-04-09-yummy-cookies-across-domains/). This is also why {% data variables.product.prodname_pages %} sites are not hosted on the `github.com` domain.
 
 You can see your site's unique subdomain in the "Pages" tab of your repository settings. If you're using a static site generator configured to build the site with the repository name as a path, you may need to update the settings for the static site generator when changing the site to private. For more information, see [AUTOTITLE](/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site#configuring-a-subdomain) or the documentation for your static site generator.
 

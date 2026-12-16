@@ -1,7 +1,7 @@
 import fs from 'fs/promises'
 import path from 'path'
 import walk from 'walk-sync'
-import matter from '@gr2m/gray-matter'
+import matter from '@/frame/lib/gray-matter'
 import { isEqual } from 'lodash-es'
 
 import {

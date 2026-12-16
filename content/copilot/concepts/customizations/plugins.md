@@ -111,6 +111,8 @@ The built-in marketplace in {% data variables.product.prodname_vscode %}, {% dat
 
 Adding a marketplace makes its plugins available to browse. It does not install or enable them. A plugin's identifier combines the plugin name with the marketplace name as `PLUGIN-NAME@MARKETPLACE-NAME`. The marketplace name comes from the `name` field in its `marketplace.json` file, not from the repository name.
 
+Organization team maintainers and organization owners can add marketplaces and choose plugins that are enabled by default for direct members of a team. Members of child teams do not inherit these defaults. This is supported in {% data variables.product.prodname_vscode %}, {% data variables.copilot.copilot_cli_short %}, and the {% data variables.copilot.github_copilot_app %}. For setup instructions, see [AUTOTITLE](/copilot/how-tos/administer-copilot/manage-for-organization/configure-plugins-for-organization-teams).
+
 ## What decides whether a plugin is enabled
 
 Plugins can be available, installed, or enabled. Adding a marketplace makes its plugins available to browse. Installing a plugin adds it to a surface, and enabling it makes its components available in sessions on that surface. Shared configuration can set a default or enforce whether a plugin is enabled:
@@ -120,12 +122,13 @@ Plugins can be available, installed, or enabled. Adding a marketplace makes its 
 | Enterprise managed settings | Require or block a plugin across supported surfaces. | No. Managed policy always wins. |
 | Enterprise team managed settings | Add required plugins through `enabledPlugins` in enterprise team files, layered on the enterprise baseline. | No. These entries are managed policy. |
 | Repository defaults | Enable a plugin for everyone who works in a repository. | Yes, where the surface supports a local override. |
+| Organization team defaults | Enable a plugin by default for direct members in supported clients. | Yes, in their client. |
 
-Repository defaults do not make a plugin mandatory. They cannot enable a plugin that managed policy blocks or use a marketplace that policy disallows. Managed settings cannot enable an optional plugin by default. They only require or block plugins.
+Organization team and repository defaults do not make a plugin mandatory. Neither can enable a plugin that managed policy blocks or use a marketplace that policy disallows. Managed settings cannot enable an optional plugin by default. They only require or block plugins.
 
 Enterprise team files add managed `enabledPlugins` entries to the enterprise baseline. Members cannot turn off required plugins. See [AUTOTITLE](/copilot/how-tos/administer-copilot/manage-for-enterprise/use-managed-settings/override-settings-for-teams).
 
-Repository defaults use `.github/copilot/settings.json`. For configuration and surface-specific local overrides, see [AUTOTITLE](/copilot/reference/copilot-cli-reference/cli-config-dir-reference#repository-settings-githubcopilotsettingsjson).
+Repository defaults use `.github/copilot/settings.json`. For the same plugin, repository defaults take precedence over organization team defaults. For configuration and surface-specific local overrides, see [AUTOTITLE](/copilot/reference/copilot-cli-reference/cli-config-dir-reference#repository-settings-githubcopilotsettingsjson).
 
 Enterprise administrators can specify additional marketplaces and plugins that are required or blocked. See [AUTOTITLE](/copilot/how-tos/administer-copilot/manage-for-enterprise/use-managed-settings/manage-plugin-marketplaces-and-plugins).
 

@@ -1,0 +1,119 @@
+name: Mark labeled issues and PRs as triaged on central triage board
+
+# Adding a label to a github/docs issue or PR counts as triage, so the 'triage' label is
+# removed and the item moves to "Triaged by FR" on the Docs central triage board. Skips the automatic
+# 'triage' label and labels added by the item's author, such as issue template labels, so
+# new items stay in triage. Items that aren't on the board are left alone.
+
+on:
+  issues:
+    types: [labeled]
+  pull_request_target:
+    types: [labeled]
+
+permissions:
+  contents: read
+
+jobs:
+  mark-as-triaged:
+    runs-on: ubuntu-latest
+    if: >-
+      github.repository == 'github/docs' &&
+      github.event.label.name != 'triage' &&
+      github.event.sender.login != (github.event.issue.user.login || github.event.pull_request.user.login)
+    permissions:
+      issues: write
+      pull-requests: write
+    # Serialize runs per item so adding several labels at once doesn't race.
+    concurrency:
+      group: mark-as-triaged-${{ github.event.issue.number || github.event.pull_request.number }}
+      cancel-in-progress: false
+    steps:
+      - name: Remove triage label
+        if: github.event.label.name != 'builder persona' && github.event.label.name != 'driver persona'
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const { number } = context.issue
+            const item = context.payload.issue || context.payload.pull_request
+            if (!item.labels.some((label) => label.name === 'triage')) {
+              core.info(`#${number} has no triage label`)
+              return
+            }
+            try {
+              await github.rest.issues.removeLabel({ ...context.repo, issue_number: number, name: 'triage' })
+              core.info(`Removed triage label from #${number}`)
+            } catch (error) {
+              // A concurrent run or a maintainer may have removed it already.
+              if (error.status !== 404) throw error
+              core.info(`triage label was already removed from #${number}`)
+            }
+
+      - name: Set Status to Triaged by FR
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          # Docs central triage board, the same project used by send-to-triage-board.yml.
+          PROJECT_ID: 'PVT_kwDNJr_OAJ4AfQ'
+          TARGET_STATUS: 'Triaged by FR'
+        with:
+          github-token: ${{ secrets.DOCS_BOT_PAT_BASE }}
+          script: |
+            const { PROJECT_ID: projectId, TARGET_STATUS: targetStatus } = process.env
+            const item = context.payload.issue || context.payload.pull_request
+
+            const { node } = await github.graphql(
+              `query($id: ID!) {
+                node(id: $id) {
+                  ... on Issue { projectItems(first: 100) { nodes { ...item } } }
+                  ... on PullRequest { projectItems(first: 100) { nodes { ...item } } }
+                }
+              }
+              fragment item on ProjectV2Item {
+                id
+                project { id }
+                status: fieldValueByName(name: "Status") {
+                  ... on ProjectV2ItemFieldSingleSelectValue { name }
+                }
+              }`,
+              { id: item.node_id },
+            )
+            const projectItem = node.projectItems.nodes.find((n) => n.project.id === projectId)
+            if (!projectItem) {
+              core.info(`${item.html_url} is not on the central triage board`)
+              return
+            }
+            const currentStatus = projectItem.status?.name
+            if (currentStatus === targetStatus) {
+              core.info(`${item.html_url} is already ${targetStatus}`)
+              return
+            }
+
+            const { node: project } = await github.graphql(
+              `query($project: ID!) {
+                node(id: $project) {
+                  ... on ProjectV2 {
+                    field(name: "Status") {
+                      ... on ProjectV2SingleSelectField { id options { id name } }
+                    }
+                  }
+                }
+              }`,
+              { project: projectId },
+            )
+            const field = project.field
+            const option = field?.options.find(({ name }) => name === targetStatus)
+            if (!option) {
+              core.setFailed(`Could not find the Status field or its ${targetStatus} option on the central triage board`)
+              return
+            }
+
+            await github.graphql(
+              `mutation($project: ID!, $item: ID!, $field: ID!, $option: String!) {
+                updateProjectV2ItemFieldValue(input: {
+                  projectId: $project, itemId: $item, fieldId: $field,
+                  value: { singleSelectOptionId: $option }
+                }) { projectV2Item { id } }
+              }`,
+              { project: projectId, item: projectItem.id, field: field.id, option: option.id },
+            )
+            core.info(`Moved ${item.html_url} from ${currentStatus ?? 'no status'} to ${targetStatus}`)

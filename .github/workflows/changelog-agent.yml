@@ -33,6 +33,11 @@ env:
 
 jobs:
   generate-changelog:
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: write
+      id-token: write
     if: >-
       github.repository == 'github/docs-internal' &&
       (
@@ -409,10 +414,32 @@ jobs:
         with:
           node-version-file: node-version-source/package.json
           check-latest: true
+          package-manager-cache: false
+
+      - name: Configure CFS for npm
+        if: steps.check_parent.outputs.has_parent == 'true' && steps.check_existing.outputs.exists == 'false'
+        uses: github/cfs-at-github/npm@8d8590c15c6a1bcdb77a4b980bcdd2c2fa8870f6
+        with:
+          registry: ${{ vars.CFS_NPM_REGISTRY }}
+          tenant-id: ${{ vars.CFS_GITHUBAZURE_TENANT_ID }}
+          reader-client-id: ${{ vars.CFS_GITHUBAZURE_READER_CLIENT_ID }}
 
       - name: Install GitHub Copilot CLI
         if: steps.check_parent.outputs.has_parent == 'true' && steps.check_existing.outputs.exists == 'false'
         run: npm install -g @github/copilot@1.0.71
+
+      # Remove the CFS token before the AI step runs. The action's post step skips a missing directory.
+      - name: Remove CFS credentials
+        if: steps.check_parent.outputs.has_parent == 'true' && steps.check_existing.outputs.exists == 'false'
+        run: |
+          if [ -z "$NPM_CONFIG_USERCONFIG" ]; then
+            echo "NPM_CONFIG_USERCONFIG isn't set, so there are no CFS credentials to remove"
+            exit 1
+          fi
+          rm -rf "$(dirname "$NPM_CONFIG_USERCONFIG")"
+          for name in NPM_CONFIG_CACHE NPM_CONFIG_GLOBALCONFIG NPM_CONFIG_REGISTRY NPM_CONFIG_REPLACE_REGISTRY_HOST NPM_CONFIG_STRICT_SSL NPM_CONFIG_USERCONFIG; do
+            echo "$name=" >> "$GITHUB_ENV"
+          done
 
       - name: Generate changelog draft via Copilot
         if: steps.check_parent.outputs.has_parent == 'true' && steps.check_existing.outputs.exists == 'false'

@@ -4,7 +4,7 @@ import type { CategorizedEvents } from '@/audit-logs/types'
 import type { TitleResolutionContext } from '@/audit-logs/lib/index'
 import { renderContent } from '@/content-render/index'
 import { loadTemplate } from '@/article-api/lib/load-template'
-import matter from '@gr2m/gray-matter'
+import matter from '@/frame/lib/gray-matter'
 
 export class AuditLogsTransformer implements PageTransformer {
   templateName = 'audit-logs-page.template.md'

@@ -103,6 +103,12 @@ After signing in a user, app developers must take additional steps to ensure tha
 
 {% data variables.product.company_short %} strongly encourages you to use user access tokens that expire. If you previously opted out of using user access tokens that expire but want to re-enable this feature, see [AUTOTITLE](/apps/maintaining-github-apps/activating-optional-features-for-github-apps).
 
+{% ifversion new-apps-require-expiring-user-tokens %}
+
+{% data reusables.apps.new-app-user-token-expiration %}
+
+{% endif %}
+
 {% ifversion github-app-offline-access %}
 
 To test and gradually roll out support for expiring tokens, request the `offline_access` scope when you sign in a user. This scope gives you an expiring user access token and a refresh token for an individual authorization, even if your app is configured not to use expiring tokens. To confirm that you received an expiring token, check for the `expires_in` field in the token response.

@@ -44,7 +44,9 @@ When you create an {% data variables.copilot.copilot_automation %}, you define:
 
 You can add {% data variables.copilot.copilot_automations %} to {% data variables.copilot.copilot_automation_groups %} which share context and can suggest improvements to themselves based on outcomes. {% data variables.copilot.copilot_automations_cap %} in a group with the same ownership share persistent storage for artifacts, such as results, decisions, and feedback. These artifacts let {% data variables.copilot.copilot_automations %} use information recorded by other group members and previous runs to evaluate outcomes and propose improvements.
 
-For instructions on creating and managing {% data variables.copilot.copilot_automations %}, see [AUTOTITLE](/copilot/how-tos/use-copilot-agents/cloud-agent/create-automations).
+To reuse an {% data variables.copilot.copilot_automation %} in another repository, you can copy it to a repository or share it with a link.
+
+For instructions on creating, managing, and sharing {% data variables.copilot.copilot_automations %}, see [AUTOTITLE](/copilot/how-tos/use-copilot-agents/cloud-agent/create-automations).
 
 ## Availability and permissions
 
@@ -90,12 +92,14 @@ An {% data variables.copilot.copilot_automation %} runs when one of its triggers
 * **On a schedule**: the {% data variables.copilot.copilot_automation %} runs at a recurring interval—hourly, daily, or weekly.
 * **When an issue is created**: the {% data variables.copilot.copilot_automation %} runs each time an issue is opened in the repository.
 * **When a pull request is opened**: the {% data variables.copilot.copilot_automation %} runs each time a pull request is opened in the repository.
-* **When a pull request is synchronized**: the {% data variables.copilot.copilot_automation %} runs each time new commits are pushed to a pull request in the repository.
+* **When a pull request is synchronized**: the {% data variables.copilot.copilot_automation %} runs each time new commits are pushed to a pull request in the repository.{% ifversion issue-statuses %}
+* **When an issue's status changes**: the {% data variables.copilot.copilot_automation %} can run when an issue's status in the repository changes. Issue statuses are in {% data variables.release-phases.public_preview %}. For more information, see [AUTOTITLE](/issues/tracking-your-work-with-issues/learning-about-issues/about-issue-statuses).{% endif %}
 
 You can optionally configure filters for event-based triggers, for example:
 
 * For when **an issue is created**, add a search query filter.
-* For when **a pull request is opened** and when **a pull request is synchronized**, add a search query filter and a filter for files changed in the pull request.
+* For when **a pull request is opened** and when **a pull request is synchronized**, add a search query filter and a filter for files changed in the pull request.{% ifversion issue-statuses %}
+* For when **an issue's status changes**, choose the statuses that the issue changes to, and add a search query filter.{% endif %}
 
 To reduce the risk of prompt injection, {% data variables.copilot.copilot_automations %} ignore {% data variables.product.github %} events triggered by users who don't have write access to the repository by default. This helps prevent untrusted users from causing {% data variables.product.prodname_copilot_short %} to take action, for example, when an external contributor opens an issue. You can opt in to allowing these events if you need to. For more information, see [Security and safety](#security-and-safety).
 
@@ -112,6 +116,8 @@ You can choose from two kinds of tools:
 * **{% data variables.product.github %} tools**, which let {% data variables.product.prodname_copilot_short %} work with your repository on {% data variables.product.github %}. For example, {% data variables.product.github %} tools let {% data variables.product.prodname_copilot_short %}:
 
   * Upload attachments
+  * Switch to an existing branch or create a new one, so that recurring runs can add changes to the same pull request
+  * Create artifacts on issues and pull requests, so that output is kept alongside the work it relates to
   * Hide and unhide comments and reviews
   * Add and remove reactions
   * Read discussions and their comments, and comment on discussions
@@ -172,6 +178,10 @@ You will see a description of the proposed improvement and the changes to be app
 * **Transparent runs.** The {% data variables.copilot.copilot_cloud_agent %} sessions started by any {% data variables.copilot.copilot_automation %}, personal or shared, are visible to everyone with read access to the repository. Anyone who can see these sessions can see the prompt, the session logs, and any pull requests or other changes {% data variables.product.prodname_copilot_short %} creates.
 
 For more information about how {% data variables.product.github %} mitigates the risks of {% data variables.copilot.copilot_cloud_agent %}, see [AUTOTITLE](/copilot/concepts/agents/cloud-agent/risks-and-mitigations).
+
+## See it in action
+
+To see complete workflows built from several {% data variables.copilot.copilot_automations %}, see [AUTOTITLE](/copilot/tutorials/automate-workflows).
 
 ## Further reading
 

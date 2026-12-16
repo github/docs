@@ -26,8 +26,8 @@ You can use {% data variables.product.prodname_docs %} and {% data variables.pro
 
 To learn about new {% data variables.product.prodname_copilot_short %} features, we recommend monitoring these two locations:
 
-* **Copilot blog updates**: For broader news and updates about {% data variables.product.prodname_copilot_short %}, see the [{% data variables.product.prodname_copilot_short %} blog](https://github.blog/ai-and-ml/github-copilot/).
-* **Changelog**: For announcements about newly released and updated features, follow the [{% data variables.product.prodname_copilot_short %} changelog](https://github.blog/changelog/?label=copilot).
+* **Copilot blog updates**: For broader news and updates about {% data variables.product.prodname_copilot_short %}, see the [{% data variables.product.prodname_copilot_short %} blog](https://blog.github.com/ai-and-ml/github-copilot/).
+* **Changelog**: For announcements about newly released and updated features, follow the [{% data variables.product.prodname_copilot_short %} changelog](https://blog.github.com/changelog/?label=copilot).
 
 {% data variables.product.prodname_copilot_short %}'s capabilities and supporting features fall into four categories:
 
@@ -58,7 +58,7 @@ You can find information about the models available and upcoming models in the f
 
 * **Supported models**: For a complete list of available models and their capabilities, see [AUTOTITLE](/copilot/reference/ai-models/supported-models).
 * **Model comparison**: To compare model capabilities side by side, see [AUTOTITLE](/copilot/reference/ai-models/model-comparison).
-* **Changelog**: Model updates are announced in the [{% data variables.product.prodname_copilot_short %} changelog](https://github.blog/changelog/label/copilot/).
+* **Changelog**: Model updates are announced in the [{% data variables.product.prodname_copilot_short %} changelog](https://blog.github.com/changelog/label/copilot/).
 
 #### Special categories
 

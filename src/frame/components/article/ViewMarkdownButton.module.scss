@@ -13,20 +13,17 @@
 // They stay separate buttons because the label copies in one click and the
 // chevron opens the menu. Each half darkens on hover to show the split.
 .controls {
+  position: relative;
   display: inline-flex;
   align-items: center;
 }
 
 // Shared box for both controls.
 //
-// The label comes from @primer/react-brand Button and the chevron comes from
-// @primer/react ActionMenu.Button, so several rules here make them agree. Where
-// a doubled class or !important appears, it beats a library rule; the specificity
-// that forced it is noted.
-//
-// The doubled classes beat @primer/react ButtonBase rules, which have one-class
-// specificity. Without them the winner depends on stylesheet load order, and a
-// dev hot reload or chunk reorder brings back the chevron's border and radius.
+// The label comes from @primer/react-brand Button and the chevron is a plain
+// button, so several rules here make them agree. Where a doubled class or
+// !important appears, it beats a Brand rule; the specificity that forced it is
+// noted.
 .button.button {
   display: inline-flex;
   align-items: center;
@@ -40,9 +37,6 @@
   font-weight: var(--base-text-weight-medium, 500);
   color: var(--brand-color-text-default, #000);
   border: 0;
-  // @primer/react's ButtonBase leaves a drop shadow on the chevron that the
-  // brand Button does not have, so at rest the two looked subtly different.
-  box-shadow: none !important;
   cursor: pointer;
 }
 
@@ -70,7 +64,7 @@
   }
 
   // One focus ring for both. Brand draws 4px outside, coming within 2px of the
-  // chevron. @primer/react draws 2px inside in a different blue.
+  // chevron.
   &:focus-visible {
     outline: 2px solid var(--brand-color-focus, #0377ff) !important;
     outline-offset: 2px !important;
@@ -101,6 +95,100 @@
     var(--brand-borderRadius-full, 624.9375rem) 0;
   width: 28px;
   padding: 0 4px 0 0;
+}
+
+// Surface, border, and shadow match the UnderlineNav overflow menu. z-index 1
+// lifts the menu over the article below it but keeps it under the sticky
+// secondary bar and site header, at 2 and 3, when the page scrolls.
+.menu {
+  position: absolute;
+  top: calc(100% + var(--base-size-4, 0.25rem));
+  left: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: max-content;
+  min-width: 192px;
+  max-width: calc(100vw - 2rem);
+  padding: var(--base-size-8, 0.5rem);
+  border: var(--brand-borderWidth-thin, 1px) solid
+    var(--brand-color-border-muted, #e4ebe6);
+  border-radius: var(--brand-borderRadius-large, 1rem);
+  background-color: var(--brand-color-canvas-overlay, #ffffff);
+  box-shadow:
+    0 22px 17px #00000005,
+    0 12px 10px #00000008,
+    0 6px 5px #0000000a,
+    0 2px 2px #00000012;
+  font-family: var(--brand-fontStack-sansSerif, "Mona Sans", sans-serif);
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+// Nested under .menu to beat the global a:hover underline.
+.menu .menuItem {
+  display: flex;
+  gap: var(--base-size-8, 0.5rem);
+  align-items: flex-start;
+  width: 100%;
+  padding: var(--base-size-6, 0.375rem) var(--base-size-8, 0.5rem);
+  border: 0;
+  border-radius: var(--brand-borderRadius-medium, 0.5rem);
+  background: transparent;
+  color: var(--brand-color-text-default, #000);
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+
+  @media (hover: hover) {
+    &:hover {
+      background-color: var(--brand-color-canvas-subtle, #f6f8f7);
+    }
+  }
+
+  // Forced colors drop the hover fill, so draw hover as a system-color outline.
+  @media (forced-colors: active) {
+    &:hover {
+      outline: 1px solid Highlight;
+      outline-offset: -1px;
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--brand-color-focus, #0377ff);
+    outline-offset: -2px;
+  }
+}
+
+// The 20px box matches the label line, so icons centre on the first line.
+.menuItemVisual {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  height: var(--base-size-20, 1.25rem);
+  color: var(--brand-color-text-muted, #58635b);
+}
+
+.menuItemText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--base-size-4, 0.25rem);
+}
+
+.menuItemLabel {
+  font-size: var(--brand-text-size-100, 0.875rem);
+  font-weight: var(--brand-text-weight-semibold, 600);
+  line-height: var(--base-size-20, 1.25rem);
+}
+
+.menuItemDescription {
+  color: var(--brand-color-text-muted, #58635b);
+  font-size: 0.75rem;
+  line-height: var(--base-size-16, 1rem);
 }
 
 // The margin sets the gap from the lede. The Lead mb-3 collapses into it, so

@@ -135,7 +135,7 @@ Sessions are saved, so you can come back to work you started earlier—to contin
 
 * **From the sidebar**: recent sessions for your current directory appear as resumable rows (marked ○). Highlight one and press <kbd>Enter</kbd> to open it and start working there again.
 * **From the Sessions tab**: search or browse your complete history, including cloud sessions, and open any of them.
-* **With the session picker**: within a local session, enter `/resume` (or `/continue`) to display a picker listing your saved sessions. Use the arrow keys to navigate to a session, then press <kbd>Enter</kbd> to open it, or `d` to delete it. Press `s` to cycle through different sort orders for the list: **relevance** (how well it matches your current working directory), **last used**, **created**, and **name**.
+* **With the session picker**: within a local session, enter `/resume` (or `/continue`) to display a picker listing your saved sessions. Use the arrow keys to navigate to a session, then press <kbd>Enter</kbd> to open it, or `x` to delete it. Press `s` to cycle through different sort orders for the list: **relevance** (how well it matches your current working directory), **last used**, **created**, and **name**.
 
 You can also pick a session when you start {% data variables.copilot.copilot_cli_short %} from the command line:
 
@@ -167,7 +167,7 @@ Sessions can also run **remotely**. When you delegate a task with [`/delegate`](
 
 ### Stopping a session
 
-To stop the session you are currently working in without deleting it, use the `/exit` slash command. The session is saved and you can resume it later.
+To stop the session you are currently working in without deleting it, use the `/exit` slash command. By default, if the sidebar is open and another live session is available, only the current session closes. Otherwise, the CLI exits. The session is saved and you can resume it later.
 
 Alternatively, you can permanently delete a session from the sidebar by highlighting it and pressing <kbd>x</kbd> twice. {% data reusables.copilot.close-session %}
 
@@ -185,12 +185,12 @@ You can manage sessions with slash commands from inside any session:
 | `/session` | Open the **Sessions** tab. |
 | `/session info` | Show details about the current session. |
 | `/session id` | Show the current session ID and copy it to the clipboard. |
-| `/session files` | List the files changed in this session. |
+| `/session files` | List the files {% data variables.product.prodname_copilot_short %} has saved for this session that are not part of your project, such as notes, diagrams, or task lists. These files are stored in the session's `files` folder, at `~/.copilot/session-state/SESSION-ID/files`. |
 | `/session plan` | Show the current plan. |
 | `/session checkpoints [N]` | Show the session's checkpoints. |
 | `/session cleanup`, `/session prune` | Housekeeping for old or stale session data. |
 | `/session delete [ID]`, `/session delete-all` | Delete a session, or all of them. |
-| `/exit`, `/quit` | Close the current session. If others are open, the nearest remaining one in the sidebar order comes to the foreground. The CLI quits only when you close the last session. |
+| `/exit`, `/quit` | Close the current session or quit the CLI, as described in [Stopping a session](#stopping-a-session). When only the current session closes, the nearest remaining one in the sidebar order comes to the foreground. |
 
 ## Customizing the sidebar
 

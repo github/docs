@@ -1,6 +1,6 @@
 import { addError } from 'markdownlint-rule-helpers'
 import { intersection } from 'lodash-es'
-import matter from '@gr2m/gray-matter'
+import matter from '@/frame/lib/gray-matter'
 
 import { frontmatter, deprecatedProperties } from '@/frame/lib/frontmatter'
 import readFrontmatter from '@/frame/lib/read-frontmatter'

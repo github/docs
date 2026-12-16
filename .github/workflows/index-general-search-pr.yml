@@ -30,6 +30,9 @@ env:
 
 jobs:
   dryRunElasticsearchIndexes:
+    permissions:
+      contents: read
+      id-token: write
     runs-on: ubuntu-latest
     if: github.repository == 'github/docs-internal'
     steps:
@@ -43,10 +46,15 @@ jobs:
           # docs-bot can read the private github/docs-internal-data repository.
           token: ${{ secrets.DOCS_BOT_PAT_BASE }}
           path: docs-internal-data
+          persist-credentials: false
 
       - uses: ./.github/actions/setup-elasticsearch
 
-      - uses: ./.github/actions/node-npm-setup
+      - uses: ./.github/actions/node-npm-setup-cfs
+        with:
+          registry: ${{ vars.CFS_NPM_REGISTRY }}
+          tenant-id: ${{ vars.CFS_GITHUBAZURE_TENANT_ID }}
+          reader-client-id: ${{ vars.CFS_GITHUBAZURE_READER_CLIENT_ID }}
 
       - uses: ./.github/actions/cache-nextjs
 

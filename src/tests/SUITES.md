@@ -70,7 +70,6 @@ These run as their own PR checks rather than through `test.yml`. Each self-docum
 | orphaned-features-check | Detects feature flags no longer referenced. | Changed paths. | **Low**: deterministic; reds = real orphaned features. |
 | orphaned-files-check | Detects orphaned content/asset files. | Changed paths. | **Low**: deterministic; reds = real orphaned files. |
 | validate-asset-images | Validates added/changed asset images (format, size). | Changed image paths. | **Low**: deterministic; reds = real invalid images. |
-| validate-openapi-check | Validates the decorated OpenAPI schema in a Docker container. | Docker build; changed OpenAPI paths. | **Medium**: deterministic logic, but Docker setup adds some infra flake surface. |
 | article-api-docs | Checks the article-api docs stay in sync with the code. | Changed paths. | **Low**: deterministic; reds = docs need updating. |
 | content-linter-rules-docs | Checks content-linter rule docs stay in sync with the rules. | Changed paths. | **Low**: deterministic; reds = rule docs need updating. |
 | triage-unallowed-contributions | Flags PRs that change files forks aren't allowed to change. | pull_request_target; changed paths. | **Low**: deterministic guard; a red is usually a legit gate. |
