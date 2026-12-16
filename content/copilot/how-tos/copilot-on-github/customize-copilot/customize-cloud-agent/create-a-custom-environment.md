@@ -51,12 +51,6 @@ The host registers as an environment owned by the account you authenticate with.
    copilot login
    ```
 
-1. Start {% data variables.copilot.copilot_cli_short %} so that your account settings and feature flags load, then exit the interactive session:
-
-   ```shell
-   copilot
-   ```
-
 1. Start the environment host. Replace `HOST-NAME` with a name that you will recognize in the environment selector.
 
    ```shell
