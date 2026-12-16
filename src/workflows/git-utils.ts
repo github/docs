@@ -1,8 +1,4 @@
-import crypto from 'crypto'
-import fs from 'fs/promises'
-
 import { isRequestError, retryingGithub } from '@/workflows/github'
-import { octoSecondaryRatelimitRetry } from '@/workflows/secondary-ratelimit-retry'
 const github = retryingGithub()
 
 // https://docs.github.com/rest/reference/git#get-a-reference
@@ -147,97 +143,6 @@ export async function createIssueComment(
     return data
   } catch (err) {
     console.log(`error creating a review comment on PR ${pullNumber} in ${owner}/${repo}`)
-    throw err
-  }
-}
-
-export async function getPathsWithMatchingStrings(
-  strArr: string[],
-  org: string,
-  repo: string,
-  { cache = true, forceDownload = false } = {},
-) {
-  const perPage = 100
-  // The search API returns at most 1000 results and fails on later pages.
-  const maxResults = 1000
-  const maxPage = Math.ceil(maxResults / perPage)
-  const paths = new Set()
-
-  for (const str of strArr) {
-    try {
-      // Octokit adds the q= parameter name itself.
-      const q = `${str}+in:file+repo:${org}/${repo}`
-      let currentPage = 1
-      let totalCount = 0
-      let currentCount = 0
-      let pageCount = 0
-
-      do {
-        const data = await searchCode(q, perPage, currentPage, cache, forceDownload)
-        data.items.map((el: { path: string }) => paths.add(el.path))
-        totalCount = data.total_count
-        pageCount = data.items.length
-        currentCount += pageCount
-        currentPage++
-      } while (
-        pageCount > 0 &&
-        currentPage <= maxPage &&
-        currentCount < Math.min(totalCount, maxResults)
-      )
-    } catch (err) {
-      console.log(`error searching for ${str} in ${org}/${repo}`)
-      throw err
-    }
-  }
-
-  return paths
-}
-
-async function searchCode(
-  q: string,
-  perPage: number,
-  currentPage: number,
-  cache = true,
-  forceDownload = false,
-) {
-  const cacheKey = `searchCode-${q}-${perPage}-${currentPage}`
-  const tempFilename = `/tmp/searchCode-${crypto
-    .createHash('md5')
-    .update(cacheKey)
-    .digest('hex')}.json`
-
-  if (!forceDownload && cache) {
-    try {
-      return JSON.parse(await fs.readFile(tempFilename, 'utf8'))
-    } catch (error: unknown) {
-      if (
-        error instanceof Error &&
-        'code' in error &&
-        (error as NodeJS.ErrnoException).code === 'ENOENT'
-      ) {
-        console.log(`Cache miss on ${tempFilename} (${cacheKey})`)
-      } else {
-        throw error
-      }
-    }
-  }
-
-  try {
-    const { data } = await octoSecondaryRatelimitRetry(() =>
-      github.rest.search.code({
-        q,
-        per_page: perPage,
-        page: currentPage,
-      }),
-    )
-    if (cache) {
-      await fs.writeFile(tempFilename, JSON.stringify(data))
-      console.log(`Wrote search results to ${tempFilename}`)
-    }
-
-    return data
-  } catch (err) {
-    console.log(`error searching for ${q} in code`)
     throw err
   }
 }

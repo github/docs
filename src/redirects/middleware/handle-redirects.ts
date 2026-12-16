@@ -21,7 +21,7 @@ import { ExtendedRequest, URLSearchParamsTypes } from '@/types'
 // When getVersionPreference returns vary without redirectTo, append Vary: x-user-version,
 // because the 200 response depends on the cookie.
 // Use append, not set, to keep existing Vary values.
-// src/versions/tests/version-cookie.ts verifies the served header.
+// src/versions/tests/version-cookie.test.ts verifies the served header.
 export default function handleRedirects(req: ExtendedRequest, res: Response, next: NextFunction) {
   if (!req.context) throw new Error('Request not contextualized')
 

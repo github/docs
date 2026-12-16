@@ -41,13 +41,16 @@ jobs:
       contents: read
       deployments: read
       id-token: write
-    # This workflow sees every deployment_status event, but only production successes purge.
-    # Non-production deployments skip this job.
+    # This workflow sees every deployment_status event, but only production-region successes can purge.
+    # Verify both regions deployed the same build before purging, so Fastly cannot refill from a stale region.
+    # An emergency deploy to production alone does not purge, so run this workflow manually after one.
     if: >-
       ${{
         github.repository == 'github/docs-internal' &&
         (github.event_name != 'deployment_status' ||
-         github.event.deployment_status.state == 'success' && github.event.deployment_status.environment == 'production')
+         github.event.deployment_status.state == 'success' &&
+         (github.event.deployment_status.environment == 'production' ||
+          github.event.deployment_status.environment == 'gc-cus-02'))
       }}
     runs-on: ubuntu-latest
     steps:
@@ -71,8 +74,16 @@ jobs:
             exit 1
           fi
 
-      - name: Wait for production to serve this build
+      - name: Confirm both regional deployments succeeded
+        id: regional-deployments
         if: ${{ github.event_name == 'deployment_status' }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HEAD_SHA: ${{ github.event.deployment.sha }}
+        run: npm run check-regional-deployments
+
+      - name: Wait for production to serve this build
+        if: ${{ github.event_name == 'deployment_status' && steps.regional-deployments.outputs.ready == 'true' }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: npm run wait-for-build
@@ -100,7 +111,7 @@ jobs:
 
       - name: Hard-purge changed English content pages
         # Production deploys purge surrogate keys for English pages whose content/ files changed.
-        if: ${{ github.event_name == 'deployment_status' }}
+        if: ${{ github.event_name == 'deployment_status' && steps.regional-deployments.outputs.ready == 'true' }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           HEAD_SHA: ${{ github.event.deployment.sha }}

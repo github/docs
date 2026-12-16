@@ -42,9 +42,9 @@ If your {% data variables.product.prodname_ghe_server %} instance uses a self-si
 
 1. Provision self-hosted runners, at the repository, organization, or enterprise account level. For more information, see [AUTOTITLE](/actions/concepts/runners/self-hosted-runners) and [AUTOTITLE](/actions/how-tos/manage-runners/self-hosted-runners/add-runners).
 
-1. Set up the self-hosted runners with the requirements described above. For example, on a VM running Ubuntu 20.04 you would:
+1. Set up the self-hosted runners with the requirements described above:
    * Install Docker and ensure that the runner users have access to Docker. For more information, see the Docker documentation.
-     * [Install Docker Engine on Ubuntu](https://docs.docker.com/engine/install/ubuntu/)
+     * [Install Docker Engine](https://docs.docker.com/engine/install/)
      * Recommended approach: [Run the Docker daemon as a non-root user (Rootless mode)](https://docs.docker.com/engine/security/rootless/)
      * Alternative approach: [Manage Docker as a non-root user](https://docs.docker.com/engine/install/linux-postinstall/#manage-docker-as-a-non-root-user)
    * Verify that the runners have access to the public internet and can only access the internal networks that {% data variables.product.prodname_dependabot %} needs.

@@ -380,7 +380,7 @@ For more information about the sessions sidebar, see [AUTOTITLE](/copilot/how-to
 | <kbd>Ctrl</kbd>+<kbd>X</kbd> then `h`  | Hide the current-session sidebar. |
 | <kbd>Ctrl</kbd>+<kbd>X</kbd> then `o`  | Open the most recent link from the timeline. |
 | <kbd>Ctrl</kbd>+<kbd>X</kbd> then `v`  | Toggle voice dictation on or off. |
-| <kbd>Ctrl</kbd>+<kbd>X</kbd> then `x`  | Close the current session. |
+| <kbd>Ctrl</kbd>+<kbd>X</kbd> then `x`  | Close the current session. If a feedback or Auto tier recommendation hint is showing, dismiss the hint instead. |
 | <kbd>Ctrl</kbd>+<kbd>Z</kbd>        | Suspend the process to the background (Unix). |
 | <kbd>Shift</kbd>+<kbd>Enter</kbd> or <kbd>Option</kbd>+<kbd>Enter</kbd> (Mac) / <kbd>Alt</kbd>+<kbd>Enter</kbd> (Windows/Linux) | Insert a newline in the input. |
 | <kbd>Shift</kbd>+<kbd>Tab</kbd>     | Cycle between standard, plan, and autopilot mode. |
@@ -748,7 +748,7 @@ Use `/collect-debug-logs [file|gist|share] [PATH]` to gather debug logs for trou
 | `--no-remote`                      | Removed. Use `/remote off` during an interactive session to end its remote connection. |
 | `--no-remote-export`               | Renamed to `--sync-session=off`. |
 | `--output-format=FORMAT`           | FORMAT can be `text` (default) or `json` (outputs JSONL: one JSON object per line). |
-| `-p PROMPT`, `--prompt=PROMPT`     | Execute a prompt programmatically. The CLI exits after completion, with a nonzero status if the run is interrupted or the model returns a completely empty final response. The exit summary includes a `copilot --resume=SESSION-ID` hint for continuing the session. Use `@` followed by a file or directory path in the prompt to include it as context, for example `copilot -p "Explain @src/app.js"`. See [AUTOTITLE](/copilot/how-tos/copilot-cli/automate-copilot-cli/run-cli-programmatically). |
+| `-p PROMPT`, `--prompt=PROMPT`     | Execute a prompt programmatically. The CLI exits after completion, with a nonzero status if the run is interrupted or the model returns a completely empty final response. Interruptions exit with status `130` for <kbd>Ctrl</kbd>+<kbd>C</kbd> and `143` for `SIGTERM`, including during startup. The exit summary includes a `copilot --resume=SESSION-ID` hint for continuing the session. Use `@` followed by a file or directory path in the prompt to include it as context, for example `copilot -p "Explain @src/app.js"`. See [AUTOTITLE](/copilot/how-tos/copilot-cli/automate-copilot-cli/run-cli-programmatically). |
 | `--plan`                           | Start in plan mode. Shorthand for `--mode plan`. Cannot be combined with `--autopilot`. Can be combined with `--mode autopilot` for plan-then-autopilot; any other `--mode` value is rejected. |
 | `--plain-diff`                     | Disable rich diff rendering (syntax highlighting via the diff tool specified by your Git config). |
 | `--plugin-dir=DIRECTORY`           | Load a plugin from a local directory (can be used multiple times). A relative path resolves against the session working directory (the `--resume`, `--worktree`, or `-C` directory), regardless of option order. Agents contributed by a `--plugin-dir` plugin are available in server-mode (`--server`) sessions as well as interactive and `-p` sessions. |
@@ -801,6 +801,13 @@ If a device has a managed policy that could not be read, the CLI fails closed an
 
 When `permissions.disableBypassPermissionsMode` is set to `"disable"`, all of the command line options that allow all permissions (`--allow-all-tools`, `--allow-all-paths`, `--allow-all-urls`, `--allow-all`, `--yolo`) are suppressed at startup and cannot be used to grant elevated permissions. The CLI shows a policy warning when it suppresses these options. The `/permissions allow-all` slash command, and its aliases `/allow-all` and `/yolo`, are also suppressed.
 This setting does not turn off {% data variables.copilot.assisted_permissions %}, which are controlled separately.
+
+Set `permissions.disableBypassPermissionsMode` to `"allow-auto-only"` instead to keep blocking full allow-all while still permitting `/allow-all auto` (an alias for `/permissions assisted`). With {% data variables.copilot.assisted_permissions %}, the CLI still prompts for permission requests and only auto-approves requests that an LLM safety check deems acceptable.
+
+| Value | Effect |
+|-------|--------|
+| `"disable"` | Blocks all allow-all options and commands. |
+| `"allow-auto-only"` | Blocks full allow-all escalation, but permits `/allow-all auto` ({% data variables.copilot.assisted_permissions %}). |
 
 #### What `disable` turns off
 
@@ -902,6 +909,7 @@ The `--available-tools` and `--excluded-tools` options support these values:
 | `ask_user` | Ask the user a question |
 | `glob` | Find files matching patterns |
 | `grep` (or `rg`) | Search for text in files |
+| `run_program` | Run a program that calls other tools. Available only when {% data variables.copilot.copilot_ptc %} is turned on. See [AUTOTITLE](/copilot/concepts/prompting-and-context/programmatic-tool-calling). |
 | `skill` | Invoke custom skills |
 | `web_fetch` | Fetch and parse web content |
 
@@ -1238,7 +1246,9 @@ Your account's {% data variables.product.prodname_copilot_short %} MCP policy al
 | `github-mcp-server` | {% data variables.product.github %} integration, including repository access and code search. | Enabled by default when authentication is available and your account's {% data variables.product.prodname_copilot_short %} MCP policy allows MCP. The exposed tools depend on your configuration. |
 | `WorkIQ` | Hosted MCP server associated with a Microsoft Entra account. | Discovered after you sign in with a Microsoft Entra account. Disabled by default. See [Account-derived WorkIQ](#account-derived-workiq). |
 | `browser-use` | Browser interaction through a bundled plugin. | Available in CLI versions that include the plugin. Disabled by default. Install the browser extension, enable the plugin with `/plugin`, and start a new session. The legacy server name is `github-copilot-browser`. See [AUTOTITLE](/copilot/how-tos/copilot-cli/use-copilot-cli/browser-use). |
-| `computer-use` | Desktop application interaction through a bundled plugin. | Available for local sessions on macOS and Windows. Disabled by default. Enable it with `/computer on`. On macOS, Accessibility and Screen Recording permissions are required. See [AUTOTITLE](/copilot/how-tos/copilot-cli/use-copilot-cli/computer-use). |
+| `computer-use` | Desktop application interaction through a bundled plugin. | Available for local sessions on macOS, Windows, and Linux. Disabled by default. Enable it with `/computer on`. On macOS, Accessibility and Screen Recording permissions are required. See [AUTOTITLE](/copilot/how-tos/copilot-cli/use-copilot-cli/computer-use). |
+
+The `computer-use` server is not available on Alpine Linux (musl libc). On supported Linux desktops, it enables the desktop's accessibility setting and leaves it enabled, and launches applications through XWayland when using Wayland. When run as root on Linux, it starts Chromium browsers without their browser sandbox.
 
 Managed settings can prevent you from enabling a server or its plugin.
 

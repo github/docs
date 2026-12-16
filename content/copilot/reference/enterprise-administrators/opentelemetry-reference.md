@@ -38,6 +38,7 @@ OTel configuration can also be set in {% data variables.product.prodname_vscode_
 | `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT` | `false` | Legacy boolean fallback, used only when the standard content variable is empty or unset. See [Content capture](#content-capture). |
 | `OTEL_LOG_LEVEL` | — | OTel diagnostic log level: `NONE`, `ERROR`, `WARN`, `INFO`, `DEBUG`, `VERBOSE`, `ALL`. |
 | `COPILOT_OTEL_FILE_EXPORTER_PATH` | — | Write all signals to this file as JSON-lines. Setting this automatically enables OTel. |
+| `COPILOT_OTEL_FILE_EXPORTER_MAX_BYTES` | — | Rotate the file to a numbered archive, such as `trace.1.jsonl`, before a batch would exceed this size in bytes. When unset or set to `0`, append to a single file. Archives are never deleted. |
 | `COPILOT_OTEL_SOURCE_NAME` | `github.copilot` | Instrumentation scope name for tracer and meter. |
 | `OTEL_EXPORTER_OTLP_HEADERS` | — | Authentication headers for the OTLP exporter, as comma-separated `key=value` pairs. |
 

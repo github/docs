@@ -82,6 +82,10 @@ prodname_octernship_singular: 'GitHub Octernship'
 prodname_certifications: 'GitHub Certifications'
 prodname_certifications_singular: 'GitHub Certification'
 
+# GitHub Social Impact
+prodname_github_for_nonprofits: 'GitHub for Nonprofits'
+prodname_nonprofit_developer_pack: 'GitHub Nonprofit Developer Pack'
+
 # GitHub Expert Services
 prodname_expert_services: 'GitHub Expert Services'
 
@@ -295,6 +299,7 @@ prodname_global_settings_caps: 'Global settings'
 # Secret scanning
 prodname_secret_scanning: 'secret scanning' # Overall feature name and name for GHES
 prodname_secret_scanning_caps: 'Secret scanning'
+prodname_secret_protection_ai_scan: 'Secret Protection AI Scan'
 
 # Code scanning
 prodname_code_scanning: 'code scanning'

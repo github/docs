@@ -8,6 +8,7 @@ import { useTranslation } from '@/languages/components/useTranslation'
 import { Link } from '@/frame/components/Link'
 import { sendEvent, uuidv4 } from '@/events/components/events'
 import { EventType } from '@/events/types'
+import { sanitizeSearchQuery } from '@/search/lib/sanitize-search-query'
 
 import styles from './SearchResults.module.scss'
 
@@ -117,7 +118,7 @@ function SearchResultHit({
           onClick={() => {
             sendEvent({
               type: EventType.searchResult,
-              search_result_query: Array.isArray(query) ? query[0] : query,
+              search_result_query: sanitizeSearchQuery(Array.isArray(query) ? query[0] : query),
               search_result_index: index,
               search_result_total: totalHits,
               search_result_rank: (totalHits - index) / totalHits,

@@ -77,10 +77,13 @@ function redactLongMixedStrings(query: string): string {
 // Azure secrets use . and ~, so include them to avoid leaving short ends behind.
 function redactShortSecrets(query: string): string {
   return query.replace(/[A-Za-z0-9+/=._~-]{16,}/g, (match) => {
-    // Pattern names rarely mix uppercase with digits, use base64 punctuation, or contain hex runs.
+    // Pattern names rarely mix uppercase and digits, use + / =, or have hex runs or 3+ digits.
     const hasUpperCaseAndNumbers = /[A-Z]/.test(match) && /[0-9]/.test(match)
     const hasBase64Punctuation = /[+/=]/.test(match)
     const hasHexRun = /[0-9a-f]{16,}/.test(match)
-    return hasUpperCaseAndNumbers || hasBase64Punctuation || hasHexRun ? '[SECRET]' : match
+    const hasLowerCaseAndManyNumbers = /[a-z]/.test(match) && match.replace(/\D/g, '').length >= 3
+    return hasUpperCaseAndNumbers || hasBase64Punctuation || hasHexRun || hasLowerCaseAndManyNumbers
+      ? '[SECRET]'
+      : match
   })
 }

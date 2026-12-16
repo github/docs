@@ -9,6 +9,7 @@ import {
 import { getDocsVersion } from '@/versions/lib/all-versions'
 import { REST_DATA_DIR } from '../../lib/index'
 import { deprecated } from '@/versions/lib/enterprise-server-releases'
+import { assertSafePathSegment } from '@/automated-pipelines/lib/assert-safe-path-segment'
 
 type RestVersions = {
   [category: string]: {
@@ -105,12 +106,14 @@ async function getDataFrontmatter(dataDirectory: string): Promise<RestVersions> 
 // For existing files, updateContentDirectory keeps everything but versions.
 // TODOCS defaults apply only to new files, so the content linter blocks
 // merging until a docs reviewer fills them in.
-async function getMarkdownContent(versions: RestVersions): Promise<MarkdownUpdates> {
+export async function getMarkdownContent(versions: RestVersions): Promise<MarkdownUpdates> {
   const markdownUpdates: MarkdownUpdates = {}
 
   for (const [category, subcategoryObject] of Object.entries(versions)) {
+    assertSafePathSegment(category, 'REST category')
     const subcategories = Object.keys(subcategoryObject)
     for (const subcategory of subcategories) {
+      assertSafePathSegment(subcategory, `REST subcategory in ${category}`)
       const filepath = path.join('content/rest', category, `${subcategory}.md`)
       markdownUpdates[filepath] = {
         data: {

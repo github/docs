@@ -25,8 +25,8 @@ You can configure your own model provider in the following clients.
 | Client | More information |
 | --- | --- |
 | {% data variables.product.prodname_vscode_shortname %} | [Add a model from a built in provider](https://code.visualstudio.com/docs/agent-customization/language-models#_add-a-model-from-a-built-in-provider) in the {% data variables.product.prodname_vscode_shortname %} documentation |
-| JetBrains | [Bring your own key (BYOK) support for JetBrains IDEs and Xcode](https://github.blog/changelog/2025-09-11-bring-your-own-key-byok-support-for-jetbrains-ides-and-xcode-in-public-preview/?utm_source=byok-docs-byok-public-preview-changelog&utm_medium=docs&utm_campaign=universe-2026#try-it-out) on {% data variables.product.prodname_blog %} |
-| Xcode | [Bring your own key (BYOK) support for JetBrains IDEs and Xcode](https://github.blog/changelog/2025-09-11-bring-your-own-key-byok-support-for-jetbrains-ides-and-xcode-in-public-preview/#try-it-out) on {% data variables.product.prodname_blog %} |
+| JetBrains | [Bring your own key (BYOK) support for JetBrains IDEs and Xcode](https://blog.github.com/changelog/2025-09-11-bring-your-own-key-byok-support-for-jetbrains-ides-and-xcode-in-public-preview/?utm_source=byok-docs-byok-public-preview-changelog&utm_medium=docs&utm_campaign=universe-2026#try-it-out) on {% data variables.product.prodname_blog %} |
+| Xcode | [Bring your own key (BYOK) support for JetBrains IDEs and Xcode](https://blog.github.com/changelog/2025-09-11-bring-your-own-key-byok-support-for-jetbrains-ides-and-xcode-in-public-preview/#try-it-out) on {% data variables.product.prodname_blog %} |
 | {% data variables.copilot.copilot_cli_short %} | [AUTOTITLE](/copilot/how-tos/copilot-cli/customize-copilot/add-llm-models) |
 | {% data variables.copilot.github_copilot_app %} | [AUTOTITLE](/copilot/how-tos/github-copilot-app/add-llm-models) |
 | {% data variables.copilot.copilot_sdk_short %} | [AUTOTITLE](/copilot/how-tos/copilot-sdk/auth/byok) |
@@ -53,4 +53,4 @@ For most organizations, we recommend enterprise custom models as the default, wi
 * **Enterprise custom models** keep provider keys under central control, so users never handle credentials. Requests are routed through {% data variables.product.github %}, so usage is fully reported in {% data variables.product.prodname_copilot_short %} usage metrics.
 * **BYOK configured by users** fits local or on-device models, air-gapped environments, and experimentation with new providers. Its usage is reported from client telemetry in supported clients only. You can disable it in IDEs with a policy.
 
-To see how each kind is used, see [AUTOTITLE](/copilot/reference/copilot-usage-metrics/copilot-usage-metrics#byok-metrics-fields).
+To see how each kind is used, see [AUTOTITLE](/copilot/reference/copilot-usage-metrics/metrics-api-fields#byok-metrics-fields).

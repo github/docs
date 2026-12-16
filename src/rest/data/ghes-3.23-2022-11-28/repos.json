@@ -14275,6 +14275,11 @@
           "description": "<p>The new name to be given to the repository.</p>"
         },
         {
+          "type": "object",
+          "name": "custom_properties",
+          "description": "<p>Custom property values to set when the transfer does not require approval from the new owner. The keys are custom property names, and the values are the corresponding custom property values.</p>"
+        },
+        {
           "type": "array of integers",
           "name": "team_ids",
           "description": "<p>ID of the team or teams to add to the repository. Teams can only be added to organization-owned repositories.</p>"
@@ -14293,7 +14298,11 @@
                 12,
                 345
               ],
-              "new_name": "octorepo"
+              "new_name": "octorepo",
+              "custom_properties": {
+                "environment": "production",
+                "team": "octoengineering"
+              }
             },
             "parameters": {
               "owner": "OWNER",
@@ -15348,7 +15357,21 @@
       "codeExamples": [
         {
           "request": {
-            "description": "Example",
+            "description": "Example 1: Status Code 202",
+            "acceptHeader": "application/vnd.github.v3+json",
+            "parameters": {
+              "owner": "OWNER",
+              "repo": "REPO"
+            }
+          },
+          "response": {
+            "statusCode": "202",
+            "description": "<p>Accepted. Dependabot alerts are being restored asynchronously.</p>"
+          }
+        },
+        {
+          "request": {
+            "description": "Example 2: Status Code 204",
             "acceptHeader": "application/vnd.github.v3+json",
             "parameters": {
               "owner": "OWNER",
@@ -15362,6 +15385,10 @@
         }
       ],
       "statusCodes": [
+        {
+          "httpStatusCode": "202",
+          "description": "<p>Accepted. Dependabot alerts are being restored asynchronously.</p>"
+        },
         {
           "httpStatusCode": "204",
           "description": "<p>No Content</p>"
@@ -26358,6 +26385,9 @@
         "permissions": [
           {
             "\"Contents\" repository permissions": "write"
+          },
+          {
+            "\"Rulesets\" repository permissions": "read"
           }
         ]
       }
@@ -26682,6 +26712,9 @@
         "permissions": [
           {
             "\"Contents\" repository permissions": "write"
+          },
+          {
+            "\"Rulesets\" repository permissions": "read"
           }
         ]
       }
@@ -35654,6 +35687,9 @@
         "permissions": [
           {
             "\"Administration\" repository permissions": "read"
+          },
+          {
+            "\"Rulesets\" repository permissions": "read"
           }
         ]
       }
@@ -35911,6 +35947,9 @@
         "permissions": [
           {
             "\"Administration\" repository permissions": "read"
+          },
+          {
+            "\"Rulesets\" repository permissions": "read"
           }
         ]
       }
@@ -39061,6 +39100,9 @@
         "permissions": [
           {
             "\"Metadata\" repository permissions": "read"
+          },
+          {
+            "\"Rulesets\" repository permissions": "read"
           }
         ],
         "allowsPublicRead": true
@@ -43114,6 +43156,9 @@
         "permissions": [
           {
             "\"Metadata\" repository permissions": "read"
+          },
+          {
+            "\"Rulesets\" repository permissions": "read"
           }
         ],
         "allowsPublicRead": true

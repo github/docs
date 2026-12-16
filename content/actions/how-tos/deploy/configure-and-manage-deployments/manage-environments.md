@@ -80,12 +80,12 @@ contentType: how-tos
 
    1. Click **Add rule**.
 1. Optionally, add environment secrets. These secrets are only available to workflow jobs that use the environment. Additionally, workflow jobs that use this environment can only access these secrets after any configured rules (for example, required reviewers) pass. For more information, see [AUTOTITLE](/actions/reference/workflows-and-actions/deployments-and-environments#environment-secrets).
-   1. Under **Environment secrets**, click **Add Secret**.
+   1. Under **Environment secrets**, click **Add environment secret**.
    1. Enter the secret name.
    1. Enter the secret value.
    1. Click **Add secret**.
 1. Optionally, add environment variables. These variables are only available to workflow jobs that use the environment, and are only accessible using the [`vars`](/actions/reference/workflows-and-actions/contexts#vars-context) context. For more information, see [AUTOTITLE](/actions/reference/workflows-and-actions/deployments-and-environments#environment-variables).
-   1. Under **Environment variables**, click **Add Variable**.
+   1. Under **Environment variables**, click **Add environment variable**.
    1. Enter the variable name.
    1. Enter the variable value.
    1. Click **Add variable**.

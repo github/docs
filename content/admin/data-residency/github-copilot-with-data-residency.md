@@ -56,8 +56,6 @@ The models available for {% data variables.product.prodname_copilot_short %} var
 ### European Union
 
 * {% data variables.copilot.gpt_4o_mini %}
-* {% data variables.copilot.gpt_41 %}
-* {% data variables.copilot.gpt_52 %}
 * {% data variables.copilot.gpt_53_codex %}
 * {% data variables.copilot.gpt_54_nano %}
 * {% data variables.copilot.gpt_56_luna %}
@@ -68,12 +66,11 @@ The models available for {% data variables.product.prodname_copilot_short %} var
 * {% data variables.copilot.gpt_61_sol %}
 * {% data variables.copilot.gpt_62_astra %}
 * {% data variables.copilot.gpt_62_sol %}
-* {% data variables.copilot.claude_haiku_45 %}
+* {% data variables.copilot.gpt_63_astra %}
 * {% data variables.copilot.claude_haiku_55 %}
 * {% data variables.copilot.claude_opus_55 %}
 * {% data variables.copilot.claude_sonnet_5 %}
 * {% data variables.copilot.claude_sonnet_55 %}
-* {% data variables.copilot.gemini_4_argon %}
 * {% data variables.copilot.gemini_4_carbon %}
 * {% data variables.copilot.gemini_4_hydrogen %}
 * {% data variables.copilot.gemini_4_neon %}

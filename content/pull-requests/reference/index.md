@@ -17,6 +17,7 @@ children:
   - /use-other-tools-with-stacked-pull-requests
   - /using-query-parameters-to-create-a-pull-request
   - /pull-request-reviews
+  - /pull-request-artifacts
   - /status-checks
   - /pull-request-merges
   - /merge-conflicts

@@ -15,6 +15,7 @@ export default async function createTree(
   originalPath: string,
   rootPath?: string,
   previousTree?: UnversionedTree,
+  ancestors: string[] = [],
 ): Promise<UnversionedTree | undefined> {
   const basePath = rootPath || originalPath
 
@@ -57,6 +58,18 @@ export default async function createTree(
 
   const relativePath = filepath.replace(`${basePath}/`, '')
 
+  // A page listed under its own descendants would recurse forever and exhaust memory.
+  const resolvedFilepath = path.resolve(filepath)
+  if (ancestors.includes(resolvedFilepath)) {
+    const loop = [...ancestors.slice(ancestors.indexOf(resolvedFilepath)), resolvedFilepath]
+      .map((ancestor) => path.relative(path.resolve(basePath), ancestor))
+      .join(' -> ')
+    throw new Error(
+      `Cycle in 'children' frontmatter: ${relativePath} appears among its own descendants (${loop}). ` +
+        `Remove the 'children' entry that points back to it.`,
+    )
+  }
+
   // Reuse the previous tree when mtime is unchanged because disk reads are slow.
   let page: Page
   if (previousTree && previousTree.page.mtime === mtime) {
@@ -95,6 +108,7 @@ export default async function createTree(
         previousChildPages.set(child, previousTree.childPages[i])
       }
     }
+    const childAncestors = [...ancestors, resolvedFilepath]
     const subTrees = await Promise.all(
       declaredChildren.map(async (child: string) => {
         const childPreviousTree = previousChildPages.get(child)
@@ -119,7 +133,7 @@ export default async function createTree(
           childPath = path.posix.join(originalPath, child)
         }
 
-        const subTree = await createTree(childPath, basePath, childPreviousTree)
+        const subTree = await createTree(childPath, basePath, childPreviousTree, childAncestors)
         if (subTree && child.startsWith('/content/')) {
           // Cross-product children stay out of the sidebar.
           subTree.crossProductChild = true

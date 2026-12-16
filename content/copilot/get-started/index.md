@@ -14,6 +14,7 @@ children:
   - /sdk-quickstart
   - /plans
   - /whats-changing-with-github-enterprise-and-copilot
+  - /whats-changing-with-copilot-in-the-cloud
   - /best-practices
   - /enterprise-ai-governance
 redirect_from:

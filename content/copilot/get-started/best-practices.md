@@ -86,4 +86,4 @@ There are several adjustments you can make to steer {% data variables.product.pr
 
 ## Stay up-to-date on {% data variables.product.prodname_copilot_short %}'s features
 
-New features are regularly added to {% data variables.product.prodname_copilot_short %} to create new abilities, build on existing features, and improve the user experience. To stay up-to-date with {% data variables.product.prodname_copilot_short %}'s features, see the [changelog](https://github.blog/changelog/label/copilot/).
+New features are regularly added to {% data variables.product.prodname_copilot_short %} to create new abilities, build on existing features, and improve the user experience. To stay up-to-date with {% data variables.product.prodname_copilot_short %}'s features, see the [changelog](https://blog.github.com/changelog/label/copilot/).

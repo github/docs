@@ -29,7 +29,6 @@ import llmsTxt from './llms-txt'
 import healthcheck from './healthcheck'
 import manifestJson from './manifest-json'
 import buildInfo from './build-info'
-import reqHeaders from './req-headers'
 import archivedEnterpriseVersions, {
   archivedBuildManifestStub,
 } from '@/archives/middleware/archived-enterprise-versions'
@@ -205,7 +204,6 @@ export default function index(app: Express) {
   app.use('/api', api)
   app.use('/llms.txt', llmsTxt)
   app.get('/_build', buildInfo)
-  app.get('/_req-headers', reqHeaders)
   app.use(asyncMiddleware(manifestJson))
 
   // After req.language exists, remaining endpoints get language keys; /api keeps its own.

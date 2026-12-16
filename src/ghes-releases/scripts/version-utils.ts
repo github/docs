@@ -47,9 +47,16 @@ export function isAllVersions(versions: FrontmatterVersions) {
   return false
 }
 
+// The content linter looks up features once per Liquid tag, and each read parses every feature file.
+const featureDataCache = new Map<string, FeatureData>()
+
 export function getFeatureVersionsObject(feature: string) {
   const featureDataDir = process.env.ROOT ? `${process.env.ROOT}/data/features` : 'data/features'
-  const featureData = getDataDirectory(featureDataDir) as FeatureData
+  let featureData = featureDataCache.get(featureDataDir)
+  if (!featureData) {
+    featureData = getDataDirectory(featureDataDir) as FeatureData
+    featureDataCache.set(featureDataDir, featureData)
+  }
   const featureValue = featureData[feature]
   if (!featureValue) return {}
   return featureData[feature].versions

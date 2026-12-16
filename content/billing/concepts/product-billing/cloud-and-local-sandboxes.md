@@ -83,7 +83,7 @@ When you create a budget for cloud sandboxes, you can choose between two budget 
 If you enable **Stop usage when budget limit is reached**, additional cloud sandbox usage is blocked once the budget reaches 100%, and a banner notifies users in the affected scope.
 
 > [!NOTE]
-> Cloud sandboxes for {% data variables.product.prodname_copilot %} are not part of the "Bundled AI credits" budget type. Bundled AI credits budgets apply only to SKUs that consume AI credits (such as {% data variables.product.prodname_copilot %} AI credits, cloud agent AI credits, and {% data variables.product.prodname_spark %} AI credits). To control cloud sandbox spending, use a product-level or SKU-level budget.
+> Cloud sandboxes for {% data variables.product.prodname_copilot %} aren't covered by an {% data variables.billing.ai_credits_budget %}. This budget type applies only to SKUs that consume {% data variables.product.prodname_ai_credits_short %} (such as {% data variables.product.prodname_copilot %} {% data variables.product.prodname_ai_credits_short %}, cloud agent {% data variables.product.prodname_ai_credits_short %}, and {% data variables.product.prodname_spark %} {% data variables.product.prodname_ai_credits_short %}). To control cloud sandbox spending, use a product-level or SKU-level budget.
 
 ## Viewing your cloud sandbox usage
 

@@ -110,4 +110,4 @@ Repository transfers can limit the history available in the repository's current
 
 For custom analysis, use the existing daily repository reports from the {% data variables.product.prodname_copilot_short %} usage metrics API. Sum addressed and evaluated counts across the relevant days before dividing to calculate a rate. Do not average daily rates or infer exact counts from rounded dashboard percentages.
 
-The `copilot_code_review` object contains comment outcome counts and breakdowns. Pull request coverage uses `pull_requests.total_merged` and `pull_requests.total_merged_reviewed_by_copilot`. For canonical field definitions, inclusion rules, and links to the report endpoints, see [AUTOTITLE](/copilot/reference/copilot-usage-metrics/copilot-usage-metrics#repository-level-fields).
+The `copilot_code_review` object contains comment outcome counts and breakdowns. Pull request coverage uses `pull_requests.total_merged` and `pull_requests.total_merged_reviewed_by_copilot`. For canonical field definitions, inclusion rules, and links to the report endpoints, see [AUTOTITLE](/copilot/reference/copilot-usage-metrics/metrics-api-fields#repository-level-fields).

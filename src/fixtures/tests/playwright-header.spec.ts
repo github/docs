@@ -1311,6 +1311,78 @@ test.describe('Brand header', () => {
       .toBe('ja')
   })
 
+  for (const { dropdown, url, cookieName, cookieValue } of [
+    {
+      dropdown: PLAN_DROPDOWN,
+      url: '/en/enterprise-cloud@latest/get-started/foo/bar',
+      cookieName: USER_VERSION_COOKIE_NAME,
+      cookieValue: 'enterprise-cloud@latest',
+    },
+    {
+      dropdown: LANGUAGE_DROPDOWN,
+      url: '/ja/get-started/foo/bar',
+      cookieName: USER_LANGUAGE_COOKIE_NAME,
+      cookieValue: 'ja',
+    },
+  ]) {
+    for (const key of ['Enter', 'Space']) {
+      test(`the ${dropdown.name} dropdown opens and selects once with ${key}`, async ({
+        page,
+        context,
+      }) => {
+        await page.setViewportSize({ width: 1440, height: 800 })
+        await page.goto(ARTICLE)
+        await turnOffExperimentsInPage(page)
+
+        const picker = page.getByTestId('desktop-header').getByTestId(dropdown.pickerTestId)
+        const trigger = picker.getByTestId(dropdown.triggerTestId)
+        await trigger.focus()
+        await page.keyboard.press(key)
+        await expect(trigger).toHaveAttribute('aria-expanded', 'true')
+
+        const menu = picker.getByRole('menu')
+        await expect(
+          menu.getByRole('menuitemradio', { name: dropdown.selectedRow, exact: true }),
+        ).toBeFocused()
+        await page.keyboard.press('ArrowDown')
+        const option = menu.getByRole('menuitemradio', {
+          name: dropdown.unselectedRow,
+          exact: true,
+        })
+        await expect(option).toBeFocused()
+
+        // Brand's overlay also selects on Enter, so count what reaches it to catch double selection.
+        await menu.evaluate((element) => {
+          element.addEventListener('keydown', (event) => {
+            if (event instanceof KeyboardEvent && (event.key === 'Enter' || event.key === ' ')) {
+              document.body.dataset.menuKeydowns = String(
+                Number(document.body.dataset.menuKeydowns || 0) + 1,
+              )
+            }
+          })
+          element.addEventListener('click', () => {
+            document.body.dataset.menuClicks = String(
+              Number(document.body.dataset.menuClicks || 0) + 1,
+            )
+          })
+        })
+
+        await page.keyboard.press(key)
+
+        await expect(menu).toHaveCount(0)
+        await expect(page).toHaveURL(url)
+        await expect(page.locator('body')).toHaveAttribute('data-menu-clicks', '1')
+        await expect(page.locator('body')).not.toHaveAttribute('data-menu-keydowns')
+        await expect
+          .poll(
+            async () =>
+              (await context.cookies()).find((cookie) => cookie.name === cookieName)?.value,
+          )
+          .toBe(cookieValue)
+      })
+    }
+  }
+
   for (const linkName of ['Github Home', 'Docs home']) {
     test(`${linkName} preserves the locale and version with client-side navigation`, async ({
       page,

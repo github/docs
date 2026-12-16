@@ -235,7 +235,7 @@ For configuration options and exported telemetry data, see [AUTOTITLE](/copilot/
 
 You can resume a paused run or one that stopped at a limit when it is listed as resumable. The workflow can reuse saved results from completed steps and subagents, rather than starting a new run. Work that was not saved may need to run again.
 
-When resuming a run that reached a limit, set a higher total for that limit. Usage before the run stopped still counts toward the new total.
+When resuming a run that reached a limit, set the new total above both the previous limit and the amount already used.
 
 Canceled runs cannot be resumed.
 

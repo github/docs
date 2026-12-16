@@ -119,9 +119,9 @@ For {% data variables.copilot.copilot_cli_short %} specifically, you can manage 
 
 ### Deleting session data
 
-You can delete local session data from your machine and from your synced session history on {% data variables.product.prodname_dotcom_the_website %}.
+You can delete session data stored locally on your machine. You can also delete sessions that have been synced to your {% data variables.product.github %} account. You can do this in {% data variables.copilot.copilot_cli_short %} or on {% data variables.product.prodname_dotcom_the_website %}.
 
-Deleting a session with the `/session` slash commands removes it from your local session list and from the session store. For a synced session, `/session delete` also asks whether you want to delete the synced copy.
+Deleting a session with the `/session` slash command, in {% data variables.copilot.copilot_cli_short %}, removes it from your local session list and from the session store. For a synced session, `/session delete` also offers **Delete local only**, which keeps the synced copy in your account, or **Delete local and synced data**, which deletes both copies.
 
 Deleting session directories manually from `~/.copilot/session-state/` does not remove the sessions from the session store, so they can still appear in session-history queries and `/chronicle` results.
 

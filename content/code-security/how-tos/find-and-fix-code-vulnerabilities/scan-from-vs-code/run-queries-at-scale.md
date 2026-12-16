@@ -120,7 +120,7 @@ You can export your results for further analysis or to discuss them with collabo
 
 1. In the "Variant Analysis Repositories" view, click the "Add list" icon.
 
-    ![Screenshot of the "Variant Analysis Results" view. The "add-list" icon is highlighted in dark orange.](/assets/images/help/security/codeql-for-vs-code-add-list.png)
+    ![Screenshot of the "Variant Analysis Repositories" view. The "add-list" icon is highlighted in dark orange.](/assets/images/help/security/codeql-for-vs-code-add-list.png)
 
 1. Type a name for the new list and press **Enter**.
 

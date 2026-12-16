@@ -25,7 +25,7 @@ src/journeys/
 ├── middleware/
 │   └── journey-track.ts        # Express middleware that attaches journey data to requests
 └── tests/
-    └── journey-path-resolver.ts # Unit tests for journey resolution logic
+    └── journey-path-resolver.test.ts # Unit tests for journey resolution logic
 ```
 
 

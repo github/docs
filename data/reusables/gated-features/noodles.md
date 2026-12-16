@@ -1,0 +1,1 @@
+{% data variables.noodles.noodles %} is available to invited participants on {% data variables.product.github %}. To use {% data variables.product.prodname_copilot %} features, you need a paid {% data variables.product.prodname_copilot_short %} plan.

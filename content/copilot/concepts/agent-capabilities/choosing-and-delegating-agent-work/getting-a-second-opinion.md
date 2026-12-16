@@ -28,11 +28,11 @@ The rubber duck agent applies a similar idea to {% data variables.product.prodna
 
 ## Second opinion from another model
 
-A key design feature of the rubber duck agent is that it deliberately runs on a **different AI model from the one driving your session**. {% data variables.product.prodname_copilot_short %} picks a critic model that contrasts with the current session model. For example, if you have chosen to use a Claude model for your session, the rubber duck agent may use a GPT model as the critic. {% data variables.product.prodname_copilot_short %} only uses the rubber duck agent if a suitable model is available to provide a useful critique.
+By default, the rubber duck agent runs on a **different AI model from the one driving your session**. {% data variables.product.prodname_copilot_short %} picks a critic model that contrasts with the current session model. For example, if you have chosen to use a Claude model for your session, the rubber duck agent may use a GPT model as the critic. With this default, {% data variables.product.prodname_copilot_short %} only uses the rubber duck agent if a suitable complementary model is available.
 
 The benefit of using a different model is that the critic is less likely to share the same blind spots, biases, or failure modes as the model that produced the work. You effectively get two independent perspectives on the same problem.
 
-The appropriate critic model is selected automatically each time the rubber duck agent is invoked, based on your current session model. If you switch models during a session, the next invocation of the rubber duck agent picks the appropriate critic for the new session model.
+With the default model setting, the critic is selected each time the rubber duck agent is invoked, based on your current session model. If you switch models during a session, the next invocation picks a critic for the new session model. In {% data variables.copilot.copilot_cli_short %}, you can change which model the critic uses. Enter `/subagents`, select `rubber-duck`, then select **Model**. Choose **Inherit session model** to make the critic always use the same model as your session. You lose the benefit of a second perspective. However, the rubber duck agent is then available even when no suitable complementary model exists. Or choose **Specific model** to always use a model that you pick, whatever your session model is.
 
 ## What the rubber duck agent does
 
@@ -108,9 +108,9 @@ When {% data variables.product.prodname_copilot_short %} consults the rubber duc
 * **Catches issues early.** Most non-trivial tasks that fail have problems that a critique could have caught at the planning stage. Getting feedback before code is written is preferable to fixing problems later in the process.
 
   > [!NOTE]
-  > Consulting the rubber duck agent runs an additional reasoning pass on a separate model, so it adds some latency and involves additional model usage. The upside is that spending a little more time and resources up front can save you time and model usage overall by catching issues early and by reducing the number of failed attempts to complete a task.
+  > Consulting the rubber duck agent runs an additional reasoning pass, so it adds some latency and involves additional model usage. The upside is that spending a little more time and resources up front can save you time and model usage overall by catching issues early and by reducing the number of failed attempts to complete a task.
 
-* **Reduces single-model blind spots.** Because the agent uses a model from a different family, it brings a genuinely different perspective rather than re-running the same reasoning that produced the original work.
+* **Reduces single-model blind spots.** With the default model setting, the agent uses a model from a different family to get a different perspective on the original work.
 * **Improves quality of complex changes.** Architectural decisions, multi-file changes, and unfamiliar codebases all benefit from a second opinion before {% data variables.product.prodname_copilot_short %} commits to an approach.
 * **Stays out of the way for simple tasks.** {% data variables.product.prodname_copilot_short %} only consults the rubber duck agent when the work is non-trivial, so it doesn't slow down quick edits and obvious fixes.
 

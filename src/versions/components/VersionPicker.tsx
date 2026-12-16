@@ -1,25 +1,23 @@
 import { useRouter } from 'next/router'
-import { useId, useState } from 'react'
+import { useId } from 'react'
 import type { KeyboardEvent } from 'react'
-import { ActionMenu, ActionList } from '@primer/react'
 import { ActionMenu as BrandActionMenu } from '@primer/react-brand'
 import { ArrowRightIcon, DotFillIcon, InfoIcon, TriangleDownIcon } from '@primer/octicons-react'
 import cx from 'clsx'
 
 import Cookies from '@/frame/components/lib/cookies'
+import { onActionMenuItemKeyDownCapture } from '@/frame/components/lib/action-menu'
 import { USER_VERSION_COOKIE_NAME } from '@/frame/lib/constants'
 import { useMainContext } from '@/frame/components/context/MainContext'
 import { ActionMenuTrigger } from '@/frame/components/page-header/ActionMenuTrigger'
 import { DEFAULT_VERSION, useVersion } from '@/versions/components/useVersion'
 import { useTranslation } from '@/languages/components/useTranslation'
 
-import styles from './VersionPicker.module.scss'
-// The header variant shares HeaderPicker.module.scss with the language picker,
+// The picker shares HeaderPicker.module.scss with the language picker,
 // so the two dropdowns stay in sync.
 import headerStyles from '@/frame/components/page-header/HeaderPicker.module.scss'
 
 type Props = {
-  variant?: 'default' | 'header'
   onNavigate?: () => void
 }
 
@@ -63,6 +61,7 @@ const PlanMenuItem = ({ item, handler, type }: PlanMenuItemProps) => {
       type={isExtra ? 'none' : type}
       value={item.value}
       selected={item.selected}
+      onKeyDownCapture={onActionMenuItemKeyDownCapture}
       className={cx(
         headerStyles.headerMenuItem,
         item.selected && headerStyles.headerMenuItemSelected,
@@ -92,13 +91,11 @@ const PlanMenuSeparator = () => <li role="separator" className={headerStyles.hea
 // omits hasNumberedReleases. The label says "version" for Enterprise Server because
 // versionTitle includes the numbered release; a "plan" label would make screen
 // readers announce "Select your plan: Enterprise Server 3.19".
-export const VersionPicker = ({ variant = 'default', onNavigate }: Props) => {
+export const VersionPicker = ({ onNavigate }: Props) => {
   const router = useRouter()
   const { currentVersion } = useVersion()
   const mainContext = useMainContext()
-  const [open, setOpen] = useState(false)
   const pickerId = useId()
-  const isHeader = variant === 'header'
   // React rendering only starts after MainContext adds page.
   const page = mainContext.page!
   const { allVersions, enterpriseServerVersions } = mainContext
@@ -190,7 +187,6 @@ export const VersionPicker = ({ variant = 'default', onNavigate }: Props) => {
         console.warn('Unable to set preferred version cookie', err)
       }
     }
-    setOpen(false)
     // Set the cookie before navigation so the next page can read the preference.
     if (item.href) {
       onNavigate?.()
@@ -198,118 +194,70 @@ export const VersionPicker = ({ variant = 'default', onNavigate }: Props) => {
     }
   }
 
-  if (isHeader) {
-    // Keep the separator from the default picker, but not where Brand focuses or wraps rows.
-    const headerLinks = allLinks.filter(
-      (item, index) => !item.divider || (index > 0 && index < allLinks.length - 1),
-    )
+  // Keep the separator off the first and last rows, where Brand focuses and wraps.
+  const menuLinks = allLinks.filter(
+    (item, index) => !item.divider || (index > 0 && index < allLinks.length - 1),
+  )
 
-    // Route extra rows through handleVersionSelect so they stay client-side.
-    const handleHeaderSelect = (value: string) => {
-      const item = headerLinks.find((link) => link.value === value)
-      if (item) {
-        handleVersionSelect(item)
-      }
+  // Route extra rows through handleVersionSelect so they stay client-side.
+  const handleMenuSelect = (value: string) => {
+    const item = menuLinks.find((link) => link.value === value)
+    if (item) {
+      handleVersionSelect(item)
     }
+  }
 
-    const handleEscapeCapture = (event: KeyboardEvent<HTMLDivElement>) => {
-      if (event.key !== 'Escape') return
+  const handleEscapeCapture = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key !== 'Escape') return
 
-      const trigger = event.currentTarget.querySelector<HTMLButtonElement>(
-        `[data-testid="${HEADER_TRIGGER_TESTID}"]`,
-      )
-      if (trigger?.getAttribute('aria-expanded') !== 'true') return
-
-      // Stop Escape in capture so SubdomainNavBar's document listener leaves the narrow menu open.
-      event.preventDefault()
-      event.stopPropagation()
-      // Brand has no controlled open prop, so click its focused trigger to close it.
-      trigger.focus()
-      trigger.click()
-    }
-
-    return (
-      <div
-        data-testid="version-picker"
-        className={headerStyles.headerPicker}
-        onKeyDownCapture={handleEscapeCapture}
-      >
-        <span className={headerStyles.headerLabel} id={`${pickerId}-label`}>
-          {pickerLabel}
-        </span>
-        <BrandActionMenu
-          size="small"
-          selectionVariant="single"
-          menuAlignment="start"
-          onSelect={handleHeaderSelect}
-        >
-          <ActionMenuTrigger
-            data-testid={HEADER_TRIGGER_TESTID}
-            className={cx(headerStyles.headerButton, headerStyles.headerPillButton)}
-            aria-labelledby={`${pickerId}-label ${pickerId}-value`}
-            trailingVisual={<TriangleDownIcon size={16} />}
-          >
-            <span className={headerStyles.headerValue} id={`${pickerId}-value`} data-testid="field">
-              {selectedOption?.text || t('version_picker_default_text')}
-            </span>
-          </ActionMenuTrigger>
-          <BrandActionMenu.Overlay aria-label={pickerLabel}>
-            {headerLinks.map((item) =>
-              item.divider ? (
-                <PlanMenuSeparator key={item.value} />
-              ) : (
-                <PlanMenuItem key={item.value} item={item} />
-              ),
-            )}
-          </BrandActionMenu.Overlay>
-        </BrandActionMenu>
-      </div>
+    const trigger = event.currentTarget.querySelector<HTMLButtonElement>(
+      `[data-testid="${HEADER_TRIGGER_TESTID}"]`,
     )
+    if (trigger?.getAttribute('aria-expanded') !== 'true') return
+
+    // Stop Escape in capture so SubdomainNavBar's document listener leaves the narrow menu open.
+    event.preventDefault()
+    event.stopPropagation()
+    // Brand has no controlled open prop, so click its focused trigger to close it.
+    trigger.focus()
+    trigger.click()
   }
 
   return (
-    <div data-testid="version-picker">
-      <ActionMenu open={open} onOpenChange={setOpen}>
-        <ActionMenu.Button
-          variant="invisible"
-          className="color-fg-default width-full p-1 pl-2 pr-2"
+    <div
+      data-testid="version-picker"
+      className={headerStyles.headerPicker}
+      onKeyDownCapture={handleEscapeCapture}
+    >
+      <span className={headerStyles.headerLabel} id={`${pickerId}-label`}>
+        {pickerLabel}
+      </span>
+      <BrandActionMenu
+        size="small"
+        selectionVariant="single"
+        menuAlignment="start"
+        onSelect={handleMenuSelect}
+      >
+        <ActionMenuTrigger
+          data-testid={HEADER_TRIGGER_TESTID}
+          className={cx(headerStyles.headerButton, headerStyles.headerPillButton)}
+          aria-labelledby={`${pickerId}-label ${pickerId}-value`}
+          trailingVisual={<TriangleDownIcon size={16} />}
         >
-          <span className={styles.pickerLabel}>{'Version: '}</span>
-          <span className="f5 color-fg-muted text-normal" data-testid="field">
+          <span className={headerStyles.headerValue} id={`${pickerId}-value`} data-testid="field">
             {selectedOption?.text || t('version_picker_default_text')}
           </span>
-        </ActionMenu.Button>
-        <ActionMenu.Overlay width="auto" align="end">
-          <ActionList selectionVariant="single" role="menu">
-            {allLinks.map((item, i) =>
-              item.divider ? (
-                <ActionList.Divider key={`divider${i}`} />
-              ) : (
-                <ActionList.Item
-                  key={item.text}
-                  active={item.selected}
-                  onSelect={(e) => {
-                    e.preventDefault()
-                    handleVersionSelect(item)
-                  }}
-                  className={cx((item.extra?.arrow || item.extra?.info) && styles.extrasDisplay)}
-                  role={item.extra?.arrow || item.extra?.info ? 'menuitem' : 'menuitemradio'}
-                >
-                  <div data-testid="version-picker-item" className={styles.itemsWidth}>
-                    {item.text}
-                    {item.extra?.arrow && (
-                      <ArrowRightIcon verticalAlign="middle" size={15} className="ml-1" />
-                    )}
-                    {item.extra?.info && (
-                      <InfoIcon verticalAlign="middle" size={15} className="ml-1" />
-                    )}
-                  </div>
-                </ActionList.Item>
-              ),
-            )}
-          </ActionList>
-        </ActionMenu.Overlay>
-      </ActionMenu>
+        </ActionMenuTrigger>
+        <BrandActionMenu.Overlay aria-label={pickerLabel}>
+          {menuLinks.map((item) =>
+            item.divider ? (
+              <PlanMenuSeparator key={item.value} />
+            ) : (
+              <PlanMenuItem key={item.value} item={item} />
+            ),
+          )}
+        </BrandActionMenu.Overlay>
+      </BrandActionMenu>
     </div>
   )
 }

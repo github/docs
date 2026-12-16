@@ -1,10 +1,11 @@
-import React, { useState, useRef, RefObject, useEffect, useMemo, useCallback } from 'react'
+import React, { useState, useRef, RefObject, useEffect, useMemo, useCallback, useId } from 'react'
 import { useRouter } from 'next/router'
-import { IconButton, TextInput, Banner } from '@primer/react'
-import { Link as BrandLink, Stack } from '@primer/react-brand'
-import { SearchIcon, XCircleFillIcon, XIcon, ArrowLeftIcon } from '@primer/octicons-react'
+import { Link as BrandLink } from '@primer/react-brand'
+import { XIcon, ArrowLeftIcon } from '@primer/octicons-react'
 
 import { useTranslation } from '@/languages/components/useTranslation'
+import { IconButton } from '@/frame/components/ui/IconButton'
+import { Banner } from '@/frame/components/ui/Banner'
 import { useVersion } from '@/versions/components/useVersion'
 import {
   AI_SEARCH_CONTEXT,
@@ -27,9 +28,12 @@ import { MAX_QUERY_LENGTH } from '@/search/lib/ai-search-constants'
 import { SearchContext, SearchContextType } from './SearchContext'
 import { buildSearchOptions, VIEW_ALL_OPTION_ID, type SearchOption } from './search-options'
 import { SearchDialog } from './SearchDialog'
+import { SearchField } from './SearchField'
 import { SearchGroups } from './SearchGroups'
 import styles from './SearchOverlay.module.scss'
 import { RenderedHTML } from '@/frame/components/ui/RenderedHTML/RenderedHTML'
+
+const RESULT_COUNT_ANNOUNCEMENT_DELAY_MS = 1000
 
 type Props = {
   searchOverlayOpen: boolean
@@ -62,6 +66,7 @@ export function SearchOverlay({
   updateParams,
 }: Props) {
   const { t } = useTranslation('search')
+  const errorTitleId = useId()
   const { currentVersion } = useVersion()
   const router = useRouter()
 
@@ -92,6 +97,7 @@ export function SearchOverlay({
   const [aiCouldNotAnswer, setAICouldNotAnswer] = useState<boolean>(false)
   const [showSpinner, setShowSpinner] = useState(false)
   const [announcement, setAnnouncement] = useState<string>('')
+  const [resultCountAnnouncement, setResultCountAnnouncement] = useState<string>('')
 
   // Group overlay selection and keyboard events that pass this session ID.
   const searchEventGroupId = useRef<string>('')
@@ -209,6 +215,31 @@ export function SearchOverlay({
   useEffect(() => {
     setAnnouncement(model.noResults ? t('search.overlay.no_results_found_announcement') : '')
   }, [model.noResults, t])
+
+  // Count general results only: AI suggestions are rephrased questions, not docs pages.
+  const resultCount = totalGeneralSearchResults || generalSearchResults.length
+  const countSettled =
+    !isAskAIState && !searchLoading && urlSearchInputQuery.trim() !== '' && resultCount > 0
+  // A string, not `t`, in the effect deps: `t` changes identity on every render.
+  const resultCountMessage =
+    resultCount === 1
+      ? t('search.overlay.one_result_found_announcement')
+      : t('search.overlay.results_found_announcement').replace(
+          '{{n}}',
+          resultCount.toLocaleString(router.locale),
+        )
+  // Wait for typing to pause, so screen readers hear one count rather than one per keystroke.
+  useEffect(() => {
+    setResultCountAnnouncement('')
+    if (!countSettled) {
+      return
+    }
+    const timer = setTimeout(
+      () => setResultCountAnnouncement(resultCountMessage),
+      RESULT_COUNT_ANNOUNCEMENT_DELAY_MS,
+    )
+    return () => clearTimeout(timer)
+  }, [countSettled, resultCountMessage, urlSearchInputQuery])
 
   // Clear a selection whose row new results unmounted, so aria-activedescendant names a real row.
   useEffect(() => {
@@ -514,14 +545,17 @@ export function SearchOverlay({
               </div>
               <div className={styles.overlayPadding}>
                 <Banner
-                  tabIndex={0}
+                  variant="default"
                   className={styles.errorBanner}
-                  title={t('search.failure.ai_title')}
-                  description={t('search.failure.description')}
-                  variant="info"
-                  aria-live="assertive"
                   role="alert"
-                />
+                  aria-live="assertive"
+                  aria-labelledby={errorTitleId}
+                >
+                  <h2 id={errorTitleId} className={styles.errorBannerTitle}>
+                    {t('search.failure.ai_title')}
+                  </h2>
+                  <p>{t('search.failure.description')}</p>
+                </Banner>
               </div>
             </div>
           )}
@@ -566,14 +600,12 @@ export function SearchOverlay({
             variant="invisible"
           ></IconButton>
         </div>
-        <TextInput
-          className="width-full"
+        <SearchField
           data-testid="overlay-search-input"
-          ref={inputRef}
+          inputRef={inputRef}
           value={urlSearchInputQuery}
           onChange={handleSearchQueryChange}
           maxLength={MAX_QUERY_LENGTH}
-          leadingVisual={<SearchIcon />}
           role="combobox"
           // The listbox in both states, since ask-AI arrow targets sit outside the answer region.
           aria-controls="search-listbox"
@@ -582,30 +614,23 @@ export function SearchOverlay({
           aria-activedescendant={activeId ?? undefined}
           onKeyDown={handleKeyDown}
           placeholder={t('search.input.placeholder_no_icon')}
-          trailingAction={
-            <Stack justifyContent="center" padding="none" className={styles.stackMinWidth}>
-              <TextInput.Action
-                onClick={() => {
-                  setActiveId(null)
-                  if (isAskAIState) {
-                    updateParams({
-                      'search-overlay-ask-ai': '',
-                      'search-overlay-input': '',
-                    })
-                  } else {
-                    updateParams({
-                      'search-overlay-input': '',
-                    })
-                  }
-                  if (!isAskAIState) {
-                    updateAutocompleteResults('')
-                  }
-                }}
-                icon={XCircleFillIcon}
-                aria-label={t('search.overlay.clear_search_query')}
-              />
-            </Stack>
-          }
+          clearLabel={t('search.overlay.clear_search_query')}
+          onClear={() => {
+            setActiveId(null)
+            if (isAskAIState) {
+              updateParams({
+                'search-overlay-ask-ai': '',
+                'search-overlay-input': '',
+              })
+            } else {
+              updateParams({
+                'search-overlay-input': '',
+              })
+            }
+            if (!isAskAIState) {
+              updateAutocompleteResults('')
+            }
+          }}
         />
         {/* Below `md` there is no scrim to tap, so touch users need this to close. */}
         <IconButton
@@ -675,6 +700,13 @@ export function SearchOverlay({
       </div>
       <div aria-live="assertive" className={styles.screenReaderOnly}>
         {announcement}
+      </div>
+      <div
+        aria-live="polite"
+        className={styles.screenReaderOnly}
+        data-testid="search-result-count-announcement"
+      >
+        {resultCountAnnouncement}
       </div>
       {/* The spinner is aria-hidden to keep the listbox valid, so loading is announced here. */}
       <div role="status" className={styles.screenReaderOnly}>

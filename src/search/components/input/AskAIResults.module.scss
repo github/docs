@@ -153,34 +153,18 @@ $mutedTextColor: var(--brand-color-text-muted, var(--fgColor-muted, #656d76));
   padding-left: 12px !important;
 }
 
-.thumbsUpButton {
-  border: none;
-  background-color: unset;
-  box-shadow: unset;
-
-  &.selected {
-    border: 1px solid var(--color-btn-text);
-    color: var(--fgColor-accent) !important;
-  }
-}
-
-.thumbsDownButton {
-  border: none;
-  background-color: unset;
-  box-shadow: unset;
-
-  &.selected {
-    border: 1px solid var(--color-btn-text);
-    color: var(--fgColor-accent) !important;
-  }
-}
-
+.thumbsUpButton,
+.thumbsDownButton,
 .shareButton {
-  border: none;
-  background-color: unset;
-  box-shadow: unset;
+  margin-left: 5px;
+}
 
-  &.copied {
-    color: var(--fgColor-accent) !important;
-  }
+.thumbsUpButton.selected,
+.thumbsDownButton.selected {
+  border-color: var(--color-btn-text);
+  color: var(--fgColor-accent);
+}
+
+.shareButton.copied {
+  color: var(--fgColor-accent);
 }

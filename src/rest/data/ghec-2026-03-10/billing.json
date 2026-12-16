@@ -169,6 +169,10 @@
         {
           "httpStatusCode": "200",
           "description": "<p>Success</p>"
+        },
+        {
+          "httpStatusCode": "503",
+          "description": "<p>Service unavailable</p>"
         }
       ],
       "previews": [],
@@ -366,7 +370,7 @@
                       },
                       "budget_entity_name": {
                         "type": "string",
-                        "description": "The name of the entity for the budget (enterprise does not require a name)."
+                        "description": "For organization scope, the organization login; for repository scope, the owner/repository name; and for cost_center and multi_user_cost_center scopes, the cost center UUID. Enterprise scope does not include a name."
                       },
                       "user": {
                         "type": "string",
@@ -375,6 +379,22 @@
                       "consumed_amount": {
                         "type": "number",
                         "description": "The amount consumed for a user-scoped budget, or for a multi-user budget when filtering by user."
+                      },
+                      "budget_thresholds": {
+                        "type": "object",
+                        "description": "The number of users who reached each consumption threshold, keyed by threshold percentage.",
+                        "additionalProperties": {
+                          "type": "object",
+                          "properties": {
+                            "userCount": {
+                              "type": "integer",
+                              "description": "The number of users who reached this consumption threshold."
+                            }
+                          },
+                          "required": [
+                            "userCount"
+                          ]
+                        }
                       },
                       "budget_product_sku": {
                         "type": "string",
@@ -569,7 +589,7 @@
                       },
                       "budget_entity_name": {
                         "type": "string",
-                        "description": "The name of the entity for the budget (enterprise does not require a name)."
+                        "description": "For organization scope, the organization login; for repository scope, the owner/repository name; and for cost_center and multi_user_cost_center scopes, the cost center UUID. Enterprise scope does not include a name."
                       },
                       "user": {
                         "type": "string",
@@ -578,6 +598,22 @@
                       "consumed_amount": {
                         "type": "number",
                         "description": "The amount consumed for a user-scoped budget, or for a multi-user budget when filtering by user."
+                      },
+                      "budget_thresholds": {
+                        "type": "object",
+                        "description": "The number of users who reached each consumption threshold, keyed by threshold percentage.",
+                        "additionalProperties": {
+                          "type": "object",
+                          "properties": {
+                            "userCount": {
+                              "type": "integer",
+                              "description": "The number of users who reached this consumption threshold."
+                            }
+                          },
+                          "required": [
+                            "userCount"
+                          ]
+                        }
                       },
                       "budget_product_sku": {
                         "type": "string",
@@ -1051,7 +1087,7 @@
                 },
                 "budget_entity_name": {
                   "type": "string",
-                  "description": "The name of the entity to apply the budget to"
+                  "description": "For organization scope, the organization login; for repository scope, the owner/repository name; and for cost_center and multi_user_cost_center scopes, the cost center UUID."
                 },
                 "user": {
                   "type": "string",
@@ -1105,6 +1141,20 @@
                 "consumed_amount": {
                   "type": "number",
                   "description": "The current usage amount counted toward the budget. How usage is calculated may vary by budget type."
+                },
+                "budget_thresholds": {
+                  "type": "object",
+                  "description": "The logins of users who reached each consumption threshold, keyed by threshold percentage.",
+                  "additionalProperties": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "has_next_page": {
+                  "type": "boolean",
+                  "description": "Whether additional user states are available for the budget thresholds."
                 }
               },
               "required": [
@@ -4943,6 +4993,10 @@
           "description": "<p>List of usage report exports</p>"
         },
         {
+          "httpStatusCode": "400",
+          "description": "<p>Bad Request</p>"
+        },
+        {
           "httpStatusCode": "401",
           "description": "<p>Requires authentication</p>"
         },
@@ -5287,6 +5341,10 @@
         {
           "httpStatusCode": "200",
           "description": "<p>Usage report export details</p>"
+        },
+        {
+          "httpStatusCode": "400",
+          "description": "<p>Bad Request</p>"
         },
         {
           "httpStatusCode": "401",

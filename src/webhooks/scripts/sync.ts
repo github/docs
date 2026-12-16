@@ -4,6 +4,7 @@ import path from 'path'
 
 import { WEBHOOK_DATA_DIR } from '../lib/index'
 import Webhook, { WebhookSchema } from '@/webhooks/scripts/webhook'
+import { assertSafePathSegment } from '@/automated-pipelines/lib/assert-safe-path-segment'
 
 interface WebhookFile {
   webhooks?: {
@@ -136,12 +137,13 @@ async function processWebhookSchema(webhooks: Webhook[]): Promise<void> {
 
 // Groups webhooks by category and action type.
 // Webhooks without action types, such as ping, use default.
-async function formatWebhookData(
+export async function formatWebhookData(
   webhooks: Webhook[],
 ): Promise<Record<string, Record<string, Webhook>>> {
   const categorizedWebhooks: Record<string, Record<string, Webhook>> = {}
   for (const webhook of Object.values(webhooks)) {
     if (!webhook.action) webhook.action = 'default'
+    assertSafePathSegment(webhook.category, 'webhook category')
 
     if (categorizedWebhooks[webhook.category]) {
       categorizedWebhooks[webhook.category][webhook.action] = webhook

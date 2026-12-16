@@ -984,6 +984,38 @@
       "category": "pulls"
     },
     {
+      "name": "setPullRequestStatus",
+      "id": "setpullrequeststatus",
+      "href": "/graphql/reference/pulls#mutation-setpullrequeststatus",
+      "description": "<p>Sets the planning status of a pull request. For example, selecting a status in a closed\ncategory closes an open pull request without merging it, while selecting a status in an\nopen category reopens a closed, unmerged pull request. These transitions require the\ncorresponding native permissions and must satisfy native pull request checks. Merged pull\nrequests accept only Done. Planning status changes do not change draft or ready-for-review\nstate. Planning statuses are in public preview and subject to change.</p>",
+      "isDeprecated": false,
+      "inputFields": [
+        {
+          "name": "input",
+          "type": "SetPullRequestStatusInput!",
+          "id": "setpullrequeststatusinput",
+          "href": "/graphql/reference/pulls#input-object-setpullrequeststatusinput"
+        }
+      ],
+      "returnFields": [
+        {
+          "name": "clientMutationId",
+          "type": "String",
+          "id": "string",
+          "href": "/graphql/reference/other#scalar-string",
+          "description": "<p>A unique identifier for the client performing the mutation.</p>"
+        },
+        {
+          "name": "pullRequest",
+          "type": "PullRequest",
+          "id": "pullrequest",
+          "href": "/graphql/reference/pulls#object-pullrequest",
+          "description": "<p>The updated pull request.</p>"
+        }
+      ],
+      "category": "pulls"
+    },
+    {
       "name": "submitPullRequestReview",
       "id": "submitpullrequestreview",
       "href": "/graphql/reference/pulls#mutation-submitpullrequestreview",
@@ -1394,6 +1426,51 @@
           "type": "Int",
           "id": "int",
           "href": "/graphql/reference/other#scalar-int"
+        }
+      ],
+      "category": "pulls"
+    },
+    {
+      "name": "ArchivedEvent",
+      "id": "archivedevent",
+      "href": "/graphql/reference/pulls#object-archivedevent",
+      "description": "<p>Represents an <code>archived</code> event on a given pull request.</p>",
+      "isDeprecated": false,
+      "implements": [
+        {
+          "name": "Node",
+          "id": "node",
+          "href": "/graphql/reference/meta#interface-node"
+        }
+      ],
+      "fields": [
+        {
+          "name": "actor",
+          "description": "<p>Identifies the actor who performed the event.</p>",
+          "type": "Actor",
+          "id": "actor",
+          "href": "/graphql/reference/users#interface-actor"
+        },
+        {
+          "name": "createdAt",
+          "description": "<p>Identifies the date and time when the object was created.</p>",
+          "type": "DateTime!",
+          "id": "datetime",
+          "href": "/graphql/reference/other#scalar-datetime"
+        },
+        {
+          "name": "id",
+          "description": "<p>The Node ID of the ArchivedEvent object.</p>",
+          "type": "ID!",
+          "id": "id",
+          "href": "/graphql/reference/other#scalar-id"
+        },
+        {
+          "name": "pullRequest",
+          "description": "<p>PullRequest referenced by event.</p>",
+          "type": "PullRequest",
+          "id": "pullrequest",
+          "href": "/graphql/reference/pulls#object-pullrequest"
         }
       ],
       "category": "pulls"
@@ -2134,6 +2211,13 @@
       "isDeprecated": false,
       "fields": [
         {
+          "name": "contributorId",
+          "description": "<p>The opaque identifier for a contributing custom agent. Agents with the same display name can have different identifiers.</p>",
+          "type": "String",
+          "id": "string",
+          "href": "/graphql/reference/other#scalar-string"
+        },
+        {
           "name": "kind",
           "description": "<p>The kind of contributing source.</p>",
           "type": "CopilotCodeReviewSourceKind!",
@@ -2153,6 +2237,20 @@
           "type": "String",
           "id": "string",
           "href": "/graphql/reference/other#scalar-string"
+        },
+        {
+          "name": "pluginName",
+          "description": "<p>The display name of the plugin that supplied the custom agent, if known.</p>",
+          "type": "String",
+          "id": "string",
+          "href": "/graphql/reference/other#scalar-string"
+        },
+        {
+          "name": "scope",
+          "description": "<p>Where the custom agent comes from, if known.</p>",
+          "type": "CopilotCodeReviewSourceScope",
+          "id": "copilotcodereviewsourcescope",
+          "href": "/graphql/reference/pulls#enum-copilotcodereviewsourcescope"
         }
       ],
       "category": "pulls"
@@ -3452,6 +3550,13 @@
           "href": "/graphql/reference/other#scalar-boolean"
         },
         {
+          "name": "isArchived",
+          "description": "<p>Indicates whether the pull request is archived.</p>",
+          "type": "Boolean!",
+          "id": "boolean",
+          "href": "/graphql/reference/other#scalar-boolean"
+        },
+        {
           "name": "isCrossRepository",
           "description": "<p>The head and base repositories are different.</p>",
           "type": "Boolean!",
@@ -3783,6 +3888,13 @@
           "type": "URI!",
           "id": "uri",
           "href": "/graphql/reference/other#scalar-uri"
+        },
+        {
+          "name": "planningStatus",
+          "description": "<p>The assigned planning status of this pull request, or null when it has none.\nPlanning statuses are in public preview and subject to change.</p>",
+          "type": "PlanningStatus",
+          "id": "planningstatus",
+          "href": "/graphql/reference/issues#object-planningstatus"
         },
         {
           "name": "potentialMergeCommit",
@@ -4708,6 +4820,13 @@
         {
           "name": "viewerCanReopen",
           "description": "<p>Indicates if the object can be reopened by the viewer.</p>",
+          "type": "Boolean!",
+          "id": "boolean",
+          "href": "/graphql/reference/other#scalar-boolean"
+        },
+        {
+          "name": "viewerCanSetPlanningStatus",
+          "description": "<p>Whether the viewer can set this pull request's planning status.</p>",
           "type": "Boolean!",
           "id": "boolean",
           "href": "/graphql/reference/other#scalar-boolean"
@@ -8202,6 +8321,51 @@
         }
       ],
       "category": "pulls"
+    },
+    {
+      "name": "UnarchivedEvent",
+      "id": "unarchivedevent",
+      "href": "/graphql/reference/pulls#object-unarchivedevent",
+      "description": "<p>Represents an <code>unarchived</code> event on a given pull request.</p>",
+      "isDeprecated": false,
+      "implements": [
+        {
+          "name": "Node",
+          "id": "node",
+          "href": "/graphql/reference/meta#interface-node"
+        }
+      ],
+      "fields": [
+        {
+          "name": "actor",
+          "description": "<p>Identifies the actor who performed the event.</p>",
+          "type": "Actor",
+          "id": "actor",
+          "href": "/graphql/reference/users#interface-actor"
+        },
+        {
+          "name": "createdAt",
+          "description": "<p>Identifies the date and time when the object was created.</p>",
+          "type": "DateTime!",
+          "id": "datetime",
+          "href": "/graphql/reference/other#scalar-datetime"
+        },
+        {
+          "name": "id",
+          "description": "<p>The Node ID of the UnarchivedEvent object.</p>",
+          "type": "ID!",
+          "id": "id",
+          "href": "/graphql/reference/other#scalar-id"
+        },
+        {
+          "name": "pullRequest",
+          "description": "<p>PullRequest referenced by event.</p>",
+          "type": "PullRequest",
+          "id": "pullrequest",
+          "href": "/graphql/reference/pulls#object-pullrequest"
+        }
+      ],
+      "category": "pulls"
     }
   ],
   "interfaces": [
@@ -8274,6 +8438,10 @@
       "isDeprecated": false,
       "values": [
         {
+          "name": "CUSTOM_AGENT",
+          "description": "<p>A custom agent.</p>"
+        },
+        {
           "name": "CUSTOM_INSTRUCTIONS",
           "description": "<p>Custom instructions.</p>"
         },
@@ -8284,6 +8452,32 @@
         {
           "name": "SKILL",
           "description": "<p>A skill.</p>"
+        }
+      ],
+      "category": "pulls"
+    },
+    {
+      "name": "CopilotCodeReviewSourceScope",
+      "id": "copilotcodereviewsourcescope",
+      "href": "/graphql/reference/pulls#enum-copilotcodereviewsourcescope",
+      "description": "<p>Where a contributing custom agent comes from.</p>",
+      "isDeprecated": false,
+      "values": [
+        {
+          "name": "ENTERPRISE",
+          "description": "<p>An enterprise custom agent.</p>"
+        },
+        {
+          "name": "ORGANIZATION",
+          "description": "<p>An organization custom agent.</p>"
+        },
+        {
+          "name": "PLUGIN",
+          "description": "<p>A custom agent supplied by a plugin.</p>"
+        },
+        {
+          "name": "REPOSITORY",
+          "description": "<p>A repository custom agent.</p>"
         }
       ],
       "category": "pulls"
@@ -9332,6 +9526,11 @@
           "href": "/graphql/reference/pulls#object-addedtostackevent"
         },
         {
+          "name": "ArchivedEvent",
+          "id": "archivedevent",
+          "href": "/graphql/reference/pulls#object-archivedevent"
+        },
+        {
           "name": "AssignedEvent",
           "id": "assignedevent",
           "href": "/graphql/reference/issues#object-assignedevent"
@@ -9675,6 +9874,11 @@
           "name": "TransferredEvent",
           "id": "transferredevent",
           "href": "/graphql/reference/issues#object-transferredevent"
+        },
+        {
+          "name": "UnarchivedEvent",
+          "id": "unarchivedevent",
+          "href": "/graphql/reference/pulls#object-unarchivedevent"
         },
         {
           "name": "UnassignedEvent",
@@ -11160,6 +11364,38 @@
           "type": "String",
           "id": "string",
           "href": "/graphql/reference/other#scalar-string"
+        }
+      ],
+      "category": "pulls"
+    },
+    {
+      "name": "SetPullRequestStatusInput",
+      "id": "setpullrequeststatusinput",
+      "href": "/graphql/reference/pulls#input-object-setpullrequeststatusinput",
+      "description": "<p>Autogenerated input type of SetPullRequestStatus.</p>",
+      "inputFields": [
+        {
+          "name": "clientMutationId",
+          "description": "<p>A unique identifier for the client performing the mutation.</p>",
+          "type": "String",
+          "id": "string",
+          "href": "/graphql/reference/other#scalar-string"
+        },
+        {
+          "name": "pullRequestId",
+          "description": "<p>The ID of the pull request to update.</p>",
+          "type": "ID!",
+          "id": "id",
+          "href": "/graphql/reference/other#scalar-id",
+          "isDeprecated": false
+        },
+        {
+          "name": "statusId",
+          "description": "<p>The ID of the planning status to set.</p>",
+          "type": "ID!",
+          "id": "id",
+          "href": "/graphql/reference/other#scalar-id",
+          "isDeprecated": false
         }
       ],
       "category": "pulls"

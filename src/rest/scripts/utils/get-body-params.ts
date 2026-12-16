@@ -1,4 +1,5 @@
 import { renderContent } from './render-content'
+import { toCodeSpan } from '@/content-render/lib/to-code-span'
 
 export interface Schema {
   oneOf?: Schema[]
@@ -236,7 +237,7 @@ export async function getBodyParams(schema: Schema, topLevel = false): Promise<T
         if (itemTypes.includes('string') && param.items.enum) {
           param.description = `${param.description || ''}${
             param.description ? '\n' : ''
-          }Supported values are: ${((param.items.enum || []) as string[]).map((lang: string) => `<code>${lang}</code>`).join(', ')}`
+          }Supported values are: ${(param.items.enum || []).map((value: unknown) => toCodeSpan(String(value))).join(', ')}`
         }
       }
     } else if (paramType.includes('object')) {

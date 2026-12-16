@@ -105,7 +105,7 @@ If you choose to rewind only the conversation, your files are left untouched. Th
 File restoration is skipped or unavailable in these situations:
 
 * **Files over 10 MB**: Changes to individual files larger than 10 MB aren't captured.
-* **More than 500 changed files**: If a single turn changes more than 500 files, file changes for that turn aren't captured. Other turns are unaffected.
+* **More than 500 changed files**: If a single turn changes more than 500 files, only 500 of them are captured. When you rewind past that turn, the remaining files aren't restored, and {% data variables.product.prodname_copilot_short %} reports them as files that couldn't be restored.
 * **Files you changed yourself**: If a file's current contents no longer match what {% data variables.product.prodname_copilot_short %} last wrote, the file is left untouched.
 * **Sessions without file tracking**: If a session started before file-change tracking was enabled, only conversation rewind is available.
 * **Remote-backed or busy sessions**: Rewind isn't available for remote-backed sessions or while work is still in progress.

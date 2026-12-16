@@ -15,6 +15,7 @@ versions:
 children:
   - /checking-out-pull-requests-locally
   - /reviewing-proposed-changes-in-a-pull-request
+  - /adding-artifacts-to-a-pull-request
   - /reviewing-stacked-pull-requests
   - /reviewing-dependency-changes-in-a-pull-request
   - /commenting-on-a-pull-request
@@ -24,4 +25,3 @@ children:
   - /incorporating-feedback-in-your-pull-request
 contentType: how-tos
 ---
-

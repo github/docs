@@ -57,6 +57,34 @@ function escapeTableCell(text: string): string {
   return text.replace(/\|/g, '\\|')
 }
 
+// Hrefs can contain backticks, which would close a single-backtick code span early.
+// A fence longer than any backtick run keeps the text in one code span.
+// Parenthesized URL parts can wrap across lines, and a line break would end a table row.
+export function inlineCode(rawText: string): string {
+  const text = rawText.replace(/\r\n?|\n/g, ' ')
+  const longest = (text.match(/`+/g) ?? []).reduce((max, run) => Math.max(max, run.length), 0)
+  const fence = '`'.repeat(longest + 1)
+  const pad = longest ? ' ' : ''
+  return `${fence}${pad}${text}${pad}${fence}`
+}
+
+function tableCode(text: string): string {
+  return inlineCode(escapeTableCell(text))
+}
+
+// The hidden marker identifies this bot's previous PR comment.
+const PR_COMMENT_MARKER = '<!-- link-checker-pr-comment -->'
+
+// The PR workflow comments with GITHUB_TOKEN, so only github-actions[bot] comments are ours
+// to update or delete. Other workflows post as the same bot, so the marker must be the last line.
+export function isLinkCheckerComment(comment: {
+  user?: { login: string } | null
+  body?: string
+}): boolean {
+  const lastLine = comment.body?.trimEnd().split(/\r?\n/).at(-1)
+  return comment.user?.login === 'github-actions[bot]' && lastLine === PR_COMMENT_MARKER
+}
+
 // Prefer the checker's error text, because timeouts and malformed URLs have no status code.
 function externalStatus(occ: BrokenLink): string {
   return occ.errorMessage || (occ.statusCode ? `HTTP ${occ.statusCode}` : 'Unknown error')
@@ -78,7 +106,7 @@ ${summary}
     const items = groups.map((g) => {
       const icon = g.isWarning ? '⚠️' : '❌'
       const anchor = g.target.replace(/[^a-zA-Z0-9]/g, '-').toLowerCase()
-      return `- ${icon} [\`${g.target}\`](#${anchor}) (${g.occurrences.length})`
+      return `- ${icon} [${inlineCode(g.target)}](#${anchor}) (${g.occurrences.length})`
     })
     return `## Quick Navigation\n\n${items.join('\n')}`
   },
@@ -104,8 +132,8 @@ ${summary}
     const tableRows = listedOccurrences
       .map((occ) =>
         isExternal
-          ? `| \`${occ.file}\` | ${occ.lines.join(', ')} | \`${escapeTableCell(occ.href)}\` | ${escapeTableCell(externalStatus(occ))} |`
-          : `| \`${occ.file}\` | ${occ.lines.join(', ')} |`,
+          ? `| ${tableCode(occ.file)} | ${occ.lines.join(', ')} | ${tableCode(occ.href)} | ${escapeTableCell(externalStatus(occ))} |`
+          : `| ${tableCode(occ.file)} | ${occ.lines.join(', ')} |`,
       )
       .join('\n')
     const hiddenLabel = isExternal ? 'link' : 'file'
@@ -113,7 +141,7 @@ ${summary}
       ? `\n\nAnd ${hiddenOccurrences} more ${hiddenLabel}${hiddenOccurrences === 1 ? '' : 's'}, listed in the report attached to the workflow run.`
       : ''
 
-    return `### ${icon} \`${group.target}\`
+    return `### ${icon} ${inlineCode(group.target)}
 
 ${suggestion}**Found in ${count} file${plural}:**
 
@@ -127,9 +155,9 @@ ${tableRows}${moreFiles}`
       .map((g) => {
         const uniqueFileCount = new Set(g.occurrences.map((occ) => occ.file)).size
         const occRows = g.occurrences
-          .map((occ) => `| \`${occ.file}\` | ${occ.lines.join(', ')} |`)
+          .map((occ) => `| ${tableCode(occ.file)} | ${occ.lines.join(', ')} |`)
           .join('\n')
-        return `### \`${g.target}\`\n\n**Found in ${uniqueFileCount} file${uniqueFileCount === 1 ? '' : 's'}:**\n\n| File | Line(s) |\n|------|---------|\n${occRows}`
+        return `### ${inlineCode(g.target)}\n\n**Found in ${uniqueFileCount} file${uniqueFileCount === 1 ? '' : 's'}:**\n\n| File | Line(s) |\n|------|---------|\n${occRows}`
       })
       .join('\n\n')
     return `## 🔗 ${title} (${groups.length} unique URL${groups.length === 1 ? '' : 's'}, ${totalOccurrences} occurrence${totalOccurrences === 1 ? '' : 's'})
@@ -156,10 +184,10 @@ ${errors
     const shown = group.occurrences.slice(0, 3)
     const remaining = group.occurrences.length - 3
     const occLines = shown
-      .map((occ) => `  - \`${occ.file}\` line ${occ.lines.join(', ')}`)
+      .map((occ) => `  - ${inlineCode(occ.file)} line ${occ.lines.join(', ')}`)
       .join('\n')
     const moreLine = remaining > 0 ? `\n  - ... and ${remaining} more` : ''
-    return `- \`${group.target}\`\n${occLines}${moreLine}`
+    return `- ${inlineCode(group.target)}\n${occLines}${moreLine}`
   })
   .join('\n')}
 
@@ -178,7 +206,7 @@ ${errors
     return `## 🔗 Link Check Results
 
 ${errorSection}${warningSection}${anchorSection}${detailsLink}
-<!-- link-checker-pr-comment -->`
+${PR_COMMENT_MARKER}`
   },
 
   // FAIL_ON_ANCHOR_FLAW controls blocking wording so advisory text cannot survive rollout.
@@ -189,7 +217,7 @@ ${errorSection}${warningSection}${anchorSection}${detailsLink}
     const rows = shown
       .map(
         (a) =>
-          `- \`${a.href}\`\n  - \`${a.file}\` line ${a.lines.join(', ')} (${a.versions.join(', ')})`,
+          `- ${inlineCode(a.href)}\n  - ${inlineCode(a.file)} line ${a.lines.join(', ')} (${a.versions.join(', ')})`,
       )
       .join('\n')
     const moreLine = remaining > 0 ? `\n- ... and ${remaining} more` : ''
@@ -243,7 +271,7 @@ function createRedirectSuggestion(
 
   if (isVersionOnlyRedirect(target, redirectTarget)) {
     return (
-      `This path resolves to \`${redirectTarget}\` in this version. Leave the link versionless: ` +
+      `This path resolves to ${inlineCode(redirectTarget)} in this version. Leave the link versionless: ` +
       `hardcoding a version breaks when the next release ships. If it should point at a ` +
       `different version, use a Liquid \`ifversion\` gate.`
     )
@@ -255,14 +283,14 @@ function createRedirectSuggestion(
   if (sourceIsVersionless && versionPrefix) {
     const withoutVersion = redirectTarget.slice(versionPrefix.length)
     return (
-      `This path redirects to \`${withoutVersion}\`. Update the path but keep the link ` +
-      `versionless: the \`${versionPrefix.slice(1)}\` prefix comes from the version being ` +
+      `This path redirects to ${inlineCode(withoutVersion)}. Update the path but keep the link ` +
+      `versionless: the ${inlineCode(versionPrefix.slice(1))} prefix comes from the version being ` +
       `checked, not from the rename. Gate it with Liquid \`ifversion\` only if the new page ` +
       `really is version-specific.`
     )
   }
 
-  return `This path redirects to \`${redirectTarget}\`. Consider updating to the new path.`
+  return `This path redirects to ${inlineCode(redirectTarget)}. Consider updating to the new path.`
 }
 
 const LOCALE_PREFIX_RE = /^\/[a-z]{2}(-[a-z]{2})?(?=\/|$)/
@@ -632,7 +660,7 @@ function renderCodemodSection(groups: GroupedBrokenLinks[], versionsChecked?: st
   const rows = listed
     .map((group) => {
       const target = group.occurrences.find((occ) => occ.redirectTarget)?.redirectTarget ?? ''
-      const cells = [`\`${group.target}\``, `\`${target}\``, `${group.occurrences.length}`]
+      const cells = [tableCode(group.target), tableCode(target), `${group.occurrences.length}`]
       if (showVersions) cells.push(versionFor(group) ?? 'all')
       return `| ${cells.join(' | ')} |`
     })
@@ -656,7 +684,7 @@ function renderCodemodSection(groups: GroupedBrokenLinks[], versionsChecked?: st
     ? '\nSome of these links live in reusables, so `data/reusables` is included too.\n'
     : ''
   const scopeNote = tooManyToList
-    ? `\nThat covers ${paths.length} docsets in one pass. To split it into reviewable pull requests, run it against one docset at a time: ${paths.map((p) => `\`${p}\``).join(', ')}.\n`
+    ? `\nThat covers ${paths.length} docsets in one pass. To split it into reviewable pull requests, run it against one docset at a time: ${paths.map((p) => inlineCode(p)).join(', ')}.\n`
     : ''
 
   const plural = groups.length === 1 ? '' : 's'
@@ -692,7 +720,7 @@ function renderVersionlessSection(groups: GroupedBrokenLinks[]): string {
   const rows = listed
     .map((group) => {
       const target = group.occurrences.find((occ) => occ.redirectTarget)?.redirectTarget ?? ''
-      return `| \`${group.target}\` | \`${target}\` |`
+      return `| ${tableCode(group.target)} | ${tableCode(target)} |`
     })
     .join('\n')
 

@@ -123,6 +123,8 @@ The following commands test a plugin in {% data variables.copilot.copilot_cli_sh
 
 1. Install your plugin locally, so that you can test it as you develop it.
 
+   Direct installation from a local path is deprecated and isn't available when a marketplace allowlist applies. If you can't install directly, add the plugin to an allowed marketplace and install it from there. <!-- markdownlint-disable-line GHD046 -->
+
    For example, where `./my-plugin` is the path to your plugin directory, enter:
 
    ```shell copy

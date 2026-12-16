@@ -22,7 +22,7 @@ When authentication is required, {% data variables.copilot.copilot_cli_short %} 
 
 * **OAuth**: The default and recommended method for interactive use. There are two OAuth flows. The browser (web) flow opens your browser to authorize the sign-in and completes it on a local loopback callback. The device code flow displays a one-time code that you enter in your browser. The browser flow is the default on a local desktop, and known remote or headless environments (including SSH, {% data variables.product.prodname_github_codespaces %}, dev containers, and CI) default to the device code flow. See [Authenticating with OAuth](#authenticating-with-oauth).
 * **Environment variables**: Recommended for CI/CD pipelines, containers, and non-interactive environments. You set a supported token as an environment variable (`COPILOT_GITHUB_TOKEN`, `GH_TOKEN`, or `GITHUB_TOKEN`), and the CLI uses it automatically without prompting. See [Authenticating with environment variables](#authenticating-with-environment-variables).
-* **{% data variables.product.prodname_cli %} fallback**: If you have {% data variables.product.prodname_cli %} (`gh`) (note: the `gh` CLI, not `copilot`) installed and authenticated, {% data variables.copilot.copilot_cli_short %} can use its token automatically. This is the lowest priority method and activates only when no other credentials are found. See [Authenticating with {% data variables.product.prodname_cli %}](#authenticating-with-github-cli).
+* **{% data variables.product.prodname_cli %} fallback**: If you have {% data variables.product.prodname_cli %} (`gh`) (note: the `gh` CLI, not `copilot`) installed and authenticated, {% data variables.copilot.copilot_cli_short %} can use its token automatically. This is the lowest priority method and activates only when no other credentials can authenticate you. See [Authenticating with {% data variables.product.prodname_cli %}](#authenticating-with-github-cli).
 
 Once authenticated, {% data variables.copilot.copilot_cli_short %} remembers your login and automatically uses the token for all {% data variables.product.prodname_copilot_short %} API requests. You can log in with multiple accounts, and the CLI will remember the last-used account. Token lifetime and expiration depend on how the token was created on your account or organization settings.
 
@@ -77,7 +77,7 @@ When you run a command, {% data variables.copilot.copilot_cli_short %} checks fo
 1. `COPILOT_GITHUB_TOKEN` environment variable
 1. `GH_TOKEN` environment variable
 1. `GITHUB_TOKEN` environment variable
-1. OAuth token from the system keychain
+1. Saved OAuth token from the system keychain or, if stored as plaintext, from `config.json`
 1. GitHub CLI (`gh auth token`) fallback
 
 > [!NOTE]
@@ -96,7 +96,7 @@ OAuth is the default authentication method for interactive use. You can authenti
    /login
    ```
 
-1. Select the account you want to authenticate with. For {% data variables.product.prodname_ghe_cloud %} with data residency, enter the hostname of your instance when prompted. If you select **Your organization (Microsoft Entra)**, follow the prompts to sign in, then skip the remaining steps.
+1. Select the account you want to authenticate with. If **Your organization (Microsoft Entra)** is available and you select it, follow the prompts to sign in, then skip the remaining steps.
 
    ```text
    What account do you want to log into?
@@ -113,6 +113,7 @@ OAuth is the default authentication method for interactive use. You can authenti
     2. Sign in with a device code
    ```
 
+1. If you selected {% data variables.product.prodname_ghe_cloud %} with data residency, enter the hostname of your instance when prompted.
 1. Complete the flow you selected.
 
    * **Browser**: {% data variables.copilot.copilot_cli_short %} opens your browser so that you can authorize the sign-in. If your browser does not open automatically, the terminal displays a URL that you can visit instead.
@@ -214,7 +215,7 @@ For non-interactive environments, you can authenticate by setting an environment
 
 ## Authenticating with {% data variables.product.prodname_cli %}
 
-If you have {% data variables.product.prodname_cli %} installed and authenticated, {% data variables.copilot.copilot_cli_short %} can use its token as a fallback. This method has the lowest priority and activates only when no environment variables are set and no stored token is found.
+If you have {% data variables.product.prodname_cli %} installed and authenticated, {% data variables.copilot.copilot_cli_short %} can use its token as a fallback. The CLI tries this method last, if the other credential sources don't authenticate you.
 
 1. Verify that {% data variables.product.prodname_cli %} is authenticated.
 
@@ -228,7 +229,8 @@ If you have {% data variables.product.prodname_cli %} installed and authenticate
     gh auth status --hostname HOSTNAME
     ```
 
-1. Run `copilot`. The Copilot CLI uses the {% data variables.product.prodname_cli %} token automatically.
+1. If you use {% data variables.product.prodname_ghe_cloud %} with data residency, set `GH_HOST` to your instance's hostname before starting {% data variables.copilot.copilot_cli_short %}. If `COPILOT_GH_HOST` is set, it takes precedence over `GH_HOST`.
+1. Run `copilot`. {% data variables.copilot.copilot_cli_short %} uses the {% data variables.product.prodname_cli %} token automatically.
 1. Run `/user` to verify your authenticated account in the CLI.
 
 ## Switching between accounts

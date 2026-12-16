@@ -22,6 +22,8 @@ The `{ "overridable": <VALUE> }` syntax applies to the `model`, `autoTier`,`fusi
 
 `enabledPlugins` works additively. The enterprise `{% data variables.copilot.managed_setting_file %}` sets a baseline, and an enterprise team file can add more plugins on top of it.
 
+Enterprise team overrides are managed policy, not optional plugin defaults. To choose plugins that members can turn off, use organization team customizations. See [AUTOTITLE](/copilot/how-tos/administer-copilot/manage-for-organization/configure-plugins-for-organization-teams).
+
 For a full description of these keys and their syntax, see [AUTOTITLE](/copilot/reference/enterprise-administrators/enterprise-managed-settings).
 
 ## Overriding settings for specific enterprise teams

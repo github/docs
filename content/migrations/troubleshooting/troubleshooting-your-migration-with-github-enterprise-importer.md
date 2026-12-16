@@ -98,7 +98,7 @@ If you're migrating from Bitbucket Server and receive an error like `cipher name
 To generate a new, compatible SSH keypair, run the following command:
 
 ```shell copy
-ssh-keygen -t ed25519 -Z aes256-cbc -C "your_email@example.com"
+ssh-keygen -t ecdsa -b 384 -Z aes256-cbc -C "your_email@example.com"
 ```
 
 After generating a new SSH keypair, before you can use the key, you must add the public key to your Bitbucket Server instance's `authorized_keys`.

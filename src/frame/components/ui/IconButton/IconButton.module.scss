@@ -28,6 +28,11 @@
   height: 32px;
 }
 
+:where(.iconButton[data-size="large"]) {
+  width: 40px;
+  height: 40px;
+}
+
 :where(.iconButton[data-variant="default"]) {
   color: var(--brand-color-text-default);
   background-color: var(--brand-button-secondary-bgColor-rest);
@@ -56,4 +61,11 @@
   &:active {
     background-color: var(--brand-button-subtle-bgColor-active);
   }
+}
+
+// Brand's dark tooltip puts white text on neutral-emphasisPlus (#7c8980), 3.65:1.
+// The overlay canvas raises that above the 4.5:1 that WCAG 1.4.3 needs and still
+// stands apart from the dark page. Brand paints the body and arrow from this token.
+:global([data-color-mode="dark"]) .tooltip[popover] {
+  --brand-color-neutral-emphasisPlus: var(--brand-color-canvas-overlay);
 }

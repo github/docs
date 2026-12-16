@@ -140,7 +140,7 @@ Then proceed to the next batch and repeat from 3a.
 After ALL batches are complete:
 
 1. Run the content linter: `npm run lint-content -- --paths <changed-file-paths>`
-2. Run content render tests: `npm run test -- src/content-render/tests/render-changed-and-deleted-files.ts`
+2. Run content render tests: `npm run test -- src/content-render/tests/render-changed-and-deleted-files.test.ts`
 
 If linting or tests fail, fix only formatting and syntax issues (broken links, Liquid errors). Do not change substantive content to fix test failures—flag those for human review.
 
