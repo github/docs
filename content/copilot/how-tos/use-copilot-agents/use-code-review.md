@@ -90,9 +90,7 @@ With review effort levels, you can choose the level of thoroughness of {% data v
 * **Balanced**: Deeper analysis of complex logic, security-sensitive code, and cross-service changes, using a higher-reasoning model.
 * **Max**: The highest-effort review. Uses multiple high-reasoning models for the most intensive review of pull requests that require the most scrutiny.
 
-Alternatively, you can select **Adaptive** to let {% data variables.product.prodname_copilot_short %} choose Lite, Balanced, or Max based on the complexity and risk of your pull request. Adaptive never picks a level above the maximum review effort level set for your enterprise, organization, or repository. Unless you set a different default, the review effort level defaults to Balanced, not Adaptive.
-
-> [!NOTE] Adaptive is currently in {% data variables.release-phases.public_preview %} and subject to change.
+Alternatively, you can select **Adaptive** to let {% data variables.product.prodname_copilot_short %} choose Lite, Balanced, or Max based on the complexity and risk of your pull request. Adaptive never picks a level above the maximum review effort level set for your enterprise, organization, or repository. Unless you set a different default, the review effort level defaults to Balanced.
 
 Higher effort levels consume more {% data variables.product.prodname_ai_credits_short %}. As a rough guide, a review costs approximately {% data variables.copilot.copilot_code_review_lite_average_cost %} on average with Lite, {% data variables.copilot.copilot_code_review_balanced_average_cost %} with Balanced, and {% data variables.copilot.copilot_code_review_max_average_cost %} with Max. Actual costs vary by review, depending on factors such as pull request size. For estimated ranges, see [AUTOTITLE](/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review#estimated-consumption).
 

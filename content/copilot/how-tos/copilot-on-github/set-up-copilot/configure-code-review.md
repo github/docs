@@ -41,9 +41,7 @@ A pull request can qualify for automatic review from several independent sources
 
 You can choose the {% data variables.product.prodname_copilot_short %} review effort (**Lite**, **Balanced**, or **Max**) that {% data variables.copilot.copilot_code-review_short %} uses for the reviews you request.
 
-Alternatively, you can set **Adaptive** and let {% data variables.product.prodname_copilot_short %} choose the review effort level based on the complexity and risk of your pull request. Adaptive never picks a level above the maximum review effort level set for your enterprise, organization, or repository. Unless you set a different default, the review effort level defaults to Balanced, not Adaptive.
-
-> [!NOTE] Adaptive is currently in {% data variables.release-phases.public_preview %} and subject to change.
+Alternatively, you can set **Adaptive** and let {% data variables.product.prodname_copilot_short %} choose the review effort level based on the complexity and risk of your pull request. Adaptive never picks a level above the maximum review effort level set for your enterprise, organization, or repository. Unless you set a different default, the review effort level defaults to Balanced.
 
 Your choice applies to automatic reviews and to reviews you request manually. For an overview of the levels and how {% data variables.product.prodname_copilot_short %} decides which to use, see [AUTOTITLE](/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review#review-effort-level).
 
