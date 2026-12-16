@@ -65,7 +65,7 @@ For instructions, see [AUTOTITLE](/copilot/how-tos/administer-copilot/manage-for
 
 ## Help developers get started
 
-Ask developers to sign in to their IDE with the account that has enterprise-provided access, then complete their first task. They can follow [AUTOTITLE](/copilot/get-started/quickstart-for-using-github-copilot-in-your-ide).
+{% data reusables.copilot.enterprise-developer-onboarding %}
 
 ## Review usage and spending
 
