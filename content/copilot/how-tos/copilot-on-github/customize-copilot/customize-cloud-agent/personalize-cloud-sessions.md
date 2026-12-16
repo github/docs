@@ -56,17 +56,38 @@ These files use the same formats and home-directory locations as personal custom
 
 Replace `SKILL-NAME` and `AGENT-NAME` with descriptive names for your skill and agent. The linked guides also describe CLI-specific commands, which are not required to set up your dotfiles repository.
 
-Do not commit secrets or credentials to your dotfiles repository.
+Before you commit, review the files you want to sync:
+
+* Do not commit secrets or credentials to your dotfiles repository.
+* From your local `~/.copilot` directory, copy only your skills, custom instructions, and custom agent definitions. Other files, such as settings and session data, are not needed for personalization.
+* Consider whether your customizations will work in the cloud, including any symlinks or dependencies on local files and tools.
+* The dotfiles repository selection is shared with {% data variables.product.prodname_codespaces %}. Changing it for cloud sessions also changes it for your codespaces. {% data variables.product.prodname_copilot_short %} copies the entire repository into the cloud sandbox, not just `.copilot`.
 
 ## Enabling dotfiles for your cloud sessions
 
-1. Create a dotfiles repository that you own on {% data variables.product.github %}, or use an existing one.
+To prepare your files with {% data variables.product.prodname_copilot_short %}, start a local session in the {% data variables.copilot.github_copilot_app %}, {% data variables.copilot.copilot_cli %}, or {% data variables.product.prodname_copilot_short %} in your IDE (for example, {% data variables.product.prodname_vscode_shortname %}). Make sure the session can access your `~/.copilot` directory, any other location where your personal instructions are stored, and your dotfiles repository. Then run this prompt:
+
+<!-- The copied prompt needs an absolute URL. -->
+<!-- markdownlint-disable search-replace -->
+```copilot copy
+Set up dotfiles for my cloud sessions using:
+https://docs.github.com/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/personalize-cloud-sessions#enabling-dotfiles-for-your-cloud-sessions
+
+Use my existing dotfiles repo or create a private one. Copy my agents, skills,
+and copilot-instructions.md from ~/.copilot; exclude settings, logs, session
+data, and anything that might contain secrets. Show me the files, then commit
+and push only after I approve.
+```
+<!-- markdownlint-enable search-replace -->
+
+You can also configure your dotfiles manually by following these steps.
+
+1. Create a public or private dotfiles repository that you own on {% data variables.product.github %}, or use an existing one.
 1. Add a `.copilot` directory at the root of the repository, with your personal customization files as described above.
 1. Commit and push your changes to the repository.
-1. In your personal {% data variables.product.github %} settings, under **{% data variables.product.prodname_copilot_short %}**, click **Cloud**. Enable dotfiles and select your repository.
+1. In your personal [{% data variables.product.prodname_copilot_short %} cloud settings](https://github.com/settings/copilot/coding_agent), enable dotfiles and select your repository. You can also configure dotfiles in your [{% data variables.product.prodname_codespaces %} settings](https://github.com/settings/codespaces?utm_source=personalize-cloud-sessions-codespaces-dotfiles&utm_medium=docs&utm_campaign=universe-2026). Both settings pages use the same repository selection, so changing it in one place also changes the repository used by the other.
 
-   Alternatively, configure dotfiles in your [{% data variables.product.prodname_codespaces %} settings](https://github.com/settings/codespaces?utm_source=personalize-cloud-sessions-codespaces-dotfiles&utm_medium=docs&utm_campaign=universe-2026). Both settings pages share the same selection, so changing it also changes the dotfiles repository used for your codespaces.
-
+1. View your synced skills and custom agents on the **Installed** tab of the [Customize](https://github.com/copilot/customize?tab=installed) page.
 1. Start a session in a cloud sandbox, or resume an existing cloud sandbox session. Where you can choose an environment, select **Cloud**, not **Actions**. For more information, see [AUTOTITLE](/copilot/concepts/security-governance-and-network-settings/about-cloud-sandboxes).
 
 When the cloud sandbox is created or resumed, {% data variables.product.prodname_copilot_short %} copies the contents of your dotfiles repository into the sandbox's home directory, making your personal customizations available under `~/.copilot`.
