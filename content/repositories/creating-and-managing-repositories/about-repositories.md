@@ -132,7 +132,7 @@ Before you create a SHA-256 repository, keep these points in mind:
 * Git can't push or fetch between repositories that use different hash algorithms. Clones and forks use the same hash algorithm as the original repository.
 * SHA-256 object IDs are 64 hexadecimal characters long, compared with 40 for SHA-1. Make sure any tools or scripts that read object IDs can handle both lengths. This includes the all-zero object ID that `push` webhook payloads use when a branch or tag is created or deleted.
 * You need Git 2.30 or later to work with SHA-256 repositories. To clone an empty SHA-256 repository, you need Git 2.41 or later.
-* {% data variables.product.prodname_cli %} and {% data variables.product.prodname_desktop %} don't have an option to create SHA-256 repositories.
+* {% data variables.product.prodname_desktop %} doesn't have an option to create SHA-256 repositories. With {% data variables.product.prodname_cli %} version 2.107.0 or later, you can create a SHA-256 repository by passing `--hash-algorithm sha256` to `gh repo create`.
 
 Don't use the length of a repository's object IDs to determine its hash algorithm. Instead, to check a local repository, run `git rev-parse --show-object-format`. To check a repository on {% data variables.product.github %}, use the REST API. For more information, see [AUTOTITLE](/rest/repos/repos#get-the-hash-algorithm-for-a-repository).
 

@@ -23,7 +23,7 @@ category:
 > Owners can restrict repository creation permissions in an organization. For more information, see [AUTOTITLE](/organizations/managing-organization-settings/restricting-repository-creation-in-your-organization).
 
 > [!TIP]
-> You can also create a repository using the {% data variables.product.prodname_cli %}. For more information, see [`gh repo create`](https://cli.github.com/manual/gh_repo_create) in the {% data variables.product.prodname_cli %} documentation.
+> You can also create a repository using the {% data variables.product.prodname_cli %}. For more information, see [`gh repo create`](https://cli.github.com/manual/gh_repo_create) in the {% data variables.product.prodname_cli %} documentation.{% ifversion sha256-repositories %} With {% data variables.product.prodname_cli %} version 2.107.0 or later, you can create a SHA-256 repository by passing `--hash-algorithm sha256` to `gh repo create`.{% endif %}
 
 ## Creating a new repository from the web UI
 

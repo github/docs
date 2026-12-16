@@ -16,6 +16,7 @@ When you use {% data variables.copilot.copilot_cloud_agent %}, it works in its o
 * Give {% data variables.product.prodname_copilot_short %} access to private resources, such as internal package registries, when it builds, tests, or validates your code in the agent's environment.
 * Configure MCP servers, by passing API keys, tokens, or other configuration to the servers. For more information, see [AUTOTITLE](/copilot/how-tos/copilot-on-github/customize-copilot/configure-mcp-servers).
 * Set environment variables that are available to scripts and tools that {% data variables.product.prodname_copilot_short %} runs in its environment, including in `copilot-setup-steps.yml`. For more information, see [AUTOTITLE](/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/customize-the-agent-environment).
+* Connect {% data variables.product.prodname_copilot_short %}'s environment to your private network with Tailscale, so it can reach resources that aren't on the public internet, for example a staging environment or internal package registry. For more information, see [AUTOTITLE](/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/connect-to-a-private-network).
 
 {% data variables.copilot.copilot_cloud_agent %} has its own dedicated **Agents** secrets and variables, alongside the existing **Actions**, **Codespaces**, and **Dependabot** types. You can configure Agents secrets and variables at:
 
@@ -59,6 +60,8 @@ You must be an organization owner to configure Agents secrets and variables for 
 When {% data variables.product.prodname_copilot_short %} runs on {% data variables.product.prodname_actions %}, Agents secrets and variables are automatically available to {% data variables.copilot.copilot_cloud_agent %} when it works on a task in the repository. They are exposed to the agent as environment variables in its development environment, so they can be used by scripts and tools that {% data variables.product.prodname_copilot_short %} runs, including by your `copilot-setup-steps.yml` workflow. Secrets and variables prefixed with `COPILOT_MCP_` are the exception: they're only available to MCP servers.
 
 When {% data variables.product.prodname_copilot_short %} runs in a cloud sandbox, Agents secrets are automatically available: secrets whose names start with `COPILOT_MCP_` are only available to MCP servers that reference them in your MCP configuration, while other secrets are exposed as environment variables to the commands and tools that {% data variables.product.prodname_copilot_short %} runs. Agents variables are available only when {% data variables.product.prodname_copilot_short %} runs on {% data variables.product.prodname_actions %}.
+
+The `COPILOT_TAILSCALE_AUTH_KEY` secret is also handled differently. It connects the cloud sandbox to your Tailscale network and isn't exposed to {% data variables.product.prodname_copilot_short %}. See [AUTOTITLE](/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/connect-to-a-private-network).
 
 Secret values are masked in {% data variables.copilot.copilot_cloud_agent %} session logs.
 

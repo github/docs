@@ -4,9 +4,11 @@ Data residency makes it easy to separate open source and enterprise work, and he
 
 The available regions are:
 
-* EU (includes Azure regions in EFTA countries, currently Norway and Switzerland)
 * Australia
-* US
+* Brazil
+* EU (includes Azure regions in EFTA countries, currently Norway and Switzerland)
+* India
 * Japan
+* US
 
 In the future, {% data variables.product.github %} plans to offer {% data variables.enterprise.data_residency_short %} in more regions.

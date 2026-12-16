@@ -253,6 +253,8 @@ Run the workers in parallel and summarize only high-confidence findings.
 
 Keep plugin-provided sub-agent types narrow and descriptive so the orchestrator can choose them reliably.
 
+To include {% data variables.product.github %} {% data variables.product.prodname_secret_scanning %} detectors in an SDK security review, set the `SECURITY_REVIEW_FINE_TUNED_MODEL` feature flag to `true` when creating the session. Starting {% data variables.copilot.secret_scanning_on_demand_default_date %}, secret scanning will be on by default for eligible on-demand security reviews. Configure GitHub authentication on `CopilotClient`, for example with a token obtained through GitHub CLI sign-in. A model-provider API key alone is not enough, and tokens issued by an OAuth app you created are not currently supported for secret scanning. You can delegate to the `security-review` agent or call `session.rpc.tasks.startAgent` with `agentType: "security-review"`. For details, see [AUTOTITLE](/copilot/how-tos/use-copilot-agents/use-secret-scanning-in-security-review) and [AUTOTITLE](/copilot/how-tos/copilot-sdk/auth/authenticate).
+
 ## Best practices
 
 * Decompose the work into independent units before starting fleet mode.

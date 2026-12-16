@@ -5203,7 +5203,7 @@
         },
         {
           "name": "planningStatuses",
-          "description": "<p>The planning statuses issues in this repository can be in, or null when issue\nstatuses aren't available for this repository or viewer. Planning statuses are\nreturned in display order. Issue statuses are in public preview and subject to\nchange. They're rolling out gradually, so they might not be available in your\nrepositories yet.</p>",
+          "description": "<p>The planning statuses issues in this repository can be in. Planning statuses\nare returned in display order. Issue statuses are in public preview and\nsubject to change.</p>",
           "type": "PlanningStatusConnection",
           "id": "planningstatusconnection",
           "href": "/graphql/reference/issues#object-planningstatusconnection",
@@ -9531,11 +9531,11 @@
         },
         {
           "name": "CODE_COVERAGE",
-          "description": "<p>Enforce minimum line coverage thresholds on pull requests. This rule evaluates\nuploaded coverage data but does not wait for coverage uploads. To ensure\ncoverage is evaluated before merging, make each status check associated with a\ncoverage upload a required status check.</p>"
+          "description": "<p>Block pull request merges when line coverage is below a minimum or drops more\nthan an allowed amount compared to the default branch. This rule doesn't wait\nfor coverage uploads: if no coverage data exists for the latest commit, the\nmerge isn't blocked. To make sure coverage is evaluated, make the status\nchecks that upload coverage required. Changes must be merged through a pull request.</p>"
         },
         {
           "name": "CODE_QUALITY",
-          "description": "<p>Choose which severity levels of code quality results should block pull request\nmerges. When configured, a code quality analysis must be done on the pull\nrequest before the changes can be merged.</p>"
+          "description": "<p>Choose which severity levels of code quality findings block pull request\nmerges. When Code Quality is enabled, merges wait for analysis to finish, and\nfindings at or above the selected severity must be fixed or dismissed. If Code\nQuality isn't enabled on the repository, this rule has no effect.</p>"
         },
         {
           "name": "CODE_SCANNING",
@@ -10150,7 +10150,7 @@
       "name": "CodeCoverageParametersInput",
       "id": "codecoverageparametersinput",
       "href": "/graphql/reference/repos#input-object-codecoverageparametersinput",
-      "description": "<p>Enforce minimum line coverage thresholds on pull requests. This rule evaluates\nuploaded coverage data but does not wait for coverage uploads. To ensure\ncoverage is evaluated before merging, make each status check associated with a\ncoverage upload a required status check.</p>",
+      "description": "<p>Block pull request merges when line coverage is below a minimum or drops more\nthan an allowed amount compared to the default branch. This rule doesn't wait\nfor coverage uploads: if no coverage data exists for the latest commit, the\nmerge isn't blocked. To make sure coverage is evaluated, make the status checks\nthat upload coverage required. Changes must be merged through a pull request.</p>",
       "inputFields": [
         {
           "name": "maxCoverageDrop",

@@ -33,7 +33,7 @@ All prices are **per 1 million tokens**.
 
 {% data reusables.copilot.extended-context-pricing %}
 
-{% data variables.copilot.gpt_56_sol %}, {% data variables.copilot.gpt_56_luna %}, {% data variables.copilot.gpt_6_astra %}, {% data variables.copilot.gpt_6_luna %}, {% data variables.copilot.gpt_6_sol %}, {% data variables.copilot.gpt_61_sol %}, {% data variables.copilot.gpt_61_terra %}, {% data variables.copilot.gpt_62_astra %}, and {% data variables.copilot.gpt_62_sol %} include a cache write cost in addition to cached input. Earlier OpenAI models have no cache write cost.
+{% data variables.copilot.gpt_56_sol %}, {% data variables.copilot.gpt_56_luna %}, {% data variables.copilot.gpt_6_astra %}, {% data variables.copilot.gpt_6_luna %}, {% data variables.copilot.gpt_6_sol %}, {% data variables.copilot.gpt_61_sol %}, {% data variables.copilot.gpt_61_terra %}, {% data variables.copilot.gpt_62_astra %}, {% data variables.copilot.gpt_62_sol %}, and {% data variables.copilot.gpt_63_astra %} include a cache write cost in addition to cached input. Earlier OpenAI models have no cache write cost.
 
 <div class="table-nowrap-first-column" role="region" aria-label="OpenAI model pricing" tabindex="0">
 
@@ -153,6 +153,8 @@ The number of {% data variables.product.prodname_ai_credits_short %} a review co
 
 {% data reusables.copilot.code-review.estimated-consumption %}
 
+If you enable {% data variables.product.prodname_secret_protection_ai_scan %} for {% data variables.copilot.copilot_code-review_short %}, the {% data variables.product.prodname_secret_scanning %} component consumes additional {% data variables.product.prodname_secret_protection %} {% data variables.product.prodname_ai_credits_short %}. For an estimate, see [AUTOTITLE](/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review#estimated-secret-detection-consumption).
+
 {% data variables.product.prodname_actions %} minutes are attributed to the repository, and from there to the enterprise or cost center where applicable. For requests associated with organization members who have paid {% data variables.product.prodname_copilot_short %} licenses, {% data variables.product.prodname_ai_credits_short %} are charged to the member or organization, depending on how the **Choose how members with a {% data variables.product.prodname_copilot_short %} license are billed** policy is configured.
 
 If the person associated with a review does not have a {% data variables.product.prodname_copilot_short %} seat, usage is billed to the enterprise or cost center instead. For pull requests authored by {% data variables.copilot.copilot_cloud_agent %}, usage is attributed first to the human co-author associated with the change. If the co-author cannot be billed, usage is billed directly to the organization. For pull requests authored by other bots, or when a bot requests the review, usage is also billed directly to the organization. These pull requests are eligible for agentic review.
@@ -165,8 +167,6 @@ You can view your current {% data variables.product.prodname_actions %} usage fo
 ## Model multipliers for annual {% data variables.copilot.copilot_pro_short %} and {% data variables.copilot.copilot_pro_plus_short %} subscribers
 
 {% data variables.copilot.copilot_pro_short %} and {% data variables.copilot.copilot_pro_plus_short %} subscribers on **existing annual billing plans** using the **request-based billing** model have different model multipliers. See [AUTOTITLE](/copilot/reference/copilot-billing/request-based-billing-legacy/model-multipliers-for-annual-plans).
-
-[^gemini-flash-promo]: {% data variables.copilot.gemini_38_flash %} is available at the promotional pricing of $0.75 per 1M input tokens, $0.075 per 1M cached input tokens, and $3.75 per 1M output tokens through December 31, 2026.
 
 <!-- expires 2027-05-17 -->
 

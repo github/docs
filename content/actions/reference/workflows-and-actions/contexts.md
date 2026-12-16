@@ -836,11 +836,11 @@ The properties in the `inputs` context are defined in the workflow file. They ar
 | Property name | Type | Description |
 |---------------|------|-------------|
 | `inputs` | `object` | This context is only available in a [reusable workflow](/actions/how-tos/reuse-automations/reuse-workflows) or in a workflow triggered by the [`workflow_dispatch` event](/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_dispatch). You can access this context from any job or step in a workflow. This object contains the properties listed below. |
-| `inputs.<name>` | `string` or `number` or `boolean` or `choice` | Each input value passed from an external workflow. |
+| `inputs.<name>` | `string` or `number` or `boolean` | Each input value passed from a caller workflow or supplied when manually triggering a workflow. For `workflow_call`, values can be strings, numbers, or Booleans. For `workflow_dispatch`, values are strings or Booleans. Inputs declared as `number` for `workflow_dispatch` are strings in this context. |
 
 ### Example contents of the `inputs` context
 
-The following example contents of the `inputs` context is from a workflow that has defined the `build_id`, `deploy_target`, and `perform_deploy` inputs.
+The following example contents of the `inputs` context is from a reusable workflow that has defined the `build_id`, `deploy_target`, and `perform_deploy` inputs.
 
 ```json
 {

@@ -17,7 +17,7 @@ The `gh stack` extension for {% data variables.product.prodname_cli %} creates a
 gh extension install github/gh-stack
 ```
 
-The extension requires {% data variables.product.prodname_cli %} (`gh`) version 2.0 or later, and Git 2.36 or later.
+The extension requires {% data variables.product.prodname_cli %} (`gh`) version 2.90.0 or later, and Git 2.36 or later.
 
 > [!NOTE]
 > The `gh stack` extension uses your {% data variables.product.prodname_cli %} authentication. If you have not authenticated yet, run `gh auth login`.

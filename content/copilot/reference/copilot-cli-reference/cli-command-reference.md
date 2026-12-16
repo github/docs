@@ -909,6 +909,7 @@ The `--available-tools` and `--excluded-tools` options support these values:
 | `ask_user` | Ask the user a question |
 | `glob` | Find files matching patterns |
 | `grep` (or `rg`) | Search for text in files |
+| `run_program` | Run a program that calls other tools. Available only when {% data variables.copilot.copilot_ptc %} is turned on. See [AUTOTITLE](/copilot/concepts/prompting-and-context/programmatic-tool-calling). |
 | `skill` | Invoke custom skills |
 | `web_fetch` | Fetch and parse web content |
 
@@ -1246,6 +1247,8 @@ Your account's {% data variables.product.prodname_copilot_short %} MCP policy al
 | `WorkIQ` | Hosted MCP server associated with a Microsoft Entra account. | Discovered after you sign in with a Microsoft Entra account. Disabled by default. See [Account-derived WorkIQ](#account-derived-workiq). |
 | `browser-use` | Browser interaction through a bundled plugin. | Available in CLI versions that include the plugin. Disabled by default. Install the browser extension, enable the plugin with `/plugin`, and start a new session. The legacy server name is `github-copilot-browser`. See [AUTOTITLE](/copilot/how-tos/copilot-cli/use-copilot-cli/browser-use). |
 | `computer-use` | Desktop application interaction through a bundled plugin. | Available for local sessions on macOS, Windows, and Linux. Disabled by default. Enable it with `/computer on`. On macOS, Accessibility and Screen Recording permissions are required. See [AUTOTITLE](/copilot/how-tos/copilot-cli/use-copilot-cli/computer-use). |
+
+The `computer-use` server is not available on Alpine Linux (musl libc). On supported Linux desktops, it enables the desktop's accessibility setting and leaves it enabled, and launches applications through XWayland when using Wayland. When run as root on Linux, it starts Chromium browsers without their browser sandbox.
 
 Managed settings can prevent you from enabling a server or its plugin.
 

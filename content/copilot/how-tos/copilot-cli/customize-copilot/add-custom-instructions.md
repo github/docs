@@ -28,7 +28,7 @@ Unless noted in the table below, {% data variables.copilot.copilot_cli_short %} 
 | `$HOME/.copilot/copilot-instructions.md` | User-level instructions that apply across repositories. |
 | `$HOME/.copilot/instructions/**/*.instructions.md` | Modular user-level instructions. |
 | `.github/copilot-instructions.md` | Repository-wide instructions, discovered in the standard locations. |
-| `.github/instructions/**/*.instructions.md` | Modular repository instructions, discovered in the standard locations but not intermediate directories. |
+| `.github/instructions/**/*.instructions.md` | Modular repository instructions. Initial discovery checks the repository root and current working directory, not the directories between them. Per-file discovery checks the directories along the file's path up to the repository root. |
 | `AGENTS.md` | Agent instructions, discovered in the standard locations. For more information, see the [agentsmd/agents.md repository](https://github.com/agentsmd/agents.md). |
 | `CLAUDE.md` | Agent instructions, discovered in the standard locations. {% data variables.copilot.copilot_cli_short %} also uses `.claude/CLAUDE.md`. |
 | `GEMINI.md` | Agent instructions, discovered in the standard locations. |

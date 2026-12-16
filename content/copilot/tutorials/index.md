@@ -8,6 +8,7 @@ children:
   - /copilot-cookbook
   - /customization-library
   - /cloud-agent
+  - /automate-workflows
   - /budgets
   - /customize-code-review
   - /use-copilot-code-review-across-the-pull-request-lifecycle

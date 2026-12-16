@@ -90,9 +90,9 @@ Create one budget for each product, SKU, or group of SKUs that you want to contr
 
 1. On the  "Billing and licensing tab", click {% octicon "bell" aria-hidden="true" aria-label="bell" %} **Budgets and alerts** to display the existing budgets.
 1. Click **New budget** to open the "New monthly budget" page.
-1. Under "Budget Type" select **Product-level budget**, **SKU-level budget**, or **Bundled {% data variables.product.prodname_ai_credits_short %} budget**.
+1. Under "Budget Type" select **{% data variables.billing.ai_credits_budget %}**, **Product-level budget**, or **SKU-level budget**.
 
-   * To limit spending for all {% data variables.product.prodname_ai_credits_short %}, use the "Bundled {% data variables.product.prodname_ai_credits_short %} budget".
+   * To limit spending across all AI-credit SKUs, select **{% data variables.billing.ai_credits_budget %}**.
    * To limit spending at the product level, in "Product-level budget", choose a product from the dropdown (for example, {% data variables.product.prodname_codespaces %}).
    * To limit spending at the SKU level, in "SKU-level budget", choose a product and a SKU (for example, {% data variables.product.prodname_copilot_short %} and {% data variables.product.prodname_copilot_short %} {% data variables.product.prodname_ai_credits_short %}).
 

@@ -299,6 +299,7 @@ prodname_global_settings_caps: 'Global settings'
 # Secret scanning
 prodname_secret_scanning: 'secret scanning' # Overall feature name and name for GHES
 prodname_secret_scanning_caps: 'Secret scanning'
+prodname_secret_protection_ai_scan: 'Secret Protection AI Scan'
 
 # Code scanning
 prodname_code_scanning: 'code scanning'

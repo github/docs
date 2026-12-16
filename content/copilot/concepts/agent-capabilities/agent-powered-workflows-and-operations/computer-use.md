@@ -18,9 +18,11 @@ category:
 
 {% data variables.product.prodname_copilot_short %} can interact with desktop applications on your behalf by reading accessible application content and visual context, clicking controls, entering and editing text, pressing keys, scrolling, dragging, and navigating workflows across applications.
 
-Computer use is available in {% data variables.copilot.copilot_cli %} and the {% data variables.copilot.github_copilot_app %} on macOS, Windows, and Linux. It is not available on Linux distributions that use musl, such as Alpine Linux.
+Computer use is available in {% data variables.copilot.copilot_cli %} and the {% data variables.copilot.github_copilot_app %} on macOS, Windows, and Linux. It is not available on Linux distributions that use musl, such as Alpine Linux. 
 
-{% data variables.product.prodname_copilot_short %} interacts with applications in the background where possible, so you can continue working in other applications.
+Computer use is also available in cloud sessions. See [Computer use in cloud sessions](#computer-use-in-cloud-sessions) later in this article.
+
+In local sessions, {% data variables.product.prodname_copilot_short %} interacts with applications in the background where possible, so you can continue working in other applications.
 
 Computer use expands the tasks {% data variables.product.prodname_copilot_short %} can help automate, including workflows in legacy and GUI-only software that do not provide an API, command-line interface, or MCP integration.
 
@@ -48,11 +50,23 @@ When enabled, computer use allows {% data variables.product.prodname_copilot_sho
 
 The agent selects these tools as it works through your prompt. You can review tool activity in the session.
 
+## Computer use in cloud sessions
+
+In a cloud session, {% data variables.product.prodname_copilot_short %} uses computer use in its cloud sandbox instead of on your computer. The cloud sandbox is an isolated Linux environment hosted by {% data variables.product.github %} that includes a desktop and a preinstalled web browser. Because computer use runs in the sandbox, it interacts with applications in the sandbox, not with applications or files on your computer.
+
+In the sandbox, {% data variables.product.prodname_copilot_short %} can run, test, and debug applications and complete workflows in the browser, without you setting them up on your machine. Computer use works across {% data variables.product.prodname_copilot_short %} surfaces that support cloud sessions, including the {% data variables.copilot.github_copilot_app %}, {% data variables.product.prodname_vscode %}, the {% data variables.product.github %} website, and {% data variables.product.prodname_mobile %}.
+
+In cloud sessions, computer use is turned on by default. If your enterprise has disabled computer use, it is also unavailable in cloud sessions. You may still see the Cloud Computer's desktop in the {% data variables.copilot.github_copilot_app %}, but {% data variables.product.prodname_copilot_short %} can't use computer use.
+
+In the {% data variables.copilot.github_copilot_app %}, you can watch {% data variables.product.prodname_copilot_short %} use the sandbox's desktop and take control when you want to step in. See [AUTOTITLE](/copilot/how-tos/github-copilot-app/computer-use#using-computer-use-in-cloud-sessions).
+
+For more information about cloud sandboxes, see [AUTOTITLE](/copilot/concepts/security-governance-and-network-settings/about-cloud-sandboxes).
+
 ## Controlling access for computer use
 
-Computer use is disabled by default. You must enable it before an agent can use its tools.
+In local sessions, computer use is disabled by default. You must enable it before an agent can use its tools. In cloud sessions, computer use is turned on by default.
 
-Computer use follows the tool permission settings for the {% data variables.product.prodname_copilot_short %} surface where your session is running. These settings determine whether {% data variables.product.prodname_copilot_short %} asks for approval before controlling a desktop application. You can change the tool permission settings for each surface. If prompted to approve access to an application, you can grant access for the current session, save the approval for future sessions, or deny access.
+In local sessions, computer use follows the tool permission settings for the {% data variables.product.prodname_copilot_short %} surface where your session is running. These settings determine whether {% data variables.product.prodname_copilot_short %} asks for approval before controlling a desktop application. You can change the tool permission settings for each surface. If prompted to approve access to an application, you can grant access for the current session, save the approval for future sessions, or deny access.
 
 If you choose **Always allow** for a specific application, {% data variables.product.prodname_copilot_short %} stores the decision locally. The decision applies to both {% data variables.copilot.copilot_cli %} and the {% data variables.copilot.github_copilot_app %} on the same computer. In the app, you can review the list of always allowed applications and remove individual approvals. Removing an application deletes its saved approval for future sessions in both the app and CLI. It does not revoke access already granted in a running session.
 

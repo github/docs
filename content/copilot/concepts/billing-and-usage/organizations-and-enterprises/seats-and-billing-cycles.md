@@ -55,6 +55,14 @@ With licenses assigned through organizations on {% data variables.copilot.copilo
 
 For assignment instructions, see [AUTOTITLE](/copilot/how-tos/administer-copilot/manage-for-enterprise/manage-access/grant-access) or [AUTOTITLE](/copilot/how-tos/administer-copilot/manage-for-organization/manage-access/grant-access).
 
+## Where users can use their license
+
+A {% data variables.product.prodname_copilot_short %} license assigned by your organization or enterprise can be used in all repositories the user has access to, including their personal repositories and repositories in organizations outside your enterprise. You can't restrict an enterprise-granted license to repositories owned by your enterprise.
+
+Usage attributed to the user's license, including {% data variables.product.prodname_ai_credit_singular %} usage, is allocated to the organization or enterprise that **provided the license**, not the account that owns the repository where the usage occurred. Depending on your plan, usage may draw from an included pool before additional usage is billed. This usage can appear in your usage reports, including usage in repositories you don't own.
+
+A user can't have a personal {% data variables.product.prodname_copilot_short %} plan and an organization- or enterprise-granted license on the same account. If you assign a license to a user with a paid personal plan, their personal plan is automatically canceled.
+
 ## Billing cycles
 
 You can add or remove seats during a billing cycle. The effect on billing and access depends on your plan and the action taken.
