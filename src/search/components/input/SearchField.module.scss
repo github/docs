@@ -1,3 +1,5 @@
+@use "./variables.scss" as searchVariables;
+
 // Figma node 446-105514 draws the field as a bare icon and text on the canvas, with no box.
 .searchField {
   display: flex;
@@ -9,13 +11,25 @@
   cursor: text;
 }
 
-// Figma puts an 18px glyph 24px from the query text.
+// Figma puts an 18px glyph 24px from the query text. The full-screen sheet uses 12px, so the
+// query has more room.
 .icon {
   flex: none;
   width: 18px;
   height: 18px;
-  margin-right: 24px;
+  margin-right: 12px;
   color: var(--brand-color-text-muted);
+
+  @include searchVariables.card {
+    margin-right: 24px;
+  }
+}
+
+// Octicons set `display` as an inline style, so only !important can hide one.
+.iconHiddenWhenFullScreen {
+  @include searchVariables.sheet {
+    display: none !important;
+  }
 }
 
 .input {
@@ -45,5 +59,9 @@
 .clear {
   width: 24px;
   height: 24px;
-  margin: 0 5px 0 13px;
+  margin: 0 4px 0 8px;
+
+  @include searchVariables.card {
+    margin: 0 5px 0 13px;
+  }
 }

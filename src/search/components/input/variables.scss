@@ -4,8 +4,27 @@ $lgHeaderSearchInputWidth: 25rem;
 $xlHeaderSearchInputWidth: 40rem;
 
 // Figma nodes 446-109611 and 446-105514: a card up to 880px wide, centered in a 72px gutter.
-// Full-bleed below `md`.
 $searchDialogMaxWidth: 55rem; // 880px
 $searchDialogGutter: 72px;
+// The full-screen sheet's side padding. Matches the card's 16px.
+$searchSheetInset: 16px;
 // Repeated at higher specificity in .scrim to survive the nested theme wrapper reset.
 $searchScrimColor: rgba(0, 0, 0, 0.2);
+
+// The card needs Primer's `md` width and enough height to show results inside its gutter.
+// Smaller screens, including phones held sideways, get a full-screen sheet instead.
+$searchCardMinWidth: 768px;
+$searchCardMinHeight: 500px;
+
+@mixin card {
+  @media (min-width: $searchCardMinWidth) and (min-height: $searchCardMinHeight) {
+    @content;
+  }
+}
+
+@mixin sheet {
+  @media (max-width: $searchCardMinWidth - 0.02px),
+    (max-height: $searchCardMinHeight - 0.02px) {
+    @content;
+  }
+}

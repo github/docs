@@ -603,6 +603,8 @@ export function SearchOverlay({
         <SearchField
           data-testid="overlay-search-input"
           inputRef={inputRef}
+          // The back button takes the glyph's place, so on a phone the query keeps the room.
+          hideIconWhenFullScreen={isAskAIState}
           value={urlSearchInputQuery}
           onChange={handleSearchQueryChange}
           maxLength={MAX_QUERY_LENGTH}
@@ -632,7 +634,7 @@ export function SearchOverlay({
             }
           }}
         />
-        {/* Below `md` there is no scrim to tap, so touch users need this to close. */}
+        {/* The full-screen sheet has no scrim to tap, so touch users need this to close. */}
         <IconButton
           className={styles.closeButton}
           data-testid="search-overlay-close"

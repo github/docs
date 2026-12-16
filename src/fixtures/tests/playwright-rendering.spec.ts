@@ -593,6 +593,39 @@ test.describe('search dialog', () => {
     await expect(page).not.toHaveURL(/search-overlay-open/)
   })
 
+  // A phone held sideways is wide enough for the card, but too short for its 72px gutter.
+  for (const viewport of [
+    { width: 375, height: 812 },
+    { width: 844, height: 390 },
+  ]) {
+    test(`a ${viewport.width}x${viewport.height} screen gets a full-screen sheet with one inset`, async ({
+      page,
+    }) => {
+      await mockSearch(page)
+      await page.setViewportSize(viewport)
+      await page.goto('/get-started/foo/bar')
+      await turnOffExperimentsInPage(page)
+
+      await page.getByTestId('toggle-search').click()
+      await page.getByTestId('overlay-search-input').fill('foo')
+      await expect(page.locator('#search-option-general-1')).toBeVisible()
+
+      const dialog = page.locator('[role="dialog"]')
+      expect(await dialog.boundingBox()).toEqual({ x: 0, y: 0, ...viewport })
+
+      // Group headings and rows start 16px in, not at the screen edge.
+      const leftOf = async (selector: string) =>
+        Math.round((await dialog.locator(selector).first().boundingBox())!.x)
+      expect(await leftOf('[role="group"] > [aria-hidden="true"]')).toBe(16)
+      expect(await leftOf('[role="option"]')).toBe(16)
+
+      // The pinned view-all link sits above the disclaimer, not on top of it.
+      const viewAll = (await page.getByTestId('view-all-results').boundingBox())!
+      const disclaimer = (await dialog.locator('p').last().boundingBox())!
+      expect(viewAll.y + viewAll.height).toBeLessThanOrEqual(disclaimer.y)
+    })
+  }
+
   test('Escape on the focused close button closes its tooltip before the dialog', async ({
     page,
   }) => {

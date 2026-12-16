@@ -1,3 +1,5 @@
+@use "./variables.scss" as searchVariables;
+
 @import "@primer/css/support/variables/layout.scss";
 
 $bodyPadding: 0;
@@ -63,11 +65,16 @@ $mutedTextColor: var(--brand-color-text-muted, var(--fgColor-muted, #656d76));
 // Presentational: this sits inside the listbox, which can't own a heading element.
 .answerHeading {
   margin: 0;
-  padding: 24px 0;
+  // On the full-screen sheet, the same spacing as the group headings in SearchOverlay.module.scss.
+  padding: 20px 0 12px;
   font-size: 14px;
   font-weight: 700;
   line-height: 1.2;
   color: var(--brand-color-text-muted);
+
+  @include searchVariables.card {
+    padding: 24px 0;
+  }
 }
 
 // An h3 outside the listbox, directly above the sources group it names. Its top margin is
@@ -87,14 +94,19 @@ $mutedTextColor: var(--brand-color-text-muted, var(--fgColor-muted, #656d76));
   display: flex;
   align-items: center;
   gap: 12px;
-  min-height: 56px;
-  // Same 8px inset as docs rows, since these are docs links too.
-  padding: 16px 8px;
+  min-height: 48px;
+  // Same 8px inset and height as docs rows, since these are docs links too.
+  padding: 12px 8px;
   cursor: pointer;
   font-size: 16px;
   font-weight: 500;
   line-height: 1.5;
   color: var(--brand-color-text-default);
+
+  @include searchVariables.card {
+    min-height: 56px;
+    padding: 16px 8px;
+  }
 }
 
 .referenceRow:hover {
