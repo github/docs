@@ -47,7 +47,7 @@ Choosing an execution pattern is a lightweight step that adds minimal latency.
 
 {% data variables.copilot.copilot_fusion_short %} draws on a mix of models: versatile models for straightforward work, and models with stronger reasoning for harder problems. Reasoning effort and model choice are set per step. The model pool changes as new models become available and as {% data variables.product.company_short %} evaluates which models perform best.
 
-While {% data variables.copilot.copilot_fusion_short %} works, you can follow the progress of each step and the model being used. Intermediate drafts might be revised or discarded, so {% data variables.copilot.copilot_fusion_short %} only shows you the final response.
+While {% data variables.copilot.copilot_fusion_short %} works, you can follow the progress of each step and the model being used. The conversation timeline may display a preview response from a first pass. A preview isn't the final response and {% data variables.product.prodname_copilot_short %} might revise or discard it.
 
 {% data variables.copilot.copilot_fusion_short %} doesn't have a context window of its own. Each step runs within the context limits of the model running it. The context window shown for {% data variables.copilot.copilot_fusion_short %} is a conservative value based on the smallest limits among the models it uses.
 
@@ -95,10 +95,12 @@ Explore the [Local Coding plugin in Awesome Copilot](https://github.com/github/a
 {% data variables.copilot.copilot_fusion_short %} is generally available in:
 
 * {% data variables.product.prodname_vscode %}
+* {% data variables.product.prodname_vs %}
 * {% data variables.copilot.copilot_cli_short %}
 * {% data variables.copilot.github_copilot_app %}
 * JetBrains IDEs
 * {% data variables.copilot.copilot_in_the_cloud_short %} on {% data variables.product.prodname_dotcom_the_website %}
+* {% data variables.product.prodname_mobile %}
 
 ### {% data variables.copilot.copilot_fusion_short %} effort level availability by {% data variables.product.prodname_copilot_short %} plan
 

@@ -20,7 +20,8 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { parseArgs } from 'node:util'
-import matter from '@gr2m/gray-matter'
+// Relative so callers can run this script from any working directory.
+import matter from '../../frame/lib/gray-matter'
 
 // Repo-relative content paths become docs.github.com URLs.
 // content/copilot/how-tos/copilot-sdk/features/mcp.md becomes

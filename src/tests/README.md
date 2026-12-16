@@ -50,7 +50,7 @@ Always target the specific suite for the code you changed:
 npm test -- src/search/tests/
 
 # Single test file
-npm test -- src/versions/tests/versions.ts
+npm test -- src/versions/tests/versions.test.ts
 ```
 
 Some suites require environment variables or tests will fail with 404s or content mismatches. These suites have dedicated npm scripts that set the required variables automatically:
@@ -144,7 +144,7 @@ Tests that make HTTP requests to `localhost:4000`:
 
 Unit tests that don't make HTTP requests can skip the server. This avoids the build, Elasticsearch, and translations:
 ```bash
-START_VITEST_SERVER=false npm test -- src/languages/tests/correct-translation-content.ts
+START_VITEST_SERVER=false npm test -- src/languages/tests/correct-translation-content.test.ts
 ```
 
 In CI, `.github/workflows/test.yml` sets `START_VITEST_SERVER=false` and skips the build for suites with no HTTP tests. If you add an HTTP test to one of those suites, remove the suite from that list.
@@ -231,8 +231,8 @@ npm run lint
 ### Test organization
 
 Tests should be co-located with their subject:
-- ✅ `src/search/tests/api-search.ts`
-- ✅ `src/events/tests/middleware.ts`
+- ✅ `src/search/tests/api-search.test.ts`
+- ✅ `src/events/tests/middleware.test.ts`
 - ❌ `src/tests/search-tests.ts` (wrong - not in subject)
 
 Shared utilities belong in `src/tests/`:

@@ -20,9 +20,11 @@ children:
   - /agent-sessions
   - /choose-a-model
   - /working-with-projects
+  - /working-with-office-files
   - /browser-use
   - /computer-use
   - /working-with-canvas-extensions
+  - /agentic-code-review
   - /view-and-fix-security-alerts
   - /managing-issues-and-pull-requests
   - /manage-azure-devops-work

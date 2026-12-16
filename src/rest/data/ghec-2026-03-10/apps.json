@@ -774,7 +774,8 @@
         "userToServerRest": false,
         "serverToServer": false,
         "fineGrainedPat": false,
-        "permissions": []
+        "permissions": [],
+        "allowPermissionlessAccess": true
       }
     },
     {

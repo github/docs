@@ -3,7 +3,7 @@ import { existsSync } from 'fs'
 import walk from 'walk-sync'
 import { execFileSync, execSync } from 'child_process'
 import path from 'path'
-import matter from '@gr2m/gray-matter'
+import matter from '@/frame/lib/gray-matter'
 
 import { updateContentDirectory } from '../../automated-pipelines/lib/update-markdown'
 import { convertContentToDocs } from './convert-markdown-for-docs'

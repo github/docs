@@ -24,7 +24,7 @@ category:
 {% data reusables.repositories.create_new %}
 1. Type a short, memorable name for your repository. For example, "hello-world".
 
-   ![Screenshot of the first step in creating a repository. The "Repository name" field contains the text "hello-world" and is outlined in dark orange.](/assets/images/help/repository/create-repository-name.png)
+   ![Screenshot of the first step in creating a repository. The "Repository name" field contains the text "hello" and is outlined in dark orange.](/assets/images/help/repository/create-repository-name.png)
 1. Optionally, add a description of your repository. For example, "My first repository on {% data variables.product.github %}."
 {% data reusables.repositories.choose-repo-visibility %}
 {% data reusables.repositories.initialize-with-readme %}
@@ -60,7 +60,6 @@ Let's commit a change to the README file.
    ![Screenshot of a list of files in a repository. A file name, "README.md", is highlighted with an orange outline.](/assets/images/help/repository/create-commit-open-readme.png)
 {% data reusables.repositories.edit-file-button %}
 1. In the text box, type some information about yourself.
-{% data reusables.files.preview_change %}
 1. Review the changes you made to the file. If you select **Show diff**, you will see the new content in green.
 
    ![Screenshot of a file preview. The "Show diff" checkbox is enabled and additions to the file are shown with a green line. Both are outlined in orange.](/assets/images/help/repository/create-commit-review.png)

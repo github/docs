@@ -1,0 +1,1 @@
+1. Optionally, to store MySQL data on a dedicated disk, follow [AUTOTITLE](/admin/monitoring-and-managing-your-instance/multiple-data-disks/configuring-multiple-data-disks#adding-a-mysql-data-disk-during-initial-setup) to enable MySQL multi-disk storage, attach a blank disk, and detect and select it before saving the instance settings.

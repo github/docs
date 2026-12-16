@@ -626,6 +626,29 @@ Configures network access for sandboxed processes. Server-managed settings suppo
 * `allowOutbound`: `false` blocks outbound network access.
 * `allowLocalNetwork`: `false` restricts local network access. Its effect on sandboxed commands differs by operating system. Windows proxying and host rules require local network access, so a policy that combines them with `false` prevents those commands from starting.
 * `proxy`: An object that routes sandboxed network traffic through an upstream HTTP proxy. Set `proxy.url` to the proxy URL. Platform support and enforcement vary.
+* `extraCaCertificates`: An array of absolute paths to additional public CA certificate PEM files for {% data variables.copilot.copilot_cli_short %}. Use paths that exist on every device where this policy applies. For mixed-OS fleets, use device-managed settings for OS-specific certificate locations. Device-managed paths are added to, not substituted for, server-managed paths.
+
+For example, add a CA used by a TLS-inspecting proxy to your managed settings:
+
+```json
+{
+  "sandbox": {
+    "userPolicy": {
+      "network": {
+        "extraCaCertificates": [
+          "/etc/ssl/corp-root-ca.pem"
+        ]
+      }
+    }
+  }
+}
+```
+
+Install each file on the device. Each file must be readable and contain one or more X.509 CA certificates, all marked `CA:TRUE`, and no private keys. If a path is relative or a file is missing or unreadable, or the file contains a private key or a non-CA certificate, affected sandboxed launches that use the local proxy stop with an error naming the path. A malformed managed value that is not an array of strings is ignored with a warning.
+
+Restrict write access to managed CA files to administrators. A trusted CA can vouch for any destination. The certificates add to system roots when the local proxy is active. Network permissions and TLS verification still apply.
+
+Server-managed settings, native MDM, and device-managed files can supply CA paths. Managed paths are added to personal CA paths, and users cannot remove paths set by administrators. Repository settings cannot set this key. Do not place this key inside the `sandbox.overridable` wrapper. For deployment methods, see [AUTOTITLE](/copilot/how-tos/administer-copilot/manage-for-enterprise/use-managed-settings/deploy-managed-settings).
 
 In {% data variables.copilot.copilot_cli_short %}, `allowedHosts` and `blockedHosts`, including IPv4 and IPv6 CIDR rules, can be configured through user or device-managed settings. These properties are not supported in the server-managed `{% data variables.copilot.managed_setting_file %}` file. For host-rule configuration, validation, and platform limitations, see [Configuring network settings](/copilot/how-tos/cloud-and-local-sandboxes/configuring-local-sandbox-settings#configuring-network-settings).
 

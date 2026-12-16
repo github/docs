@@ -164,8 +164,49 @@ Elasticsearch automatically upgrades the restored indices to the current version
 
 ## Managing snapshot storage
 
-Elasticsearch snapshots are incremental, but your cloud storage account can still accumulate old snapshots over time. To avoid unbounded storage growth, configure a lifecycle policy with your storage provider to automatically delete snapshots older than your retention requirements. For more information, see your provider's documentation:
+Elasticsearch snapshots are incremental. Each new snapshot uploads only data that isn't already in the repository and reuses files written by earlier snapshots, so an old object in your storage account may still be needed by your most recent snapshot.
 
-* [Amazon S3 Lifecycle rules](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html)
-* [Azure Blob storage lifecycle management](https://learn.microsoft.com/en-us/azure/storage/blobs/lifecycle-management-overview)
-* [Google Cloud Storage Object Lifecycle Management](https://cloud.google.com/storage/docs/lifecycle)
+> [!WARNING]
+> Don't use lifecycle policies that delete, expire, or archive objects in your snapshot container or bucket, and don't change its contents manually. If anything other than Elasticsearch modifies the repository, restores can fail or silently lose data.
+
+For more information, see [Repository contents](https://www.elastic.co/guide/en/elasticsearch/reference/8.19/snapshot-restore.html#snapshot-repository-contents) in the Elasticsearch documentation.
+
+{% data variables.product.prodname_enterprise_backup_utilities %} and {% data variables.product.prodname_enterprise_backup_service %} don't delete snapshots from your storage account when they prune old backups. To limit storage growth, delete snapshots you no longer need through Elasticsearch, which removes only data that no remaining snapshot uses.
+
+### Deleting old snapshots
+
+Run these commands in the administrative shell when no backup or restore is running.
+
+1. List the snapshots in the repository for your current version.
+
+   ```shell
+   /usr/local/share/enterprise/ghe-es-list-snapshots -v $(ghe-version -v)
+   ```
+
+1. Delete a snapshot you no longer need. Replace SNAPSHOT-NAME with a name from the previous step. To delete several snapshots, separate their names with commas.
+
+   ```shell
+   curl -XDELETE "http://127.0.0.1:9200/_snapshot/search_index_snapshots-v$(ghe-version -v)/SNAPSHOT-NAME"
+   ```
+
+   Always keep the most recent snapshot. `ghe-restore` restores search indices from the most recent snapshot in the repository for the instance's current version.
+
+### Removing snapshots from earlier versions
+
+Each {% data variables.product.prodname_ghe_server %} patch version stores its snapshots in its own repository, `search_index_snapshots-vVERSION`, under a path with the same name in your container or bucket. Repositories for different versions don't share data, so after you upgrade you can remove an earlier version's snapshots if you no longer need to restore from that version.
+
+1. List the registered repositories.
+
+   ```shell
+   /usr/local/share/enterprise/ghe-es-list-snapshots
+   ```
+
+1. If the earlier version's repository is listed, unregister it. Replace OLD-VERSION with the earlier version, for example `3.20.0`. Unregistering a repository doesn't delete any data from your storage account.
+
+   ```shell
+   curl -XDELETE "http://127.0.0.1:9200/_snapshot/search_index_snapshots-vOLD-VERSION"
+   ```
+
+1. Using your storage provider's tools, delete the `search_index_snapshots-vOLD-VERSION` path from your container or bucket.
+
+Don't remove the repository for the version your instance currently runs.

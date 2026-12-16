@@ -35,7 +35,7 @@ You can disable {% data variables.product.prodname_actions %} for a repository, 
 {% ifversion fpt or ghec %}
 
 > [!NOTE]
-> If you see **{% data variables.product.prodname_actions %} is currently disabled for this repository** or **{% data variables.product.prodname_actions %} is currently disabled for your account**, the repository or account may be in a separate {% data variables.product.github %}-controlled disabled state, and changing these settings won't restore access.
+> If you see **{% data variables.product.prodname_actions %} is currently disabled for this repository**, **{% data variables.product.prodname_actions %} is currently disabled for your account**, or receive `HTTP 422: Actions has been disabled for this user` when dispatching a workflow, the repository or account may be in a separate {% data variables.product.github %}-controlled disabled state, and changing these settings won't restore access.
 > Contact {% data variables.contact.github_support %} for review.
 
 {% endif %}

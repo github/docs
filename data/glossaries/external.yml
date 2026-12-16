@@ -133,7 +133,7 @@
     A repository graph that shows all the commits made to a repository in the
     past year.
 - term: commit ID
-  description: Also known as SHA. A 40-character checksum hash that identifies the commit.
+  description: Also known as SHA. A checksum hash that identifies the commit.
 - term: commit message
   description: >-
     Short, descriptive text that accompanies a commit and communicates the change

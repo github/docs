@@ -94,7 +94,7 @@ deal specifically with the way a particular change was implemented within a file
 The last type of comments occur specifically on individual commits. For this reason,
 they make use of [the endpoint to manage commit comments](/rest/commits#get-a-commit-comment).
 
-To retrieve the comments on a commit, you'll want to use the SHA1 of the commit.
+To retrieve the comments on a commit, you'll want to use the object ID of the commit.
 In other words, you won't use any identifier related to the Pull Request. Here's an example:
 
 ``` ruby

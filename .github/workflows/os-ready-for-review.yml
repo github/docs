@@ -17,6 +17,10 @@ jobs:
     name: Request a review from the docs-content team
     if: github.event.label.name == 'waiting for review' && github.repository == 'github/docs'
     runs-on: ubuntu-latest
+    concurrency:
+      group: triage-label-${{ github.event.issue.number || github.event.pull_request.number }}
+      cancel-in-progress: false
+      queue: max
     steps:
       - name: Check out repo content
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0

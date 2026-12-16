@@ -12726,6 +12726,22 @@
                                   ]
                                 }
                               }
+                            },
+                            {
+                              "title": "require_lockfile",
+                              "description": "Require workflows to use a lockfile.",
+                              "type": "object",
+                              "required": [
+                                "type"
+                              ],
+                              "properties": {
+                                "type": {
+                                  "type": "string",
+                                  "enum": [
+                                    "require_lockfile"
+                                  ]
+                                }
+                              }
                             }
                           ]
                         }
@@ -13107,6 +13123,22 @@
                       "description": "<p>Select the events that can trigger Actions workflows.\nSupported values are: <code>branch_protection_rule</code>, <code>check_run</code>, <code>check_suite</code>, <code>create</code>, <code>delete</code>, <code>deployment</code>, <code>deployment_status</code>, <code>discussion</code>, <code>discussion_comment</code>, <code>fork</code>, <code>gollum</code>, <code>image_version</code>, <code>issue_comment</code>, <code>issues</code>, <code>label</code>, <code>merge_group</code>, <code>milestone</code>, <code>page_build</code>, <code>project</code>, <code>project_card</code>, <code>project_column</code>, <code>public</code>, <code>pull_request</code>, <code>pull_request_review</code>, <code>pull_request_review_comment</code>, <code>pull_request_target</code>, <code>push</code>, <code>registry_package</code>, <code>release</code>, <code>repository_dispatch</code>, <code>schedule</code>, <code>status</code>, <code>watch</code>, <code>workflow_call</code>, <code>workflow_dispatch</code>, <code>workflow_run</code></p>",
                       "isRequired": true
                     }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "name": "require_lockfile",
+              "description": "<p>Require workflows to use a lockfile.</p>",
+              "childParamsGroups": [
+                {
+                  "type": "string",
+                  "name": "type",
+                  "description": "",
+                  "isRequired": true,
+                  "enum": [
+                    "require_lockfile"
                   ]
                 }
               ]
@@ -14487,6 +14519,22 @@
                             },
                             "required": [
                               "allowed_events"
+                            ]
+                          }
+                        }
+                      },
+                      {
+                        "title": "require_lockfile",
+                        "description": "Require workflows to use a lockfile.",
+                        "type": "object",
+                        "required": [
+                          "type"
+                        ],
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "require_lockfile"
                             ]
                           }
                         }
@@ -15949,6 +15997,22 @@
                             ]
                           }
                         }
+                      },
+                      {
+                        "title": "require_lockfile",
+                        "description": "Require workflows to use a lockfile.",
+                        "type": "object",
+                        "required": [
+                          "type"
+                        ],
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "require_lockfile"
+                            ]
+                          }
+                        }
                       }
                     ]
                   }
@@ -16330,6 +16394,22 @@
                       "description": "<p>Select the events that can trigger Actions workflows.\nSupported values are: <code>branch_protection_rule</code>, <code>check_run</code>, <code>check_suite</code>, <code>create</code>, <code>delete</code>, <code>deployment</code>, <code>deployment_status</code>, <code>discussion</code>, <code>discussion_comment</code>, <code>fork</code>, <code>gollum</code>, <code>image_version</code>, <code>issue_comment</code>, <code>issues</code>, <code>label</code>, <code>merge_group</code>, <code>milestone</code>, <code>page_build</code>, <code>project</code>, <code>project_card</code>, <code>project_column</code>, <code>public</code>, <code>pull_request</code>, <code>pull_request_review</code>, <code>pull_request_review_comment</code>, <code>pull_request_target</code>, <code>push</code>, <code>registry_package</code>, <code>release</code>, <code>repository_dispatch</code>, <code>schedule</code>, <code>status</code>, <code>watch</code>, <code>workflow_call</code>, <code>workflow_dispatch</code>, <code>workflow_run</code></p>",
                       "isRequired": true
                     }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "name": "require_lockfile",
+              "description": "<p>Require workflows to use a lockfile.</p>",
+              "childParamsGroups": [
+                {
+                  "type": "string",
+                  "name": "type",
+                  "description": "",
+                  "isRequired": true,
+                  "enum": [
+                    "require_lockfile"
                   ]
                 }
               ]
@@ -17698,6 +17778,22 @@
                             },
                             "required": [
                               "allowed_events"
+                            ]
+                          }
+                        }
+                      },
+                      {
+                        "title": "require_lockfile",
+                        "description": "Require workflows to use a lockfile.",
+                        "type": "object",
+                        "required": [
+                          "type"
+                        ],
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "require_lockfile"
                             ]
                           }
                         }
@@ -19270,6 +19366,22 @@
                                   ]
                                 }
                               }
+                            },
+                            {
+                              "title": "require_lockfile",
+                              "description": "Require workflows to use a lockfile.",
+                              "type": "object",
+                              "required": [
+                                "type"
+                              ],
+                              "properties": {
+                                "type": {
+                                  "type": "string",
+                                  "enum": [
+                                    "require_lockfile"
+                                  ]
+                                }
+                              }
                             }
                           ]
                         }
@@ -19515,6 +19627,22 @@
                       "description": "<p>Select the events that can trigger Actions workflows.\nSupported values are: <code>branch_protection_rule</code>, <code>check_run</code>, <code>check_suite</code>, <code>create</code>, <code>delete</code>, <code>deployment</code>, <code>deployment_status</code>, <code>discussion</code>, <code>discussion_comment</code>, <code>fork</code>, <code>gollum</code>, <code>image_version</code>, <code>issue_comment</code>, <code>issues</code>, <code>label</code>, <code>merge_group</code>, <code>milestone</code>, <code>page_build</code>, <code>project</code>, <code>project_card</code>, <code>project_column</code>, <code>public</code>, <code>pull_request</code>, <code>pull_request_review</code>, <code>pull_request_review_comment</code>, <code>pull_request_target</code>, <code>push</code>, <code>registry_package</code>, <code>release</code>, <code>repository_dispatch</code>, <code>schedule</code>, <code>status</code>, <code>watch</code>, <code>workflow_call</code>, <code>workflow_dispatch</code>, <code>workflow_run</code></p>",
                       "isRequired": true
                     }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "name": "require_lockfile",
+              "description": "<p>Require workflows to use a lockfile.</p>",
+              "childParamsGroups": [
+                {
+                  "type": "string",
+                  "name": "type",
+                  "description": "",
+                  "isRequired": true,
+                  "enum": [
+                    "require_lockfile"
                   ]
                 }
               ]
@@ -20896,6 +21024,22 @@
                             },
                             "required": [
                               "allowed_events"
+                            ]
+                          }
+                        }
+                      },
+                      {
+                        "title": "require_lockfile",
+                        "description": "Require workflows to use a lockfile.",
+                        "type": "object",
+                        "required": [
+                          "type"
+                        ],
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "require_lockfile"
                             ]
                           }
                         }
@@ -22368,6 +22512,22 @@
                             ]
                           }
                         }
+                      },
+                      {
+                        "title": "require_lockfile",
+                        "description": "Require workflows to use a lockfile.",
+                        "type": "object",
+                        "required": [
+                          "type"
+                        ],
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "require_lockfile"
+                            ]
+                          }
+                        }
                       }
                     ]
                   }
@@ -22613,6 +22773,22 @@
                       "description": "<p>Select the events that can trigger Actions workflows.\nSupported values are: <code>branch_protection_rule</code>, <code>check_run</code>, <code>check_suite</code>, <code>create</code>, <code>delete</code>, <code>deployment</code>, <code>deployment_status</code>, <code>discussion</code>, <code>discussion_comment</code>, <code>fork</code>, <code>gollum</code>, <code>image_version</code>, <code>issue_comment</code>, <code>issues</code>, <code>label</code>, <code>merge_group</code>, <code>milestone</code>, <code>page_build</code>, <code>project</code>, <code>project_card</code>, <code>project_column</code>, <code>public</code>, <code>pull_request</code>, <code>pull_request_review</code>, <code>pull_request_review_comment</code>, <code>pull_request_target</code>, <code>push</code>, <code>registry_package</code>, <code>release</code>, <code>repository_dispatch</code>, <code>schedule</code>, <code>status</code>, <code>watch</code>, <code>workflow_call</code>, <code>workflow_dispatch</code>, <code>workflow_run</code></p>",
                       "isRequired": true
                     }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "name": "require_lockfile",
+              "description": "<p>Require workflows to use a lockfile.</p>",
+              "childParamsGroups": [
+                {
+                  "type": "string",
+                  "name": "type",
+                  "description": "",
+                  "isRequired": true,
+                  "enum": [
+                    "require_lockfile"
                   ]
                 }
               ]
@@ -23982,6 +24158,22 @@
                             },
                             "required": [
                               "allowed_events"
+                            ]
+                          }
+                        }
+                      },
+                      {
+                        "title": "require_lockfile",
+                        "description": "Require workflows to use a lockfile.",
+                        "type": "object",
+                        "required": [
+                          "type"
+                        ],
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "require_lockfile"
                             ]
                           }
                         }

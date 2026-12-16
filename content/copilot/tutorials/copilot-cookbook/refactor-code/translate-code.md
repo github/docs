@@ -80,7 +80,7 @@ print "The file '$file_path' contains $word_count words and $char_count characte
 ## Example prompt
 
 ```copilot copy prompt ref=perl-script
-Tell me how I can convert this Perl script to Typescript. The functionality and output of the new script should be exactly the same as the existing one. Also tell me how to run the new file using Node.
+Tell me how I can convert this Perl script to TypeScript. The functionality and output of the new script should be exactly the same as the existing one. Also tell me how to run the new file using Node.
 ```
 
 ## Example response

@@ -17,9 +17,8 @@ The guidance in this article is aimed at enterprise owners, organization owners,
 
 This guide walks you through how to respond to a security incident, outlining the {% data variables.product.github %} surfaces you can use to validate and investigate a threat, and the tools you can use to contain and remediate it.
 
-> [!IMPORTANT] The steps here are general guidelines. Every incident is unique and may require different approaches based on the specific circumstances.
->
-> While {% data variables.contact.github_support %} can assist with platform-specific questions, you are best placed to investigate and respond to a security incident affecting your systems and resources.
+> [!IMPORTANT]
+> {% data reusables.security.incident-response-guidelines %}
 
 ### Prerequisites
 

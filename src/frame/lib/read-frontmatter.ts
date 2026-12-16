@@ -1,4 +1,4 @@
-import matter from '@gr2m/gray-matter'
+import matter from '@/frame/lib/gray-matter'
 import type { SchemaObject, ErrorObject } from 'ajv'
 
 import { validateJson } from '@/tests/lib/validate-json-schema'

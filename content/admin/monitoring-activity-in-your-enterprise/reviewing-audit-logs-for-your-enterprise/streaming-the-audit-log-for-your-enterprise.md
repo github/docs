@@ -85,7 +85,7 @@ To set up the audit log stream, follow the instructions for your provider:
 
 {% ifversion ghec %}
 
->[!NOTE] To get a list of IP address ranges that {% data variables.product.prodname_dotcom %} uses for connections to the streaming endpoint, use the REST API. The `meta` endpoint for {% data variables.product.prodname_dotcom_the_website %} includes a `hooks` key with a list of the IP addresses. See [AUTOTITLE](/rest/meta/meta#get-github-enterprise-cloud-meta-information).
+> [!NOTE] To get a list of IP address ranges that {% data variables.product.prodname_dotcom %} uses for connections to the streaming endpoint, use the REST API. The `meta` endpoint for {% data variables.product.prodname_dotcom_the_website %} includes a `hooks` key with a list of the IP addresses. See [AUTOTITLE](/rest/meta/meta#get-github-enterprise-cloud-meta-information). With {% data variables.enterprise.data_residency %}, adding these IP ranges to an Azure Blob Storage firewall does not enable audit log streaming. See [Setting up streaming to Azure Blob Storage](#setting-up-streaming-to-azure-blob-storage).
 
 {% endif %}
 
@@ -218,6 +218,12 @@ You can consolidate your audit logs by integrating streaming to S3 with AWS Clou
 ### Setting up streaming to Azure Blob Storage
 
 > [!NOTE] Audit log streaming to blob storage in Azure Government is not supported.
+
+{% ifversion ghec %}
+
+> [!NOTE] With {% data variables.enterprise.data_residency %}, audit log streaming to Azure Blob Storage does not support IP firewall restrictions on the storage account in any region. To use Azure Blob Storage, allow access from all networks in the storage account's networking settings. The stream still authenticates using a shared access signature (SAS) scoped to the container, with only `Create` and `Write` permissions as described below. This configuration does not restrict network access to {% data variables.product.prodname_dotcom %}'s IP addresses.
+
+{% endif %}
 
 Before setting up a stream in {% data variables.product.prodname_dotcom %}, first create a storage account and a container in Microsoft Azure. See [Introduction to Azure Blob Storage](https://docs.microsoft.com/en-us/azure/storage/blobs/storage-blobs-introduction) in the Microsoft documentation.
 

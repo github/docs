@@ -31,7 +31,7 @@ Required properties:
 
 ### 4. Add unit test
 
-Create test file in `src/content-linter/tests/unit` with same name as rule file. Test positive/negative cases, line numbers, ranges, and auto-fixes.
+Create test file `src/content-linter/tests/unit/<rule-name>.test.ts`, named after the rule file. Test positive/negative cases, line numbers, ranges, and auto-fixes.
 
 ### Quick reference
 
@@ -45,7 +45,7 @@ Create test file in `src/content-linter/tests/unit` with same name as rule file.
 - Rule logic: `src/content-linter/lib/linting-rules/*.ts`
 - Rule registration: `src/content-linter/lib/linting-rules/index.ts`  
 - Rule configuration: `src/content-linter/style/github-docs.ts`
-- Unit tests: `src/content-linter/tests/unit/*.ts`
+- Unit tests: `src/content-linter/tests/unit/*.test.ts`
 
 **Common patterns:**
 - Rule IDs: `GHD###` format (start with GHD030+ for upstream candidates)

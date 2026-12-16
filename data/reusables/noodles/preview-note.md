@@ -1,0 +1,1 @@
+{% data variables.noodles.noodles %} is in {% data variables.release-phases.technical_preview %} and subject to change. To request access for yourself or an organization you own, [join the waitlist](https://github.com/github_noodles_waitlist).

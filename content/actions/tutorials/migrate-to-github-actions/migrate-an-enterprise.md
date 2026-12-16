@@ -96,7 +96,7 @@ If you're on {% data variables.product.prodname_ghe_server %}, check which {% da
 
 ### Define shared migration standards
 
-Provide migrators with your organization's migration standards. For example:
+Define your organization's migration standards. For example:
 
 * **Approved actions.** Specify approved actions and verify their dependency references. {% ifversion actions-workflow-lockfiles %}If your organizations use workflow dependency lockfiles, migrated workflows can reference a tag, and the lockfiles can lock tags to a commit SHA. Otherwise, require workflows to include full-length commit SHAs for references to external actions. See [AUTOTITLE](/actions/concepts/security/workflow-dependency-lockfiles).{% else %}Require verified full-length commit SHAs for external repository actions.{% endif %}
 * **Token permissions.** Require explicit, least-privilege `GITHUB_TOKEN` permissions, granting additional permissions only to jobs that need them.
@@ -107,13 +107,17 @@ Continue to refine these standards after the pilot and each subsequent migration
 
 ## Run the migration
 
-Use your new AI tools and standards to help people migrate pipelines. Do this for the pilot first, then plan waves for the remaining pipelines.
+With your organization's standards in place, you're ready to migrate pipelines, starting with your pilot wave.
 
-### Consolidate into reusable code
+### 1. Identify migrators
+
+Identify the teams who will be responsible for migrating pipelines, then send them the resources and instructions they need. As a good starting point, you can send people the [AUTOTITLE](/enterprise-cloud@latest/copilot/tutorials/copilot-cookbook/refactor-code/migrate-cicd-workflows) {% data variables.product.prodname_copilot_short %} cookbook guide. This guide already includes many of the recommendations from this article, and you can augment it with your own organization's standards.
+
+### 2. Consolidate into reusable code
 
 Review each migration wave for patterns that repeat across repositories, such as the same build, test, or deployment steps. Replace those patterns with a small number of reusable workflows, and add them to your migration standards for the next wave.
 
-### Verify the conversion before cutover
+### 3. Verify the conversion before cutover
 
 Check each converted workflow before cutover. Run a linter such as [actionlint](https://github.com/rhysd/actionlint) to catch syntax errors, then run representative workflows and confirm that their results match the source system.
 

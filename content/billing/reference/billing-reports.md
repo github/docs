@@ -49,6 +49,8 @@ This report sums the `quantity`, `gross_amount`, `discount_amount`, and `net_amo
 
 This report includes additional detail about {% data variables.product.prodname_ai_credits_short %} consumption. The report sums the `quantity`, `gross_amount`, `discount_amount`, and `net_amount` fields based on the combination of the following values: `date`, `model`, `username`, `user_id`. For each model, the report also breaks down token usage into the `input`, `output`, `cache_read`, and `cache_write` fields, so you can see the token detail behind each model's {% data variables.product.prodname_ai_credits_short %} consumption.
 
+The REST API endpoints for {% data variables.product.prodname_ai_credits_short %} usage also return per-model token counts for usage on or after December 1, 2026. To see token detail for earlier usage, use this report. For more information, see [AUTOTITLE](/rest/billing/usage).
+
 {% endif %}
 
 ## Usage report fields

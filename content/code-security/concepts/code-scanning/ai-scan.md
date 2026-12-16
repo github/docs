@@ -13,7 +13,7 @@ category:
 
 {% data variables.product.prodname_ai_scan %} is a set of AI-powered scanning capabilities that complement {% data variables.product.prodname_codeql %}. The capabilities differ in their scope:
 
-* **{% data variables.product.prodname_ai_scan_for_repositories %}** scans a repository’s default branch on demand across all languages, including languages already supported by {% data variables.product.prodname_codeql %}.
+* **{% data variables.product.prodname_ai_scan_for_repositories %}** scans a repository’s default branch across all languages, including languages already supported by {% data variables.product.prodname_codeql %}.
 * **{% data variables.product.prodname_ai_scan_for_pull_requests %}** currently finds general security vulnerabilities in selected languages and frameworks not covered by {% data variables.product.prodname_codeql %}.
 * **{% data variables.product.prodname_ai_applications_scanning %}** finds risks specific to AI applications and agents, such as indirect prompt injection, independently of {% data variables.product.prodname_codeql %} language coverage.
 
@@ -23,11 +23,11 @@ Each feature has its own coverage, availability, and billing requirements.
 
 ## {% data variables.product.prodname_ai_scan_for_repositories %}
 
-{% data reusables.code-scanning.ai-scan-for-repositories-preview %}
-
 {% data variables.product.prodname_ai_scan_for_repositories %} finds security vulnerabilities across your repository's default branch, in any language. It extends coverage beyond {% data variables.product.prodname_codeql %}-supported languages and can find additional vulnerabilities in languages {% data variables.product.prodname_codeql %} already analyzes.
 
-Users with write access run scans on demand. Findings are added to your {% data variables.product.prodname_code_scanning %} backlog alongside {% data variables.product.prodname_codeql %} alerts, where you can assign them, link them to issues, include them in security campaigns, or use {% data variables.copilot.agentic_autofix %} to help fix them.
+People with write access can run scans on demand. Repository administrators and security managers can turn on weekly scans for individual repositories.
+
+Findings are added to your {% data variables.product.prodname_code_scanning %} backlog alongside {% data variables.product.prodname_codeql %} alerts, where you can assign them, link them to issues, include them in security campaigns, or use {% data variables.copilot.agentic_autofix %} to help fix them.
 
 For more information, including availability, billing, limitations, and enablement guidance, see [AUTOTITLE](/code-security/concepts/code-scanning/ai-scan-for-repositories).
 

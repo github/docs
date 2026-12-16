@@ -12,6 +12,7 @@ import {
 import patterns from '@/frame/lib/patterns'
 import versionSatisfiesRange from '@/versions/lib/version-satisfies-range'
 import { isArchivedVersion } from '@/archives/lib/is-archived-version'
+import { getArchivedProxyUrl } from '@/archives/lib/archived-proxy-url'
 import { isLanguageInArchivedVersion } from '@/archives/lib/archived-languages'
 import { getDoubledLanguagePrefixRedirect } from '@/archives/lib/doubled-language-prefix'
 import { setFastlySurrogateKey, SURROGATE_ENUMS } from '@/frame/middleware/set-fastly-surrogate-key'
@@ -116,6 +117,13 @@ export default async function archivedEnterpriseVersions(
 
   if (patterns.assetPaths.test(req.path)) return next()
 
+  // Reject paths that would leave the archive repository before any redirect lookups.
+  const proxyUrl = getArchivedPageProxyUrl(req.path, requestedVersion)
+  if (!proxyUrl) {
+    defaultCacheControl(res)
+    return res.status(404).type('text').send('Page not found')
+  }
+
   const withoutStaleLanguage = getDoubledLanguagePrefixRedirect(req.path)
   if (withoutStaleLanguage) {
     const queryIndex = req.url.indexOf('?')
@@ -147,7 +155,7 @@ export default async function archivedEnterpriseVersions(
 
     let redirectJson: Record<string, string>
     try {
-      redirectJson = (await getRemoteJSON(getProxyPath('redirects.json', requestedVersion), {
+      redirectJson = (await getRemoteJSON(getRedirectsJsonUrl(requestedVersion), {
         retry: retryConfiguration,
         // Cache misses use a 1-second time-to-first-byte limit; body transfer may take longer.
         timeout: { response: 1000 },
@@ -201,7 +209,7 @@ export default async function archivedEnterpriseVersions(
   ) {
     let redirectJson: Record<string, string>
     try {
-      redirectJson = (await getRemoteJSON(getProxyPath('redirects.json', requestedVersion), {
+      redirectJson = (await getRemoteJSON(getRedirectsJsonUrl(requestedVersion), {
         retry: retryConfiguration,
         // Cache misses use a 1-second time-to-first-byte limit; body transfer may take longer.
         timeout: { response: 1000 },
@@ -242,7 +250,7 @@ export default async function archivedEnterpriseVersions(
 
   const doGet = () =>
     fetchWithRetry(
-      getProxyPath(req.path, requestedVersion),
+      proxyUrl,
       {},
       {
         retries: retryConfiguration.limit,
@@ -284,7 +292,7 @@ export default async function archivedEnterpriseVersions(
       status: r.status,
       statusText: r.statusText,
       responseTime: `${responseTime}ms`,
-      url: getProxyPath(req.path, requestedVersion),
+      url: proxyUrl,
       upstreamBody: upstreamBody?.slice(0, 500),
     })
   }
@@ -412,7 +420,12 @@ export default async function archivedEnterpriseVersions(
   return next()
 }
 
-function getProxyPath(reqPath: string, requestedVersion: string) {
+// Releases 2.18 and later store redirects.json at the repo root.
+function getRedirectsJsonUrl(requestedVersion: string) {
+  return `${ENTERPRISE_GH_PAGES_URL_PREFIX}${requestedVersion}/redirects.json`
+}
+
+export function getArchivedPageProxyUrl(reqPath: string, requestedVersion: string) {
   const [, withoutLanguagePath] = splitByLanguage(reqPath)
   const isDeveloperPage = withoutLanguagePath?.startsWith(
     `/enterprise/${requestedVersion}/developer`,
@@ -422,24 +435,18 @@ function getProxyPath(reqPath: string, requestedVersion: string) {
   if (isDeveloperPage) {
     const enterprisePath = `/enterprise/${requestedVersion}`
     const newReqPath = reqPath.replace(enterprisePath, '')
-    return ENTERPRISE_GH_PAGES_URL_PREFIX + requestedVersion + newReqPath
+    return getArchivedProxyUrl(newReqPath, requestedVersion)
   }
 
-  // Releases 2.18 and later store redirects.json at the repo root and pages at <path>/index.html.
-  if (versionSatisfiesRange(requestedVersion, `>${lastVersionWithoutArchivedRedirectsFile}`)) {
-    const newReqPath = reqPath.includes('redirects.json') ? `/${reqPath}` : `${reqPath}/index.html`
-    return ENTERPRISE_GH_PAGES_URL_PREFIX + requestedVersion + newReqPath
-  }
-
-  // Releases 2.13 through 2.17 lack redirects.json files.
+  // Releases 2.13 and later store pages at <path>/index.html.
   if (versionSatisfiesRange(requestedVersion, `>=2.13`)) {
-    return `${ENTERPRISE_GH_PAGES_URL_PREFIX + requestedVersion + reqPath}/index.html`
+    return getArchivedProxyUrl(`${reqPath}/index.html`, requestedVersion)
   }
 
   // Releases 2.12 and earlier omit the /enterprise/<version> path prefix.
   const enterprisePath = `/enterprise/${requestedVersion}`
   const newReqPath = reqPath.replace(enterprisePath, '')
-  return ENTERPRISE_GH_PAGES_URL_PREFIX + requestedVersion + newReqPath
+  return getArchivedProxyUrl(newReqPath || '/', requestedVersion)
 }
 
 // Caches fallback redirect lookups across requests.

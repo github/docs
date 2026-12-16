@@ -1,6 +1,6 @@
 import fs from 'fs'
 import path from 'path'
-import matter from '@gr2m/gray-matter'
+import matter from '@/frame/lib/gray-matter'
 import { addError } from 'markdownlint-rule-helpers'
 
 import { getFrontmatter } from '@/content-linter/lib/helpers/utils'
@@ -67,10 +67,11 @@ function resolveGuide(href: string, contentDir: string, landingFile: string): st
   for (const base of bases) {
     for (const candidate of [`${normalized}.md`, path.join(normalized, 'index.md')]) {
       const full = path.resolve(base, candidate)
-      if (!fs.existsSync(full) || !fs.statSync(full).isFile()) continue
       // path.relative uses platform separators, so keys match lookups on Windows.
       const rel = path.relative(contentDir, full)
+      // Check containment first, so the file system never probes paths outside content/.
       if (rel.startsWith('..') || path.isAbsolute(rel)) continue
+      if (!fs.existsSync(full) || !fs.statSync(full).isFile()) continue
       return rel
     }
   }
@@ -107,7 +108,10 @@ function buildIndex(contentDir: string): JourneyIndex {
     const raw = fs.readFileSync(full, 'utf8')
     // Check the raw text first, so only tagged files get parsed.
     if (!raw.includes('docsTeamMetrics')) continue
-    const fm = matter(raw).data as Record<string, unknown>
+    // getFrontmatter returns null for frontmatter it can't parse, which GHD012 reports
+    // when that file is linted, so one bad file doesn't fail every other file.
+    const fm = getFrontmatter(raw.split('\n'))
+    if (!fm) continue
     const tags = toTags(fm.docsTeamMetrics)
     if (tags.length === 0) continue
     if (fm.layout !== 'journey-landing') {

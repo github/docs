@@ -196,9 +196,9 @@ featuredLinks:
 
 ### `changelog`
 
-* Purpose: Render a list of items pulled from [GitHub Changelog](https://github.blog/changelog/) on product landing pages (`components/landing`). The one exception is Education, which pulls from https://github.blog/category/community/education.
+* Purpose: Render a list of items pulled from [GitHub Changelog](https://blog.github.com/changelog/) on product landing pages (`components/landing`). The one exception is Education, which pulls from https://blog.github.com/category/community/education.
 * Type: `Object`, properties:
-  * `label` -- must be present and corresponds to the labels used in the [GitHub Changelog](https://github.blog/changelog/)
+  * `label` -- must be present and corresponds to the labels used in the [GitHub Changelog](https://blog.github.com/changelog/)
   * `prefix` -- optional string that starts each changelog title that should be omitted in the docs feed. For example, with the prefix `GitHub Actions: ` specified, changelog titles like `GitHub Actions: Some Title Here` will render as `Some Title Here` in the docs feed.
 * Optional.
 

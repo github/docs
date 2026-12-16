@@ -61,7 +61,7 @@ When access is granted this way, the `copilot.cfb_seat_added` audit log event at
 1. To enable {% data variables.product.prodname_copilot %} for selected teams or users in your organization, select **Purchase for selected members**.
 1. In the "Enable Copilot access for users and teams" dialog, click one of the two tabs.
 
-   ![Screenshot of the "enable access for selected members" dialog.](/assets/images/help/copilot/enable-access-for-selected-members.png)
+   ![Screenshot of the "Enable Copilot access for users and teams" dialog. The "Users and teams" and "Upload CSV" tabs are outlined in dark orange.](/assets/images/help/copilot/enable-access-for-selected-members.png)
 
    * Click **Users and teams** to search for and add individual users or teams.
 

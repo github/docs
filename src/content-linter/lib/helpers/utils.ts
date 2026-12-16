@@ -1,5 +1,5 @@
 import { addError, filterTokens } from 'markdownlint-rule-helpers'
-import matter from '@gr2m/gray-matter'
+import matter from '@/frame/lib/gray-matter'
 
 import type { RuleParams, RuleErrorCallback, MarkdownToken } from '@/content-linter/types'
 

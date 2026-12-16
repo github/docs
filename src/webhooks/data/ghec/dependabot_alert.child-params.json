@@ -826,7 +826,9 @@
               "potentially_reachable_unclassified_analysis_state",
               "reachable_vulnerable_function_called",
               "unreachable_vulnerable_function_not_called",
-              "potentially_reachable_unresolved_dynamic_call"
+              "potentially_reachable_unresolved_dynamic_call",
+              "potentially_reachable_vulnerability_not_reviewable",
+              "potentially_reachable_minified_files_function"
             ]
           }
         ]
@@ -1660,7 +1662,9 @@
               "potentially_reachable_unclassified_analysis_state",
               "reachable_vulnerable_function_called",
               "unreachable_vulnerable_function_not_called",
-              "potentially_reachable_unresolved_dynamic_call"
+              "potentially_reachable_unresolved_dynamic_call",
+              "potentially_reachable_vulnerability_not_reviewable",
+              "potentially_reachable_minified_files_function"
             ]
           }
         ]
@@ -2494,7 +2498,9 @@
               "potentially_reachable_unclassified_analysis_state",
               "reachable_vulnerable_function_called",
               "unreachable_vulnerable_function_not_called",
-              "potentially_reachable_unresolved_dynamic_call"
+              "potentially_reachable_unresolved_dynamic_call",
+              "potentially_reachable_vulnerability_not_reviewable",
+              "potentially_reachable_minified_files_function"
             ]
           }
         ]
@@ -3328,7 +3334,9 @@
               "potentially_reachable_unclassified_analysis_state",
               "reachable_vulnerable_function_called",
               "unreachable_vulnerable_function_not_called",
-              "potentially_reachable_unresolved_dynamic_call"
+              "potentially_reachable_unresolved_dynamic_call",
+              "potentially_reachable_vulnerability_not_reviewable",
+              "potentially_reachable_minified_files_function"
             ]
           }
         ]
@@ -4162,7 +4170,9 @@
               "potentially_reachable_unclassified_analysis_state",
               "reachable_vulnerable_function_called",
               "unreachable_vulnerable_function_not_called",
-              "potentially_reachable_unresolved_dynamic_call"
+              "potentially_reachable_unresolved_dynamic_call",
+              "potentially_reachable_vulnerability_not_reviewable",
+              "potentially_reachable_minified_files_function"
             ]
           }
         ]
@@ -4996,7 +5006,9 @@
               "potentially_reachable_unclassified_analysis_state",
               "reachable_vulnerable_function_called",
               "unreachable_vulnerable_function_not_called",
-              "potentially_reachable_unresolved_dynamic_call"
+              "potentially_reachable_unresolved_dynamic_call",
+              "potentially_reachable_vulnerability_not_reviewable",
+              "potentially_reachable_minified_files_function"
             ]
           }
         ]
@@ -5830,7 +5842,9 @@
               "potentially_reachable_unclassified_analysis_state",
               "reachable_vulnerable_function_called",
               "unreachable_vulnerable_function_not_called",
-              "potentially_reachable_unresolved_dynamic_call"
+              "potentially_reachable_unresolved_dynamic_call",
+              "potentially_reachable_vulnerability_not_reviewable",
+              "potentially_reachable_minified_files_function"
             ]
           }
         ]
@@ -6664,7 +6678,9 @@
               "potentially_reachable_unclassified_analysis_state",
               "reachable_vulnerable_function_called",
               "unreachable_vulnerable_function_not_called",
-              "potentially_reachable_unresolved_dynamic_call"
+              "potentially_reachable_unresolved_dynamic_call",
+              "potentially_reachable_vulnerability_not_reviewable",
+              "potentially_reachable_minified_files_function"
             ]
           }
         ]

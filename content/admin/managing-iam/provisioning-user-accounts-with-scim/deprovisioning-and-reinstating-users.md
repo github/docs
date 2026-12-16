@@ -113,7 +113,7 @@ How you reprovision a user depends on your SCIM integration and the action that 
 | ------------------- | --------------------------- |
 | Entra ID | Reenable a disabled account or reassign a user to the application, either directly or via an assigned group. Wait 40 minutes for the changes to process, or expedite with the "Provision on Demand" button. |
 | Okta | Reactivate the account or reassign the user to the application, either directly or via a group. |
-| PingFederate | Unsuspend or reenable the user in the user store, or readd the user to the datastore group or filter that is targeted by the provisioner. |
+| PingFederate | Unsuspend or reenable the user in the user store, or re-add the user to the datastore group or filter that is targeted by the provisioner. |
 | REST API |  Send a `PUT` or `PATCH` request to `/scim/v2/{% ifversion ghec %}enterprises/{enterprise}/{% endif %}Users/{scim_user_id}`, updating the user's `active` field to `true`. |
 
 ## Reinstating a user account that was hard-deprovisioned

@@ -29,7 +29,6 @@ import llmsTxt from './llms-txt'
 import healthcheck from './healthcheck'
 import manifestJson from './manifest-json'
 import buildInfo from './build-info'
-import reqHeaders from './req-headers'
 import archivedEnterpriseVersions, {
   archivedBuildManifestStub,
 } from '@/archives/middleware/archived-enterprise-versions'
@@ -57,6 +56,7 @@ import assetPreprocessing from '@/assets/middleware/asset-preprocessing'
 import archivedAssetRedirects from '@/archives/middleware/archived-asset-redirects'
 import favicons from './favicons'
 import setStaticAssetCaching from '@/assets/middleware/static-asset-caching'
+import setStaticAssetHeaders from '@/assets/middleware/static-asset-headers'
 import fastHead from './fast-head'
 import fastlyCacheTest from './fastly-cache-test'
 import trailingSlashes from './trailing-slashes'
@@ -130,6 +130,7 @@ export default function index(app: Express) {
       immutable: process.env.NODE_ENV !== 'development',
       // Let later middleware send the asset 404.
       fallthrough: true,
+      setHeaders: setStaticAssetHeaders,
     }),
   )
   app.use(asyncMiddleware(dynamicAssets))
@@ -203,7 +204,6 @@ export default function index(app: Express) {
   app.use('/api', api)
   app.use('/llms.txt', llmsTxt)
   app.get('/_build', buildInfo)
-  app.get('/_req-headers', reqHeaders)
   app.use(asyncMiddleware(manifestJson))
 
   // After req.language exists, remaining endpoints get language keys; /api keeps its own.

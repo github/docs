@@ -23,9 +23,13 @@ category:
 > Owners can restrict repository creation permissions in an organization. For more information, see [AUTOTITLE](/organizations/managing-organization-settings/restricting-repository-creation-in-your-organization).
 
 > [!TIP]
-> You can also create a repository using the {% data variables.product.prodname_cli %}. For more information, see [`gh repo create`](https://cli.github.com/manual/gh_repo_create) in the {% data variables.product.prodname_cli %} documentation.
+> You can also create a repository using the {% data variables.product.prodname_cli %}. For more information, see [`gh repo create`](https://cli.github.com/manual/gh_repo_create) in the {% data variables.product.prodname_cli %} documentation.{% ifversion sha256-repositories %} With {% data variables.product.prodname_cli %} version 2.107.0 or later, you can create a SHA-256 repository by passing `--hash-algorithm sha256` to `gh repo create`.{% endif %}
 
 ## Creating a new repository from the web UI
+
+{% ifversion sha256-repositories %}
+If you're importing an existing Git repository, check its hash algorithm before creating the new repository by running `git rev-parse --show-object-format` in your local repository. If you plan to use SHA-256, make sure you're using Git 2.30 or later and compatible tools. You can't change a repository's hash algorithm after you create it.
+{% endif %}
 
 {% data reusables.repositories.create_new %}
 1. Optionally, to create a repository with the directory structure and files of an existing repository, select the **Choose a template** dropdown menu and click a template repository. You'll see template repositories that are owned by you and organizations you're a member of or that you've used before. For more information, see [AUTOTITLE](/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template).
@@ -42,6 +46,9 @@ category:
     * You can create a README, which is a document describing your project. For more information, see [AUTOTITLE](/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes).
     * You can create a _.gitignore_ file, which is a set of ignore rules. For more information, see [AUTOTITLE](/get-started/git-basics/ignoring-files).{% ifversion fpt or ghec %}
     * You can choose to add a software license for your project. For more information, see [AUTOTITLE](/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository).{% endif %}
+{%- ifversion sha256-repositories %}
+1. Choose a hash algorithm. If you're importing a Git repository, select the same algorithm as the source repository. For a new project, use the default SHA-1 or select SHA-256. For more information, see [AUTOTITLE](/repositories/creating-and-managing-repositories/about-repositories#about-sha-256-repositories).
+{% endif %}
 {% data reusables.repositories.select-marketplace-apps %}
 {% ifversion fpt or ghec %}
 1. Optionally, if you have access to {% data variables.copilot.copilot_cloud_agent %}, enter a prompt for {% data variables.product.prodname_copilot_short %} to use to populate your repository. After the repository is created, {% data variables.product.prodname_copilot_short %} will open a draft pull request, write the code requested, then request review from you. For more information, see [AUTOTITLE](/copilot/concepts/agents/cloud-agent/about-cloud-agent).

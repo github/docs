@@ -1,0 +1,49 @@
+// Figma node 446-105514 draws the field as a bare icon and text on the canvas, with no box.
+.searchField {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  min-width: 0;
+  height: 40px;
+  color: var(--brand-color-text-default);
+  cursor: text;
+}
+
+// Figma puts an 18px glyph 24px from the query text.
+.icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-right: 24px;
+  color: var(--brand-color-text-muted);
+}
+
+.input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 480;
+  line-height: 1.5;
+  letter-spacing: 0.18px;
+
+  // Focus stays in the input while arrow keys move through results, so a ring would always show.
+  // The rule under the header marks focus instead, in SearchOverlay.module.scss.
+  outline: none;
+
+  &::placeholder {
+    color: var(--brand-color-text-muted);
+    opacity: 1;
+  }
+}
+
+.clear {
+  width: 24px;
+  height: 24px;
+  margin: 0 5px 0 13px;
+}

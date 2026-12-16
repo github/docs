@@ -20,6 +20,7 @@ children:
   - /configure-runner-for-coding-agent
   - /prepare-for-custom-agents
   - /manage-default-models
+  - /configure-plugins-for-organization-teams
   - /review-activity
   - /enable-custom-models
 contentType: how-tos

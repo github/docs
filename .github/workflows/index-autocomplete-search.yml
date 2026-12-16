@@ -51,6 +51,7 @@ jobs:
           token: ${{ secrets.DOCS_BOT_PAT_BASE }}
           repository: github/docs-internal-data
           path: docs-internal-data
+          persist-credentials: false
 
       - name: Check that Elasticsearch is accessible
         if: ${{ github.event_name == 'pull_request' }}

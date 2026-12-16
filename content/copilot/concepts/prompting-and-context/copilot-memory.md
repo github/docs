@@ -43,6 +43,8 @@ Memories are only created when the applicable settings allow that type of memory
 
 * {% data variables.copilot.github_copilot_app %}
 * {% data variables.copilot.copilot_cli_short %}
+* {% data variables.copilot.copilot_chat_short %}
+* {% data variables.product.prodname_copilot_short %} in {% data variables.product.prodname_vscode %}
 * {% data variables.copilot.copilot_code-review_short %}
 * {% data variables.copilot.copilot_cloud_agent %}
 * {% data variables.copilot.agentic_autofix_caps %}

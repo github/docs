@@ -55,10 +55,17 @@ function formatError(failure: Failure): string {
 // Escapes Slack control syntax, so API error text cannot inject a mention such as <!channel>.
 // The slack-alert action escapes its interpolated fields, but passes caller messages verbatim.
 //
-// The same string is also posted as a GitHub issue body, where these entities
-// render back to the original characters.
+// The same string is also posted as a GitHub issue body.
+// Paths and errors sit in code spans there, so GitHub shows the entities literally, such as &lt;.
 function escapeSlackControlCharacters(text: string): string {
   return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+}
+
+// Wraps text in a code span, so GitHub shows mentions, links, and emphasis in paths and
+// errors as plain text. Slack has no longer fences, so swap backticks for quotes.
+// A line break would end the report line, and a blank line would split the report.
+function toCodeSpan(text: string): string {
+  return `\`${text.replace(/[\r\n]+/g, ' ').replace(/`/g, "'")}\``
 }
 
 // Truncates on code points so a multi-byte character is never split in half.
@@ -123,12 +130,12 @@ export function aggregateFailures(
   const renderedPages = sortedPages.map(([pagePath, data]) => {
     const versions = Array.from(data.versions).sort().join(', ')
     const languages = Array.from(data.languages).sort().join(', ')
-    const bullet = `• \`${escapeSlackControlCharacters(pagePath)}\` (versions: ${versions}, languages: ${languages})`
+    const bullet = `• ${toCodeSpan(escapeSlackControlCharacters(pagePath))} (versions: ${versions}, languages: ${languages})`
 
     // Truncate before escaping so entities stay whole and limits apply; merge identical lines.
     const renderedErrors = new Map<string, number>()
     for (const [error, count] of data.errors) {
-      const rendered = escapeSlackControlCharacters(truncate(error, MAX_ERROR_LENGTH))
+      const rendered = toCodeSpan(escapeSlackControlCharacters(truncate(error, MAX_ERROR_LENGTH)))
       renderedErrors.set(rendered, (renderedErrors.get(rendered) || 0) + count)
     }
 
