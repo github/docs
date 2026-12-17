@@ -259,7 +259,6 @@ The allowlist allows access to the following hosts:
 
 * `pub.dev`
 * `pub.dartlang.org`
-* `storage.googleapis.com/pub-packages/`
 * `storage.googleapis.com/dart-archive/`
 
 ### Programming Languages & Package Managers: Go
