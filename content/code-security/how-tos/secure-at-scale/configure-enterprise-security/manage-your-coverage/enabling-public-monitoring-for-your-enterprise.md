@@ -4,7 +4,7 @@ shortTitle: Enable public monitoring
 intro: 'Start detecting secrets your enterprise members leak in public repositories outside your enterprise''s boundaries.'
 versions:
   feature: secret-scanning-public-monitoring
-permissions: Enterprise owners and enterprise security managers can enable public monitoring for their enterprise.
+permissions: Enterprise owners, enterprise security managers, and users with permission to manage enterprise security products can enable public monitoring for their enterprise.
 contentType: how-tos
 docsTeamMetrics:
   - secret-protection
@@ -14,10 +14,11 @@ category:
 
 ## Prerequisites
 
-Before enabling public monitoring, ensure your enterprise has:
+Before enabling public monitoring, ensure your enterprise has one of the following:
 
-* {% data variables.product.prodname_GH_advanced_security %} or {% data variables.product.prodname_GH_secret_protection %} enabled
-* For {% data variables.enterprise.data_residency %} enterprises, we strongly recommend at least one verified domain configured, since it's the only method available to receive attributed alerts. See [AUTOTITLE](/admin/configuring-settings/configuring-user-applications-for-your-enterprise/verifying-or-approving-a-domain-for-your-enterprise).
+{% data reusables.secret-scanning.public-monitoring-license-requirements %}
+
+If your enterprise uses {% data variables.enterprise.data_residency %}, we strongly recommend configuring at least one verified domain. Verified domain matching is the only way public monitoring can attribute secrets to your enterprise. See [AUTOTITLE](/admin/configuring-settings/configuring-user-applications-for-your-enterprise/verifying-or-approving-a-domain-for-your-enterprise).
 
 > [!NOTE]
 > A verified domain isn't required to enable public monitoring. For enterprises not using {% data variables.enterprise.data_residency %}, configuring one is optional, but it provides full attribution coverage. See [AUTOTITLE](/code-security/concepts/secret-security/public-monitoring#attribution-methods).
