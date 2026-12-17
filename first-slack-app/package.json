@@ -1,0 +1,1 @@
+{"name":"first-slack-app","version":"1.0.0","private":true,"main":"app.js","scripts":{"start":"node app.js"},"dependencies":{"@slack/bolt":"^4"}}

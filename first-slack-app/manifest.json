@@ -1,0 +1,13 @@
+{
+  "display_information": {"name": "first-slack-app"},
+  "features": {
+    "bot_user": {"display_name": "first-slack-app", "always_online": false},
+    "app_home": {"messages_tab_enabled": true, "messages_tab_read_only_enabled": false}
+  },
+  "oauth_config": {"scopes": {"bot": ["chat:write", "channels:history", "groups:history", "im:history", "mpim:history", "im:write"]}},
+  "settings": {
+    "event_subscriptions": {"bot_events": ["message.channels", "message.groups", "message.im", "message.mpim"]},
+    "interactivity": {"is_enabled": true},
+    "socket_mode_enabled": true
+  }
+}
