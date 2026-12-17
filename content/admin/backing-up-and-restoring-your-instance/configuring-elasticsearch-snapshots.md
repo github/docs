@@ -103,10 +103,10 @@ You'll apply the configuration to register the snapshot repository with Elastics
 
 ### Verifying registration
 
-After configuration apply completes, confirm the snapshot repository was registered.
+After configuration apply completes, list the registered snapshot repositories. The output should include `search_index_snapshots-vVERSION` for your current version.
 
 ```shell
-curl -k "http://127.0.0.1:9200/_snapshot/search_index_snapshots-v$(ghe-version -v)/_status"
+/usr/local/share/enterprise/ghe-es-list-snapshots
 ```
 
 If a required secret is missing, configuration apply fails while registering the repository. Update the secrets and rerun `ghe-config-apply` to retry.
