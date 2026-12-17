@@ -4066,3 +4066,64 @@ Para más información, consulta "[AUTOTITLE](/path)".
     })
   })
 })
+
+describe('closing unclosed ifversion blocks', () => {
+  const english = 'A {% ifversion ghec %}b{% endif %}\n\nC\n'
+
+  test('adds a missing endif at the end of the paragraph that opens the block', () => {
+    const translated = 'A {% ifversion ghec %}b\n\nC\n'
+    expect(fix(translated, 'es', english)).toBe('A {% ifversion ghec %}b{% endif %}\n\nC\n')
+  })
+
+  test('leaves balanced content unchanged', () => {
+    expect(fix(english, 'es', english)).toBe(english)
+  })
+
+  test('leaves content unchanged when the English source is unbalanced', () => {
+    const unbalanced = 'A {% ifversion ghec %}b\n\nC\n'
+    expect(fix(unbalanced, 'es', unbalanced)).toBe(unbalanced)
+  })
+
+  test('leaves content unchanged when the English block spans paragraphs', () => {
+    const spanning = '{% ifversion ghec %}\n\nCloud{% endif %}\n\nCommon\n'
+    const translated = '{% ifversion ghec %}\n\nNube\n\nComún\n'
+    expect(fix(translated, 'es', spanning)).toBe(translated)
+  })
+
+  test('leaves content unchanged when a paragraph ends on an opener', () => {
+    const singleParagraph = '{% ifversion ghec %}\nCloud\n{% endif %}\n\nCommon\n'
+    const translated = '{% ifversion ghec %}\n\nNube\n\nComún\n'
+    expect(fix(translated, 'es', singleParagraph)).toBe(translated)
+  })
+
+  test('leaves content unchanged when it has a comment block', () => {
+    const englishComment =
+      'A {% comment %}{% ifversion ghec %}{% endcomment %}{% ifversion ghec %}b{% endif %}\n'
+    const translated = 'A {% comment %}{% ifversion ghec %}{% endcomment %}{% ifversion ghec %}b\n'
+    expect(fix(translated, 'es', englishComment)).toBe(translated)
+  })
+
+  test('leaves content unchanged when a paragraph ends on an else', () => {
+    const withElse = '{% ifversion ghec %}Cloud{% else %}Server{% endif %}\n\nCommon\n'
+    const translated = '{% ifversion ghec %}Nube{% else %}\n\nComún\n'
+    expect(fix(translated, 'es', withElse)).toBe(translated)
+  })
+
+  test('leaves content unchanged when the English closer is mid-paragraph', () => {
+    const list = '1. {% ifversion ghes %}Server step{% endif %}\n2. Common step\n\nEnd\n'
+    const translated = '1. {% ifversion ghes %}Paso del servidor\n2. Paso común\n\nFin\n'
+    expect(fix(translated, 'es', list)).toBe(translated)
+  })
+
+  test('leaves content unchanged when a paragraph has sibling conditionals', () => {
+    const siblings = '{% ifversion fpt %}A{% endif %}\nShared\n{% ifversion ghec %}B{% endif %}\n'
+    const translated = '{% ifversion fpt %}A\nCompartido\n{% ifversion ghec %}B{% endif %}\n'
+    expect(fix(translated, 'es', siblings)).toBe(translated)
+  })
+
+  test('leaves content unchanged when it has a raw block', () => {
+    const englishRaw = 'A {% raw %}{% ifversion ghec %}b{% endif %}{% endraw %}\n\nC\n'
+    const translated = 'A {% raw %}{% ifversion ghec %}b{% endraw %}\n\nC\n'
+    expect(fix(translated, 'es', englishRaw)).toBe(translated)
+  })
+})
