@@ -238,7 +238,7 @@
     "remark-rehype": "^11.1.2",
     "remark-remove-comments": "^1.1.1",
     "remark-stringify": "^11.0.0",
-    "semver": "^7.7.4",
+    "semver": "^7.8.6",
     "sharp": "0.35.5",
     "slash": "^5.1.0",
     "strip-ansi": "7.1.0",
