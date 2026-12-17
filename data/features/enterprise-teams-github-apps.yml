@@ -1,0 +1,6 @@
+# GitHub App authentication for the Enterprise Teams REST API shipped before Enterprise Teams GA.
+# Reference: https://github.com/github/releases/issues/7504
+
+versions:
+  ghec: '*'
+  ghes: '>=3.21'
