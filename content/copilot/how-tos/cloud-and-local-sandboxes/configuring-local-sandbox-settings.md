@@ -92,7 +92,7 @@ Network restrictions can affect package installation, API calls, preview servers
 
 On Linux, sandboxed processes cannot connect directly to servers on your computer's localhost. The local network setting still controls requests through the built-in local proxy, as well as in-process operations such as web requests and remote MCP connections.
 
-The operating-system limitations described in [Configuring network settings](#configuring-network-settings) also apply to the app. Unlike the app's **Local network** setting, the CLI's **Allow local network** setting is turned off by default.
+Local network access in the app is subject to the same operating-system limitations as in the CLI. For details of how it works on macOS, Linux, and Windows, see [Configuring network settings](#configuring-network-settings).
 
 #### Configuring credentials
 
@@ -134,7 +134,8 @@ The **General** tab controls the top-level sandbox behavior. When enterprise man
 
 | Setting | Description |
 | --- | --- |
-| **Enable sandbox** | Run shell commands inside the sandbox. You can also toggle this with `/sandbox enable` and `/sandbox disable`. |
+| **Enable sandbox for this session** | Run shell commands inside the sandbox in the current session. This does not change your saved setting. |
+| **Enable sandbox on new sessions** | Set the saved sandboxing default in `settings.json` without changing the current session. Unlike this checkbox, `/sandbox enable` and `/sandbox disable` ordinarily change both the saved default and the current session. |
 | **Allow sandbox bypass** | Let the model request that individual commands run outside the sandbox, subject to approval. A bypass prompt can also let you disable sandboxing for the rest of the current session. Turned on by default. For more information, see [Allowing sandbox bypass](#allowing-sandbox-bypass). |
 | **Sandbox MCP servers** | Run MCP servers inside the sandbox. Turned on by default. |
 | **Sandbox LSP servers** | Run language servers (LSP servers) inside the sandbox. Turned on by default. |
@@ -232,7 +233,9 @@ You can specify paths that you want to add to the sandbox. This allows you to gr
 1. Type a file or directory path. Use an absolute path—for example, `/Users/octocat/projects/app` on macOS or Linux, or `C:\Users\octocat\projects\app` on Windows. Then press <kbd>Enter</kbd>.
 
    > [!NOTE]
-   > Adding a directory includes its entire subtree. Wildcards are not supported.
+   > Adding a directory includes its entire subtree. Wildcards are supported only for denied paths.
+   >
+   > A wildcard blocks only the matching files and folders that exist when a command starts. If a matching file or folder is created after that, it is not blocked for that command. It is blocked for commands that start later. MCP servers and language servers run until they are restarted, so new matches are not blocked for them until then.
 
 1. Use the left and right arrow keys on your keyboard to navigate between the permissions options: **Read/Write**, **Read-Only**, **Denied**. Then press <kbd>Enter</kbd> to select an option.
 
@@ -253,7 +256,7 @@ The **Network** tab controls whether sandboxed processes can make network connec
 | Setting | Description |
 | --- | --- |
 | **Allow outbound connections** | Turned on by default. Allows connections to public and private networks, subject to any host rules. Turning it off disables the remote proxy, but host rules still apply to permitted local connections. |
-| **Allow local network** | Turned off by default. Controls host-local access, such as connections to a development server on your machine. Private IP ranges are distinct from localhost and follow outbound and host rules. Platform requirements still apply, as described below. |
+| **Allow local network** | Turned on by default. Controls host-local access, such as connections to a development server on your machine. Private IP ranges are distinct from localhost and follow outbound and host rules. Platform requirements still apply, as described below. |
 | **Host rules** | Allow or deny connections to hostnames, IP addresses, or CIDR blocks. See [Allowing or blocking specific hosts](#allowing-or-blocking-specific-hosts). |
 | **Remote proxy** | Route the sandbox's outbound traffic through an HTTP proxy. See [Routing traffic through an HTTP proxy](#routing-traffic-through-an-http-proxy). |
 
@@ -356,7 +359,7 @@ You can toggle the sandbox on or off without opening the full configuration inte
 * **Enable**: Enter `/sandbox enable` in the {% data variables.copilot.copilot_cli_short %} session.
 * **Disable**: Enter `/sandbox disable` in the {% data variables.copilot.copilot_cli_short %} session.
 
-Ordinarily, these commands change the saved **Enable sandbox** setting. If managed settings require sandboxing and permit bypass, `/sandbox disable` instead turns sandboxing off only for the current session. Running `/sandbox enable` restores it for that session.
+Ordinarily, these commands change the saved **Enable sandbox on new sessions** setting. If managed settings require sandboxing and permit bypass, `/sandbox disable` instead turns sandboxing off only for the current session. Running `/sandbox enable` restores it for that session.
 
 ### Viewing your current sandbox settings
 

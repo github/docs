@@ -8323,6 +8323,39 @@
         "additional-permissions": true
       },
       {
+        "category": "dependabot",
+        "slug": "trigger-a-dependabot-version-update",
+        "subcategory": "updates",
+        "verb": "post",
+        "requestPath": "/repos/{owner}/{repo}/dependabot/updates",
+        "access": "write",
+        "user-to-server": true,
+        "server-to-server": true,
+        "additional-permissions": false
+      },
+      {
+        "category": "dependabot",
+        "slug": "trigger-dependabot-version-updates-for-a-multi-ecosystem-group",
+        "subcategory": "updates",
+        "verb": "post",
+        "requestPath": "/repos/{owner}/{repo}/dependabot/updates/multi-ecosystem-groups/{group_name}",
+        "access": "write",
+        "user-to-server": true,
+        "server-to-server": true,
+        "additional-permissions": false
+      },
+      {
+        "category": "dependabot",
+        "slug": "get-a-dependabot-version-update-job",
+        "subcategory": "updates",
+        "verb": "get",
+        "requestPath": "/repos/{owner}/{repo}/dependabot/updates/{update_job_id}",
+        "access": "write",
+        "user-to-server": true,
+        "server-to-server": true,
+        "additional-permissions": false
+      },
+      {
         "category": "dependency-graph",
         "slug": "get-a-diff-of-the-dependencies-between-commits",
         "subcategory": "dependency-review",

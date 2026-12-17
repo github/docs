@@ -128,24 +128,14 @@ The following commands test a plugin in {% data variables.copilot.copilot_cli_sh
    For example, where `./my-plugin` is the path to your plugin directory, enter:
 
    ```shell copy
-   copilot plugin install ./my-plugin
+   copilot --plugin-dir ./my-plugin
    ```
 
-1. Verify that the plugin loaded successfully by viewing your list of installed plugins:
-
-   ```shell copy
-   copilot plugin list
-   ```
-
-   Or you can start a new interactive session and enter:
-
-   ```copilot copy
-   /plugin list
-   ```
+   This loads the plugin for the current invocation without installing it.
 
 1. Verify that the agents, skills, hooks, and MCP server configurations you defined are loaded correctly.
 
-   For example, in an interactive session, to check that custom agents defined in the plugin were loaded, enter:
+   For example, to check that the plugin's custom agents were loaded, enter:
 
    ```copilot copy
    /agent
@@ -157,23 +147,12 @@ The following commands test a plugin in {% data variables.copilot.copilot_cli_sh
    /skills list
    ```
 
-1. Use the functionality provided by your plugin's components to verify that each component works as expected.
-1. Iterate on your plugin development, as required.
+1. Exercise each component to verify that it works as expected.
+   After editing the plugin, start a new session with the same `--plugin-dir` option to test the changes.
 
-   > [!IMPORTANT]
-   > When you install a plugin directly from a local path, its components are cached and {% data variables.copilot.copilot_cli_short %} reads from the cache for subsequent sessions. To pick up changes made to a local plugin, install it again:
-   >
-   > ```shell copy
-   > copilot plugin install ./my-plugin
-   > ```
+To check discovery in a Bash CI step with `jq` installed, use the `name` from your plugin manifest in place of `my-dev-tools`. This check fails if the command fails or the local plugin is missing from the list.
 
-1. After you have finished testing, you can uninstall the local version of your plugin by entering:
-
-   ```shell copy
-   copilot plugin uninstall NAME
-   ```
-
-   Use the value of the `name` field in the plugin's `plugin.json` manifest for `NAME`, not the path to the plugin directory.
+Finding the plugin in the list confirms only that the CLI discovered its directory. It does not validate `plugin.json` or test any of the plugin's components.
 
 ## Add evaluations for your plugin
 

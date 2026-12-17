@@ -93,9 +93,13 @@ To set up the audit log stream, follow the instructions for your provider:
 
 ### Streaming to multiple endpoints
 
->[!NOTE] This feature is currently in {% data variables.release-phases.public_preview %} and subject to change.
+> [!NOTE] Streaming audit logs to multiple endpoints is in {% data variables.release-phases.public_preview %} and subject to change.
 
-You can stream audit logs to multiple endpoints. For example, you can stream your audit log to two endpoints of the same type, or you can stream to two different providers. To set up multiple streams, follow the instructions for each provider.
+You can configure up to two audit log streams per enterprise. You can use two endpoints of the same type or two different providers. Paused streams count toward the limit.
+
+Once you have two configured streams, **Configure stream** no longer appears in your enterprise settings. To add a new stream, delete one of the existing streams first. To set up each stream, follow the instructions for its provider.
+
+If you try to create a third stream using the REST API, the request returns HTTP `422`. See [AUTOTITLE](/rest/enterprise-admin/audit-log#create-an-audit-log-streaming-configuration-for-an-enterprise) in the REST API documentation.
 
 {% endif %}
 

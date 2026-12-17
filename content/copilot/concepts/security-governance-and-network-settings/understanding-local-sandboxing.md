@@ -97,7 +97,7 @@ Because the policy is assembled for each directory and command, the simplest way
 /sandbox policy
 ```
 
-{% data variables.product.prodname_copilot_short %} prints the **effective** policy for your current directory. Paths are grouped by source, such as **User-configured paths** and **Dev tools**, and by access level. The report also includes network settings and a **Capabilities** section covering settings such as bypass, MCP/LSP sandboxing, and authentication. This is the result after automatic grants, your settings, and managed restrictions have been combined—not just a copy of your saved settings.
+{% data variables.product.prodname_copilot_short %} prints the **effective** policy for your current directory. Paths are grouped by source, such as **Working directory** and **Dev tools**, and by access level. The report also includes network settings and a **Capabilities** section covering settings such as bypass, MCP/LSP sandboxing, and authentication. This is the result after automatic grants, your settings, and managed restrictions have been combined—not just a copy of your saved settings.
 
 To inspect the developer-tool access for a particular command, add the command after `policy`. For example:
 

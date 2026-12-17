@@ -3141,6 +3141,24 @@
       "subcategory": "secrets",
       "verb": "delete",
       "requestPath": "/repos/{owner}/{repo}/dependabot/secrets/{secret_name}"
+    },
+    {
+      "slug": "trigger-a-dependabot-version-update",
+      "subcategory": "updates",
+      "verb": "post",
+      "requestPath": "/repos/{owner}/{repo}/dependabot/updates"
+    },
+    {
+      "slug": "trigger-dependabot-version-updates-for-a-multi-ecosystem-group",
+      "subcategory": "updates",
+      "verb": "post",
+      "requestPath": "/repos/{owner}/{repo}/dependabot/updates/multi-ecosystem-groups/{group_name}"
+    },
+    {
+      "slug": "get-a-dependabot-version-update-job",
+      "subcategory": "updates",
+      "verb": "get",
+      "requestPath": "/repos/{owner}/{repo}/dependabot/updates/{update_job_id}"
     }
   ],
   "dependency-graph": [
