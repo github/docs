@@ -28,7 +28,7 @@ When you enable local sandboxing, {% data variables.copilot.copilot_cli_short %}
 
 By default, sandboxed commands and tools can write within your current working directory and temporary folders. In a Git repository, the repository's Git metadata is also writable, while the rest of the repository above your current working directory is readable but not writable. Selected system and developer-tool locations are readable, and some build and package caches are writable. This does not grant access to your entire home directory. Other paths are blocked unless you grant access.
 
-Outbound internet access is on by default. Local network access is off. How these settings affect commands depends on your operating system. See [AUTOTITLE](/copilot/how-tos/cloud-and-local-sandboxes/configuring-local-sandbox-settings#configuring-network-settings).
+Outbound internet access and local network access are on by default. How these settings affect commands depends on your operating system. See [AUTOTITLE](/copilot/how-tos/cloud-and-local-sandboxes/configuring-local-sandbox-settings#configuring-network-settings).
 
 Authentication for Git and {% data variables.product.prodname_cli %} (`gh`) is enabled by default, but operations such as `git push` and `gh pr create` depend on your network settings and tool compatibility. Sandboxed commands and scripts receive placeholder Git and `gh` credentials. A local proxy replaces these with your real credentials only for approved HTTPS destinations.
 
