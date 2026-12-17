@@ -12,8 +12,6 @@ projects_v1_boards: >-
 projects_v1_boards_caps: >-
   Projects (classic)
 
-command-palette-shortcut: '<kbd>Command</kbd>+<kbd>K</kbd> (Mac) or <kbd>Ctrl</kbd>+<kbd>K</kbd> (Windows/Linux)'
-
 # Use feature flags to return which projects versions are available.
 projects_v2_and_v1: '{% data variables.projects.projects_v2 %}'
 project_v2_and_v1: '{% data variables.projects.project_v2 %}'
