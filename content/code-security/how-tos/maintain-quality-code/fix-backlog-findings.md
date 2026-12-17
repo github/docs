@@ -32,6 +32,8 @@ For information on resolving {% data variables.code-quality.recent_suggestions %
 
 You can resolve findings individually or assign multiple findings to {% data variables.product.prodname_copilot_short %}.
 
+To use **Assign to {% data variables.product.prodname_copilot_short %}**, your organization or enterprise must have active billing set up for {% data variables.product.prodname_code_quality_short %}. If billing blocks AI usage, **Assign to {% data variables.product.prodname_copilot_short %}** is unavailable. You can still view and dismiss findings. See [AUTOTITLE](/billing/concepts/product-billing/github-code-quality).
+
 ### Resolving a single finding
 
 {% data reusables.code-quality.dashboard-navigation-repo %}

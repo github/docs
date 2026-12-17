@@ -21,7 +21,9 @@ You can enable {% data variables.product.prodname_code_quality_short %} for a si
 
 ## Prerequisites
 
+* The repository must belong to an organization. Personal repositories (public or private) cannot enable {% data variables.product.prodname_code_quality_short %}.
 * An enterprise owner must have allowed {% data variables.product.prodname_code_quality_short %} in your enterprise. See [AUTOTITLE](/code-security/how-tos/secure-at-scale/configure-enterprise-security/configure-specific-tools/allow-github-code-quality-in-enterprise).
+* To enable {% data variables.product.prodname_code_quality_short %} on a private or internal repository, your organization must be on {% data variables.product.prodname_team %} or {% data variables.product.prodname_ghe_cloud %} with active billing set up for your organization or enterprise. Public repositories owned by organizations can enable {% data variables.product.prodname_code_quality_short %} without a paid plan or an active billing path. See [AUTOTITLE](/billing/concepts/product-billing/github-code-quality).
 * {% data variables.product.prodname_actions %} must be enabled because {% data variables.product.prodname_code_quality_short %} uses actions to run each {% data variables.product.prodname_codeql %} analysis.
 * To get the full benefit of the feature, your repository should include one of the languages supported for quality analysis by {% data variables.product.prodname_codeql %}. See [Supported languages](/code-security/concepts/code-quality/code-quality#supported-languages).
 
@@ -58,6 +60,22 @@ For the available access options, and how filtering and enforcement work, see [A
 Your changes are saved automatically and begin to propagate immediately. In large organizations, it can take several minutes for the changes to apply across all repositories.
 
 If you're rolling out the feature across many teams, we recommend you pilot on a small group and tune your quality thresholds before you enable everywhere. See [AUTOTITLE](/code-security/how-tos/maintain-quality-code/roll-out-at-scale).
+
+## Resolving billing blocks
+
+When you enable {% data variables.product.prodname_code_quality_short %} on a private or internal repository, {% data variables.product.github %} verifies that billing is set up and allows usage for your organization or enterprise. If billing blocks the request, new enablement is prevented while existing {% data variables.product.prodname_code_quality_short %} settings on already-enabled repositories stay unchanged. When you enable {% data variables.product.prodname_code_quality_short %} at the organization level, repositories that fail the billing check are skipped.
+
+{% data variables.product.github %} also checks billing across all repositories, including public repositories, when you turn on **{% data variables.code-quality.recent_suggestions %}** scans in repository settings. If billing blocks AI usage, turning on **{% data variables.code-quality.recent_suggestions %}** scans is unavailable. You can still turn off **{% data variables.code-quality.recent_suggestions %}** scans on a repository where they are already enabled.
+
+If billing blocks {% data variables.product.prodname_code_quality_short %} enablement on a private or internal repository:
+
+{% ifversion fpt %}
+1. If your organization is on {% data variables.product.prodname_free_team %}, upgrade to a paid plan or make the repository public. See [AUTOTITLE](/billing/how-tos/manage-plan-and-licenses/upgrade-plan).
+{% endif %}
+1. Confirm that billing and payment information are set up and active for your organization or enterprise, or ask your billing administrator to check your billing settings. See [AUTOTITLE](/billing/how-tos/set-up-payment/manage-payment-info).
+1. Return to the repository or organization "{% data variables.code-quality.code_quality_ui %}" settings page and enable {% data variables.product.prodname_code_quality_short %} again.
+
+If billing blocks you from enabling AI scans or assigning findings to {% data variables.product.prodname_copilot_short %}, resolve the billing issue and retry that action.
 
 ## Scan frequency after enablement
 
