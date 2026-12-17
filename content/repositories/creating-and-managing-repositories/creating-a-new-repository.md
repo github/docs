@@ -51,7 +51,7 @@ If you're importing an existing Git repository, check its hash algorithm before 
 {% endif %}
 {% data reusables.repositories.select-marketplace-apps %}
 {% ifversion fpt or ghec %}
-1. Optionally, if you have access to {% data variables.copilot.copilot_cloud_agent %}, enter a prompt for {% data variables.product.prodname_copilot_short %} to use to populate your repository. After the repository is created, {% data variables.product.prodname_copilot_short %} will open a draft pull request, write the code requested, then request review from you. For more information, see [AUTOTITLE](/copilot/concepts/agents/cloud-agent/about-cloud-agent).
+1. Optionally, if you have access to {% data variables.copilot.copilot_in_the_cloud_short %}, enter a prompt for {% data variables.product.prodname_copilot_short %} to use to populate your repository. After the repository is created, {% data variables.product.prodname_copilot_short %} will open a draft pull request, write the code requested, then request review from you. For more information, see [AUTOTITLE](/copilot/concepts/copilot-surfaces/copilot-on-github).
 {% data reusables.repositories.create-repo %}
 1. At the bottom of the resulting Quick Setup page, under "Import code from an old repository", you can choose to import a project to your new repository. To do so, click **Import code**.
 {% endif %}
@@ -76,9 +76,9 @@ If you create an invalid URL using query parameters, or if you don’t have the 
 
 {% ifversion copilot %}
 
-## Creating a new repository from {% data variables.copilot.copilot_chat_short %}
+## Creating a new repository with {% data variables.product.prodname_copilot_short %}
 
-You can create a new repository from {% data variables.copilot.copilot_chat_short %} in {% data variables.product.prodname_vscode %} with the Model Context Protocol (MCP). For more information, see [AUTOTITLE](/copilot/how-tos/copilot-in-your-ide/customize-copilot/extend-copilot-with-tools-and-context/extend-copilot-chat-with-mcp).
+You can create a repository by chatting with {% data variables.product.prodname_copilot_short %} in {% data variables.product.prodname_vscode %} using the Model Context Protocol (MCP). For more information, see [AUTOTITLE](/copilot/how-tos/copilot-in-your-ide/customize-copilot/extend-copilot-with-tools-and-context/extend-copilot-chat-with-mcp).
 {% endif %}
 
 ## Further reading
