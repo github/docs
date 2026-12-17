@@ -406,6 +406,7 @@
                     "skipped",
                     "timed_out",
                     "action_required",
+                    "stale",
                     null
                   ]
                 },
@@ -1461,6 +1462,7 @@
                     "skipped",
                     "timed_out",
                     "action_required",
+                    "stale",
                     null
                   ]
                 },
@@ -2528,6 +2530,7 @@
                     "skipped",
                     "timed_out",
                     "action_required",
+                    "stale",
                     null
                   ]
                 },
@@ -3823,6 +3826,7 @@
                     "skipped",
                     "timed_out",
                     "action_required",
+                    "stale",
                     null
                   ]
                 },
@@ -5233,6 +5237,7 @@
                           "skipped",
                           "timed_out",
                           "action_required",
+                          "stale",
                           null
                         ]
                       },
@@ -6385,6 +6390,7 @@
                           "skipped",
                           "timed_out",
                           "action_required",
+                          "stale",
                           null
                         ]
                       },
