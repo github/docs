@@ -38,7 +38,7 @@ export const Support = () => {
         {t`contact_support`}
       </a>
       <a href="https://services.github.com">{tFooter('expert_services')}</a>
-      <a href="https://github.blog">{tFooter('blog')}</a>
+      <a href="https://blog.github.com">{tFooter('blog')}</a>
     </div>
   )
 
