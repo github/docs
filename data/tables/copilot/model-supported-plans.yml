@@ -89,6 +89,13 @@
   business: true
   enterprise: true
 
+- name: Gemini Helium
+  pro: true
+  pro_plus: true
+  max: true
+  business: true
+  enterprise: true
+
 - name: Gemini 4 Neon
   pro: false
   pro_plus: true
@@ -194,21 +201,7 @@
   business: true
   enterprise: true
 
-- name: Kimi K3
-  pro: true
-  pro_plus: true
-  max: true
-  business: true
-  enterprise: true
-
 - name: Kimi K3.1 Pro
-  pro: true
-  pro_plus: true
-  max: true
-  business: true
-  enterprise: true
-
-- name: MAI-Code-1.1-Flash
   pro: true
   pro_plus: true
   max: true

@@ -60,9 +60,6 @@
   provider: Anthropic
 
 # Microsoft
-- name: MAI-Code-1.1-Flash
-  provider: Microsoft
-
 - name: MAI Code 2
   provider: Microsoft
 

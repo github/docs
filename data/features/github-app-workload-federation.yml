@@ -1,0 +1,5 @@
+# Reference: github/docs-content#18120
+# Workload identity federation (Actions OIDC as a federated credential) for GitHub Apps
+versions:
+  fpt: '*'
+  ghec: '*'

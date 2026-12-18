@@ -1,0 +1,1 @@
+If you can't access the app's settings, ask an organization owner or app manager to check whether the app can only be installed on its organization and has a workload federation policy that matches your workflow.

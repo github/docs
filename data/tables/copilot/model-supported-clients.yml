@@ -113,7 +113,7 @@
   xcode: true
   jetbrains: true
 
-- name: Gemini 4 Neon
+- name: Gemini Helium
   dotcom: true
   cli: true
   vscode: true
@@ -122,7 +122,7 @@
   xcode: true
   jetbrains: true
 
-- name: MAI-Code-1.1-Flash
+- name: Gemini 4 Neon
   dotcom: true
   cli: true
   vscode: true
@@ -259,15 +259,6 @@
 
 - name: Grok 4.7
   dotcom: false
-  cli: true
-  vscode: true
-  vs: true
-  eclipse: true
-  xcode: true
-  jetbrains: true
-
-- name: Kimi K3
-  dotcom: true
   cli: true
   vscode: true
   vs: true

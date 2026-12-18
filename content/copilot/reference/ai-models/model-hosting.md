@@ -82,6 +82,7 @@ Used for:
 
 * {% data variables.copilot.gemini_4_carbon %}
 * {% data variables.copilot.gemini_4_hydrogen %}
+* {% data variables.copilot.gemini_helium %}
 * {% data variables.copilot.gemini_4_neon %}
 
 {% data variables.product.prodname_copilot %} uses {% data variables.copilot.gemini %} models hosted on Google Cloud Platform (GCP). When using {% data variables.copilot.gemini %} models, prompts and metadata are sent to GCP, which makes the [following data commitment](https://cloud.google.com/vertex-ai/generative-ai/docs/data-governance): _{% data variables.copilot.gemini %} doesn't use your prompts, or its responses, as data to train its models._
@@ -115,7 +116,6 @@ When using xAI, input prompts and output completions continue to run through {% 
 
 Used for:
 
-* {% data variables.copilot.mai_code_1_1_flash %}
 * {% data variables.copilot.mai_code_2 %}
 * {% data variables.copilot.mai_code_2_flash %}
 
@@ -140,18 +140,15 @@ Open-weight models have publicly available weights. {% data reusables.copilot.op
 
 Used for:
 
-* {% data variables.copilot.kimi_k3 %}
 * {% data variables.copilot.kimi_k31_pro %}
 
-{% data variables.copilot.kimi_k3 %} and {% data variables.copilot.kimi_k31_pro %} were developed by Moonshot AI. They are open-weight models that may be less aligned than other {% data variables.product.prodname_copilot_short %} models, with an elevated risk of geographic bias. Before you enable either model, review the [{% data variables.copilot.kimi_k3 %} model card](https://huggingface.co/moonshotai/Kimi-K3) or the [{% data variables.copilot.kimi_k31_pro %} model card](https://huggingface.co/moonshotai/Kimi-K3.1-Pro), and run your own evaluations.
+{% data variables.copilot.kimi_k31_pro %} was developed by Moonshot AI. It is an open-weight model that may be less aligned than other {% data variables.product.prodname_copilot_short %} models, with an elevated risk of geographic bias. Before you enable the model, review the [{% data variables.copilot.kimi_k31_pro %} model card](https://huggingface.co/moonshotai/Kimi-K3.1-Pro), and run your own evaluations.
 
-{% data variables.copilot.kimi_k3 %} and {% data variables.copilot.kimi_k31_pro %} are hosted by {% data variables.product.github %} on Fireworks AI.
-
-{% data variables.copilot.kimi_k3 %} is covered by a zero data retention agreement with the hosting provider. Fireworks AI does not use prompts or completions to train models, and prompts and completions are not sent to Moonshot AI.
+{% data variables.copilot.kimi_k31_pro %} is hosted by {% data variables.product.github %} on Fireworks AI.
 
 {% data variables.product.github %} does not use {% data variables.copilot.copilot_business_short %} or {% data variables.copilot.copilot_enterprise_short %} customer data to train AI models. For individual subscribers—{% data variables.copilot.copilot_free_short %}, {% data variables.copilot.copilot_pro_short %}, {% data variables.copilot.copilot_pro_plus_short %}, and {% data variables.copilot.copilot_max_short %} users—{% data variables.product.github %} may use {% data variables.product.prodname_copilot_short %} interaction data, including prompts (inputs), suggestions (outputs), and code snippets generated during {% data variables.product.prodname_copilot_short %} sessions to train and improve AI models, in accordance with our [AUTOTITLE](/free-pro-team@latest/site-policy/privacy-policies/github-general-privacy-statement) and applicable user settings. Individual subscribers can opt out of having their data used for AI model training. To manage this setting, see [AUTOTITLE](/copilot/how-tos/manage-your-account/manage-policies#model-training-and-improvements).
 
-When using {% data variables.copilot.kimi_k3 %} or {% data variables.copilot.kimi_k31_pro %}, input prompts and output completions continue to run through {% data variables.product.prodname_copilot %}'s content filters.
+When using {% data variables.copilot.kimi_k31_pro %}, input prompts and output completions continue to run through {% data variables.product.prodname_copilot %}'s content filters.
 
 ## Inline suggestions
 
