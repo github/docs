@@ -1,0 +1,72 @@
+{
+  "completed": {
+    "code_scanning_analysis": [
+      {
+        "type": "string",
+        "name": "conclusion",
+        "description": "<p>The result of processing the uploaded SARIF file.</p>",
+        "isRequired": true,
+        "enum": [
+          "success",
+          "failure"
+        ]
+      },
+      {
+        "type": "string",
+        "name": "sarif_id",
+        "description": "<p>The identifier of the uploaded SARIF file. Together with <code>repository.id</code>, this value identifies the upload.</p>",
+        "isRequired": true
+      },
+      {
+        "type": "string",
+        "name": "ref",
+        "description": "<p>The full Git reference of the code analyzed by the uploaded SARIF file.</p>",
+        "isRequired": true
+      },
+      {
+        "type": "string",
+        "name": "commit_sha",
+        "description": "<p>The SHA of the commit analyzed by the uploaded SARIF file.</p>",
+        "isRequired": true
+      },
+      {
+        "type": "array of objects",
+        "name": "tools",
+        "description": "<p>The unordered set of distinct tool names in the uploaded SARIF file. If this property is omitted, the tools are unknown. An empty array indicates that the upload authoritatively contained no tools.</p>",
+        "childParamsGroups": [
+          {
+            "type": "string",
+            "name": "name",
+            "description": "<p>The name of a tool represented in the uploaded SARIF file.</p>",
+            "isRequired": true
+          }
+        ]
+      },
+      {
+        "type": "object",
+        "name": "workflow_run",
+        "description": "<p>Information about the workflow run that uploaded the SARIF file. This property is omitted for uploads that did not originate from GitHub Actions.</p>",
+        "childParamsGroups": [
+          {
+            "type": "integer",
+            "name": "id",
+            "description": "<p>The identifier of the workflow run.</p>",
+            "isRequired": true
+          },
+          {
+            "type": "integer",
+            "name": "run_attempt",
+            "description": "<p>The attempt number of the workflow run.</p>",
+            "isRequired": true
+          },
+          {
+            "type": "integer or null",
+            "name": "workflow_id",
+            "description": "<p>The identifier of the workflow definition. This can be <code>null</code> if the workflow run is no longer available when the event is processed.</p>",
+            "isRequired": true
+          }
+        ]
+      }
+    ]
+  }
+}

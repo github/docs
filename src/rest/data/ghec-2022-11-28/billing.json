@@ -370,7 +370,7 @@
                       },
                       "budget_entity_name": {
                         "type": "string",
-                        "description": "For organization scope, the organization login; for repository scope, the owner/repository name; and for cost_center and multi_user_cost_center scopes, the cost center UUID. Enterprise scope does not include a name."
+                        "description": "The name of the entity for the budget (enterprise does not require a name)."
                       },
                       "user": {
                         "type": "string",
@@ -589,7 +589,7 @@
                       },
                       "budget_entity_name": {
                         "type": "string",
-                        "description": "For organization scope, the organization login; for repository scope, the owner/repository name; and for cost_center and multi_user_cost_center scopes, the cost center UUID. Enterprise scope does not include a name."
+                        "description": "The name of the entity for the budget (enterprise does not require a name)."
                       },
                       "user": {
                         "type": "string",
@@ -1087,7 +1087,7 @@
                 },
                 "budget_entity_name": {
                   "type": "string",
-                  "description": "For organization scope, the organization login; for repository scope, the owner/repository name; and for cost_center and multi_user_cost_center scopes, the cost center UUID."
+                  "description": "The name of the entity to apply the budget to"
                 },
                 "user": {
                   "type": "string",

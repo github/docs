@@ -1810,7 +1810,8 @@
             "description": "<p>Response</p>",
             "example": {
               "pr_scan": "enabled",
-              "repository_scan": "enabled"
+              "repository_scan": "enabled",
+              "scheduled_repository_scan": "enabled"
             },
             "schema": {
               "description": "AI Scan enablement for a repository.",
@@ -1826,6 +1827,14 @@
                 },
                 "repository_scan": {
                   "description": "Whether the full repository AI Scan is enabled for the repository.",
+                  "type": "string",
+                  "enum": [
+                    "enabled",
+                    "disabled"
+                  ]
+                },
+                "scheduled_repository_scan": {
+                  "description": "Whether the default branch is rescanned with AI Scan on a weekly schedule. Each scan uses AI credits.",
                   "type": "string",
                   "enum": [
                     "enabled",
@@ -1911,6 +1920,15 @@
             "enabled",
             "disabled"
           ]
+        },
+        {
+          "type": "string",
+          "name": "scheduled_repository_scan",
+          "description": "<p>Whether to enable or disable rescanning the default branch with AI Scan on a weekly schedule. Each scan uses AI credits. To enable scheduled scans, AI Scan for repositories (<code>repository_scan</code>) must already be enabled, or be enabled in the same request.</p>",
+          "enum": [
+            "enabled",
+            "disabled"
+          ]
         }
       ],
       "descriptionHTML": "<p>Updates whether AI Scan is enabled for a repository.</p>\n<p>OAuth app tokens and personal access tokens (classic) need the <code>repo</code> scope to use this endpoint with private or public repositories, or the <code>public_repo</code> scope to use this endpoint with only public repositories.</p>",
@@ -1934,7 +1952,8 @@
             "description": "<p>Response</p>",
             "example": {
               "pr_scan": "enabled",
-              "repository_scan": "enabled"
+              "repository_scan": "enabled",
+              "scheduled_repository_scan": "enabled"
             },
             "schema": {
               "description": "AI Scan enablement for a repository.",
@@ -1950,6 +1969,14 @@
                 },
                 "repository_scan": {
                   "description": "Whether the full repository AI Scan is enabled for the repository.",
+                  "type": "string",
+                  "enum": [
+                    "enabled",
+                    "disabled"
+                  ]
+                },
+                "scheduled_repository_scan": {
+                  "description": "Whether the default branch is rescanned with AI Scan on a weekly schedule. Each scan uses AI credits.",
                   "type": "string",
                   "enum": [
                     "enabled",

@@ -7995,6 +7995,10 @@
         {
           "httpStatusCode": "403",
           "description": "<p>Forbidden</p>"
+        },
+        {
+          "httpStatusCode": "409",
+          "description": "<p>Conflict</p>"
         }
       ],
       "previews": [],
@@ -8803,6 +8807,10 @@
         {
           "httpStatusCode": "404",
           "description": "<p>Resource not found</p>"
+        },
+        {
+          "httpStatusCode": "409",
+          "description": "<p>Conflict</p>"
         }
       ],
       "previews": [],
