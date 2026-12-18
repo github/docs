@@ -25,6 +25,15 @@ Each feature has its own coverage, availability, and billing requirements.
 
 {% data variables.product.prodname_ai_scan_for_repositories %} finds security vulnerabilities across your repository's default branch, in any language. It extends coverage beyond {% data variables.product.prodname_codeql %}-supported languages and can find additional vulnerabilities in languages {% data variables.product.prodname_codeql %} already analyzes.
 
+{% ifversion ai-scan-cryptography %}
+
+It also flags selected uses of weak and classical cryptography that may need review as you prepare for post-quantum cryptography (PQC).
+
+> [!NOTE]
+> {% data reusables.code-scanning.ai-scan-cryptography-preview %}
+
+{% endif %}
+
 People with write access can run scans on demand. Repository administrators and security managers can turn on weekly scans for individual repositories.
 
 Findings are added to your {% data variables.product.prodname_code_scanning %} backlog alongside {% data variables.product.prodname_codeql %} alerts, where you can assign them, link them to issues, include them in security campaigns, or use {% data variables.copilot.agentic_autofix %} to help fix them.
