@@ -5219,10 +5219,11 @@ The object which triggered a `ClosedEvent`.
 union Closer @docsCategory(name: "issues") = Commit | ProjectV2 | PullRequest
 
 """
-Enforce minimum line coverage thresholds on pull requests. This rule evaluates
-uploaded coverage data but does not wait for coverage uploads. To ensure
-coverage is evaluated before merging, make each status check associated with a
-coverage upload a required status check.
+Block pull request merges when line coverage is below a minimum or drops more
+than an allowed amount compared to the default branch. This rule doesn't wait
+for coverage uploads: if no coverage data exists for the latest commit, the
+merge isn't blocked. To make sure coverage is evaluated, make the status checks
+that upload coverage required. Changes must be merged through a pull request.
 """
 type CodeCoverageParameters {
   """
@@ -5240,10 +5241,11 @@ type CodeCoverageParameters {
 }
 
 """
-Enforce minimum line coverage thresholds on pull requests. This rule evaluates
-uploaded coverage data but does not wait for coverage uploads. To ensure
-coverage is evaluated before merging, make each status check associated with a
-coverage upload a required status check.
+Block pull request merges when line coverage is below a minimum or drops more
+than an allowed amount compared to the default branch. This rule doesn't wait
+for coverage uploads: if no coverage data exists for the latest commit, the
+merge isn't blocked. To make sure coverage is evaluated, make the status checks
+that upload coverage required. Changes must be merged through a pull request.
 """
 input CodeCoverageParametersInput {
   """
@@ -5296,31 +5298,36 @@ type CodeOfConduct implements Node @docsCategory(name: "meta") {
 }
 
 """
-Choose which severity levels of code quality results should block pull request
-merges. When configured, a code quality analysis must be done on the pull
-request before the changes can be merged.
+Choose which severity levels of code quality findings block pull request merges.
+When Code Quality is enabled, merges wait for analysis to finish, and findings
+at or above the selected severity must be fixed or dismissed. If Code Quality
+isn't enabled on the repository, this rule has no effect.
 """
 type CodeQualityParameters @docsCategory(name: "code-scanning") {
   """
-  The lowest severity level at which code quality reviews need to be resolved before commits can be merged.
+  The lowest severity of code quality findings that must be fixed or dismissed
+  before merging. "All" also includes findings without a severity.
   """
   severity: CodeQualitySeverity!
 }
 
 """
-Choose which severity levels of code quality results should block pull request
-merges. When configured, a code quality analysis must be done on the pull
-request before the changes can be merged.
+Choose which severity levels of code quality findings block pull request merges.
+When Code Quality is enabled, merges wait for analysis to finish, and findings
+at or above the selected severity must be fixed or dismissed. If Code Quality
+isn't enabled on the repository, this rule has no effect.
 """
 input CodeQualityParametersInput @docsCategory(name: "code-scanning") {
   """
-  The lowest severity level at which code quality reviews need to be resolved before commits can be merged.
+  The lowest severity of code quality findings that must be fixed or dismissed
+  before merging. "All" also includes findings without a severity.
   """
   severity: CodeQualitySeverity!
 }
 
 """
-The lowest severity level at which code quality reviews need to be resolved before commits can be merged.
+The lowest severity of code quality findings that must be fixed or dismissed
+before merging. "All" also includes findings without a severity.
 """
 enum CodeQualitySeverity @docsCategory(name: "code-scanning") {
   """
@@ -9063,8 +9070,7 @@ input CreateIssueInput {
   The Node ID of the planning status the issue starts in. It must be an open one
   listed in the owner's planningStatuses. If you don't have permission to set
   the status, it's ignored and the issue starts in Backlog. Issue statuses are
-  in public preview and subject to change. They're rolling out gradually, so
-  they might not be available in your repositories yet.
+  in public preview and subject to change.
   """
   statusId: ID @possibleTypes(concreteTypes: ["PlanningStatus"])
 
@@ -21189,10 +21195,7 @@ type Issue implements Assignable &
   ): IssueStateReason
 
   """
-  The status of this issue, or null when it has none or issue statuses aren't
-  available in the repository. Issue statuses are in public preview and subject
-  to change. They're rolling out gradually, so they might not be available in
-  your repositories yet.
+  The status of this issue, or null when it has none. Issue statuses are in public preview and subject to change.
   """
   status: PlanningStatus
 
@@ -21473,9 +21476,7 @@ type Issue implements Assignable &
   viewerCanSetMilestone: Boolean!
 
   """
-  Whether the viewer can set this issue's status. Issue statuses are in public
-  preview and subject to change. They're rolling out gradually, so they might
-  not be available in your repositories yet.
+  Whether the viewer can set this issue's status. Issue statuses are in public preview and subject to change.
   """
   viewerCanSetStatus: Boolean!
 
@@ -29655,8 +29656,7 @@ type Mutation @docsCategory(name: "meta") {
 
   """
   Sets the status of an issue, closing or reopening it when the status calls for
-  it. Issue statuses are in public preview and subject to change. They're
-  rolling out gradually, so they might not be available in your repositories yet.
+  it. Issue statuses are in public preview and subject to change.
   """
   setIssueStatus(
     """
@@ -29674,6 +29674,21 @@ type Mutation @docsCategory(name: "meta") {
     """
     input: SetOrganizationInteractionLimitInput!
   ): SetOrganizationInteractionLimitPayload @docsCategory(name: "orgs")
+
+  """
+  Sets the planning status of a pull request. For example, selecting a status in a closed
+  category closes an open pull request without merging it, while selecting a status in an
+  open category reopens a closed, unmerged pull request. These transitions require the
+  corresponding native permissions and must satisfy native pull request checks. Merged pull
+  requests accept only Done. Planning status changes do not change draft or ready-for-review
+  state. Planning statuses are in public preview and subject to change.
+  """
+  setPullRequestStatus(
+    """
+    Parameters for SetPullRequestStatus
+    """
+    input: SetPullRequestStatusInput!
+  ): SetPullRequestStatusPayload @docsCategory(name: "pulls")
 
   """
   Set repository custom property values for a repository.
@@ -36724,11 +36739,9 @@ type Organization implements Actor &
   pinnedItemsRemaining: Int!
 
   """
-  The planning statuses issues in the organization's repositories can be in, or
-  null when issue statuses aren't available. Planning statuses are returned in
-  display order. Issue statuses are in public preview and subject to change.
-  They're rolling out gradually, so they might not be available in your
-  repositories yet.
+  The planning statuses issues in the organization's repositories can be in.
+  Planning statuses are returned in display order. Issue statuses are in public
+  preview and subject to change.
   """
   planningStatuses(
     """
@@ -40313,13 +40326,11 @@ enum PinnedIssueFieldOrderField @docsCategory(name: "issues") {
 }
 
 """
-A planning status an issue can be in. Issue statuses are in public preview and
-subject to change. They're rolling out gradually, so they might not be available
-in your repositories yet.
+A planning status an issue or pull request can be in.
 """
 type PlanningStatus implements Node @docsCategory(name: "issues") {
   """
-  The category of the planning status, which decides whether the issue is open or closed.
+  The category of the planning status, which decides whether the issue or pull request is open or closed.
   """
   category: PlanningStatusCategory!
 
@@ -40335,9 +40346,7 @@ type PlanningStatus implements Node @docsCategory(name: "issues") {
 }
 
 """
-The category of a planning status, which decides whether the issue is open or
-closed. Issue statuses are in public preview and subject to change. They're
-rolling out gradually, so they might not be available in your repositories yet.
+The category of a planning status, which decides whether the issue or pull request is open or closed.
 """
 type PlanningStatusCategory @docsCategory(name: "issues") {
   """
@@ -40352,12 +40361,12 @@ type PlanningStatusCategory @docsCategory(name: "issues") {
   name: String!
 
   """
-  The state an issue in this category has.
+  The state an issue or pull request in this category has.
   """
   state: IssueState!
 
   """
-  The reason a closed issue in this category was closed, or null when the category is open.
+  The reason an issue or pull request in this category was closed, or null when the category is open.
   """
   stateReason: IssueStateReason
 }
@@ -45826,6 +45835,12 @@ type PullRequest implements Assignable &
   permalink: URI!
 
   """
+  The assigned planning status of this pull request, or null when it has none.
+  Planning statuses are in public preview and subject to change.
+  """
+  planningStatus: PlanningStatus
+
+  """
   The commit that GitHub automatically generated to test if this pull request
   could be merged. This field will not return a value if the pull request is
   merged, or if the test merge commit is still being generated. See the
@@ -46372,6 +46387,11 @@ type PullRequest implements Assignable &
   Indicates if the object can be reopened by the viewer.
   """
   viewerCanReopen: Boolean!
+
+  """
+  Whether the viewer can set this pull request's planning status.
+  """
+  viewerCanSetPlanningStatus: Boolean!
 
   """
   Check if the viewer is able to change their subscription status for the repository.
@@ -56669,11 +56689,9 @@ type Repository implements Node &
   planFeatures: RepositoryPlanFeatures!
 
   """
-  The planning statuses issues in this repository can be in, or null when issue
-  statuses aren't available for this repository or viewer. Planning statuses are
-  returned in display order. Issue statuses are in public preview and subject to
-  change. They're rolling out gradually, so they might not be available in your
-  repositories yet.
+  The planning statuses issues in this repository can be in. Planning statuses
+  are returned in display order. Issue statuses are in public preview and
+  subject to change.
   """
   planningStatuses(
     """
@@ -59168,17 +59186,19 @@ enum RepositoryRuleType {
   BRANCH_NAME_PATTERN
 
   """
-  Enforce minimum line coverage thresholds on pull requests. This rule evaluates
-  uploaded coverage data but does not wait for coverage uploads. To ensure
-  coverage is evaluated before merging, make each status check associated with a
-  coverage upload a required status check.
+  Block pull request merges when line coverage is below a minimum or drops more
+  than an allowed amount compared to the default branch. This rule doesn't wait
+  for coverage uploads: if no coverage data exists for the latest commit, the
+  merge isn't blocked. To make sure coverage is evaluated, make the status
+  checks that upload coverage required. Changes must be merged through a pull request.
   """
   CODE_COVERAGE
 
   """
-  Choose which severity levels of code quality results should block pull request
-  merges. When configured, a code quality analysis must be done on the pull
-  request before the changes can be merged.
+  Choose which severity levels of code quality findings block pull request
+  merges. When Code Quality is enabled, merges wait for analysis to finish, and
+  findings at or above the selected severity must be fixed or dismissed. If Code
+  Quality isn't enabled on the repository, this rule has no effect.
   """
   CODE_QUALITY
 
@@ -62598,6 +62618,41 @@ type SetOrganizationInteractionLimitPayload {
   The organization that the interaction limit was set for.
   """
   organization: Organization
+}
+
+"""
+Autogenerated input type of SetPullRequestStatus
+"""
+input SetPullRequestStatusInput {
+  """
+  A unique identifier for the client performing the mutation.
+  """
+  clientMutationId: String
+
+  """
+  The ID of the pull request to update.
+  """
+  pullRequestId: ID! @possibleTypes(concreteTypes: ["PullRequest"])
+
+  """
+  The ID of the planning status to set.
+  """
+  statusId: ID! @possibleTypes(concreteTypes: ["PlanningStatus"])
+}
+
+"""
+Autogenerated return type of SetPullRequestStatus.
+"""
+type SetPullRequestStatusPayload {
+  """
+  A unique identifier for the client performing the mutation.
+  """
+  clientMutationId: String
+
+  """
+  The updated pull request.
+  """
+  pullRequest: PullRequest
 }
 
 """
@@ -71690,8 +71745,7 @@ input UpdateIssueInput {
   planning status closes the issue, `stateInput.rationale` is used as the close
   rationale, and a Duplicate planning status takes the issue it duplicates from
   `stateInput.duplicateIssueId`. The issue's status can't be cleared. Issue
-  statuses are in public preview and subject to change. They're rolling out
-  gradually, so they might not be available in your repositories yet.
+  statuses are in public preview and subject to change.
   """
   statusId: ID @possibleTypes(concreteTypes: ["PlanningStatus"])
 
@@ -74418,11 +74472,9 @@ type User implements Actor &
   pinnedItemsRemaining: Int!
 
   """
-  The planning statuses issues in the user's repositories can be in, or null
-  when issue statuses aren't available. Planning statuses are returned in
-  display order. Issue statuses are in public preview and subject to change.
-  They're rolling out gradually, so they might not be available in your
-  repositories yet.
+  The planning statuses issues in the user's repositories can be in. Planning
+  statuses are returned in display order. Issue statuses are in public preview
+  and subject to change.
   """
   planningStatuses(
     """

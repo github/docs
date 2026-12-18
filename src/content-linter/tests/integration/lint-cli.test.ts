@@ -147,5 +147,51 @@ Content.
 
       expect(exitCode).toBe(0)
     })
+
+    test('should escape workflow commands in missing --paths warnings', async () => {
+      const missingFile = path.join(testContentDir, '##[error]forged.md')
+
+      // console.warn goes to stderr, which runLinter drops when the command exits 0.
+      const { output } = await runLinter(`--paths "${missingFile}" 2>&1`)
+      const warning = output.split('\n').find((line) => line.startsWith('warning: the value'))
+
+      expect(warning).toContain('##\\[error]forged.md')
+      expect(warning).not.toContain('##[')
+    })
+  })
+
+  describe('Precommit fix suggestion', () => {
+    const fixableContent = '##  Heading with extra space\n'
+
+    test('should shell-quote file names in the suggested --fix command', async () => {
+      const testFile = path.join(testContentDir, "it's $(fixable).md")
+      await fs.writeFile(testFile, fixableContent)
+
+      const { output } = await runLinter(
+        `--precommit --rules no-multiple-space-atx --paths ${shellQuote(testFile)}`,
+      )
+
+      expect(output).toContain(`--fix --paths 'content/test-integration/it'\\''s $(fixable).md'`)
+    })
+
+    test('should leave file names with control characters out of the --fix command', async () => {
+      const plainFile = path.join(testContentDir, 'plain.md')
+      const controlFile = path.join(testContentDir, 'clear\u001b[2J.md')
+      await fs.writeFile(plainFile, fixableContent)
+      await fs.writeFile(controlFile, fixableContent)
+
+      const { output } = await runLinter(
+        `--precommit --rules no-multiple-space-atx --paths ${shellQuote(plainFile)} ${shellQuote(controlFile)}`,
+      )
+
+      expect(output).not.toContain('\u001b[2J')
+      expect(output).toContain('content/test-integration/clear\\x1b[2J.md')
+      expect(output).toContain(`--fix --paths content/test-integration/plain.md\n`)
+      expect(output).toContain('The command leaves out 1 file with control characters')
+    })
   })
 })
+
+function shellQuote(value: string): string {
+  return `'${value.replace(/'/g, "'\\''")}'`
+}

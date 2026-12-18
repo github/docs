@@ -3210,7 +3210,8 @@
                           "reachable_vulnerable_function_called",
                           "unreachable_vulnerable_function_not_called",
                           "potentially_reachable_unresolved_dynamic_call",
-                          "potentially_reachable_vulnerability_not_reviewable"
+                          "potentially_reachable_vulnerability_not_reviewable",
+                          "potentially_reachable_minified_files_function"
                         ]
                       }
                     },
@@ -5166,7 +5167,8 @@
                           "reachable_vulnerable_function_called",
                           "unreachable_vulnerable_function_not_called",
                           "potentially_reachable_unresolved_dynamic_call",
-                          "potentially_reachable_vulnerability_not_reviewable"
+                          "potentially_reachable_vulnerability_not_reviewable",
+                          "potentially_reachable_minified_files_function"
                         ]
                       }
                     },
@@ -6990,7 +6992,8 @@
                           "reachable_vulnerable_function_called",
                           "unreachable_vulnerable_function_not_called",
                           "potentially_reachable_unresolved_dynamic_call",
-                          "potentially_reachable_vulnerability_not_reviewable"
+                          "potentially_reachable_vulnerability_not_reviewable",
+                          "potentially_reachable_minified_files_function"
                         ]
                       }
                     },
@@ -8169,7 +8172,8 @@
                         "reachable_vulnerable_function_called",
                         "unreachable_vulnerable_function_not_called",
                         "potentially_reachable_unresolved_dynamic_call",
-                        "potentially_reachable_vulnerability_not_reviewable"
+                        "potentially_reachable_vulnerability_not_reviewable",
+                        "potentially_reachable_minified_files_function"
                       ]
                     }
                   },
@@ -9392,7 +9396,8 @@
                         "reachable_vulnerable_function_called",
                         "unreachable_vulnerable_function_not_called",
                         "potentially_reachable_unresolved_dynamic_call",
-                        "potentially_reachable_vulnerability_not_reviewable"
+                        "potentially_reachable_vulnerability_not_reviewable",
+                        "potentially_reachable_minified_files_function"
                       ]
                     }
                   },
@@ -13327,6 +13332,1455 @@
         "permissions": [
           {
             "\"Dependabot secrets\" repository permissions": "write"
+          }
+        ]
+      }
+    }
+  ],
+  "updates": [
+    {
+      "serverUrl": "https://api.github.com",
+      "verb": "post",
+      "requestPath": "/repos/{owner}/{repo}/dependabot/updates",
+      "title": "Trigger a Dependabot version update",
+      "category": "dependabot",
+      "subcategory": "updates",
+      "parameters": [
+        {
+          "name": "owner",
+          "description": "<p>The account owner of the repository. The name is not case sensitive.</p>",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "repo",
+          "description": "<p>The name of the repository without the <code>.git</code> extension. The name is not case sensitive.</p>",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "bodyParameters": [
+        {
+          "type": "string",
+          "name": "package_ecosystem",
+          "description": "<p>The entry's <code>package-ecosystem</code> in <code>dependabot.yml</code>, for example <code>npm</code> or <code>github-actions</code>.</p>",
+          "isRequired": true
+        },
+        {
+          "type": "string",
+          "name": "directory",
+          "description": "<p>A directory the entry covers, through its <code>directory</code> or <code>directories</code>. Use <code>/</code> for the repository root.</p>",
+          "isRequired": true
+        },
+        {
+          "type": "string",
+          "name": "target_branch",
+          "description": "<p>The entry's <code>target-branch</code>. Defaults to the repository's default branch.</p>"
+        }
+      ],
+      "descriptionHTML": "<p>Starts a Dependabot version update for one <code>dependabot.yml</code> entry, identified by its package ecosystem, a directory it covers, and its target branch. The job checks every directory of the entry.</p>\n<p>If the entry's latest version update job is unfinished or started in the last minute, that job is returned instead of starting a new one.</p>\n<p>Entries that belong to a multi-ecosystem group can't be updated on their own. Use \"<a href=\"https://docs.github.com/enterprise-cloud@latest/rest/dependabot/updates#trigger-dependabot-version-updates-for-a-multi-ecosystem-group\">Trigger Dependabot version updates for a multi-ecosystem group</a>\" instead.</p>\n<p>OAuth app tokens and personal access tokens (classic) need the <code>repo</code> scope to use this endpoint, or the <code>public_repo</code> scope for a public repository.</p>",
+      "codeExamples": [
+        {
+          "request": {
+            "contentType": "application/json",
+            "description": "Example 1: Status Code 200",
+            "acceptHeader": "application/vnd.github.v3+json",
+            "bodyParameters": {
+              "package_ecosystem": "npm",
+              "directory": "/"
+            },
+            "parameters": {
+              "owner": "OWNER",
+              "repo": "REPO"
+            }
+          },
+          "response": {
+            "statusCode": "200",
+            "contentType": "application/json",
+            "description": "<p>A job that has finished was returned instead of starting a new one</p>",
+            "example": {
+              "job_id": 9001,
+              "update_config_id": 42,
+              "status": "completed",
+              "finished_at": "2026-10-30T16:02:11Z",
+              "trigger": "api",
+              "package_ecosystem": "npm",
+              "directories": [
+                "/"
+              ],
+              "target_branch": "main",
+              "multi_ecosystem_group": null,
+              "pull_requests": [],
+              "errors": [],
+              "html_url": "https://github.com/octo-org/octo-repo/network/updates/9001"
+            },
+            "schema": {
+              "title": "Dependabot update job",
+              "description": "A Dependabot version update job.",
+              "type": "object",
+              "properties": {
+                "job_id": {
+                  "type": "integer",
+                  "description": "The ID of the job."
+                },
+                "update_config_id": {
+                  "type": "integer",
+                  "description": "The ID of the `dependabot.yml` entry the job ran."
+                },
+                "status": {
+                  "type": "string",
+                  "description": "The status of the job.",
+                  "enum": [
+                    "queued",
+                    "in_progress",
+                    "completed",
+                    "completed_with_errors",
+                    "failed",
+                    "cancelled"
+                  ]
+                },
+                "finished_at": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date-time",
+                  "description": "The time the job finished, in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`."
+                },
+                "trigger": {
+                  "type": "string",
+                  "description": "What started the job.",
+                  "enum": [
+                    "api",
+                    "schedule",
+                    "button",
+                    "config_change",
+                    "unknown"
+                  ]
+                },
+                "package_ecosystem": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "The `package-ecosystem` of the `dependabot.yml` entry, for example `npm` or `github-actions`."
+                },
+                "directories": {
+                  "type": "array",
+                  "description": "The directories the job checked.",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "target_branch": {
+                  "type": "string",
+                  "description": "The branch the job checked."
+                },
+                "multi_ecosystem_group": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "The name of the multi-ecosystem group, if the job ran as part of a group run."
+                },
+                "pull_requests": {
+                  "type": "array",
+                  "description": "Numbers of the pull requests the job published.",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "errors": {
+                  "type": "array",
+                  "description": "Errors the job reported.",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "description": "The type of error."
+                      },
+                      "message": {
+                        "type": "string",
+                        "description": "A description of the error."
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "message"
+                    ]
+                  }
+                },
+                "html_url": {
+                  "type": "string",
+                  "format": "uri",
+                  "description": "The URL of the job's page on GitHub."
+                }
+              },
+              "required": [
+                "job_id",
+                "update_config_id",
+                "status",
+                "finished_at",
+                "trigger",
+                "package_ecosystem",
+                "directories",
+                "target_branch",
+                "multi_ecosystem_group",
+                "pull_requests",
+                "errors",
+                "html_url"
+              ]
+            }
+          }
+        },
+        {
+          "request": {
+            "contentType": "application/json",
+            "description": "Example 2: Status Code 201",
+            "acceptHeader": "application/vnd.github.v3+json",
+            "bodyParameters": {
+              "package_ecosystem": "npm",
+              "directory": "/"
+            },
+            "parameters": {
+              "owner": "OWNER",
+              "repo": "REPO"
+            }
+          },
+          "response": {
+            "statusCode": "201",
+            "contentType": "application/json",
+            "description": "<p>A new job was started</p>",
+            "example": {
+              "job_id": 9001,
+              "update_config_id": 42,
+              "status": "queued",
+              "finished_at": null,
+              "trigger": "api",
+              "package_ecosystem": "npm",
+              "directories": [
+                "/"
+              ],
+              "target_branch": "main",
+              "multi_ecosystem_group": null,
+              "pull_requests": [],
+              "errors": [],
+              "html_url": "https://github.com/octo-org/octo-repo/network/updates/9001"
+            },
+            "schema": {
+              "title": "Dependabot update job",
+              "description": "A Dependabot version update job.",
+              "type": "object",
+              "properties": {
+                "job_id": {
+                  "type": "integer",
+                  "description": "The ID of the job."
+                },
+                "update_config_id": {
+                  "type": "integer",
+                  "description": "The ID of the `dependabot.yml` entry the job ran."
+                },
+                "status": {
+                  "type": "string",
+                  "description": "The status of the job.",
+                  "enum": [
+                    "queued",
+                    "in_progress",
+                    "completed",
+                    "completed_with_errors",
+                    "failed",
+                    "cancelled"
+                  ]
+                },
+                "finished_at": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date-time",
+                  "description": "The time the job finished, in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`."
+                },
+                "trigger": {
+                  "type": "string",
+                  "description": "What started the job.",
+                  "enum": [
+                    "api",
+                    "schedule",
+                    "button",
+                    "config_change",
+                    "unknown"
+                  ]
+                },
+                "package_ecosystem": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "The `package-ecosystem` of the `dependabot.yml` entry, for example `npm` or `github-actions`."
+                },
+                "directories": {
+                  "type": "array",
+                  "description": "The directories the job checked.",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "target_branch": {
+                  "type": "string",
+                  "description": "The branch the job checked."
+                },
+                "multi_ecosystem_group": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "The name of the multi-ecosystem group, if the job ran as part of a group run."
+                },
+                "pull_requests": {
+                  "type": "array",
+                  "description": "Numbers of the pull requests the job published.",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "errors": {
+                  "type": "array",
+                  "description": "Errors the job reported.",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "description": "The type of error."
+                      },
+                      "message": {
+                        "type": "string",
+                        "description": "A description of the error."
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "message"
+                    ]
+                  }
+                },
+                "html_url": {
+                  "type": "string",
+                  "format": "uri",
+                  "description": "The URL of the job's page on GitHub."
+                }
+              },
+              "required": [
+                "job_id",
+                "update_config_id",
+                "status",
+                "finished_at",
+                "trigger",
+                "package_ecosystem",
+                "directories",
+                "target_branch",
+                "multi_ecosystem_group",
+                "pull_requests",
+                "errors",
+                "html_url"
+              ]
+            }
+          }
+        },
+        {
+          "request": {
+            "contentType": "application/json",
+            "description": "Example 3: Status Code 202",
+            "acceptHeader": "application/vnd.github.v3+json",
+            "bodyParameters": {
+              "package_ecosystem": "npm",
+              "directory": "/"
+            },
+            "parameters": {
+              "owner": "OWNER",
+              "repo": "REPO"
+            }
+          },
+          "response": {
+            "statusCode": "202",
+            "contentType": "application/json",
+            "description": "<p>A job that's still queued or running was returned instead of starting a new one</p>",
+            "example": {
+              "job_id": 9001,
+              "update_config_id": 42,
+              "status": "queued",
+              "finished_at": null,
+              "trigger": "api",
+              "package_ecosystem": "npm",
+              "directories": [
+                "/"
+              ],
+              "target_branch": "main",
+              "multi_ecosystem_group": null,
+              "pull_requests": [],
+              "errors": [],
+              "html_url": "https://github.com/octo-org/octo-repo/network/updates/9001"
+            },
+            "schema": {
+              "title": "Dependabot update job",
+              "description": "A Dependabot version update job.",
+              "type": "object",
+              "properties": {
+                "job_id": {
+                  "type": "integer",
+                  "description": "The ID of the job."
+                },
+                "update_config_id": {
+                  "type": "integer",
+                  "description": "The ID of the `dependabot.yml` entry the job ran."
+                },
+                "status": {
+                  "type": "string",
+                  "description": "The status of the job.",
+                  "enum": [
+                    "queued",
+                    "in_progress",
+                    "completed",
+                    "completed_with_errors",
+                    "failed",
+                    "cancelled"
+                  ]
+                },
+                "finished_at": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date-time",
+                  "description": "The time the job finished, in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`."
+                },
+                "trigger": {
+                  "type": "string",
+                  "description": "What started the job.",
+                  "enum": [
+                    "api",
+                    "schedule",
+                    "button",
+                    "config_change",
+                    "unknown"
+                  ]
+                },
+                "package_ecosystem": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "The `package-ecosystem` of the `dependabot.yml` entry, for example `npm` or `github-actions`."
+                },
+                "directories": {
+                  "type": "array",
+                  "description": "The directories the job checked.",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "target_branch": {
+                  "type": "string",
+                  "description": "The branch the job checked."
+                },
+                "multi_ecosystem_group": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "The name of the multi-ecosystem group, if the job ran as part of a group run."
+                },
+                "pull_requests": {
+                  "type": "array",
+                  "description": "Numbers of the pull requests the job published.",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "errors": {
+                  "type": "array",
+                  "description": "Errors the job reported.",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "description": "The type of error."
+                      },
+                      "message": {
+                        "type": "string",
+                        "description": "A description of the error."
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "message"
+                    ]
+                  }
+                },
+                "html_url": {
+                  "type": "string",
+                  "format": "uri",
+                  "description": "The URL of the job's page on GitHub."
+                }
+              },
+              "required": [
+                "job_id",
+                "update_config_id",
+                "status",
+                "finished_at",
+                "trigger",
+                "package_ecosystem",
+                "directories",
+                "target_branch",
+                "multi_ecosystem_group",
+                "pull_requests",
+                "errors",
+                "html_url"
+              ]
+            }
+          }
+        }
+      ],
+      "statusCodes": [
+        {
+          "httpStatusCode": "200",
+          "description": "<p>A job that has finished was returned instead of starting a new one</p>"
+        },
+        {
+          "httpStatusCode": "201",
+          "description": "<p>A new job was started</p>"
+        },
+        {
+          "httpStatusCode": "202",
+          "description": "<p>A job that's still queued or running was returned instead of starting a new one</p>"
+        },
+        {
+          "httpStatusCode": "401",
+          "description": "<p>Requires authentication</p>"
+        },
+        {
+          "httpStatusCode": "403",
+          "description": "<p>Forbidden</p>"
+        },
+        {
+          "httpStatusCode": "404",
+          "description": "<p>Resource not found</p>"
+        },
+        {
+          "httpStatusCode": "422",
+          "description": "<p>Validation failed, or the endpoint has been spammed.</p>"
+        },
+        {
+          "httpStatusCode": "429",
+          "description": "<p>Too many requests.</p>"
+        },
+        {
+          "httpStatusCode": "503",
+          "description": "<p>Service unavailable</p>"
+        }
+      ],
+      "previews": [],
+      "progAccess": {
+        "userToServerRest": true,
+        "serverToServer": true,
+        "fineGrainedPat": true,
+        "permissions": [
+          {
+            "\"Contents\" repository permissions": "write"
+          }
+        ]
+      }
+    },
+    {
+      "serverUrl": "https://api.github.com",
+      "verb": "post",
+      "requestPath": "/repos/{owner}/{repo}/dependabot/updates/multi-ecosystem-groups/{group_name}",
+      "title": "Trigger Dependabot version updates for a multi-ecosystem group",
+      "category": "dependabot",
+      "subcategory": "updates",
+      "parameters": [
+        {
+          "name": "owner",
+          "description": "<p>The account owner of the repository. The name is not case sensitive.</p>",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "repo",
+          "description": "<p>The name of the repository without the <code>.git</code> extension. The name is not case sensitive.</p>",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "group_name",
+          "in": "path",
+          "description": "<p>The name of the multi-ecosystem group, as set under <code>multi-ecosystem-groups</code> in <code>dependabot.yml</code>.</p>",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "bodyParameters": [],
+      "descriptionHTML": "<p>Starts Dependabot version updates for every member of a multi-ecosystem group in <code>dependabot.yml</code>, together, so the group's combined pull request is created or updated.</p>\n<p>If the group's latest jobs are unfinished or started in the last minute, those jobs are returned instead of starting new ones.</p>\n<p>OAuth app tokens and personal access tokens (classic) need the <code>repo</code> scope to use this endpoint, or the <code>public_repo</code> scope for a public repository.</p>",
+      "codeExamples": [
+        {
+          "request": {
+            "description": "Example 1: Status Code 200",
+            "acceptHeader": "application/vnd.github.v3+json",
+            "parameters": {
+              "owner": "OWNER",
+              "repo": "REPO",
+              "group_name": "GROUP_NAME"
+            }
+          },
+          "response": {
+            "statusCode": "200",
+            "contentType": "application/json",
+            "description": "<p>Jobs that have all finished were returned instead of starting new ones</p>",
+            "example": {
+              "multi_ecosystem_group": "frontend",
+              "jobs": [
+                {
+                  "job_id": 9002,
+                  "update_config_id": 43,
+                  "status": "completed",
+                  "finished_at": "2026-10-30T16:02:11Z",
+                  "trigger": "api",
+                  "package_ecosystem": "npm",
+                  "directories": [
+                    "/web"
+                  ],
+                  "target_branch": "main",
+                  "multi_ecosystem_group": "frontend",
+                  "pull_requests": [],
+                  "errors": [],
+                  "html_url": "https://github.com/octo-org/octo-repo/network/updates/9002"
+                },
+                {
+                  "job_id": 9003,
+                  "update_config_id": 44,
+                  "status": "completed",
+                  "finished_at": "2026-10-30T16:02:11Z",
+                  "trigger": "api",
+                  "package_ecosystem": "docker",
+                  "directories": [
+                    "/web"
+                  ],
+                  "target_branch": "main",
+                  "multi_ecosystem_group": "frontend",
+                  "pull_requests": [],
+                  "errors": [],
+                  "html_url": "https://github.com/octo-org/octo-repo/network/updates/9003"
+                }
+              ]
+            },
+            "schema": {
+              "title": "Dependabot multi-ecosystem group update",
+              "description": "The Dependabot version update jobs for a multi-ecosystem group, one per member.",
+              "type": "object",
+              "properties": {
+                "multi_ecosystem_group": {
+                  "type": "string",
+                  "description": "The name of the multi-ecosystem group."
+                },
+                "jobs": {
+                  "type": "array",
+                  "description": "One job per member of the group.",
+                  "items": {
+                    "title": "Dependabot update job",
+                    "description": "A Dependabot version update job.",
+                    "type": "object",
+                    "properties": {
+                      "job_id": {
+                        "type": "integer",
+                        "description": "The ID of the job."
+                      },
+                      "update_config_id": {
+                        "type": "integer",
+                        "description": "The ID of the `dependabot.yml` entry the job ran."
+                      },
+                      "status": {
+                        "type": "string",
+                        "description": "The status of the job.",
+                        "enum": [
+                          "queued",
+                          "in_progress",
+                          "completed",
+                          "completed_with_errors",
+                          "failed",
+                          "cancelled"
+                        ]
+                      },
+                      "finished_at": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "format": "date-time",
+                        "description": "The time the job finished, in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`."
+                      },
+                      "trigger": {
+                        "type": "string",
+                        "description": "What started the job.",
+                        "enum": [
+                          "api",
+                          "schedule",
+                          "button",
+                          "config_change",
+                          "unknown"
+                        ]
+                      },
+                      "package_ecosystem": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "description": "The `package-ecosystem` of the `dependabot.yml` entry, for example `npm` or `github-actions`."
+                      },
+                      "directories": {
+                        "type": "array",
+                        "description": "The directories the job checked.",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "target_branch": {
+                        "type": "string",
+                        "description": "The branch the job checked."
+                      },
+                      "multi_ecosystem_group": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "description": "The name of the multi-ecosystem group, if the job ran as part of a group run."
+                      },
+                      "pull_requests": {
+                        "type": "array",
+                        "description": "Numbers of the pull requests the job published.",
+                        "items": {
+                          "type": "integer"
+                        }
+                      },
+                      "errors": {
+                        "type": "array",
+                        "description": "Errors the job reported.",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "description": "The type of error."
+                            },
+                            "message": {
+                              "type": "string",
+                              "description": "A description of the error."
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "message"
+                          ]
+                        }
+                      },
+                      "html_url": {
+                        "type": "string",
+                        "format": "uri",
+                        "description": "The URL of the job's page on GitHub."
+                      }
+                    },
+                    "required": [
+                      "job_id",
+                      "update_config_id",
+                      "status",
+                      "finished_at",
+                      "trigger",
+                      "package_ecosystem",
+                      "directories",
+                      "target_branch",
+                      "multi_ecosystem_group",
+                      "pull_requests",
+                      "errors",
+                      "html_url"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "multi_ecosystem_group",
+                "jobs"
+              ]
+            }
+          }
+        },
+        {
+          "request": {
+            "description": "Example 2: Status Code 201",
+            "acceptHeader": "application/vnd.github.v3+json",
+            "parameters": {
+              "owner": "OWNER",
+              "repo": "REPO",
+              "group_name": "GROUP_NAME"
+            }
+          },
+          "response": {
+            "statusCode": "201",
+            "contentType": "application/json",
+            "description": "<p>A new job was started</p>",
+            "example": {
+              "multi_ecosystem_group": "frontend",
+              "jobs": [
+                {
+                  "job_id": 9002,
+                  "update_config_id": 43,
+                  "status": "queued",
+                  "finished_at": null,
+                  "trigger": "api",
+                  "package_ecosystem": "npm",
+                  "directories": [
+                    "/web"
+                  ],
+                  "target_branch": "main",
+                  "multi_ecosystem_group": "frontend",
+                  "pull_requests": [],
+                  "errors": [],
+                  "html_url": "https://github.com/octo-org/octo-repo/network/updates/9002"
+                },
+                {
+                  "job_id": 9003,
+                  "update_config_id": 44,
+                  "status": "queued",
+                  "finished_at": null,
+                  "trigger": "api",
+                  "package_ecosystem": "docker",
+                  "directories": [
+                    "/web"
+                  ],
+                  "target_branch": "main",
+                  "multi_ecosystem_group": "frontend",
+                  "pull_requests": [],
+                  "errors": [],
+                  "html_url": "https://github.com/octo-org/octo-repo/network/updates/9003"
+                }
+              ]
+            },
+            "schema": {
+              "title": "Dependabot multi-ecosystem group update",
+              "description": "The Dependabot version update jobs for a multi-ecosystem group, one per member.",
+              "type": "object",
+              "properties": {
+                "multi_ecosystem_group": {
+                  "type": "string",
+                  "description": "The name of the multi-ecosystem group."
+                },
+                "jobs": {
+                  "type": "array",
+                  "description": "One job per member of the group.",
+                  "items": {
+                    "title": "Dependabot update job",
+                    "description": "A Dependabot version update job.",
+                    "type": "object",
+                    "properties": {
+                      "job_id": {
+                        "type": "integer",
+                        "description": "The ID of the job."
+                      },
+                      "update_config_id": {
+                        "type": "integer",
+                        "description": "The ID of the `dependabot.yml` entry the job ran."
+                      },
+                      "status": {
+                        "type": "string",
+                        "description": "The status of the job.",
+                        "enum": [
+                          "queued",
+                          "in_progress",
+                          "completed",
+                          "completed_with_errors",
+                          "failed",
+                          "cancelled"
+                        ]
+                      },
+                      "finished_at": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "format": "date-time",
+                        "description": "The time the job finished, in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`."
+                      },
+                      "trigger": {
+                        "type": "string",
+                        "description": "What started the job.",
+                        "enum": [
+                          "api",
+                          "schedule",
+                          "button",
+                          "config_change",
+                          "unknown"
+                        ]
+                      },
+                      "package_ecosystem": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "description": "The `package-ecosystem` of the `dependabot.yml` entry, for example `npm` or `github-actions`."
+                      },
+                      "directories": {
+                        "type": "array",
+                        "description": "The directories the job checked.",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "target_branch": {
+                        "type": "string",
+                        "description": "The branch the job checked."
+                      },
+                      "multi_ecosystem_group": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "description": "The name of the multi-ecosystem group, if the job ran as part of a group run."
+                      },
+                      "pull_requests": {
+                        "type": "array",
+                        "description": "Numbers of the pull requests the job published.",
+                        "items": {
+                          "type": "integer"
+                        }
+                      },
+                      "errors": {
+                        "type": "array",
+                        "description": "Errors the job reported.",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "description": "The type of error."
+                            },
+                            "message": {
+                              "type": "string",
+                              "description": "A description of the error."
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "message"
+                          ]
+                        }
+                      },
+                      "html_url": {
+                        "type": "string",
+                        "format": "uri",
+                        "description": "The URL of the job's page on GitHub."
+                      }
+                    },
+                    "required": [
+                      "job_id",
+                      "update_config_id",
+                      "status",
+                      "finished_at",
+                      "trigger",
+                      "package_ecosystem",
+                      "directories",
+                      "target_branch",
+                      "multi_ecosystem_group",
+                      "pull_requests",
+                      "errors",
+                      "html_url"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "multi_ecosystem_group",
+                "jobs"
+              ]
+            }
+          }
+        },
+        {
+          "request": {
+            "description": "Example 3: Status Code 202",
+            "acceptHeader": "application/vnd.github.v3+json",
+            "parameters": {
+              "owner": "OWNER",
+              "repo": "REPO",
+              "group_name": "GROUP_NAME"
+            }
+          },
+          "response": {
+            "statusCode": "202",
+            "contentType": "application/json",
+            "description": "<p>Jobs that aren't all finished were returned instead of starting new ones</p>",
+            "example": {
+              "multi_ecosystem_group": "frontend",
+              "jobs": [
+                {
+                  "job_id": 9002,
+                  "update_config_id": 43,
+                  "status": "queued",
+                  "finished_at": null,
+                  "trigger": "api",
+                  "package_ecosystem": "npm",
+                  "directories": [
+                    "/web"
+                  ],
+                  "target_branch": "main",
+                  "multi_ecosystem_group": "frontend",
+                  "pull_requests": [],
+                  "errors": [],
+                  "html_url": "https://github.com/octo-org/octo-repo/network/updates/9002"
+                },
+                {
+                  "job_id": 9003,
+                  "update_config_id": 44,
+                  "status": "queued",
+                  "finished_at": null,
+                  "trigger": "api",
+                  "package_ecosystem": "docker",
+                  "directories": [
+                    "/web"
+                  ],
+                  "target_branch": "main",
+                  "multi_ecosystem_group": "frontend",
+                  "pull_requests": [],
+                  "errors": [],
+                  "html_url": "https://github.com/octo-org/octo-repo/network/updates/9003"
+                }
+              ]
+            },
+            "schema": {
+              "title": "Dependabot multi-ecosystem group update",
+              "description": "The Dependabot version update jobs for a multi-ecosystem group, one per member.",
+              "type": "object",
+              "properties": {
+                "multi_ecosystem_group": {
+                  "type": "string",
+                  "description": "The name of the multi-ecosystem group."
+                },
+                "jobs": {
+                  "type": "array",
+                  "description": "One job per member of the group.",
+                  "items": {
+                    "title": "Dependabot update job",
+                    "description": "A Dependabot version update job.",
+                    "type": "object",
+                    "properties": {
+                      "job_id": {
+                        "type": "integer",
+                        "description": "The ID of the job."
+                      },
+                      "update_config_id": {
+                        "type": "integer",
+                        "description": "The ID of the `dependabot.yml` entry the job ran."
+                      },
+                      "status": {
+                        "type": "string",
+                        "description": "The status of the job.",
+                        "enum": [
+                          "queued",
+                          "in_progress",
+                          "completed",
+                          "completed_with_errors",
+                          "failed",
+                          "cancelled"
+                        ]
+                      },
+                      "finished_at": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "format": "date-time",
+                        "description": "The time the job finished, in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`."
+                      },
+                      "trigger": {
+                        "type": "string",
+                        "description": "What started the job.",
+                        "enum": [
+                          "api",
+                          "schedule",
+                          "button",
+                          "config_change",
+                          "unknown"
+                        ]
+                      },
+                      "package_ecosystem": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "description": "The `package-ecosystem` of the `dependabot.yml` entry, for example `npm` or `github-actions`."
+                      },
+                      "directories": {
+                        "type": "array",
+                        "description": "The directories the job checked.",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "target_branch": {
+                        "type": "string",
+                        "description": "The branch the job checked."
+                      },
+                      "multi_ecosystem_group": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "description": "The name of the multi-ecosystem group, if the job ran as part of a group run."
+                      },
+                      "pull_requests": {
+                        "type": "array",
+                        "description": "Numbers of the pull requests the job published.",
+                        "items": {
+                          "type": "integer"
+                        }
+                      },
+                      "errors": {
+                        "type": "array",
+                        "description": "Errors the job reported.",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "description": "The type of error."
+                            },
+                            "message": {
+                              "type": "string",
+                              "description": "A description of the error."
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "message"
+                          ]
+                        }
+                      },
+                      "html_url": {
+                        "type": "string",
+                        "format": "uri",
+                        "description": "The URL of the job's page on GitHub."
+                      }
+                    },
+                    "required": [
+                      "job_id",
+                      "update_config_id",
+                      "status",
+                      "finished_at",
+                      "trigger",
+                      "package_ecosystem",
+                      "directories",
+                      "target_branch",
+                      "multi_ecosystem_group",
+                      "pull_requests",
+                      "errors",
+                      "html_url"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "multi_ecosystem_group",
+                "jobs"
+              ]
+            }
+          }
+        }
+      ],
+      "statusCodes": [
+        {
+          "httpStatusCode": "200",
+          "description": "<p>Jobs that have all finished were returned instead of starting new ones</p>"
+        },
+        {
+          "httpStatusCode": "201",
+          "description": "<p>A new job was started</p>"
+        },
+        {
+          "httpStatusCode": "202",
+          "description": "<p>Jobs that aren't all finished were returned instead of starting new ones</p>"
+        },
+        {
+          "httpStatusCode": "401",
+          "description": "<p>Requires authentication</p>"
+        },
+        {
+          "httpStatusCode": "403",
+          "description": "<p>Forbidden</p>"
+        },
+        {
+          "httpStatusCode": "404",
+          "description": "<p>Resource not found</p>"
+        },
+        {
+          "httpStatusCode": "422",
+          "description": "<p>Validation failed, or the endpoint has been spammed.</p>"
+        },
+        {
+          "httpStatusCode": "429",
+          "description": "<p>Too many requests.</p>"
+        },
+        {
+          "httpStatusCode": "503",
+          "description": "<p>Service unavailable</p>"
+        }
+      ],
+      "previews": [],
+      "progAccess": {
+        "userToServerRest": true,
+        "serverToServer": true,
+        "fineGrainedPat": true,
+        "permissions": [
+          {
+            "\"Contents\" repository permissions": "write"
+          }
+        ]
+      }
+    },
+    {
+      "serverUrl": "https://api.github.com",
+      "verb": "get",
+      "requestPath": "/repos/{owner}/{repo}/dependabot/updates/{update_job_id}",
+      "title": "Get a Dependabot version update job",
+      "category": "dependabot",
+      "subcategory": "updates",
+      "parameters": [
+        {
+          "name": "owner",
+          "description": "<p>The account owner of the repository. The name is not case sensitive.</p>",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "repo",
+          "description": "<p>The name of the repository without the <code>.git</code> extension. The name is not case sensitive.</p>",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "update_job_id",
+          "in": "path",
+          "description": "<p>The ID of the Dependabot version update job.\nYou can find this at the end of the URL for the job on GitHub, or in the <code>job_id</code> field of the job.</p>",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        }
+      ],
+      "bodyParameters": [],
+      "descriptionHTML": "<p>Gets the status of a Dependabot version update job, the pull requests it published, and what it ran against.</p>\n<p>Requires write access to the repository, the same as the job's page on GitHub.</p>\n<p>OAuth app tokens and personal access tokens (classic) need the <code>repo</code> scope to use this endpoint, or the <code>public_repo</code> scope for a public repository.</p>",
+      "codeExamples": [
+        {
+          "request": {
+            "description": "Example",
+            "acceptHeader": "application/vnd.github.v3+json",
+            "parameters": {
+              "owner": "OWNER",
+              "repo": "REPO",
+              "update_job_id": "UPDATE_JOB_ID"
+            }
+          },
+          "response": {
+            "statusCode": "200",
+            "contentType": "application/json",
+            "description": "<p>Response</p>",
+            "example": {
+              "job_id": 9001,
+              "update_config_id": 42,
+              "status": "completed",
+              "finished_at": "2026-10-30T16:02:11Z",
+              "trigger": "api",
+              "package_ecosystem": "npm",
+              "directories": [
+                "/"
+              ],
+              "target_branch": "main",
+              "multi_ecosystem_group": null,
+              "pull_requests": [
+                412
+              ],
+              "errors": [],
+              "html_url": "https://github.com/octo-org/octo-repo/network/updates/9001"
+            },
+            "schema": {
+              "title": "Dependabot update job",
+              "description": "A Dependabot version update job.",
+              "type": "object",
+              "properties": {
+                "job_id": {
+                  "type": "integer",
+                  "description": "The ID of the job."
+                },
+                "update_config_id": {
+                  "type": "integer",
+                  "description": "The ID of the `dependabot.yml` entry the job ran."
+                },
+                "status": {
+                  "type": "string",
+                  "description": "The status of the job.",
+                  "enum": [
+                    "queued",
+                    "in_progress",
+                    "completed",
+                    "completed_with_errors",
+                    "failed",
+                    "cancelled"
+                  ]
+                },
+                "finished_at": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date-time",
+                  "description": "The time the job finished, in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`."
+                },
+                "trigger": {
+                  "type": "string",
+                  "description": "What started the job.",
+                  "enum": [
+                    "api",
+                    "schedule",
+                    "button",
+                    "config_change",
+                    "unknown"
+                  ]
+                },
+                "package_ecosystem": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "The `package-ecosystem` of the `dependabot.yml` entry, for example `npm` or `github-actions`."
+                },
+                "directories": {
+                  "type": "array",
+                  "description": "The directories the job checked.",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "target_branch": {
+                  "type": "string",
+                  "description": "The branch the job checked."
+                },
+                "multi_ecosystem_group": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "The name of the multi-ecosystem group, if the job ran as part of a group run."
+                },
+                "pull_requests": {
+                  "type": "array",
+                  "description": "Numbers of the pull requests the job published.",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "errors": {
+                  "type": "array",
+                  "description": "Errors the job reported.",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "description": "The type of error."
+                      },
+                      "message": {
+                        "type": "string",
+                        "description": "A description of the error."
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "message"
+                    ]
+                  }
+                },
+                "html_url": {
+                  "type": "string",
+                  "format": "uri",
+                  "description": "The URL of the job's page on GitHub."
+                }
+              },
+              "required": [
+                "job_id",
+                "update_config_id",
+                "status",
+                "finished_at",
+                "trigger",
+                "package_ecosystem",
+                "directories",
+                "target_branch",
+                "multi_ecosystem_group",
+                "pull_requests",
+                "errors",
+                "html_url"
+              ]
+            }
+          }
+        }
+      ],
+      "statusCodes": [
+        {
+          "httpStatusCode": "200",
+          "description": "<p>OK</p>"
+        },
+        {
+          "httpStatusCode": "401",
+          "description": "<p>Requires authentication</p>"
+        },
+        {
+          "httpStatusCode": "403",
+          "description": "<p>Forbidden</p>"
+        },
+        {
+          "httpStatusCode": "404",
+          "description": "<p>Resource not found</p>"
+        },
+        {
+          "httpStatusCode": "503",
+          "description": "<p>Service unavailable</p>"
+        }
+      ],
+      "previews": [],
+      "progAccess": {
+        "userToServerRest": true,
+        "serverToServer": true,
+        "fineGrainedPat": true,
+        "permissions": [
+          {
+            "\"Contents\" repository permissions": "write"
           }
         ]
       }

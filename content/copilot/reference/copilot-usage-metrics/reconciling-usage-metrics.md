@@ -29,7 +29,7 @@ The {% data variables.product.prodname_copilot_short %} usage metrics dashboard,
 
 IDE-based {% data variables.product.prodname_copilot_short %} usage metrics depend on **telemetry from users' IDEs**. If a developer has disabled telemetry in their IDE, their detailed IDE-based {% data variables.product.prodname_copilot_short %} activity, such as per-IDE, per-feature, and lines-of-code breakdowns, will **not** appear in the dashboard, API reports, or exported data. However, server-side telemetry may still surface these users in your active user counts even when client telemetry is unavailable.
 
-If you notice missing users or unexpectedly low adoption numbers, verify IDE telemetry settings before troubleshooting other causes. For supported IDE and extension versions, see [AUTOTITLE](/copilot/reference/copilot-usage-metrics/usage-metrics-coverage).
+If you notice missing users or unexpectedly low adoption numbers, verify IDE telemetry settings before troubleshooting other causes. For supported IDE, extension, and standalone client versions, see [AUTOTITLE](/copilot/reference/copilot-usage-metrics/usage-metrics-coverage).
 
 {% data variables.copilot.copilot_cli_short %} metrics (`daily_active_cli_users` and `totals_by_cli`) are collected and reported separately from IDE telemetry. CLI usage does **not** contribute to IDE-based active user counts or other IDE metrics.
 
@@ -116,7 +116,7 @@ This means your top-level active user counts may be higher than the sum of users
 
 ## Troubleshooting missing usage data
 
-Detailed breakdowns depend on client-side telemetry from the IDE or {% data variables.copilot.copilot_cli_short %}. This telemetry provides data about features, languages, models, accepted suggestions, and lines of code. Server-side telemetry can show that a user was active, but it can't observe what happens in the editor.
+Detailed breakdowns depend on client-side telemetry from the IDE, {% data variables.copilot.copilot_cli_short %}, or the {% data variables.copilot.github_copilot_app_short %}. This telemetry provides data about features, languages, models, accepted suggestions, and lines of code. Server-side telemetry can show that a user was active, but it can't observe what happens in the editor.
 
 Before investigating a gap, allow two full UTC days after the activity day closes for processing. If client-side telemetry is still missing, reports may contain lower numbers or empty breakdowns even when server-side data shows activity. Common causes include:
 
@@ -124,6 +124,6 @@ Before investigating a gap, allow two full UTC days after the activity day close
 |:--|:--|:--|
 | Telemetry is turned off in the IDE, for example with the `telemetry.telemetryLevel` setting in {% data variables.product.prodname_vscode_shortname %}. | The IDE sends no detailed activity. The user may still be counted as active through server-side telemetry, but feature, language, and lines of code breakdowns are empty. | Confirm that IDE telemetry is enabled for your developers. |
 | A network proxy, firewall, or VPN blocks the {% data variables.product.prodname_copilot_short %} telemetry endpoint. | Same as when telemetry is turned off. | Allow the {% data variables.product.prodname_copilot_short %} client telemetry endpoint. See [AUTOTITLE](/copilot/reference/copilot-allowlist-reference). |
-| The client isn't a supported IDE and doesn't send {% data variables.product.prodname_copilot_short %} telemetry. | The user may be counted as active through server-side telemetry, but the client doesn't appear in `totals_by_ide` or detailed breakdowns. | Use a supported IDE for complete metrics. |
+| The client isn't supported for detailed usage metrics and doesn't send {% data variables.product.prodname_copilot_short %} telemetry. | The user may be counted as active through server-side telemetry, but detailed breakdowns are unavailable. | Use a supported client for detailed usage metrics. |
 
-If a gap persists after you check the causes above, contact {% data variables.contact.contact_support %} and include the affected users, IDEs, versions, and dates.
+If a gap persists after you check the causes above, contact {% data variables.contact.contact_support %} and include the affected users, clients, versions, and dates.

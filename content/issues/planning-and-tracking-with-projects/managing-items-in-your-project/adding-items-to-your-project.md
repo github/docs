@@ -78,14 +78,6 @@ You can also add an issue or pull request to your project from within the issue 
 1. Select the project that you want to add the issue or pull request to.
 1. Optionally, populate the custom fields.
 
-### Using the command palette to add an issue or pull request
-
-You can use the command palette when viewing your project to quickly add items.
-
-1. {% data reusables.projects.open-command-palette %}
-1. Start typing "Add items" and press <kbd>Return</kbd>.
-{% data reusables.projects.bulk-add %}
-
 ## Creating issues
 
 {% data reusables.projects.about-issue-modal %}

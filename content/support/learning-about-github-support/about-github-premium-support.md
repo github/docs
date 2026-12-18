@@ -114,13 +114,13 @@ During the initial response time for Urgent priority tickets, you can expect us 
 
 ## About Callback Requests
 
-Callback requests should only be used when a live discussion is essential to resolving the issue.
+Callback requests should only be used when a live discussion is essential to resolving the issue. The assigned Support Engineer or Customer Reliability Engineer (CRE) will determine whether a phone call or Zoom/Teams meeting with screen sharing is the most effective way to move the ticket forward.
 
-When requested, the assigned Support Engineer or CRE will determine whether a phone call or Zoom/Teams meeting with screen sharing is the most efficient way to move the ticket forward.
+Callback requests are not subject to Service Level Agreements (SLAs). A Support Engineer or representative will respond as soon as possible based on ticket priority and availability.
 
-Callback requests are not tied to SLAs; a Support Engineer or representative will respond as soon as possible based on ticket priority and availability.
+Live support calls are intended to gather essential information, clarify technical details, and align on next steps. Support Engineers do not perform live troubleshooting during these calls. Technical investigations are conducted outside of calls to allow Support Engineers to thoroughly analyze diagnostic information, reproduce issues, and collaborate with subject matter experts and Engineering teams as needed.
 
-To ensure the fastest and most effective resolution, our live support calls focus on gathering essential information and aligning expectations. Once these goals are met, our Support Engineers step away to concentrate on resolving your issue as quickly as possible—keeping time and the outcomes our highest priority within the support process.
+This approach minimizes unnecessary delays, enables more efficient investigations, and supports the fastest possible resolution for our customers.
 
 {% data reusables.enterprise_enterprise_support.installing-releases %}
 

@@ -14,7 +14,10 @@ category:
 
 With a server-managed deployment, you can configure your enterprise's `{% data variables.copilot.managed_setting_file %}` file to apply different governance settings to groups of users based on their enterprise team membership. The enterprise defines all settings in a central place, and enterprise team membership determines which users receive a given set of values. **If you haven't created the `{% data variables.copilot.managed_setting_file %}` file yet, see [AUTOTITLE](/copilot/how-tos/administer-copilot/manage-for-enterprise/use-managed-settings/get-started).**
 
-To let enterprise teams replace an enterprise default, mark the key as `overridable` in `{% data variables.copilot.managed_setting_file %}`. An overridable key uses the enterprise team's value when set, or falls back to your enterprise default when the enterprise team leaves it unset.
+To let enterprise teams replace an enterprise default, mark the key as `overridable` in `{% data variables.copilot.managed_setting_file %}`. An overridable key uses the enterprise team's value when set, or falls back to your enterprise default when the enterprise team leaves it unset. The default applies to every user without a team value for that key, including users who aren't in any mapped enterprise team.
+
+> [!TIP]
+> You don't need `overridable` to apply a setting to only one enterprise team. If `{% data variables.copilot.managed_setting_file %}` omits a key, an enterprise team file can set it, and only that team's members receive the value. For examples of the effective settings that different users receive, see [AUTOTITLE](/copilot/how-tos/administer-copilot/manage-for-enterprise/use-managed-settings/scope-and-test-settings-for-teams).
 
 ## Supported keys
 
@@ -36,7 +39,7 @@ You will use `copilot/{% data variables.copilot.team_mappings_file %}` and the `
 
 ## Steps
 
-1. In your enterprise's `copilot/{% data variables.copilot.managed_setting_file %}` file, mark each key you want to make eligible for override using the `{ "overridable": <VALUE> }` syntax. The `json` files you map to enterprise teams can only send different values for keys you mark overridable.
+1. In your enterprise's `copilot/{% data variables.copilot.managed_setting_file %}` file, mark each key you want to make eligible for override using the `{ "overridable": <VALUE> }` syntax.
 
    An `overridable` value you provide in `{% data variables.copilot.managed_setting_file %}` is the default when enterprise team files do not declare a different value for a given key.
    

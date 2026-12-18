@@ -45,10 +45,10 @@ Public monitoring includes tools to help security teams triage alerts and connec
 
 For API details, see [List public monitoring alerts for an enterprise](/rest/secret-scanning/secret-scanning#list-public-monitoring-alerts-for-an-enterprise). For webhook payload details, see the [`secret_scanning_public_monitoring_alert` event](/webhooks/webhook-events-and-payloads#secret_scanning_public_monitoring_alert).
 
-For more information about viewing and triaging alerts, see [AUTOTITLE](/code-security/how-tos/view-and-interpret-data/analyze-organization-data/viewing-public-monitoring-alerts).
+See [AUTOTITLE](/code-security/how-tos/view-and-interpret-data/analyze-organization-data/viewing-public-monitoring-alerts) to learn how to view and triage alerts.
 
 ## Requirements
 
-To use public monitoring, your enterprise must:
+To enable public monitoring, your enterprise must have one of the following:
 
-* Have {% data variables.product.prodname_GH_advanced_security %} or {% data variables.product.prodname_GH_secret_protection %} enabled
+{% data reusables.secret-scanning.public-monitoring-license-requirements %}

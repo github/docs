@@ -29,6 +29,7 @@ Create a repository for the marketplace. You can start with the [plugin marketpl
 1. Add a `marketplace.json` catalog file to `.github/plugin/`.
 1. Add each plugin directory at the path listed by its `source` field. For example, if the source is `./plugins/frontend-design`, add the `frontend-design` directory under `plugins/` in the repository.
 1. Add a stable, kebab-case value for the marketplace's `name`.
+1. If people will use the marketplace in {% data variables.copilot.copilot_cli_short %}, include an `owner` object with a `name` in the catalog.
 1. Update `.github/CODEOWNERS`, contribution instructions, and issue and pull request templates to match how you want to maintain the marketplace.
 1. If you use the starter template, follow its README to run `npm run verify`. The template describes this command as checking the catalog, manifests, tests, and evaluation coverage. Keep its `.github/workflows/validate.yml` workflow enabled to run model-free checks on pull requests and pushes. Check the current README and workflow because template checks can change.
 
@@ -42,7 +43,9 @@ Review plugin changes as shared agent infrastructure. Test the plugin behavior b
 
 ## Share the marketplace
 
-People who add the marketplace or receive its plugins need read access to the repository and must be signed in to {% data variables.product.github %} in their client. For a private marketplace, host it in your organization and grant access to its users. Organization membership alone does not guarantee access to a private repository.
+People who add the marketplace or receive its plugins need read access to the repository. Sign-in requirements depend on the client. For example, {% data variables.copilot.copilot_cli_short %} can fetch a public marketplace with Git without requiring you to sign in to {% data variables.product.github %} in the CLI.
+
+For a private marketplace, host it in your organization and grant access to its users. Organization membership alone does not guarantee access to a private repository.
 
 After publishing the repository, share its URL with people who need to add it to a client. You can also make plugins available through shared settings:
 

@@ -2097,6 +2097,12 @@
       "requestPath": "/orgs/{org}/dismissal-requests/code-scanning"
     },
     {
+      "slug": "send-code-scanning-alerts-to-agentic-autofix",
+      "subcategory": "code-scanning",
+      "verb": "post",
+      "requestPath": "/repos/{owner}/{repo}/code-scanning/agentic-autofixes"
+    },
+    {
       "slug": "get-ai-scan-enablement-for-a-repository",
       "subcategory": "code-scanning",
       "verb": "get",
@@ -3343,6 +3349,24 @@
       "requestPath": "/repos/{owner}/{repo}/dependabot/secrets/{secret_name}"
     },
     {
+      "slug": "trigger-a-dependabot-version-update",
+      "subcategory": "updates",
+      "verb": "post",
+      "requestPath": "/repos/{owner}/{repo}/dependabot/updates"
+    },
+    {
+      "slug": "trigger-dependabot-version-updates-for-a-multi-ecosystem-group",
+      "subcategory": "updates",
+      "verb": "post",
+      "requestPath": "/repos/{owner}/{repo}/dependabot/updates/multi-ecosystem-groups/{group_name}"
+    },
+    {
+      "slug": "get-a-dependabot-version-update-job",
+      "subcategory": "updates",
+      "verb": "get",
+      "requestPath": "/repos/{owner}/{repo}/dependabot/updates/{update_job_id}"
+    },
+    {
       "slug": "list-dismissal-requests-for-dependabot-alerts-for-a-repository",
       "subcategory": "alert-dismissal-requests",
       "verb": "get",
@@ -3933,6 +3957,12 @@
       "subcategory": "rules",
       "verb": "get",
       "requestPath": "/enterprises/{enterprise}/rulesets/{ruleset_id}/history/{version_id}"
+    },
+    {
+      "slug": "download-an-enterprise-server-license",
+      "subcategory": "licensing",
+      "verb": "get",
+      "requestPath": "/enterprises/{enterprise}/server-licenses/download"
     },
     {
       "slug": "get-model-policies-for-an-enterprise-team",
@@ -6295,6 +6325,36 @@
       "subcategory": "pulls",
       "verb": "patch",
       "requestPath": "/repos/{owner}/{repo}/pulls/{pull_number}"
+    },
+    {
+      "slug": "list-pull-request-artifacts",
+      "subcategory": "artifacts",
+      "verb": "get",
+      "requestPath": "/repos/{owner}/{repo}/pulls/{pull_number}/artifacts"
+    },
+    {
+      "slug": "get-a-pull-request-artifact",
+      "subcategory": "artifacts",
+      "verb": "get",
+      "requestPath": "/repos/{owner}/{repo}/pulls/{pull_number}/artifacts/{identifier}"
+    },
+    {
+      "slug": "create-or-update-a-pull-request-artifact",
+      "subcategory": "artifacts",
+      "verb": "put",
+      "requestPath": "/repos/{owner}/{repo}/pulls/{pull_number}/artifacts/{identifier}"
+    },
+    {
+      "slug": "update-a-pull-request-artifact",
+      "subcategory": "artifacts",
+      "verb": "patch",
+      "requestPath": "/repos/{owner}/{repo}/pulls/{pull_number}/artifacts/{identifier}"
+    },
+    {
+      "slug": "delete-a-pull-request-artifact",
+      "subcategory": "artifacts",
+      "verb": "delete",
+      "requestPath": "/repos/{owner}/{repo}/pulls/{pull_number}/artifacts/{identifier}"
     },
     {
       "slug": "list-review-comments-on-a-pull-request",

@@ -34,5 +34,6 @@ children:
   - /security-policies
   - /github-company-policies
   - /site-policy-deprecated
+  - /promotional-discount-terms
 ---
 

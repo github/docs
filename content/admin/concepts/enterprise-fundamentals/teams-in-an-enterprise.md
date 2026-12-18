@@ -58,15 +58,7 @@ You may need to create organization teams if the functionality you need is not c
 
 {% data reusables.enterprise.enterprise-teams-can %}
 
-{%- ifversion enterprise-teams-ga %}
-
-To @-mention an enterprise team, or request a review from the team, use the team's slug in the format `@/ent:TEAM-SLUG`. {% data variables.product.github %} generates the slug from the team's name and adds the `ent:` prefix, so an enterprise team named `Platform SRE` has the slug `ent:platform-sre`.
-
-To mention the team from an organization it is assigned to, such as `octo-org`, use `@octo-org/ent:platform-sre`. You can mention an enterprise team from any organization the team is assigned to.
-
-{%- endif %}
-
-However, unlike organization teams, enterprise teams currently do **not** support:
+Unlike organization teams, enterprise teams currently do **not** support:
 
 {%- ifversion enterprise-teams-ga %}
 {%- else %}

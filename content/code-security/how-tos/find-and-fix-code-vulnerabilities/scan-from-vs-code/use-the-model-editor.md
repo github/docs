@@ -68,7 +68,7 @@ This section uses an open source Java project called "sofa-jraft" as an example.
 
 1. Click to expand an external API and view the list of calls from the codebase to the external dependency.
 
-    ![Screenshot of  "Application mode" showing the calls to the "rocksdbjni" framework. The "View" option for the first call is outlined in orange.](/assets/images/help/security/codeql-for-vs-code-model-application-mode-expanded.png)
+    ![Screenshot of "Application mode" showing the calls to the "rocksdbjni" framework. The "View" option for the third call is outlined in orange.](/assets/images/help/security/codeql-for-vs-code-model-application-mode-expanded.png)
 
 1. Click **View** associated with an API call or method to show where it is used in your codebase.
 

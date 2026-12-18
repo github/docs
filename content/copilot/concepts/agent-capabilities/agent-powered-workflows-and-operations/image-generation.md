@@ -10,9 +10,6 @@ category:
   - Learn about Copilot
 ---
 
-> [!NOTE]
-> {% data reusables.copilot.image-generation-preview-note %}
-
 ## About image generation
 
 Describe the image you need in natural language, and {% data variables.product.prodname_copilot_short %} generates it for you. You can then ask for changes in the same conversation until the image fits your project.
@@ -70,7 +67,7 @@ Common provenance signals include:
 * **Perceptible watermarks**: A visible mark on the image, such as a logo, badge, or overlaid text, that anyone can see without special tools.
 * **Imperceptible watermarks**: A signal embedded in the image's pixels that people can't see but detector software can read. Imperceptible watermarks survive cropping, compression, and screenshots better than metadata.
 
-OpenAI attaches C2PA manifests to the images it generates and publishes tools that read them. Because C2PA data lives in the file's metadata, re-encoding the file, taking a screenshot, or stripping metadata usually removes it.
+{% data variables.product.prodname_copilot_short %} uses Microsoft's content provenance service to add signed C2PA Content Credentials to images it generates or edits. The credentials identify {% data variables.product.prodname_copilot %}. The service also embeds an imperceptible watermark when possible. To check an image for these signals, use the [Microsoft AI Detection Tool](https://ai.azure.com/nextgen/validate). Because C2PA data lives in the file's metadata, re-encoding the file, taking a screenshot, or stripping metadata usually removes it.
 
 You can opt in to a perceptible "Made with AI" watermark on the images {% data variables.product.prodname_copilot_short %} generates and edits. This is a per-user setting and is off by default. {% data variables.product.prodname_copilot_short %} doesn't currently support requiring this watermark at the organization or enterprise level. To preserve content provenance, do not remove, obscure, or alter the C2PA metadata, perceptible watermarks, or imperceptible watermarks on images, including the "Made with AI" label.
 

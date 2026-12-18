@@ -204,7 +204,7 @@
               "spdx_id": "MIT",
               "url": "https://api.github.com/licenses/mit",
               "node_id": "MDc6TGljZW5zZW1pdA==",
-              "html_url": "http://choosealicense.com/licenses/mit/",
+              "html_url": "https://choosealicense.com/licenses/mit/",
               "description": "A permissive license that is short and to the point. It lets people do anything with your code with proper attribution and without warranty.",
               "implementation": "Create a text file (typically named LICENSE or LICENSE.txt) in the root of your source code and copy the text of the license into the file. Replace [year] with the current year and [fullname] with the name (or names) of the copyright holders.",
               "permissions": [

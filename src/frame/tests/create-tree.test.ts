@@ -1,6 +1,8 @@
 import fs from 'fs/promises'
+import os from 'os'
+import path from 'path'
 
-import { describe, expect, test, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 
 import createTree from '@/frame/lib/create-tree'
 import { setCategoryApplicableVersions } from '@/frame/lib/page-data'
@@ -72,6 +74,53 @@ describe('createTree', () => {
     const tree = (await createTree(contentDir)) as UnversionedTree
     const { mtimeMs } = await fs.stat(tree.page.fullPath)
     expect(tree.page.mtime).toBe(mtimeMs)
+  })
+})
+
+describe('createTree children cycles', () => {
+  let tempContentDir: string
+
+  async function writeIndex(dir: string, children: string[]) {
+    const childLines = children.map((child) => `  - ${child}\n`).join('')
+    await fs.mkdir(path.join(tempContentDir, dir), { recursive: true })
+    await fs.writeFile(
+      path.join(tempContentDir, dir, 'index.md'),
+      `---\ntitle: ${dir || 'Home'}\nversions:\n  fpt: '*'\nchildren:\n${childLines}---\n`,
+    )
+  }
+
+  beforeEach(async () => {
+    tempContentDir = await fs.mkdtemp(path.join(os.tmpdir(), 'create-tree-'))
+  })
+
+  afterEach(async () => {
+    await fs.rm(tempContentDir, { recursive: true, force: true })
+  })
+
+  test('builds a subtree that appears under two branches', async () => {
+    await writeIndex('', ['/first', '/second'])
+    await writeIndex('first', ['/content/shared'])
+    await writeIndex('second', ['/content/shared'])
+    await writeIndex('shared', ['/leaf'])
+    await fs.writeFile(
+      path.join(tempContentDir, 'shared', 'leaf.md'),
+      "---\ntitle: Leaf\nversions:\n  fpt: '*'\n---\n",
+    )
+
+    const tree = (await createTree(tempContentDir)) as UnversionedTree
+
+    const relativePaths = flattenPages(tree).map((page) => page.relativePath)
+    expect(relativePaths.filter((p) => p === 'shared/leaf.md')).toHaveLength(2)
+  })
+
+  test('throws when two index pages list each other as children', async () => {
+    await writeIndex('', ['/first'])
+    await writeIndex('first', ['/content/second'])
+    await writeIndex('second', ['/content/first'])
+
+    await expect(createTree(tempContentDir)).rejects.toThrow(
+      "Cycle in 'children' frontmatter: first/index.md appears among its own descendants (first/index.md -> second/index.md -> first/index.md)",
+    )
   })
 })
 

@@ -564,7 +564,7 @@
         "subcategory": "bypass-requests",
         "verb": "get",
         "requestPath": "/orgs/{org}/bypass-requests/push-rules",
-        "additional-permissions": false,
+        "additional-permissions": true,
         "access": "write"
       },
       {
@@ -960,7 +960,7 @@
         "subcategory": "rules",
         "verb": "get",
         "requestPath": "/orgs/{org}/rulesets",
-        "additional-permissions": false,
+        "additional-permissions": true,
         "access": "write"
       },
       {
@@ -978,7 +978,7 @@
         "subcategory": "rule-suites",
         "verb": "get",
         "requestPath": "/orgs/{org}/rulesets/rule-suites",
-        "additional-permissions": false,
+        "additional-permissions": true,
         "access": "write"
       },
       {
@@ -987,7 +987,7 @@
         "subcategory": "rule-suites",
         "verb": "get",
         "requestPath": "/orgs/{org}/rulesets/rule-suites/{rule_suite_id}",
-        "additional-permissions": false,
+        "additional-permissions": true,
         "access": "write"
       },
       {
@@ -996,7 +996,7 @@
         "subcategory": "rules",
         "verb": "get",
         "requestPath": "/orgs/{org}/rulesets/{ruleset_id}",
-        "additional-permissions": false,
+        "additional-permissions": true,
         "access": "write"
       },
       {
@@ -6353,6 +6353,15 @@
       },
       {
         "category": "code-scanning",
+        "slug": "send-code-scanning-alerts-to-agentic-autofix",
+        "subcategory": "code-scanning",
+        "verb": "post",
+        "requestPath": "/repos/{owner}/{repo}/code-scanning/agentic-autofixes",
+        "additional-permissions": true,
+        "access": "write"
+      },
+      {
+        "category": "code-scanning",
         "slug": "get-ai-scan-enablement-for-a-repository",
         "subcategory": "code-scanning",
         "verb": "get",
@@ -6843,7 +6852,7 @@
         "subcategory": "bypass-requests",
         "verb": "get",
         "requestPath": "/repos/{owner}/{repo}/bypass-requests/push-rules",
-        "additional-permissions": false,
+        "additional-permissions": true,
         "access": "write"
       },
       {
@@ -6852,7 +6861,16 @@
         "subcategory": "bypass-requests",
         "verb": "get",
         "requestPath": "/repos/{owner}/{repo}/bypass-requests/push-rules/{bypass_request_number}",
-        "additional-permissions": false,
+        "additional-permissions": true,
+        "access": "write"
+      },
+      {
+        "category": "code-scanning",
+        "slug": "send-code-scanning-alerts-to-agentic-autofix",
+        "subcategory": "code-scanning",
+        "verb": "post",
+        "requestPath": "/repos/{owner}/{repo}/code-scanning/agentic-autofixes",
+        "additional-permissions": true,
         "access": "write"
       },
       {
@@ -7060,6 +7078,33 @@
         "verb": "delete",
         "requestPath": "/repos/{owner}/{repo}/contents/{path}",
         "additional-permissions": true,
+        "access": "write"
+      },
+      {
+        "category": "dependabot",
+        "slug": "trigger-a-dependabot-version-update",
+        "subcategory": "updates",
+        "verb": "post",
+        "requestPath": "/repos/{owner}/{repo}/dependabot/updates",
+        "additional-permissions": false,
+        "access": "write"
+      },
+      {
+        "category": "dependabot",
+        "slug": "trigger-dependabot-version-updates-for-a-multi-ecosystem-group",
+        "subcategory": "updates",
+        "verb": "post",
+        "requestPath": "/repos/{owner}/{repo}/dependabot/updates/multi-ecosystem-groups/{group_name}",
+        "additional-permissions": false,
+        "access": "write"
+      },
+      {
+        "category": "dependabot",
+        "slug": "get-a-dependabot-version-update-job",
+        "subcategory": "updates",
+        "verb": "get",
+        "requestPath": "/repos/{owner}/{repo}/dependabot/updates/{update_job_id}",
+        "additional-permissions": false,
         "access": "write"
       },
       {
@@ -8827,24 +8872,6 @@
         "access": "read"
       },
       {
-        "category": "repos",
-        "slug": "get-all-repository-rulesets",
-        "subcategory": "rules",
-        "verb": "get",
-        "requestPath": "/repos/{owner}/{repo}/rulesets",
-        "additional-permissions": false,
-        "access": "read"
-      },
-      {
-        "category": "repos",
-        "slug": "get-a-repository-ruleset",
-        "subcategory": "rules",
-        "verb": "get",
-        "requestPath": "/repos/{owner}/{repo}/rulesets/{ruleset_id}",
-        "additional-permissions": false,
-        "access": "read"
-      },
-      {
         "category": "activity",
         "slug": "get-stargazer-count",
         "subcategory": "starring",
@@ -9555,6 +9582,51 @@
         "subcategory": "pulls",
         "verb": "patch",
         "requestPath": "/repos/{owner}/{repo}/pulls/{pull_number}",
+        "additional-permissions": false,
+        "access": "write"
+      },
+      {
+        "category": "pulls",
+        "slug": "list-pull-request-artifacts",
+        "subcategory": "artifacts",
+        "verb": "get",
+        "requestPath": "/repos/{owner}/{repo}/pulls/{pull_number}/artifacts",
+        "additional-permissions": false,
+        "access": "read"
+      },
+      {
+        "category": "pulls",
+        "slug": "get-a-pull-request-artifact",
+        "subcategory": "artifacts",
+        "verb": "get",
+        "requestPath": "/repos/{owner}/{repo}/pulls/{pull_number}/artifacts/{identifier}",
+        "additional-permissions": false,
+        "access": "read"
+      },
+      {
+        "category": "pulls",
+        "slug": "create-or-update-a-pull-request-artifact",
+        "subcategory": "artifacts",
+        "verb": "put",
+        "requestPath": "/repos/{owner}/{repo}/pulls/{pull_number}/artifacts/{identifier}",
+        "additional-permissions": false,
+        "access": "write"
+      },
+      {
+        "category": "pulls",
+        "slug": "update-a-pull-request-artifact",
+        "subcategory": "artifacts",
+        "verb": "patch",
+        "requestPath": "/repos/{owner}/{repo}/pulls/{pull_number}/artifacts/{identifier}",
+        "additional-permissions": false,
+        "access": "write"
+      },
+      {
+        "category": "pulls",
+        "slug": "delete-a-pull-request-artifact",
+        "subcategory": "artifacts",
+        "verb": "delete",
+        "requestPath": "/repos/{owner}/{repo}/pulls/{pull_number}/artifacts/{identifier}",
         "additional-permissions": false,
         "access": "write"
       },

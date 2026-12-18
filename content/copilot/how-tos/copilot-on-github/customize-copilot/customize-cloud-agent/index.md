@@ -12,6 +12,7 @@ children:
   - /customize-the-agent-environment
   - /create-a-custom-environment
   - /configure-secrets-and-variables
+  - /connect-to-a-private-network
   - /test-custom-agents
 contentType: how-tos
 ---

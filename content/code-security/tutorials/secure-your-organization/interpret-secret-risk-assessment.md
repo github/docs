@@ -35,12 +35,25 @@ You must generate a {% data variables.product.prodname_secret_risk_assessment %}
 Once your assessment completes, review the key metrics at the top of the dashboard:
 
 * **Total secrets**: Total number of secret leaks found across your organization
-* **Public leaks**: Distinct secrets found in **public** repositories
+* **Public leaks**: Distinct secrets found in your organization's **public** repositories
+{%- ifversion secret-scanning-public-monitoring %}
+* **Enterprise public leaks**: Number of open public monitoring alerts for secrets leaked in public repositories and attributed to your organization's enterprise
+{%- endif %}
 * **Preventable leaks**: Leaks that push protection could have prevented
+
+{% ifversion secret-scanning-public-monitoring %}
+
+To see **Enterprise public leaks** in an organization's assessment, you must be an enterprise owner, an enterprise security manager, or a user with permission to manage enterprise security products. The count is for the whole enterprise, not just the organization you're viewing.
+
+If your enterprise doesn't use {% data variables.enterprise.data_residency %}, you can preview the count before purchasing {% data variables.product.prodname_GH_secret_protection %}. If your enterprise uses {% data variables.enterprise.data_residency %}, you can't preview the count before purchase. Your tenant doesn't receive public monitoring alerts until you enable public monitoring.
+
+To view and manage individual alerts, your enterprise must meet the licensing requirements and enable public monitoring. See [AUTOTITLE](/code-security/how-tos/secure-at-scale/configure-enterprise-security/manage-your-coverage/enabling-public-monitoring-for-your-enterprise).
+
+{% endif %}
 
 The metrics also show how many secrets were found in **protected** repositories, where {% data variables.product.prodname_GH_secret_protection %} is enabled, and **unprotected** repositories, where it is not. Use this breakdown to understand risk outside your existing coverage.
 
-You can also determine the number of secrets found in your **private repositories** by subtracting the number of public leaks from your total secrets. While remediating these secrets is less immediately important, they still pose risk if someone gains unauthorized access to your repositories, or if a repository is made public.
+Use **Public leaks** to prioritize secrets exposed in your organization's public repositories. Review leaks in non-public repositories too: those secrets can still pose a risk if someone gains unauthorized access or a repository is made public.
 
 ## Step 2: Understand secret categories
 

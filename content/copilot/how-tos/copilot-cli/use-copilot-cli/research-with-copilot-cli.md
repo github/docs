@@ -19,6 +19,8 @@ redirect_from:
 
 The `/research` slash command invokes a specialized research agent. It investigates a topic and produces a cited Markdown report. The agent can gather information from your local codebase, public and accessible private repositories across your organization, and the web.
 
+If the CLI warns that remote research tools are unavailable, the research agent is instructed to investigate only the local repository.
+
 Research is optimized for complex questions that require an in-depth investigation. For an overview of research across {% data variables.product.prodname_copilot_short %} surfaces, see [AUTOTITLE](/copilot/concepts/agent-capabilities/choosing-and-delegating-agent-work/researching-with-agents).
 
 ## Running a research investigation
@@ -31,7 +33,7 @@ Research is optimized for complex questions that require an in-depth investigati
 
    Replace `TOPIC` with a natural-language description of what you want to investigate.
 
-1. If prompted, review and approve the permissions the agent needs. For example, the agent may request permission to create a directory to store data while compiling the research.
+1. If prompted, review the permission request before approving it.
 1. Wait for the research to complete. {% data variables.product.prodname_copilot_short %} displays a summary of the key findings. It also provides a link to the full Markdown report.
 1. Review the report, including its sources and documented assumptions.
 
@@ -97,12 +99,12 @@ Below are some example research prompts and explanations of why they work well.
 
 ## Viewing and sharing a research report
 
-When the research completes, use the displayed link to open the full report in your default Markdown editor. Alternatively, if the session has no non-empty plan, press <kbd>Ctrl</kbd>+<kbd>Y</kbd> to open the most recent research report from the current session. If a non-empty plan exists, this shortcut opens the plan instead.
+When the research completes, use the displayed link to open the full report in your default Markdown editor. In a local session, you can also press <kbd>Ctrl</kbd>+<kbd>Y</kbd> to open the most recent research report. If a non-empty plan exists, this shortcut opens the plan instead.
 
 > [!NOTE]
 > The editor used by <kbd>Ctrl</kbd>+<kbd>Y</kbd> is determined by the `COPILOT_EDITOR`, `VISUAL`, or `EDITOR` environment variables, in that order. On Linux and macOS, if none of these variables are set, {% data variables.copilot.copilot_cli_short %} uses vi.
 
-To create a {% data variables.product.github %} gist containing a research report, enter:
+To create a secret gist containing a research report, sign in to {% data variables.product.github %} in the CLI, then enter:
 
 ```copilot copy
 /share gist research

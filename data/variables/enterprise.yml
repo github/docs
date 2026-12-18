@@ -34,3 +34,8 @@ gh_enterprise_container_registry: '{% ifversion ghes %}https://containers.GHE_HO
 # For features that are available on more than one cloud account type
 enterprise_or_org: '{% ifversion fpt %}organization{% elsif ghec or ghes %}enterprise{% endif %}'
 enterprise_and_org: '{% ifversion fpt %}organization{% elsif ghec %}enterprise and organizations{% endif %}'
+
+# Product limits for enterprise teams
+max_team_members: '{% ifversion ghes %}5,000{% else %}15,000{% endif %}'
+max_teams_per_enterprise: '2,500'
+max_orgs_per_team: '{% ifversion ghes %}15,000{% else %}1,000{% endif %}'

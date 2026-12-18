@@ -664,6 +664,8 @@ In the schedule manager opened by a bare `/every` or `/after`, use <kbd>↑</kbd
 
 The footer shows an "N scheduled" indicator by default whenever the session has active schedules, even if `/every` and `/after` are not enabled for you.
 
+The CLI stops a recurring schedule after eight consecutive access denials (HTTP 403) or eight consecutive invalid-request failures (HTTP 400). A successful run or a different outcome resets the count. When the CLI stops the schedule, it shows a warning in the timeline explaining why.
+
 `/plugin` flags an installed plugin or marketplace when a newer version is available upstream, and offers an **Update** action from the dashboard.
 
 `/mcp list`/`ls` and `/plugin list`/`ls` (including bare `/plugin`) are read-only and can run while the agent is busy processing a turn. All other `/mcp` and `/plugin` subcommands are blocked until the turn finishes.
@@ -858,6 +860,7 @@ Use `--model=MODEL` or the `COPILOT_MODEL` environment variable to select the AI
 | `gpt-6.1-sol` | Recommended, opt-in (not the automatic default) |
 | `gpt-6.1-terra` | Recommended, opt-in (not the automatic default) |
 | `gpt-6.2-astra` | Recommended, opt-in (not the automatic default) |
+| `gpt-6.3-astra` | Recommended, opt-in (not the automatic default) |
 | `gpt-6-astra` | Recommended, opt-in (not the automatic default) |
 | `gpt-6-luna` | Recommended, opt-in (not the automatic default) |
 | `claude-opus-5.5` | Recommended, high-capability complex tasks |
@@ -909,6 +912,7 @@ The `--available-tools` and `--excluded-tools` options support these values:
 | `ask_user` | Ask the user a question |
 | `glob` | Find files matching patterns |
 | `grep` (or `rg`) | Search for text in files |
+| `run_program` | Run a program that calls other tools. Available only when {% data variables.copilot.copilot_ptc %} is turned on. See [AUTOTITLE](/copilot/concepts/prompting-and-context/programmatic-tool-calling). |
 | `skill` | Invoke custom skills |
 | `web_fetch` | Fetch and parse web content |
 
@@ -1182,6 +1186,10 @@ Remote MCP servers that use OAuth may show a `needs-auth` status when a token ex
 
 On Windows, remote MCP servers protected by Microsoft Entra ID authenticate through the OS authentication broker (Web Account Manager) instead, usually with no prompt. On Linux and macOS, where no OS broker exists, the CLI instead silently mints a per-resource token from the Entra account established via `/login` → Microsoft Entra. If that account can't silently satisfy the request—for example, no signed-in Entra identity, an ambiguous account, or a resource pre-authorized for a different client—sign-in falls back to the browser flow described above. Passing `--device-code` bypasses the broker and forces the OAuth device code flow rather than the browser flow, and Windows machines without the broker library also fall back to the browser flow.
 
+### Single sign-on for connectors
+
+If your {% data variables.product.github %} token lacks single sign-on (SSO) authorization for the organization or enterprise that provides your {% data variables.product.prodname_copilot_short %} subscription, no connectors load in {% data variables.copilot.copilot_cli_short %}. The CLI explains how to authorize your token. After you update your credentials, your connectors reconnect automatically.
+
 ### Account-derived WorkIQ
 
 Signing in with a Microsoft Entra account makes the hosted WorkIQ MCP server available in `/mcp`. It's disabled by default. Discovery alone doesn't connect, acquire a token, or expose tools—enable it with the normal MCP controls (`/mcp enable WorkIQ` or `copilot mcp enable WorkIQ`) to try silent authentication first. `/mcp auth WorkIQ` remains available for recovery.
@@ -1245,7 +1253,9 @@ Your account's {% data variables.product.prodname_copilot_short %} MCP policy al
 | `github-mcp-server` | {% data variables.product.github %} integration, including repository access and code search. | Enabled by default when authentication is available and your account's {% data variables.product.prodname_copilot_short %} MCP policy allows MCP. The exposed tools depend on your configuration. |
 | `WorkIQ` | Hosted MCP server associated with a Microsoft Entra account. | Discovered after you sign in with a Microsoft Entra account. Disabled by default. See [Account-derived WorkIQ](#account-derived-workiq). |
 | `browser-use` | Browser interaction through a bundled plugin. | Available in CLI versions that include the plugin. Disabled by default. Install the browser extension, enable the plugin with `/plugin`, and start a new session. The legacy server name is `github-copilot-browser`. See [AUTOTITLE](/copilot/how-tos/copilot-cli/use-copilot-cli/browser-use). |
-| `computer-use` | Desktop application interaction through a bundled plugin. | Available for local sessions on macOS and Windows. Disabled by default. Enable it with `/computer on`. On macOS, Accessibility and Screen Recording permissions are required. See [AUTOTITLE](/copilot/how-tos/copilot-cli/use-copilot-cli/computer-use). |
+| `computer-use` | Desktop application interaction through a bundled plugin. | Available for local sessions on macOS, Windows, and Linux. Disabled by default. Enable it with `/computer on`. On macOS, Accessibility and Screen Recording permissions are required. See [AUTOTITLE](/copilot/how-tos/copilot-cli/use-copilot-cli/computer-use). |
+
+The `computer-use` server is not available on Alpine Linux (musl libc). On supported Linux desktops, it enables the desktop's accessibility setting and leaves it enabled, and launches applications through XWayland when using Wayland. When run as root on Linux, it starts Chromium browsers without their browser sandbox.
 
 Managed settings can prevent you from enabling a server or its plugin.
 

@@ -74,6 +74,14 @@ When you use your own LLM provider, {% data variables.product.prodname_desktop %
 
 Always review generated commit messages and conflict-resolution suggestions before committing. For more information, see [AUTOTITLE](/copilot/responsible-use).
 
+## Turning off {% data variables.copilot.copilot_desktop_short %}
+
+Using {% data variables.copilot.copilot_desktop_short %} is optional. For accounts on {% data variables.product.prodname_dotcom_the_website %}, open [Copilot feature settings](https://github.com/settings/copilot/features) and turn off **{% data variables.product.prodname_copilot_short %} in {% data variables.product.prodname_desktop %}**. This setting affects {% data variables.product.prodname_copilot_short %} only in {% data variables.product.prodname_desktop %}. It doesn't change your access to other {% data variables.product.prodname_copilot_short %} features.
+
+If your organization or enterprise manages your {% data variables.product.prodname_copilot_short %} settings and you can't change this setting, contact your administrator.
+
+To disable {% data variables.copilot.copilot_free_short %} across {% data variables.product.prodname_dotcom_the_website %}, see [AUTOTITLE](/copilot/how-tos/manage-your-account/disable-copilot-free).
+
 ## Further reading
 
 * [AUTOTITLE](/desktop/making-changes-in-a-branch/committing-and-reviewing-changes-to-your-project-in-github-desktop)

@@ -55,43 +55,18 @@ Pwn requests are also not unique to `pull_request_target`. Any event that runs w
 
 ## Default policy for `pull_request_target`
 
-To help protect your workflows from untrusted pull requests, {% data variables.product.company_short %} provides a default event policy that blocks the `pull_request_target` event in public repositories.
+To help protect your workflows from untrusted pull requests, {% data variables.product.company_short %} provides a default event policy that blocks the `pull_request_target` event in public repositories. For more information about policies, see [AUTOTITLE](/actions/concepts/about-actions-policies).
 
-### How the default policy works
-
-For public repositories that do not already have an applicable Actions event policy, GitHub adds a default policy that blocks workflows triggered by `pull_request_target`. For more information about policies, see [AUTOTITLE](/actions/concepts/about-actions-policies).
-
-<!-- expires 2026-12-02 -->
-<!-- default policy flips to active -->
-
-The default policy:
-
-* Does not apply to private or internal repositories.
-* Does not replace an applicable event policy that you have already configured.
-* Currently runs in **evaluate** mode. In this mode, workflow runs continue, but you can use policy insights to identify runs that would be blocked after enforcement.
-
-On December 2, 2026, GitHub will enforce the default policy for affected repositories that were using the default `pull_request_target` policy before general availability.
-
-<!-- end expires 2026-12-02 -->
-
-### Reviewing the impact before enforcement
-
-While the policy is in evaluate mode, review your policy insights to identify workflows that use `pull_request_target` and would be blocked when the policy is enforced.
-
-For each affected workflow, decide whether `pull_request_target` is still required:
-
-* If the workflow does not need `pull_request_target`, update it to use a safer event where appropriate, such as `pull_request`.
-* If the workflow must continue to use `pull_request_target`, create or update an applicable Actions event policy that explicitly allows `pull_request_target`.
-* If you do not want to allow `pull_request_target`, leave the default policy in place. After enforcement, {% data variables.product.company_short %} will block workflows triggered by that event.
-
-> [!WARNING]
-> Only allow `pull_request_target` when it is necessary. Workflows triggered by this event should not check out, build, or run code from an untrusted pull request with access to repository secrets or a privileged `GITHUB_TOKEN`.
+The default policy does not apply to private or internal repositories and does not replace an applicable event policy that you have already configured.
 
 For more information about configuring event policies and viewing insights, see [AUTOTITLE](/actions/how-tos/administer/control-workflow-execution). To manage policies programmatically, see [AUTOTITLE](/rest/actions/policies).
 
 {% endif %}
 
 ## Deciding whether to use `pull_request_target`
+
+> [!WARNING]
+> Only allow `pull_request_target` when it is necessary. Workflows triggered by this event should not check out, build, or run code from an untrusted pull request with access to repository secrets or a privileged `GITHUB_TOKEN`.
 
 Some workflows need to check out fork pull request code with elevated trust, and this is why `pull_request_target` was created in the first place. For example, generating coverage reports that require a private artifact registry or producing and running authenticated checks against the changes introduced from the pull request. Consider the questions below before using `pull_request_target` or opting into the `allow-unsafe-pr-checkout` flag in `actions/checkout`.
 

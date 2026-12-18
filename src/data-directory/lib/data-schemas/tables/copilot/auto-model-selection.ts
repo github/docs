@@ -3,23 +3,14 @@ const autoModelSelectionSchema = {
   items: {
     type: 'object',
     additionalProperties: false,
-    required: ['name', 'cloud_agent', 'chat', 'cli', 'app'],
+    required: ['name', 'provider'],
     properties: {
       name: {
         type: 'string',
         lintable: true,
       },
-      cloud_agent: {
-        type: 'boolean',
-      },
-      chat: {
-        type: 'boolean',
-      },
-      cli: {
-        type: 'boolean',
-      },
-      app: {
-        type: 'boolean',
+      provider: {
+        type: 'string',
       },
     },
   },

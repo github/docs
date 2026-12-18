@@ -26,7 +26,6 @@ You can start Autopilot mode from an interactive {% data variables.copilot.copil
    ```
 
 1. Press <kbd>Shift</kbd>+<kbd>Tab</kbd> until the status line shows Autopilot mode.
-1. If the CLI asks how to handle permissions, choose whether to enable all permissions, use {% data variables.copilot.assisted_permissions %} or manual approval for the session, or cancel.
 1. Enter a specific prompt that includes the outcome and checks you expect. For example:
 
    ```copilot
@@ -34,6 +33,8 @@ You can start Autopilot mode from an interactive {% data variables.copilot.copil
    fields, add tests for the first and final pages, and run the API
    test suite.
    ```
+
+1. If the CLI asks how to handle permissions, choose whether to enable all permissions, use {% data variables.copilot.assisted_permissions %} or manual approval for the session, or cancel.
 
 You can also start or refocus Autopilot mode with the `/autopilot` slash command:
 
@@ -54,13 +55,13 @@ For complex work, create and review a plan before allowing autonomous implementa
 1. If prompted, choose the permissions appropriate for the task.
 1. Monitor the implementation, then review the resulting changes and test output.
 
-To start a plan-then-Autopilot session from the command line, enter:
+To automatically move from planning to Autopilot in a non-interactive session, use `-p` with `--plan --mode autopilot`:
 
 ```shell copy
-copilot --plan --mode autopilot
+copilot --plan --mode autopilot -p "YOUR PROMPT HERE"
 ```
 
-This command moves from planning to Autopilot mode automatically when the plan is ready. It does not wait for interactive plan approval. For the exact behavior and compatible options, see [AUTOTITLE](/copilot/reference/copilot-cli-reference/cli-command-reference#plan-then-autopilot).
+Replace `YOUR PROMPT HERE` with your task and grant the permissions it needs up front, for example with `--allow-tool`. Non-interactive runs cannot show permission prompts, so requests that still require approval are denied. The CLI moves to Autopilot mode when the plan is ready, without waiting for interactive plan approval. For the exact behavior and compatible options, see [AUTOTITLE](/copilot/reference/copilot-cli-reference/cli-command-reference#plan-then-autopilot).
 
 ## Configuring permissions
 
@@ -96,7 +97,7 @@ For more details about the available command options for permissions, see [AUTOT
 
 Use limits to prevent a task from continuing longer or consuming more {% data variables.product.prodname_ai_credits_short %} than you expect.
 
-* Use `--max-autopilot-continues=COUNT` to cap automatic continuation messages.
+* Use `--max-autopilot-continues=COUNT` to cap automatic continuations outside an active Autopilot objective.
 * Use `--max-ai-credits=CREDITS` to set a soft {% data variables.product.prodname_ai_credit_singular %} limit for programmatic use.
 * In an interactive session, use `/limits` to inspect or change the {% data variables.product.prodname_ai_credit_singular %} limit.
 
@@ -128,7 +129,7 @@ If you'd rather have {% data variables.copilot.copilot_cli_short %} automaticall
 When this setting is disabled, {% data variables.product.prodname_copilot_short %} automatically switches back to the standard Interactive mode once a task completes. To run another task in Autopilot mode, press <kbd>Shift</kbd>+<kbd>Tab</kbd> and cycle through the available modes until you re-enter Autopilot mode, then enter your next prompt.
 
 > [!NOTE]
-> This setting only controls which mode you are in _after_ a task completes. It does not cause {% data variables.product.prodname_copilot_short %} to keep working after it has decided the task is done. Autopilot still stops when the task is complete, when a problem occurs, when you press <kbd>Ctrl</kbd>+<kbd>C</kbd>, or when the continuation limit is reached.
+> This setting only controls which mode you are in _after_ a task completes. It does not cause {% data variables.product.prodname_copilot_short %} to keep working after it has decided the task is done. Autopilot stops when the task is complete, when a blocker prevents further progress, or when you press <kbd>Ctrl</kbd>+<kbd>C</kbd>. Outside an active Autopilot objective, it also stops when the continuation limit is reached.
 
 ## Running Autopilot mode programmatically
 

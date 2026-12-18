@@ -11,6 +11,26 @@
 # - retirement_date: The official retirement date for the model (YYYY-MM-DD).
 # - suggested_alternative: The model recommended for migration.
 
+- name: 'Claude Fable 5'
+  retirement_date: '2026-12-14'
+  suggested_alternative: 'Latest Claude Fable model'
+
+- name: 'Claude Haiku 4.5'
+  retirement_date: '2026-12-14'
+  suggested_alternative: 'Latest Claude Haiku model'
+
+- name: 'Gemini 3.8 Flash'
+  retirement_date: '2026-12-14'
+  suggested_alternative: 'Gemini 4 Hydrogen'
+
+- name: 'Gemini 4 Argon'
+  retirement_date: '2026-12-14'
+  suggested_alternative: 'Gemini 4 Carbon'
+
+- name: 'Grok 4.6'
+  retirement_date: '2026-12-14'
+  suggested_alternative: 'Latest Grok model'
+
 - name: 'Claude Opus 4.8 (fast mode) (preview)'
   retirement_date: '2026-11-30'
   suggested_alternative: 'Latest Claude Opus model'

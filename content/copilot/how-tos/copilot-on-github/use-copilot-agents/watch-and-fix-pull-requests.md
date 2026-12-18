@@ -2,7 +2,7 @@
 title: Getting pull requests ready to merge with {% data variables.copilot.agent_merge %}
 shortTitle: Watch and fix pull requests
 allowTitleToDifferFromFilename: true
-intro: Let {% data variables.product.prodname_copilot_short %} watch your pull requests, and fix failed workflows and merge conflicts, while you focus on other work.
+intro: Let {% data variables.product.prodname_copilot_short %} watch your pull requests, and fix failed workflows, merge conflicts, and review feedback, while you focus on other work.
 versions:
   feature: copilot
 contentType: how-tos
@@ -14,7 +14,7 @@ redirect_from:
 
 ## About {% data variables.copilot.agent_merge %}
 
-{% data variables.copilot.agent_merge %} is part of {% data variables.copilot.copilot_in_the_cloud_short %}. It watches a pull request for blockers you choose and starts work automatically when it finds one. You can allow {% data variables.product.prodname_copilot_short %} to fix failed {% data variables.product.prodname_actions %} workflows, resolve merge conflicts, or both.
+{% data variables.copilot.agent_merge %} is part of {% data variables.copilot.copilot_in_the_cloud_short %}. It watches a pull request for blockers you choose and starts work automatically when it finds one. You can allow {% data variables.product.prodname_copilot_short %} to fix failed {% data variables.product.prodname_actions %} workflows, resolve merge conflicts, address review feedback, and fix security issues raised in {% data variables.product.prodname_GH_advanced_security %} comments.
 
 {% data variables.copilot.agent_merge %} helps get a pull request ready to merge and keep it there. It does not replace your review of the changes or the repository's merge requirements.
 
@@ -34,6 +34,9 @@ The repository's **Enable automations** {% data variables.product.prodname_copil
 
    * **Fix failed Actions workflows**: Allow {% data variables.product.prodname_copilot_short %} to investigate and fix failing {% data variables.product.prodname_actions %} workflows.
    * **Resolve merge conflicts**: Allow {% data variables.product.prodname_copilot_short %} to resolve conflicts between the pull request's branch and its base branch.
+   * **Address review feedback**: Allow {% data variables.product.prodname_copilot_short %} to make changes based on review feedback from users with write access to the repository.
+   * **Address {% data variables.copilot.copilot_code-review_short %} feedback**: Allow {% data variables.product.prodname_copilot_short %} to make changes based on {% data variables.copilot.copilot_code-review_short %} feedback.
+   * **Address {% data variables.product.prodname_code_scanning %} alerts**: Allow {% data variables.product.prodname_copilot_short %} to fix {% data variables.product.prodname_code_scanning %} alerts detected by {% data variables.product.prodname_GH_advanced_security %}.
 
 When one of the blockers you selected appears, {% data variables.product.prodname_copilot_short %} starts working in a cloud development environment to fix it.
 
@@ -41,7 +44,7 @@ When one of the blockers you selected appears, {% data variables.product.prodnam
 
 As {% data variables.product.prodname_copilot_short %} watches your pull request, you'll see updates in the {% data variables.copilot.agent_merge %} section of the merge box.
 
-When {% data variables.product.prodname_copilot_short %} starts work, an update appears as a pull request timeline event. The update explains why it started, such as a failed workflow or a merge conflict.
+When {% data variables.product.prodname_copilot_short %} starts work, an update appears as a pull request timeline event. The update explains why it started, such as a failed workflow, a merge conflict, or new review feedback.
 
 Review the changes {% data variables.product.prodname_copilot_short %} makes and check the workflow results before merging. {% data variables.copilot.agent_merge %} does not remove the need for human review.
 
@@ -52,7 +55,9 @@ You can enable {% data variables.copilot.agent_merge %} by default for pull requ
 {% data reusables.user-settings.access_settings %}
 1. In the sidebar, under **{% data variables.product.prodname_copilot_short %}**, click **Cloud**.
 1. Select **Enable {% data variables.copilot.agent_merge %} automatically for pull requests I create**.
-1. Use the **Fix failed Actions workflows** and **Resolve merge conflicts** switches to choose which actions {% data variables.product.prodname_copilot_short %} can perform when {% data variables.copilot.agent_merge %} is automatically enabled for your pull requests. You can enable either action or both.
+1. Use the switches for each action, such as **Fix failed Actions workflows** and **Resolve merge conflicts**, to choose which actions {% data variables.product.prodname_copilot_short %} can perform when {% data variables.copilot.agent_merge %} is automatically enabled for your pull requests.
+
+Repository administrators and organization owners can also enable {% data variables.copilot.agent_merge %} automatically with pull request policies. See [AUTOTITLE](/copilot/how-tos/copilot-on-github/set-up-copilot/configure-agent-merge).
 
 ## Disabling {% data variables.copilot.agent_merge %} for a pull request
 
@@ -77,4 +82,4 @@ Although {% data variables.copilot.agent_merge %} is part of {% data variables.c
 
 ## Usage and billing
 
-The {% data variables.product.prodname_ai_credits_short %} used by {% data variables.copilot.agent_merge %} are charged to the user who enables it for the pull request, not necessarily the pull request's author. For more information about usage and allowances, see [AUTOTITLE](/copilot/concepts/billing-and-usage).
+The {% data variables.product.prodname_ai_credits_short %} used by {% data variables.copilot.agent_merge %} are charged to the pull request's author, even if someone else enabled {% data variables.copilot.agent_merge %} for the pull request. For more information about usage and allowances, see [AUTOTITLE](/copilot/concepts/billing-and-usage).

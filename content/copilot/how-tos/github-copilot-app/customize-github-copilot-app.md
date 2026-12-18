@@ -66,6 +66,23 @@ To view or manage MCP servers that are already installed, click **Installed**.
 
 For more information about MCP, see [AUTOTITLE](/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers).
 
+## Using MCP Apps
+
+>[!NOTE] MCP Apps are in {% data variables.release-phases.public_preview %} and subject to change.
+
+MCP Apps let compatible MCP servers display interactive content in the {% data variables.copilot.github_copilot_app %}, such as a chart you can explore, a dashboard, or an interactive diagram. When {% data variables.product.prodname_copilot_short %} uses a tool that returns an MCP App, you can interact with the view directly in the conversation instead of just reading text, viewing a static image, or following a link to another app. If an **Open in side panel** button is available, select it to keep the view visible while you continue chatting.
+
+For example, when {% data variables.product.prodname_copilot_short %} uses the {% data variables.product.github %} MCP server to create a pull request, the server returns an editable pull request view in the conversation. You can adjust the title, description, branches, and reviewers before you create the pull request.
+
+MCP Apps don't require separate setup. They're available when a connected MCP server provides them and the **MCP Apps** setting is enabled.
+
+To disable MCP Apps:
+
+1. Open the app settings.
+1. Click **Experimental**.
+1. Under "Sessions," turn off **MCP Apps**.
+1. Restart the app.
+
 ## Connecting services
 
 > [!NOTE]

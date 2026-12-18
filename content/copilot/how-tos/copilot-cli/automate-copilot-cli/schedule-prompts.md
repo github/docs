@@ -30,7 +30,7 @@ In an interactive {% data variables.copilot.copilot_cli_short %} session, type `
 /every [INTERVAL] PROMPT
 ```
 
-If you specify an interval, the prompt will be submitted after the interval has elapsed and then again on the same cadence until you delete the schedule entry or you end the interactive CLI session.
+If you specify an interval, the prompt will be submitted after the interval has elapsed and then again on the same cadence until you delete the schedule entry or you end the interactive CLI session. {% data variables.product.prodname_copilot_short %} may also stop the schedule and report why if it can't continue, for example if the conversation becomes too large to send.
 
 ### Examples
 
@@ -75,6 +75,8 @@ The prompt fires once, after the delay has elapsed, and is then removed from the
 ## Scheduling a skill
 
 You can use `/every` and `/after` to schedule a skill. To do this, you can reference the skill explicitly by using its slash command, or you can use natural language to tell {% data variables.product.prodname_copilot_short %} to run the skill.
+
+In a remote session, you can't start the prompt with the skill's slash command when you specify an interval, delay, or time. Use natural language to ask {% data variables.product.prodname_copilot_short %} to run the skill instead. This doesn't work for skills that have `disable-model-invocation: true` in their frontmatter, because {% data variables.product.prodname_copilot_short %} can't invoke those skills itself.
 
 > [!NOTE]
 > Only user-invocable skills and a subset of built-in slash commands can be scheduled. Commands that start a self-contained piece of work—such as `/plan`, `/review`, `/research`, or `/security-review`—are schedulable. Commands that change your session or configuration (for example, `/model`, `/clear`, `/compact`, `/permissions`, or `/sandbox`), that only display information (such as `/usage` or `/context`), or that manage scheduling itself (`/every` and `/after`) can't be scheduled, and {% data variables.product.prodname_copilot_short %} rejects them when you try.

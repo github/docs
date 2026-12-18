@@ -431,9 +431,6 @@
 /assets/images/help/codespaces/who-will-pay-vscode.png 2x
 /assets/images/help/codespaces/who-will-pay.png 2x
 /assets/images/help/codespaces/your-codespaces-list.png 1x
-/assets/images/help/command-palette/command-palette-command-change-theme.png 2x
-/assets/images/help/command-palette/command-palette-launch.png 2x
-/assets/images/help/command-palette/command-palette-navigation-repo-default.png 2x
 /assets/images/help/commits/commit-branch-indicator.png 2x
 /assets/images/help/commits/commit-form-with-signoff-enabled.png 2x
 /assets/images/help/commits/commit-message-link.png 2x

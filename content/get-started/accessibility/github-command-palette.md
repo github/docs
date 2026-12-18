@@ -10,10 +10,6 @@ category:
   - Customize your experience
 ---
 
-{% data reusables.command-palette.beta-note %}
-
-{% data reusables.command-palette.default %}
-
 ## About the {% data variables.product.prodname_command_palette %}
 
 You can navigate, search, and run commands on {% data variables.product.github %} with the {% data variables.product.prodname_command_palette %}. The command palette is an on-demand way to show suggestions based on your current context and resources you've used recently. You can open the command palette with a keyboard shortcut from anywhere on {% data variables.product.github %}, which saves you time and keeps your hands on the keyboard.
@@ -22,13 +18,13 @@ You can navigate, search, and run commands on {% data variables.product.github %
 
 When you open the command palette, the suggestions are optimized to give you easy access from anywhere in a repository, personal account, or organization to top-level pages like the Issues page. If the location you want isn't listed, start entering the name or number for the location to refine the suggestions.
 
-![Screenshot of the command palette. The "Issues" and "Pull requests" pages for the current repository are suggested.](/assets/images/help/command-palette/command-palette-navigation-repo-default.png)
+![Screenshot of the command palette in the "octo-org/webapp" repository. Repository pages, including "Issues" and "Pull requests", are suggested.](/assets/images/help/command-palette/command-palette-ga-navigation-repo-default.png)
 
 ### Easy access to commands
 
 The ability to run commands directly from your keyboard, without navigating through a series of menus, may change the way you use {% data variables.product.prodname_dotcom %}. For example, you can switch themes with a few keystrokes, making it easy to toggle between themes as your needs change.
 
-![Screenshot of the command palette. "switch theme to dark" is in the command palette input, and results for changing your theme are displayed.](/assets/images/help/command-palette/command-palette-command-change-theme.png)
+![Screenshot of the "Switch theme" command in the command palette. A list of themes is displayed, including "Default dark" and "Default light".](/assets/images/help/command-palette/command-palette-ga-switch-theme.png)
 
 ## Opening the {% data variables.product.prodname_command_palette %}
 
@@ -40,11 +36,10 @@ You can customize the keyboard shortcuts you use to open the command palette in 
 
 When you open the command palette, it shows your location at the top left and uses it as the scope for suggestions (for example, the `octo-org` organization).
 
-![Screenshot of the command palette. "octo-org" is highlighted with an orange outline.](/assets/images/help/command-palette/command-palette-launch.png)
+![Screenshot of the command palette. The "octo-org" scope is outlined in red.](/assets/images/help/command-palette/command-palette-ga-org-scope.png)
 
 > [!NOTE]
-> * If you are editing Markdown text, open the command palette with <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>K</kbd> (Windows and Linux) or <kbd>Command</kbd>+<kbd>Option</kbd>+<kbd>K</kbd> (Mac).
-> * If you are working on a {% data variables.projects.project_v2 %}, a project-specific command palette is displayed instead. For more information, see [AUTOTITLE](/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/changing-the-layout-of-a-view).
+> If you are editing Markdown text, open the command palette with <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>K</kbd> (Windows and Linux) or <kbd>Command</kbd>+<kbd>Option</kbd>+<kbd>K</kbd> (Mac).
 
 ### Customizing your {% data variables.product.prodname_command_palette %} keyboard shortcuts
 
@@ -76,9 +71,9 @@ You can use the command palette to search for anything on {% data variables.prod
 
 1. Optionally, use keystrokes to find specific types of resource:
 
-   * <kbd>#</kbd> Search for issues, pull requests, discussions, and projects
-   * <kbd>!</kbd> Search for projects
-   * <kbd>@</kbd> Search for users, organizations, and repositories
+   * <kbd>#</kbd> Search for issues and pull requests. Within a user, organization, or repository scope, also search for discussions and projects
+   * <kbd>!</kbd> Search for projects within a user, organization, or repository scope
+   * <kbd>@</kbd> Search for users, organizations, and repositories. Within a user or organization scope, search for repositories, and teams in an organization
    * <kbd>/</kbd> Search for files within a repository scope
 
 1. Begin entering your search terms. The command palette will offer you a range of suggested searches based on your search scope.
@@ -90,10 +85,7 @@ You can use the command palette to search for anything on {% data variables.prod
 
 ## Running commands from the {% data variables.product.prodname_command_palette %}
 
-You can use the {% data variables.product.prodname_command_palette %} to run commands. For example, you can create a new repository or issue, or change your theme. When you run a command, the location for its action is determined by either the underlying page or the scope shown in the command palette.
-
-* Pull request and issue commands always run on the underlying page.
-* Higher-level commands, for example, repository commands, run in the scope shown in the command palette.
+You can use the {% data variables.product.prodname_command_palette %} to run commands. For example, you can create a new repository or issue, copy a repository's clone URL, or change your theme. Repository and organization commands run in the scope shown in the command palette.
 
 For a full list of supported commands, see [{% data variables.product.prodname_command_palette %} reference](#github-command-palette-reference).
 
@@ -123,10 +115,10 @@ These keystrokes are available when the command palette is in navigation and sea
 | Keystroke | Function |
 | :- | :- |
 |<kbd>></kbd>| Enter command mode. For more information, see [Running commands from the {% data variables.product.prodname_command_palette %}](#running-commands-from-the-github-command-palette). |
-|<kbd>#</kbd>| Search for issues, pull requests, discussions, and projects. For more information, see [Searching with the {% data variables.product.prodname_command_palette %}](#searching-with-the-github-command-palette).|
-|<kbd>@</kbd>| Search for users, organizations, and repositories. For more information, see [Searching with the {% data variables.product.prodname_command_palette %}](#searching-with-the-github-command-palette).|
-|<kbd>/</kbd>| Search for files within a repository scope or repositories within an organization scope. For more information, see [Searching with the {% data variables.product.prodname_command_palette %}](#searching-with-the-github-command-palette). |
-|<kbd>!</kbd>| Search just for projects. For more information, see [Searching with the {% data variables.product.prodname_command_palette %}](#searching-with-the-github-command-palette).|
+|<kbd>#</kbd>| Search for issues and pull requests. Within a user, organization, or repository scope, also search for discussions and projects. For more information, see [Searching with the {% data variables.product.prodname_command_palette %}](#searching-with-the-github-command-palette).|
+|<kbd>@</kbd>| Search for users, organizations, and repositories. Within a user or organization scope, search for repositories, and teams in an organization. For more information, see [Searching with the {% data variables.product.prodname_command_palette %}](#searching-with-the-github-command-palette).|
+|<kbd>/</kbd>| Search for files within a repository scope. For more information, see [Searching with the {% data variables.product.prodname_command_palette %}](#searching-with-the-github-command-palette). |
+|<kbd>!</kbd>| Search for projects within a user, organization, or repository scope. For more information, see [Searching with the {% data variables.product.prodname_command_palette %}](#searching-with-the-github-command-palette).|
 |<kbd>Ctrl</kbd>+<kbd>C</kbd> or <kbd>Command</kbd>+<kbd>C</kbd>| Copy the search or navigation URL for the highlighted result to the clipboard.|
 |<kbd>Enter</kbd>| Jump to the highlighted result or run the highlighted command.|
 |<kbd>Ctrl</kbd>+<kbd>Enter</kbd> or <kbd>Command</kbd>+<kbd>Enter</kbd>| Open the highlighted search or navigation result in a new browser tab.|
@@ -134,83 +126,38 @@ These keystrokes are available when the command palette is in navigation and sea
 
 ### Global commands
 
-These commands are available from all scopes.
+These commands are available from all scopes. Some commands are shown only if you have access to the feature.
 
 | Command | Behavior|
 | :- | :- |
 |`Import repository`|Create a new repository by importing a project from another version control system. For more information, see [AUTOTITLE](/migrations/importing-source-code/using-github-importer/importing-a-repository-with-github-importer).  |
+|`New agent session`|Start a new {% data variables.copilot.copilot_cloud_agent %} session. For more information, see [AUTOTITLE](/copilot/how-tos/use-copilot-agents/cloud-agent/start-copilot-sessions). |
+|`New codespace`|Create a new codespace. For more information, see [AUTOTITLE](/codespaces/developing-in-a-codespace/creating-a-codespace-for-a-repository). |
 |`New gist`|Open a new gist. For more information, see [AUTOTITLE](/get-started/writing-on-github/editing-and-sharing-content-with-gists/creating-gists). |
 |`New organization`|Create a new organization. For more information, see [AUTOTITLE](/organizations/collaborating-with-groups-in-organizations/creating-a-new-organization-from-scratch). |
-|`New project`|Create a new project. For more information, see [AUTOTITLE](/issues/planning-and-tracking-with-projects/creating-projects/creating-a-project).  |
+|`New project`|Create a new project. This command is not available within an organization or repository scope. For more information, see [AUTOTITLE](/issues/planning-and-tracking-with-projects/creating-projects/creating-a-project).  |
 |`New repository`|Create a new repository from scratch. For more information, see [AUTOTITLE](/repositories/creating-and-managing-repositories/creating-a-new-repository). |
-|`Switch theme to <theme name>`|Change directly to a different theme for the UI. For more information, see [AUTOTITLE](/get-started/accessibility/managing-your-theme-settings). |
+|`Switch theme`|Choose a different theme for the UI. For more information, see [AUTOTITLE](/get-started/accessibility/managing-your-theme-settings). |
 
 ### Organization commands
 
-These commands are available only within the scope of an organization.
+These commands are available to organization owners within the scope of an organization, or of a repository that the organization owns.
 
 | Command | Behavior|
 | :- | :- |
-| `New team`| Create a new team in the current organization. For more information, see [AUTOTITLE](/organizations/organizing-members-into-teams/creating-a-team).
+|`Invite someone to <organization>`|Invite a user to join the organization. For organizations that use {% data variables.product.prodname_emus %}, this command is `Add someone to <organization>`. For more information, see [AUTOTITLE](/organizations/managing-membership-in-your-organization/inviting-users-to-join-your-organization). |
+|`New repository in <organization>`|Create a new repository owned by the organization. For more information, see [AUTOTITLE](/repositories/creating-and-managing-repositories/creating-a-new-repository). |
+|`New team in <organization>`|Create a new team in the organization. For more information, see [AUTOTITLE](/organizations/organizing-members-into-teams/creating-a-team). |
 
 ### Repository commands
 
-Most of these commands are available only on the home page of the repository. If a command is also available on other pages, this is noted in the behavior column.
+These commands are available from any page in a repository.
 
 | Command | Behavior|
 | :- | :- |
-|`Clone repository: <URL type>`|Copy the URL needed to clone the repository using {% data variables.product.prodname_cli %}, HTTPS, or SSH to the clipboard. For more information, see [AUTOTITLE](/repositories/creating-and-managing-repositories/cloning-a-repository).|
+|`Copy Clone HTTP URL`|Copy the HTTPS URL for cloning the repository to the clipboard. For more information, see [AUTOTITLE](/repositories/creating-and-managing-repositories/cloning-a-repository).|
+|`Copy Clone SSH URL`|Copy the SSH URL for cloning the repository to the clipboard.|
+|`Copy GitHub CLI Clone Command`|Copy the {% data variables.product.prodname_cli %} command for cloning the repository to the clipboard.|
 |`New discussion`|Create a new discussion in the repository. For more information, see [AUTOTITLE](/discussions/quickstart#creating-a-new-discussion).|
-|`New file`|Create a new file from any page in the repository. For more information, see [AUTOTITLE](/repositories/working-with-files/managing-files/adding-a-file-to-a-repository).
-|`New issue`|Open a new issue from any page in the repository. For more information, see [AUTOTITLE](/issues/tracking-your-work-with-issues/using-issues/creating-an-issue).|
-|`Open in {% data variables.codespaces.serverless %} editor`|Open the current repository in {% data variables.product.prodname_vscode_web %}. For more information, see [AUTOTITLE](/codespaces/the-githubdev-web-based-editor#opening-vs-code-for-the-web-from-github).|
-
-### File commands
-
-These commands are available only when you open the command palette from a file in a repository.
-
-| Command | Behavior|
-| :- | :- |
-|`Copy permalink`|Create a link to the file that includes the current commit SHA and copy the link to the clipboard. For more information, see [AUTOTITLE](/repositories/working-with-files/using-files/getting-permanent-links-to-files#press-y-to-permalink-to-a-file-in-a-specific-commit).
-|`Open in {% data variables.codespaces.serverless %} editor`|Open the currently displayed file in {% data variables.product.prodname_vscode_web %}. For more information, see [AUTOTITLE](/codespaces/the-githubdev-web-based-editor#opening-vs-code-for-the-web-from-github).|
-
-### Discussion commands
-
-These commands are available only when you open the command palette from a discussion. They act on your current page and are not affected by the scope set in the command palette.
-
-| Command | Behavior|
-| :- | :- |
-|`Delete discussion...`|Permanently delete the discussion. For more information, see [AUTOTITLE](/discussions/managing-discussions-for-your-community/managing-discussions#deleting-a-discussion).
-|`Edit discussion body`|Open the main body of the discussion ready for editing.
-|`Subscribe`/`unsubscribe`|Opt in or out of notifications for additions to the discussion. For more information, see [AUTOTITLE](/subscriptions-and-notifications/concepts/about-notifications).
-|`Transfer discussion...`|Move the discussion to a different repository. For more information, see [AUTOTITLE](/discussions/managing-discussions-for-your-community/managing-discussions#transferring-a-discussion).
-
-### Issue commands
-
-These commands are available only when you open the command palette from an issue. They act on your current page and are not affected by the scope set in the command palette.
-
-| Command | Behavior|
-| :- | :- |
-|`Close`/`reopen issue`|Close or reopen the current issue. For more information, see [AUTOTITLE](/issues/tracking-your-work-with-issues/learning-about-issues/about-issues).|
-|`Convert issue to discussion...`|Convert the current issue into a discussion. For more information, see [AUTOTITLE](/discussions/managing-discussions-for-your-community/moderating-discussions#converting-an-issue-to-a-discussion).
-|`Delete issue...`|Delete the current issue. For more information, see [AUTOTITLE](/issues/tracking-your-work-with-issues/administering-issues/deleting-an-issue).|
-|`Edit issue body`|Open the main body of the issue ready for editing.
-|`Edit issue title`|Open the title of the issue ready for editing.
-|`Lock issue`|Limit new comments to users with write access to the repository. For more information, see [AUTOTITLE](/communities/moderating-comments-and-conversations/locking-conversations).
-|`Pin`/`unpin issue`|Change whether or not the issue is shown in the pinned issues section for the repository. For more information, see [AUTOTITLE](/issues/tracking-your-work-with-issues/administering-issues/pinning-an-issue-to-your-repository).|
-|`Subscribe`/`unsubscribe`|Opt in or out of notifications for changes to this issue. For more information, see [AUTOTITLE](/subscriptions-and-notifications/concepts/about-notifications).
-|`Transfer issue...`|Transfer the issue to another repository. For more information, see [AUTOTITLE](/issues/tracking-your-work-with-issues/administering-issues/transferring-an-issue-to-another-repository).|
-
-### Pull request commands
-
-These commands are available only when you open the command palette from a pull request. They act on your current page and are not affected by the scope set in the command palette.
-
-| Command | Behavior|
-| :- | :- |
-|`Close`/`reopen pull request`|Close or reopen the current pull request. For more information, see [AUTOTITLE](/pull-requests/reference/pull-requests).|
-|`Convert to draft`/`Mark pull request as ready for review`|Change the state of the pull request to show it as ready, or not ready, for review. For more information, see [AUTOTITLE](/pull-requests/how-tos/create-pull-requests/changing-the-stage-of-a-pull-request).|
-|`Copy current branch name`| Add the name of the head branch for the pull request to the clipboard.
-|`Edit pull request body`|Open the main body of the pull request ready for editing.
-|`Edit pull request title`|Open the title of the pull request ready for editing.
-|`Subscribe`/`unsubscribe`|Opt in or out of notifications for changes to this pull request. For more information, see [AUTOTITLE](/subscriptions-and-notifications/concepts/about-notifications).
-|`Update current branch`|Update the head branch of the pull request with changes from the base branch. This is available only for pull requests that target the default branch of the repository. For more information, see [AUTOTITLE](/pull-requests/reference/branches).|
+|`New file`|Create a new file on the default branch of the repository. For more information, see [AUTOTITLE](/repositories/working-with-files/managing-files/adding-a-file-to-a-repository).|
+|`New issue`|Open a new issue in the repository. For more information, see [AUTOTITLE](/issues/tracking-your-work-with-issues/using-issues/creating-an-issue).|

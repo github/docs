@@ -3,7 +3,7 @@ import { uniqBy } from 'lodash-es'
 import { executeAISearch } from '../helpers/execute-search-actions'
 import { useRouter } from 'next/router'
 import { useTranslation } from '@/languages/components/useTranslation'
-import { Spinner } from '@primer/react'
+import { Spinner } from '@/frame/components/ui/Spinner'
 import { IconButton } from '@/frame/components/ui/IconButton'
 import {
   CheckIcon,

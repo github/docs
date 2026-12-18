@@ -9,6 +9,7 @@ import { getProgAccessData } from '@/github-apps/scripts/sync'
 import { REST_DATA_DIR } from '../../lib/index'
 import type { OpenApiSchema } from './openapi-types'
 import type Operation from './operation'
+import { assertSafePathSegment } from '@/automated-pipelines/lib/assert-safe-path-segment'
 
 type OperationsByCategory = Record<string, Record<string, Operation[]>>
 
@@ -114,7 +115,12 @@ export async function removeStaleRestDataFiles(
   }
 }
 
-async function formatRestData(operations: Operation[]): Promise<OperationsByCategory> {
+export async function formatRestData(operations: Operation[]): Promise<OperationsByCategory> {
+  for (const operation of operations) {
+    const label = `${operation.verb.toUpperCase()} ${operation.requestPath}`
+    assertSafePathSegment(operation.category, `REST category for ${label}`)
+    assertSafePathSegment(operation.subcategory, `REST subcategory for ${label}`)
+  }
   const categories = [...new Set(operations.map((operation) => operation.category))].sort()
 
   const operationsByCategory: OperationsByCategory = {}

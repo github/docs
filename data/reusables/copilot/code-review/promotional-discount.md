@@ -1,0 +1,1 @@
+Through December 31, 2026, automatic {% data variables.copilot.copilot_code-review_short %}s run with Adaptive effort will receive a 30% discount. [Terms](http://gh.io/ccr-holiday-promotion-2026) apply.

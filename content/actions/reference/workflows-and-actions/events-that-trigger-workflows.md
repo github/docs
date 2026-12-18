@@ -1144,6 +1144,8 @@ on: workflow_dispatch
 
 You can configure custom-defined input properties, default input values, and required inputs for the event directly in your workflow. When you trigger the event, you can provide the `ref` and any `inputs`. When the workflow runs, you can access the input values in the `inputs` context. For more information, see [AUTOTITLE](/actions/reference/workflows-and-actions/contexts).
 
+For the supported input types, see [`on.workflow_dispatch.inputs.<input_id>.type`](/actions/reference/workflows-and-actions/workflow-syntax#onworkflow_dispatchinputsinput_idtype).
+
 {% data reusables.actions.inputs-vs-github-event-inputs %}
 
 This example defines inputs called `logLevel`, `tags`, and `environment`. You pass values for these inputs to the workflow when you run it. This workflow then prints the values to the log, using the `inputs.logLevel`, `inputs.tags`, and `inputs.environment` context properties.
