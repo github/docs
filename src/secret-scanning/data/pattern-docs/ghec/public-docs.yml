@@ -1305,7 +1305,7 @@
   secretType: buildkite_user_access_token
   isPublic: true
   isPrivateWithGhas: true
-  hasPushProtection: false
+  hasPushProtection: true
   hasValidityCheck: false
   hasExtendedMetadata: false
   base64Supported: false
@@ -1455,7 +1455,7 @@
   secretType: cloudflare_access_service_token
   isPublic: true
   isPrivateWithGhas: true
-  hasPushProtection: false
+  hasPushProtection: true
   hasValidityCheck: false
   hasExtendedMetadata: false
   base64Supported: false
@@ -1590,6 +1590,26 @@
   hasExtendedMetadata: false
   base64Supported: false
   isduplicate: true
+- provider: CrowdStrike
+  supportedSecret: CrowdStrike CID
+  secretType: crowdstrike_cid
+  isPublic: false
+  isPrivateWithGhas: true
+  hasPushProtection: false
+  hasValidityCheck: false
+  hasExtendedMetadata: false
+  base64Supported: false
+  isduplicate: false
+- provider: CrowdStrike
+  supportedSecret: CrowdStrike Falcon Token
+  secretType: crowdstrike_falcon
+  isPublic: false
+  isPrivateWithGhas: true
+  hasPushProtection: false
+  hasValidityCheck: false
+  hasExtendedMetadata: false
+  base64Supported: false
+  isduplicate: false
 - provider: Databento
   supportedSecret: Databento API Key
   secretType: databento_api_key
@@ -1915,7 +1935,7 @@
   secretType: docker_swarm_unlock_key
   isPublic: false
   isPrivateWithGhas: true
-  hasPushProtection: false
+  hasPushProtection: true
   hasValidityCheck: false
   hasExtendedMetadata: false
   base64Supported: false
@@ -2165,7 +2185,7 @@
   secretType: firebase_cloud_messaging_server_key
   isPublic: false
   isPrivateWithGhas: true
-  hasPushProtection: false
+  hasPushProtection: true
   hasValidityCheck: false
   hasExtendedMetadata: false
   base64Supported: false
@@ -2175,7 +2195,7 @@
   secretType: flickr_api_key
   isPublic: false
   isPrivateWithGhas: true
-  hasPushProtection: false
+  hasPushProtection: true
   hasValidityCheck: false
   hasExtendedMetadata: false
   base64Supported: false
@@ -2375,7 +2395,7 @@
   secretType: gitlab_pipeline_trigger_token
   isPublic: false
   isPrivateWithGhas: true
-  hasPushProtection: false
+  hasPushProtection: true
   hasValidityCheck: false
   hasExtendedMetadata: false
   base64Supported: false
@@ -2428,6 +2448,16 @@
   hasPushProtection: false
   hasValidityCheck: true
   hasExtendedMetadata: '{% ifversion ghes %}false{% else %}true{% endif %}'
+  base64Supported: false
+  isduplicate: false
+- provider: GoDaddy
+  supportedSecret: GoDaddy Personal Access Token
+  secretType: godaddy_personal_access_token
+  isPublic: false
+  isPrivateWithGhas: true
+  hasPushProtection: false
+  hasValidityCheck: false
+  hasExtendedMetadata: false
   base64Supported: false
   isduplicate: false
 - provider: Google
@@ -4569,7 +4599,7 @@
   secretType: siemens_code_token
   isPublic: true
   isPrivateWithGhas: true
-  hasPushProtection: false
+  hasPushProtection: true
   hasValidityCheck: false
   hasExtendedMetadata: false
   base64Supported: false
