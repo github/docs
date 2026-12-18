@@ -60,12 +60,20 @@ Before enabling {% data variables.copilot.copilot_in_the_cloud_short %}, you may
 
 ## Managing the {% data variables.copilot.copilot_in_the_cloud_short %} policy
 
+{% data reusables.copilot.copilot-in-github-mobile-policy %}
+
 {% data reusables.enterprise-accounts.access-enterprise %}
 {% data reusables.enterprise-accounts.ai-controls-tab %}
 {% data reusables.enterprise-accounts.copilot-features-and-clients %}
 1. Select a global policy for {% data variables.copilot.copilot_in_the_cloud_short %}, then communicate your decision with your organizations.
 
    If you select **Enabled for selected organizations**, click **Manage organizations**, then **Select organizations**. In the "{% data variables.copilot.copilot_in_the_cloud_short %}" dialog, select the organizations to enable, then click **Save**.
+
+1. Under **{% data variables.copilot.copilot_in_the_cloud_short %}**, select a policy for **{% data variables.product.prodname_copilot_short %} in {% data variables.product.prodname_mobile %}**.
+
+   * **Let organizations decide:** Each organization owner chooses whether to allow mobile access.
+   * **Enabled everywhere:** People can use {% data variables.product.prodname_copilot_short %} in {% data variables.product.prodname_mobile %} in every organization where {% data variables.copilot.copilot_in_the_cloud_short %} is enabled. Organization owners can't disable it.
+   * **Disabled everywhere:** No one who receives a license from your enterprise can use {% data variables.product.prodname_copilot_short %} in {% data variables.product.prodname_mobile %}. Other {% data variables.copilot.copilot_in_the_cloud_short %} access is unaffected. Organization owners can't enable it.
 
 1. Ask organization owners to review **Repository access** in the selected organizations. A repository must be included for people to chat about it or delegate work there. See [Configuring repository access](/copilot/how-tos/administer-copilot/manage-for-organization/manage-copilot-in-the-cloud#disabling-the-cloud-agent-in-your-repositories).
 

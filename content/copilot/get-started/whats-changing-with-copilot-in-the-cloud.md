@@ -3,7 +3,7 @@ title: What changed with Copilot in the cloud
 shortTitle: 'Changes to {% data variables.copilot.copilot_in_the_cloud_short %}'
 allowTitleToDifferFromFilename: true
 intro: 'The October 28, 2026, update brought web and mobile conversations and delegated work under one {% data variables.copilot.copilot_in_the_cloud_short %} policy, changing how repository access and cloud sessions are governed.'
-product: '{% data reusables.copilot.plans.permission-paid-plans-no-purchase-link %}'
+product: 'Available for all {% data variables.product.prodname_copilot_short %} plans.'
 versions:
   feature: copilot
 contentType: get-started
@@ -26,7 +26,7 @@ Model usage draws on your {% data variables.product.prodname_copilot_short %} pl
 
 ## What changed for administrators?
 
-* **One policy controls access.** The **{% data variables.copilot.copilot_in_the_cloud_short %}** policy now covers web and mobile conversations and delegated work. You can enable it for all or selected organizations.
+* **One policy controls access, with a separate mobile control.** The **{% data variables.copilot.copilot_in_the_cloud_short %}** policy covers web and mobile conversations and delegated work. You can enable it for all or selected organizations. Its **{% data variables.product.prodname_copilot_short %} in {% data variables.product.prodname_mobile %}** child policy lets you turn off mobile access without affecting other surfaces.
 
 * **Repository access controls both activities.** The organization's existing repository selection now determines which repositories people can chat about as well as delegate work in. See [How your existing settings were migrated](#how-your-existing-settings-were-migrated).
 
@@ -39,6 +39,12 @@ Model usage draws on your {% data variables.product.prodname_copilot_short %} pl
 ### If you can no longer chat with {% data variables.product.prodname_copilot_short %} about a repository
 
 If the cloud policy is enabled but people can't chat about a repository, ask an organization owner to check **Repository access** under **{% data variables.product.prodname_copilot_short %}** > **Cloud** in the organization's settings. To restore access to one repository, include it in **Selected repositories**. You don't need to enable every repository or change the enterprise policy. See [Configuring repository access](/copilot/how-tos/administer-copilot/manage-for-organization/manage-copilot-in-the-cloud#disabling-the-cloud-agent-in-your-repositories).
+
+### If you want to turn off {% data variables.product.prodname_copilot_short %} in {% data variables.product.prodname_mobile %}
+
+{% data reusables.copilot.copilot-in-github-mobile-policy %}
+
+Enterprise owners can set the mobile policy under **{% data variables.copilot.copilot_in_the_cloud_short %}** in the enterprise's **AI controls** tab. See [AUTOTITLE](/copilot/how-tos/administer-copilot/manage-for-enterprise/manage-agents/manage-copilot-in-the-cloud#managing-the-copilot-in-the-cloud-policy). If the enterprise lets organizations decide, organization owners can set it in the organization's {% data variables.product.prodname_copilot_short %} policies. See [AUTOTITLE](/copilot/how-tos/administer-copilot/manage-for-organization/manage-copilot-in-the-cloud#enabling-copilot-in-the-cloud-for-your-members).
 
 ## What developers can do in a cloud session
 
@@ -56,13 +62,15 @@ Use the **sandbox** or **{% data variables.product.prodname_actions %}** column 
 
 ## Controls for security and governance
 
-The **{% data variables.copilot.copilot_in_the_cloud_short %}** policy controls access to the cloud experience as a whole. You can restrict {% data variables.product.prodname_copilot_short %} access to repositories, and it's use of tools and integrations without disabling the feature. You cannot separately disable individual features and surfaces, such as chatting and delegated work, web and mobile, or {% data variables.product.prodname_actions %} sessions and cloud sandboxes.
+The **{% data variables.copilot.copilot_in_the_cloud_short %}** policy controls access to the cloud experience as a whole. Its **{% data variables.product.prodname_copilot_short %} in {% data variables.product.prodname_mobile %}** child policy controls access in the mobile app. You can restrict {% data variables.product.prodname_copilot_short %}'s access to repositories, and its use of tools and integrations, without disabling the feature. You cannot separately disable other features and surfaces, such as chatting and delegated work, or {% data variables.product.prodname_actions %} sessions and cloud sandboxes.
 
 The defaults below are not a record of how your settings migrated. If a feature policy is unconfigured, your **Default policy for new features and clients** can determine its effective setting. See [Default availability of features](/copilot/concepts/enterprise/default-availability#default-availability-of-features).
 
 Choose controls based on what you need to restrict or monitor:
 
 * **Feature access**: Use the **{% data variables.copilot.copilot_in_the_cloud_short %}** policy to control access for your enterprise, or let organizations decide. The feature is enabled for eligible members unless restricted by policy. See [Review your cloud policy](#review-your-cloud-policy).
+
+* **Mobile access**: Use the **{% data variables.product.prodname_copilot_short %} in {% data variables.product.prodname_mobile %}** child policy to turn off {% data variables.product.prodname_copilot_short %} in the mobile app while keeping other cloud access available. The policy starts enabled and doesn't restore choices from the former mobile policy. See [Turn off {% data variables.product.prodname_copilot_short %} in {% data variables.product.prodname_mobile %}](#if-you-want-to-turn-off-copilot-in-github-mobile).
 
 * **Repository access**: Organization owners use **Repository access** to choose which repositories allow chatting and delegated work. All repositories are included by default unless a selection is in place. See [Restore repository access](#if-you-can-no-longer-chat-with-copilot-about-a-repository).
 
@@ -130,6 +138,6 @@ Set a separate product- or SKU-level cloud sandbox budget. Select **Stop usage w
 
 ## Review your cloud policy
 
-In your enterprise's **AI controls** tab, review **{% data variables.copilot.copilot_in_the_cloud_short %}**. To roll it out to a subset of your enterprise, choose **Enabled for selected organizations**, then have those organization owners review **Repository access**. See [AUTOTITLE](/copilot/how-tos/administer-copilot/manage-for-enterprise/manage-agents/manage-copilot-in-the-cloud).
+In your enterprise's **AI controls** tab, review **{% data variables.copilot.copilot_in_the_cloud_short %}**. To roll it out to a subset of your enterprise, choose **Enabled for selected organizations**, then have those organization owners review **Repository access**. Then review **{% data variables.product.prodname_copilot_short %} in {% data variables.product.prodname_mobile %}**. It defaults to enabled. You can disable it if you don't want people to use {% data variables.product.prodname_copilot_short %} in {% data variables.product.prodname_mobile %}. See [AUTOTITLE](/copilot/how-tos/administer-copilot/manage-for-enterprise/manage-agents/manage-copilot-in-the-cloud).
 
 <!-- end expires 2027-05-30 -->
