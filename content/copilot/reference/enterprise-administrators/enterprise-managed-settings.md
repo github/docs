@@ -351,7 +351,7 @@ In {% data variables.product.prodname_vscode_shortname %}, this behavior applies
 Sets your preferred model as the default for new conversations. This lets you choose the default model that best fits your enterprise's workflows. Users can still select a different model on a per-conversation basis.
 * Set `model` to `"fusion"` to use {% data variables.copilot.copilot_fusion_short %} as the default, so new sessions choose a model or execution pattern automatically unless the user specifies a different model on a per-conversation basis. See [AUTOTITLE](/copilot/concepts/models/copilot-fusion).
 * Set `model` to `"auto"` to use {% data variables.copilot.copilot_auto_model_selection_short %} as the default, so new sessions choose a model automatically unless the user specifies a different model on a per-conversation basis. See [AUTOTITLE](/copilot/concepts/models/auto-model-selection).
-* Set `model` to a specific model and version to make that model the default for new conversations, for example `"kimi-k3"`.
+* Set `model` to a specific model and version to make that model the default for new conversations, for example `"claude-sonnet-5.5"`.
 
 This key is overridable by enterprise team mapping. In your `{% data variables.copilot.managed_setting_file %}`, use the `{ "overridable": "auto" }` syntax to specialize the key's configuration for an enterprise team. You can then set `"model": "unmanaged"` in an enterprise team settings file, providing a specialization that takes precedence over `{% data variables.copilot.managed_setting_file %}` for members of that enterprise team.
 

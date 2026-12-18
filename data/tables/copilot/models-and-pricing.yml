@@ -450,14 +450,6 @@
   output: $12.00
 
 # Microsoft
-- model: 'MAI-Code-1.1-Flash'
-  provider: microsoft
-  release_status: GA
-  category: Lightweight
-  input: $0.20
-  cached_input: $0.02
-  output: $1.20
-
 - model: 'MAI Code 2[^mai-code-2-promo]'
   provider: microsoft
   release_status: GA
@@ -475,14 +467,6 @@
   output: $0.25
 
 # Open-weight models
-- model: 'Kimi K3'
-  provider: moonshot_ai
-  release_status: GA
-  category: Powerful
-  input: $3.00
-  cached_input: $0.30
-  output: $15.00
-
 - model: 'Kimi K3.1 Pro'
   provider: moonshot_ai
   release_status: GA

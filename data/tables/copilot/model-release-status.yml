@@ -120,10 +120,6 @@
   release_status: 'GA'
 
 # Microsoft models
-- name: 'MAI-Code-1.1-Flash'
-  provider: 'Microsoft'
-  release_status: 'GA'
-
 - name: 'MAI Code 2'
   provider: 'Microsoft'
   release_status: 'GA'
@@ -133,9 +129,6 @@
   release_status: 'GA'
 
 # Open-weight models
-- name: 'Kimi K3'
-  provider: 'Moonshot AI'
-  release_status: 'GA'
 
 - name: 'Kimi K3.1 Pro'
   provider: 'Moonshot AI'

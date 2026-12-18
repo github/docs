@@ -298,7 +298,6 @@ mai_code_2_flash: 'MAI Code 2 Flash'
 # Microsoft fine-tuned:
 raptor_mini: 'Raptor mini'
 # Open-weight models:
-kimi_k3: 'Kimi K3'
 kimi_k31_pro: 'Kimi K3.1 Pro'
 # RecursiveSI:
 flint_nvfp4_gguf: 'Flint NVFP4'

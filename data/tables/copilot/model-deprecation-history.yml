@@ -11,6 +11,14 @@
 # - retirement_date: The official retirement date for the model (YYYY-MM-DD).
 # - suggested_alternative: The model recommended for migration.
 
+- name: 'Kimi K3'
+  retirement_date: '2026-12-18'
+  suggested_alternative: 'Latest Kimi model'
+
+- name: 'MAI-Code-1.1-Flash'
+  retirement_date: '2026-12-18'
+  suggested_alternative: 'Latest MAI Code Flash model'
+
 - name: 'Claude Fable 5'
   retirement_date: '2026-12-14'
   suggested_alternative: 'Latest Claude Fable model'

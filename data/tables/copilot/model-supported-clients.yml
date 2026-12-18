@@ -131,15 +131,6 @@
   xcode: true
   jetbrains: true
 
-- name: MAI-Code-1.1-Flash
-  dotcom: true
-  cli: true
-  vscode: true
-  vs: true
-  eclipse: true
-  xcode: true
-  jetbrains: true
-
 - name: MAI Code 2
   dotcom: true
   cli: true
@@ -268,15 +259,6 @@
 
 - name: Grok 4.7
   dotcom: false
-  cli: true
-  vscode: true
-  vs: true
-  eclipse: true
-  xcode: true
-  jetbrains: true
-
-- name: Kimi K3
-  dotcom: true
   cli: true
   vscode: true
   vs: true
