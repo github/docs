@@ -4,7 +4,7 @@
 
 # Update the base image digest from the gh-base-noble package page:
 # https://github.com/github/gh-base-image/pkgs/container/gh-base-image%2Fgh-base-noble
-FROM ghcr.io/github/gh-base-image/gh-base-noble:20261207-225350-g4e7ec2875@sha256:8327d399ea1ef780e68421e84c1be728dd6d58cf2902bc15b9e44d6bd9658478 AS base
+FROM ghcr.io/github/gh-base-image/gh-base-noble:20261217-110914-gc33013cfc@sha256:07812a2ed0ceb224bbdd75692565dcc352607faadf7e200ebb719e26027055e5 AS base
 # Install curl for NodeSource setup.
 # Install git for early-access and translation clones.
 # Ubuntu's nodejs package lags the Node LTS release line.
@@ -13,13 +13,14 @@ FROM ghcr.io/github/gh-base-image/gh-base-noble:20261207-225350-g4e7ec2875@sha25
 # https://thehub.github.com/epd/engineering/devops/ci/actions/setting-up-new-github-action/
 RUN --mount=type=secret,id=pkg-mirror-host,target=/etc/pkg_mirror_host.txt \
   if [ -f /etc/pkg_mirror_host.txt ]; then cat /etc/pkg_mirror_host.txt >> /etc/apt/mirrorlist.txt; fi
+# Fail the build unless NodeSource installed Node 26.x at 26.15.1 or later (CVE-2026-143945 JSON.parse fix; also covers the CVE-2026-111497 brotli fix in 26.12.1).
+# The check shares the install's RUN, so a failed check never leaves a cached layer holding an older Node.
 RUN --mount=type=secret,id=apt-auth-conf,target=/etc/apt/auth.conf.d/apt_auth.conf \
   apt-get -qq update && apt-get -qq install --no-install-recommends curl git \
   && curl -sL https://deb.nodesource.com/setup_26.x | bash - \
   && apt-get install -y nodejs \
-  && node --version
-# Fail the build unless NodeSource installed Node 26.x at 26.12.1 or later (CVE-2026-111497 brotli decoder fix).
-RUN node -e 'const [maj, min, pat] = process.versions.node.split(".").map(Number); if (maj !== 26 || min < 12 || (min === 12 && pat < 1)) { throw new Error("Node 26.x >= 26.12.1 required (brotli CVE-2026-111497), got " + process.versions.node); }'
+  && node --version \
+  && node -e 'const [maj, min, pat] = process.versions.node.split(".").map(Number); if (maj !== 26 || min < 15 || (min === 15 && pat < 1)) { throw new Error("Node 26.x >= 26.15.1 required (JSON.parse CVE-2026-143945), got " + process.versions.node); }'
 # Stages built FROM base inherit this ARG, so every later stage can use APP_HOME.
 ARG APP_HOME="/home/node/app"
 RUN useradd -ms /bin/bash node \
