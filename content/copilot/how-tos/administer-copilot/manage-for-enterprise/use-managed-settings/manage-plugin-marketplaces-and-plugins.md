@@ -17,7 +17,7 @@ As an enterprise administrator, you can require selected {% data variables.produ
 
 Use the `{% data variables.copilot.managed_setting_file %}` file to configure these controls, make plugin marketplaces available, and require or block specific plugins. For an overview of enterprise managed settings, see [AUTOTITLE](/copilot/how-tos/administer-copilot/manage-for-enterprise/use-managed-settings/get-started).
 
-Managed settings always take precedence over organization team defaults, repository defaults, and member preferences.
+Required plugins, blocked plugins, and marketplace restrictions always take precedence over organization team defaults, repository defaults, and member preferences. Plugin defaults set with `pluginAssignments` are different. Members can turn them off. See [Making plugins optional](#making-plugins-optional).
 
 ## Add marketplaces for enterprise members
 
@@ -143,7 +143,19 @@ Keep any `allowedMcpServers` and `deniedMcpServers` rules you still need. Plugin
 
 ## Making plugins optional
 
-Enterprise-managed settings can only require or block plugins. To enable optional plugins by default, use team or repository defaults:
+Each `enabledPlugins` entry either requires a plugin (`true`) or blocks it (`false`). Members cannot change these entries. To enable optional plugins by default, use one of the following:
+
+* In {% data variables.copilot.copilot_cli_short %}, add the plugin to `pluginAssignments` in your managed settings, with `state` set to `defaultEnabled`. Members can turn off these plugins. If `enabledPlugins` also requires or blocks the plugin, `enabledPlugins` takes precedence. For example:
+
+  ```json copy
+  {
+    "pluginAssignments": {
+      "PLUGIN-NAME@MARKETPLACE-NAME": {
+        "state": "defaultEnabled"
+      }
+    }
+  }
+  ```
 
 * Organization team maintainers and organization owners choose default plugins for their team's direct members. Members can turn off these defaults, but cannot override required or blocked plugins. See [AUTOTITLE](/copilot/how-tos/administer-copilot/manage-for-organization/configure-plugins-for-organization-teams).
 * For project-specific defaults, use the repository's `.github/copilot/settings.json` file. Contributors can override those defaults locally where supported, subject to managed policy. See [AUTOTITLE](/copilot/reference/copilot-cli-reference/cli-config-dir-reference#repository-settings-githubcopilotsettingsjson).

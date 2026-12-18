@@ -31,7 +31,7 @@ You can control the use of {% data variables.copilot.copilot_cli_short %} by con
 
 ## How do other AI controls affect {% data variables.copilot.copilot_cli_short %}?
 
-Not all enterprise-level AI controls and policies apply to {% data variables.copilot.copilot_cli_short %}. These are the controls that **do apply**:
+Not all enterprise-level AI controls and policies apply to {% data variables.copilot.copilot_cli_short %}. The following controls **apply**:
 
 ### {% data variables.copilot.copilot_cli_short %} enablement
 
@@ -51,7 +51,9 @@ Enterprise-configured custom agents are available to use with {% data variables.
 
 ### Content exclusion
 
-Content exclusion policies configured at the enterprise, organization, and repository levels apply to {% data variables.copilot.copilot_cli_short %}. Excluded files are not used as context. For more information, see [AUTOTITLE](/copilot/concepts/context/content-exclusion).
+Content exclusion policies configured at the enterprise, organization, and repository levels apply to {% data variables.copilot.copilot_cli_short %}. Before {% data variables.product.prodname_copilot_short %}'s file tools read a file, the CLI checks the file against the exclusion rules it has available. If the CLI cannot fetch the latest rules, some file reads can proceed based on cached rules, or without exclusions if no rules are available.
+
+Even with the latest rules, these checks do not screen every file that can reach {% data variables.product.prodname_copilot_short %}'s context. {% data reusables.copilot.content-exclusion-agent-limitations %} For more information, see [AUTOTITLE](/copilot/concepts/context/content-exclusion).
 
 ### MCP server policies
 
@@ -71,9 +73,7 @@ Users must have an assigned {% data variables.product.prodname_copilot %} seat t
 
 ### Controls that do not apply
 
-All other controls do **not** affect {% data variables.copilot.copilot_cli_short %}, notably:
-
-* **IDE-specific policies**: Policies configured for specific IDEs or editor extensions
+Policies configured for specific IDEs or editor extensions do not apply to {% data variables.copilot.copilot_cli_short %}. This includes the `vscode` block in enterprise-managed settings. For supported managed settings, see [AUTOTITLE](/copilot/reference/enterprise-administrators/enterprise-managed-settings#client-support-by-key).
 
 ## Applying guardrails so teams follow organizational policies
 
