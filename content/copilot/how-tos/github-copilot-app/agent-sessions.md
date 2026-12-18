@@ -94,12 +94,12 @@ Use **Manage sessions** to view, search, and filter sessions and chats, includin
 Cloud and local sandboxes protect sessions in different ways:
 
 * **Cloud sandbox**: Runs the entire session in an isolated environment hosted by {% data variables.product.github %}. Use a cloud sandbox when you want to keep the session off your machine or run several resource-intensive tasks in parallel. Select **Cloud** from the **Environment** dropdown menu when starting a session. You can then follow and steer the session from any {% data variables.product.prodname_copilot_short %} client. In a cloud session, {% data variables.product.prodname_copilot_short %} can use computer use to interact with desktop applications and a web browser in the sandbox. See [AUTOTITLE](/copilot/how-tos/github-copilot-app/computer-use#using-computer-use-in-cloud-sessions).
-* **Local sandbox**: Runs the session on your machine, but restricts the filesystem, network, and credential access available to agent-run tools. Use local sandboxing when the agent needs your local tools or development services, but you want to limit its access to the rest of your machine. Configure the default for new local repository and working tree sessions in the project settings, or use `/sandbox on` or `/sandbox off` to change an active local session.
+* **Local sandbox**: Runs the session on your machine, but restricts the filesystem, network, and credential access available to agent-run tools. Use local sandboxing when the agent needs your local tools or development services, but you want to limit its access to the rest of your machine. Configure the default for new sessions in the settings for each repository or folder, or use `/sandbox on` or `/sandbox off` to change an active local session.
 
 > [!NOTE]
 > {% data reusables.copilot.cloud-and-local-sandboxes-separate %}
 
-Local sandboxing does not apply to cloud sandbox sessions or sessions that run on a remote host. For more information about how both types of sandbox work, see [AUTOTITLE](/copilot/concepts/security-governance-and-network-settings/about-cloud-and-local-sandboxes) and [AUTOTITLE](/copilot/concepts/security-governance-and-network-settings/about-cloud-sandboxes). To enable local sandboxing, see [AUTOTITLE](/copilot/how-tos/cloud-and-local-sandboxes/using-local-sandboxing).
+Local sandboxing does not apply to cloud sandbox sessions or sessions that run on a remote host, such as an SSH host or a WSL distribution. For more information about how both types of sandbox work, see [AUTOTITLE](/copilot/concepts/security-governance-and-network-settings/about-cloud-and-local-sandboxes) and [AUTOTITLE](/copilot/concepts/security-governance-and-network-settings/about-cloud-sandboxes). To enable local sandboxing, see [AUTOTITLE](/copilot/how-tos/cloud-and-local-sandboxes/using-local-sandboxing).
 
 ## Running sessions in WSL
 
