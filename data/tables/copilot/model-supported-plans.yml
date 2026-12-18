@@ -89,6 +89,13 @@
   business: true
   enterprise: true
 
+- name: Gemini Helium
+  pro: true
+  pro_plus: true
+  max: true
+  business: true
+  enterprise: true
+
 - name: Gemini 4 Neon
   pro: false
   pro_plus: true

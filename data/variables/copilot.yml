@@ -253,6 +253,7 @@ gemini_25_pro: 'Gemini 2.5 Pro'
 gemini_3_pro: 'Gemini 3 Pro'
 gemini_31_pro: 'Gemini 3.1 Pro'
 gemini_4_carbon: 'Gemini 4 Carbon'
+gemini_helium: 'Gemini Helium'
 gemini_4_hydrogen: 'Gemini 4 Hydrogen'
 gemini_4_neon: 'Gemini 4 Neon'
 # OpenAI GPT series:

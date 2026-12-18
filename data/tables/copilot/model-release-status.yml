@@ -111,6 +111,10 @@
   provider: 'Google'
   release_status: 'GA'
 
+- name: 'Gemini Helium'
+  provider: 'Google'
+  release_status: 'GA'
+
 - name: 'Gemini 4 Neon'
   provider: 'Google'
   release_status: 'GA'
