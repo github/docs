@@ -70,6 +70,23 @@ For the best results, start with a single rule that has many high-severity findi
    ![Screenshot of the "Standard findings" view. The "3 of 3 selected" checkbox and the "Dismiss" and "Assign to Copilot" buttons are outlined in orange.](/assets/images/help/code-quality/assign-findings-bulk.png)
 1. {% data variables.product.prodname_copilot_short %} will open a pull request with fixes for the selected findings. Review the pull request carefully before merging.
 
+## Listing backlog findings with an AI agent
+
+You can use the {% data variables.product.github %} Model Context Protocol (MCP) server to find {% data variables.product.prodname_code_quality_short %} findings from your IDE or another MCP-compatible agent.
+
+Before you begin, {% data variables.product.prodname_code_quality_short %} must be enabled for the repository, and you must have **write** access. See [AUTOTITLE](/code-security/how-tos/maintain-quality-code/enable-code-quality).
+
+1. Connect the {% data variables.product.github %} MCP server to your agent and authenticate with an account that has access to the repository. See [AUTOTITLE](/copilot/how-tos/copilot-in-your-ide/customize-copilot/extend-copilot-with-tools-and-context/set-up-the-github-mcp-server).
+1. Enable the `code_quality` toolset, which is not included in the default toolsets. For example, set the remote server's `X-MCP-Toolsets` header to `default,code_quality` to keep the default toolsets and add the quality tools. See [AUTOTITLE](/copilot/how-tos/copilot-in-your-ide/customize-copilot/extend-copilot-with-tools-and-context/configure-toolsets).
+1. Ask your agent to list findings. For example, replace `OWNER/REPOSITORY` with your repository's owner and name:
+
+   ```text copy
+   List the 10 newest open code quality findings in
+   OWNER/REPOSITORY. Summarize each finding and its file path.
+   ```
+
+The agent can use `list_code_quality_findings` to list open or dismissed findings, sort by creation date, and retrieve additional pages. It can use `get_code_quality_finding` to inspect a finding in more detail. These tools are read-only and do not change your code or dismiss findings. For available parameters, see the [tool reference](https://github.com/github/github-mcp-server/blob/main/README.md#tools) in the {% data variables.product.github %} MCP server repository.
+
 ## Verifying that your code quality scores have updated
 
 After your autofix pull requests are merged, return to the "{% data variables.code-quality.all_findings %}" view to confirm that:
