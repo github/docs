@@ -4,7 +4,7 @@
 
 # Update the base image digest from the gh-base-noble package page:
 # https://github.com/github/gh-base-image/pkgs/container/gh-base-image%2Fgh-base-noble
-FROM ghcr.io/github/gh-base-image/gh-base-noble:20261207-225350-g4e7ec2875@sha256:8327d399ea1ef780e68421e84c1be728dd6d58cf2902bc15b9e44d6bd9658478 AS base
+FROM ghcr.io/github/gh-base-image/gh-base-noble:20261217-110914-gc33013cfc@sha256:07812a2ed0ceb224bbdd75692565dcc352607faadf7e200ebb719e26027055e5 AS base
 # Install curl for NodeSource setup.
 # Install git for early-access and translation clones.
 # Ubuntu's nodejs package lags the Node LTS release line.
