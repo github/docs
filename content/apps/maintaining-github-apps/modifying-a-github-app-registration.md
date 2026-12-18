@@ -115,6 +115,16 @@ You can change the webhook events that a {% data variables.product.prodname_gith
 1. Under "Subscribe to Events," select the webhook events you would like your {% data variables.product.prodname_github_app %} to receive.
 1. Click **Save changes**.
 
+{% ifversion github-app-workload-federation %}
+
+## Allowing trusted sources to authenticate with OIDC
+
+You can create workload federation policies for supported apps. A workload federation policy defines which workloads can use their OIDC token to authenticate as your app in place of a JWT signed with the app's private key.
+
+{% data reusables.apps.workload-federation-requirements %} Each workload federation policy allows workflow runs from a specific repository, workflow file, and branch to authenticate as the app. See [AUTOTITLE](/apps/creating-github-apps/registering-a-github-app/creating-a-workload-federation-policy-for-a-github-app).
+
+{% endif %}
+
 ## Changing the visibility of a {% data variables.product.prodname_github_app %}
 
 You can change the visibility settings of your {% data variables.product.prodname_github_app %} to control who can install it. Public apps cannot be made private if they're installed on other accounts. See [AUTOTITLE](/apps/creating-github-apps/registering-a-github-app/making-a-github-app-public-or-private).
