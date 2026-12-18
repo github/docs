@@ -41,6 +41,7 @@ Feature, model, and privacy settings for users are set according to the **least 
 | Allow members without a {% data variables.product.prodname_copilot_short %} license to use {% data variables.copilot.copilot_code-review_short %} in {% data variables.product.prodname_dotcom_the_website %} | Most restrictive organization | [AUTOTITLE](/copilot/responsible-use/agents) |
 | {% data variables.product.prodname_copilot_short %} can search the web | Least restrictive organization | [AUTOTITLE](/copilot/responsible-use/chat) |
 | {% data variables.copilot.copilot_in_the_cloud_short %} | Least restrictive organization | [AUTOTITLE](/copilot/concepts/copilot-surfaces/copilot-on-github) |
+| {% data variables.product.prodname_copilot_short %} in {% data variables.product.prodname_mobile %} | Least restrictive organization, when both the {% data variables.copilot.copilot_in_the_cloud_short %} and mobile policies allow access. An enterprise-level restriction takes precedence. | [AUTOTITLE](/copilot/how-tos/administer-copilot/manage-for-organization/manage-copilot-in-the-cloud) |
 | {% data variables.copilot.copilot_chat_short %} in the IDE | Least restrictive organization | [AUTOTITLE](/copilot/responsible-use/chat) |
 | {% data variables.product.prodname_copilot_short %} Agent Mode in IDE Chat | Least restrictive organization | [AUTOTITLE](/copilot/responsible-use/chat) |
 | {% data variables.copilot.copilot_code-review_short %} | Least restrictive organization | [AUTOTITLE](/copilot/responsible-use/agents) |

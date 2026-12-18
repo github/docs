@@ -18,7 +18,7 @@ docsTeamMetrics:
 
 You can use the settings in the {% data variables.copilot.github_copilot_app %} or the `/sandbox` slash command in {% data variables.copilot.copilot_cli_short %} to grant extra paths, adjust network access, or turn sandboxing on or off.
 
-Local sandboxing limits access to files, network resources, and credentials on your machine, reducing the potential impact of an unintended command. Settings are configured separately in the {% data variables.copilot.github_copilot_app_short %} and {% data variables.copilot.copilot_cli_short %}. Changing them in one does not change them in the other.
+Local sandboxing limits access to files, network resources, and credentials on your machine, reducing the potential impact of an unintended command. Settings are configured separately in the {% data variables.copilot.github_copilot_app_short %} and {% data variables.copilot.copilot_cli_short %}. Changing them in one does not change them in the other. The one exception is keychain access on macOS, which the {% data variables.copilot.github_copilot_app_short %} takes from your {% data variables.copilot.copilot_cli_short %} settings. See [Configuring authentication settings](#configuring-authentication-settings).
 
 > [!NOTE]
 > If you get your {% data variables.product.prodname_copilot_short %} license from an enterprise, some or all sandbox settings may be controlled by enterprise managed settings.
@@ -67,7 +67,7 @@ In the repository settings, you can configure:
 
 #### Configuring filesystem access
 
-By default, a sandboxed session has read/write access to its workspace and current working directory. You can grant access to additional folders or prevent access to specific folders.
+By default, a sandboxed session has read/write access to its workspace and current working directory. It also has read/write access to local files and folders that you add to **Library** for the session, and read-only access to files that you attach to a prompt. These automatic grants don't appear in the sandbox settings. You can grant access to additional folders or prevent access to specific folders.
 
 In the "Sandbox" section of the repository settings, configure any of the following lists:
 
@@ -164,6 +164,8 @@ The **Credentials** tab controls authentication for Git and {% data variables.pr
 | **Masked environment variables** | Choose additional environment variables to replace with placeholders, and the HTTPS hosts that can receive their real values. |
 
 On macOS, keychain access is turned off by default. To allow sandboxed commands to use the system keychain, set `sandbox.userPolicy.seatbelt.keychainAccess` to `true` in your personal `settings.json` file. This option is not available through `/sandbox` or `/settings`.
+
+The {% data variables.copilot.github_copilot_app_short %} has no keychain setting of its own. Local sessions in the app use the `keychainAccess` value from this same `settings.json` file. A change applies to app sessions when they start or restart.
 
 #### Masking environment variables
 

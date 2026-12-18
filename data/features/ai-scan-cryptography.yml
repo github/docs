@@ -1,0 +1,4 @@
+# Reference: github/releases#12081
+versions:
+  fpt: '*'
+  ghec: '*'

@@ -68,7 +68,7 @@ Only enterprise owners can remove other enterprise administrators from the enter
 
    * **Remove from enterprise**: Removes both the administrative role and all organization memberships.
    * **Convert to member**: Removes the administrative role but keeps the user’s organization memberships.
-   * **Change role**, and then **Unaffiliated member**: If the user has no organization memberships, removes the administrative role but keeps the user in the enterprise as an unaffiliated member.{% endif %}
+   * **Change role**, and then **Member**: Removes the administrative role. If the user has no organization memberships, the enterprise's unaffiliated users policy determines whether the user remains in the enterprise as an unaffiliated user or is removed from the enterprise. See [AUTOTITLE](/enterprise-cloud@latest/admin/enforcing-policies/enforcing-policies-for-your-enterprise/control-offboarding).{% endif %}
 
 1. Read the confirmation message, then confirm.
 
