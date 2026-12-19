@@ -1890,6 +1890,322 @@
     },
     {
       "serverUrl": "https://api.github.com",
+      "verb": "put",
+      "requestPath": "/enterprises/{enterprise}/copilot/policies/copilot_in_the_cloud",
+      "title": "Set the Copilot in the cloud policy for an enterprise",
+      "category": "copilot",
+      "subcategory": "copilot-coding-agent-management",
+      "parameters": [
+        {
+          "name": "enterprise",
+          "description": "<p>The slug version of the enterprise name.</p>",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "bodyParameters": [
+        {
+          "type": "string",
+          "name": "policy_state",
+          "description": "<p>The enterprise's Copilot in the cloud policy.</p>",
+          "isRequired": true,
+          "enum": [
+            "enabled_for_all_orgs",
+            "disabled_for_all_orgs",
+            "configured_by_org_admins",
+            "enabled_for_selected_orgs"
+          ]
+        }
+      ],
+      "descriptionHTML": "<p>Sets the Copilot in the cloud policy for an enterprise.</p>\n<p>Enterprise owners and users with <code>write_enterprise_ai_controls</code> can set the policy.</p>\n<p>OAuth app tokens and personal access tokens (classic) need either the <code>admin:enterprise</code> or <code>copilot</code>\nscopes to use this endpoint.\n<code>manage_billing:copilot</code> alone is insufficient. Fine-grained personal access tokens are not\nsupported. Policy changes propagate asynchronously.</p>",
+      "codeExamples": [
+        {
+          "request": {
+            "contentType": "application/json",
+            "description": "Example",
+            "acceptHeader": "application/vnd.github.v3+json",
+            "bodyParameters": {
+              "policy_state": "enabled_for_selected_orgs"
+            },
+            "parameters": {
+              "enterprise": "ENTERPRISE"
+            }
+          },
+          "response": {
+            "statusCode": "204",
+            "description": "<p>A header with no content is returned.</p>"
+          }
+        }
+      ],
+      "statusCodes": [
+        {
+          "httpStatusCode": "204",
+          "description": "<p>A header with no content is returned.</p>"
+        },
+        {
+          "httpStatusCode": "400",
+          "description": "<p>Bad Request</p>"
+        },
+        {
+          "httpStatusCode": "401",
+          "description": "<p>Requires authentication</p>"
+        },
+        {
+          "httpStatusCode": "403",
+          "description": "<p>Forbidden</p>"
+        },
+        {
+          "httpStatusCode": "404",
+          "description": "<p>Resource not found</p>"
+        },
+        {
+          "httpStatusCode": "422",
+          "description": "<p>Validation failed, or the endpoint has been spammed.</p>"
+        }
+      ],
+      "previews": [],
+      "progAccess": {
+        "userToServerRest": true,
+        "serverToServer": true,
+        "fineGrainedPat": false,
+        "permissions": [
+          {
+            "\"Enterprise AI controls\" enterprise permissions": "write"
+          }
+        ]
+      }
+    },
+    {
+      "serverUrl": "https://api.github.com",
+      "verb": "post",
+      "requestPath": "/enterprises/{enterprise}/copilot/policies/copilot_in_the_cloud/organizations",
+      "title": "Add organizations to the enterprise Copilot in the cloud policy",
+      "category": "copilot",
+      "subcategory": "copilot-coding-agent-management",
+      "parameters": [
+        {
+          "name": "enterprise",
+          "description": "<p>The slug version of the enterprise name.</p>",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "bodyParameters": [
+        {
+          "type": "array of strings",
+          "name": "organizations",
+          "description": "<p>Organization logins within this enterprise that have Copilot enabled.</p>"
+        },
+        {
+          "type": "array of objects",
+          "name": "custom_properties",
+          "description": "<p>One-time filters; organizations matching any filter or login are selected.</p>",
+          "childParamsGroups": [
+            {
+              "type": "string",
+              "name": "property_name",
+              "description": "<p>The custom property name.</p>",
+              "isRequired": true
+            },
+            {
+              "type": "array of strings",
+              "name": "values",
+              "description": "<p>Match any of these custom property values.</p>",
+              "isRequired": true
+            }
+          ]
+        }
+      ],
+      "descriptionHTML": "<p>Enables Copilot in the cloud for the specified organizations within the enterprise.</p>\n<p>The policy must be set to <code>enabled_for_selected_orgs</code>. Specify organization logins, custom-property\nfilters, or both. Filters match explicitly stored values, not inherited defaults, and select\norganizations once without synchronizing future changes.</p>\n<p>Filters select only matching organizations that have Copilot enabled. Every listed organization\nlogin must belong to the enterprise and have Copilot enabled. If any listed organization is\nineligible, the request returns <code>422</code> and changes no organizations.\nEnterprise owners and users with <code>write_enterprise_ai_controls</code> can use this endpoint.</p>\n<p>OAuth app tokens and personal access tokens (classic) need either the <code>admin:enterprise</code> or <code>copilot</code>\nscopes to use this endpoint.\n<code>manage_billing:copilot</code> alone is insufficient. Fine-grained personal access tokens are not\nsupported. Audit log events and user settings cache updates are asynchronous.</p>",
+      "codeExamples": [
+        {
+          "request": {
+            "contentType": "application/json",
+            "description": "Example",
+            "acceptHeader": "application/vnd.github.v3+json",
+            "bodyParameters": {
+              "organizations": [
+                "my-org"
+              ],
+              "custom_properties": [
+                {
+                  "property_name": "department",
+                  "values": [
+                    "engineering",
+                    "security"
+                  ]
+                }
+              ]
+            },
+            "parameters": {
+              "enterprise": "ENTERPRISE"
+            }
+          },
+          "response": {
+            "statusCode": "204",
+            "description": "<p>A header with no content is returned.</p>"
+          }
+        }
+      ],
+      "statusCodes": [
+        {
+          "httpStatusCode": "204",
+          "description": "<p>A header with no content is returned.</p>"
+        },
+        {
+          "httpStatusCode": "400",
+          "description": "<p>Bad Request</p>"
+        },
+        {
+          "httpStatusCode": "401",
+          "description": "<p>Requires authentication</p>"
+        },
+        {
+          "httpStatusCode": "403",
+          "description": "<p>Forbidden</p>"
+        },
+        {
+          "httpStatusCode": "404",
+          "description": "<p>Resource not found</p>"
+        },
+        {
+          "httpStatusCode": "422",
+          "description": "<p>Validation failed, or the endpoint has been spammed.</p>"
+        }
+      ],
+      "previews": [],
+      "progAccess": {
+        "userToServerRest": true,
+        "serverToServer": true,
+        "fineGrainedPat": false,
+        "permissions": [
+          {
+            "\"Enterprise AI controls\" enterprise permissions": "write"
+          }
+        ]
+      }
+    },
+    {
+      "serverUrl": "https://api.github.com",
+      "verb": "delete",
+      "requestPath": "/enterprises/{enterprise}/copilot/policies/copilot_in_the_cloud/organizations",
+      "title": "Remove organizations from the enterprise Copilot in the cloud policy",
+      "category": "copilot",
+      "subcategory": "copilot-coding-agent-management",
+      "parameters": [
+        {
+          "name": "enterprise",
+          "description": "<p>The slug version of the enterprise name.</p>",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "bodyParameters": [
+        {
+          "type": "array of strings",
+          "name": "organizations",
+          "description": "<p>Organization logins within this enterprise that have Copilot enabled.</p>"
+        },
+        {
+          "type": "array of objects",
+          "name": "custom_properties",
+          "description": "<p>One-time filters; organizations matching any filter or login are selected.</p>",
+          "childParamsGroups": [
+            {
+              "type": "string",
+              "name": "property_name",
+              "description": "<p>The custom property name.</p>",
+              "isRequired": true
+            },
+            {
+              "type": "array of strings",
+              "name": "values",
+              "description": "<p>Match any of these custom property values.</p>",
+              "isRequired": true
+            }
+          ]
+        }
+      ],
+      "descriptionHTML": "<p>Disables Copilot in the cloud for the specified organizations within the enterprise.</p>\n<p>The policy must be set to <code>enabled_for_selected_orgs</code>. Specify organization logins, custom-property\nfilters, or both. Filters match explicitly stored values, not inherited defaults, and select\norganizations once without synchronizing future changes.</p>\n<p>Filters select only matching organizations that have Copilot enabled. Every listed organization\nlogin must belong to the enterprise and have Copilot enabled. If any listed organization is\nineligible, the request returns <code>422</code> and changes no organizations.\nEnterprise owners and users with <code>write_enterprise_ai_controls</code> can use this endpoint.</p>\n<p>OAuth app tokens and personal access tokens (classic) need either the <code>admin:enterprise</code> or <code>copilot</code>\nscopes to use this endpoint.\n<code>manage_billing:copilot</code> alone is insufficient. Fine-grained personal access tokens are not\nsupported. Audit log events and user settings cache updates are asynchronous.</p>",
+      "codeExamples": [
+        {
+          "request": {
+            "contentType": "application/json",
+            "description": "Example",
+            "acceptHeader": "application/vnd.github.v3+json",
+            "bodyParameters": {
+              "organizations": [
+                "my-org"
+              ],
+              "custom_properties": [
+                {
+                  "property_name": "department",
+                  "values": [
+                    "engineering",
+                    "security"
+                  ]
+                }
+              ]
+            },
+            "parameters": {
+              "enterprise": "ENTERPRISE"
+            }
+          },
+          "response": {
+            "statusCode": "204",
+            "description": "<p>A header with no content is returned.</p>"
+          }
+        }
+      ],
+      "statusCodes": [
+        {
+          "httpStatusCode": "204",
+          "description": "<p>A header with no content is returned.</p>"
+        },
+        {
+          "httpStatusCode": "400",
+          "description": "<p>Bad Request</p>"
+        },
+        {
+          "httpStatusCode": "401",
+          "description": "<p>Requires authentication</p>"
+        },
+        {
+          "httpStatusCode": "403",
+          "description": "<p>Forbidden</p>"
+        },
+        {
+          "httpStatusCode": "404",
+          "description": "<p>Resource not found</p>"
+        },
+        {
+          "httpStatusCode": "422",
+          "description": "<p>Validation failed, or the endpoint has been spammed.</p>"
+        }
+      ],
+      "previews": [],
+      "progAccess": {
+        "userToServerRest": true,
+        "serverToServer": true,
+        "fineGrainedPat": false,
+        "permissions": [
+          {
+            "\"Enterprise AI controls\" enterprise permissions": "write"
+          }
+        ]
+      }
+    },
+    {
+      "serverUrl": "https://api.github.com",
       "verb": "get",
       "requestPath": "/orgs/{org}/copilot/coding-agent/permissions",
       "title": "Get Copilot cloud agent permissions for an organization",

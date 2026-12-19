@@ -53,7 +53,7 @@ To follow this guide on your own device, you must:
 
 To request an access token from an app, you need a JSON web token (JWT) generated from the app's client ID and private key. Many programming languages have built-in methods for generating a JWT. In this tutorial, you will use a Bash script to generate a JWT from the command line using `openssl`.
 
-1. Copy the contents of the Bash script for generating a JWT from [AUTOTITLE](/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-json-web-token-jwt-for-a-github-app#example-using-bash-to-generate-a-jwt).
+1. Copy the contents of the Bash script for generating a JWT from [AUTOTITLE](/apps/creating-github-apps/authenticating-with-a-github-app/obtaining-a-json-web-token-jwt-for-a-github-app#example-using-bash-to-generate-a-jwt).
 1. Save the contents in a new file in your home directory, called `gen-jwt.sh`.
 1. Make the script executable.
 

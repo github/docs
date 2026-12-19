@@ -27,9 +27,12 @@ category:
 
 {% data variables.copilot.copilot_in_the_cloud_short %} is enabled by default for organization members assigned a {% data variables.copilot.copilot_enterprise %} or {% data variables.copilot.copilot_business_short %} license by your organization.
 
+{% data reusables.copilot.copilot-in-github-mobile-policy %}
+
 Organizations with {% data variables.copilot.copilot_enterprise_short %} or {% data variables.copilot.copilot_business_short %} can enable or disable these features for members on the {% data variables.product.prodname_copilot_short %} policies page for their organization. See [Enabling {% data variables.product.prodname_copilot_short %} features in your organization](/copilot/how-tos/administer-copilot/manage-for-organization/manage-policies#enabling-copilot-features-and-models-in-your-organization).
 
 * For the "{% data variables.copilot.copilot_in_the_cloud_short %}" policy, select "Enabled".
+* For the **{% data variables.product.prodname_copilot_short %} in {% data variables.product.prodname_mobile %}** policy, select **Enabled** or **Disabled**. If your enterprise has set this policy, you can't change it here.
 * Optionally, for the **MCP servers in {% data variables.product.prodname_copilot_short %}** policy, select **Enabled**.
 
 <a id="disabling-the-cloud-agent-in-your-repositories"></a>

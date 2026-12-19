@@ -15,6 +15,12 @@ category:
 
 {% data variables.product.prodname_ai_scan_for_repositories %} uses a proprietary harness and, when available, multiple models to find security vulnerabilities on your repository's default branch. It supports all languages. This extends coverage beyond {% data variables.product.prodname_codeql %}-supported languages and can find additional vulnerabilities in languages {% data variables.product.prodname_codeql %} already analyzes. You can run scans on demand or opt in to weekly scans for individual repositories.
 
+{% ifversion ai-scan-cryptography %}
+
+Scans can also flag weak cryptography and identify uses of classical cryptography to review before a post-quantum migration. See [Cryptography alerts](#cryptography-alerts).
+
+{% endif %}
+
 {% data variables.product.prodname_ai_scan_for_repositories %} adds findings to your {% data variables.product.prodname_code_scanning %} backlog alongside {% data variables.product.prodname_codeql %} alerts. You can use existing workflows to assign alerts, apply {% data variables.copilot.agentic_autofix %}, include alerts in security campaigns, and link them to issues.
 
 ## Availability
@@ -49,6 +55,22 @@ People with **write access** can start an on-demand scan. Repository administrat
 The AI agent searches across the repository to identify files and functions to examine. It selects code for further analysis rather than reading every file in full. The agent runs within a time budget. When that budget is exhausted, it stops searching and reports its findings.
 
 {% data variables.product.prodname_ai_scan_for_repositories %} runs independently of {% data variables.product.prodname_codeql %}. If the repository already has {% data variables.product.prodname_codeql %} alerts, {% data variables.product.prodname_ai_scan %} uses those alerts to suppress matching findings.
+
+{% ifversion ai-scan-cryptography %}
+
+### Cryptography alerts
+
+> [!NOTE]
+> {% data reusables.code-scanning.ai-scan-cryptography-preview %}
+
+Scans flag selected uses of:
+
+* **Weak cryptography** that you may need to replace or configure more securely
+* **Classical cryptography** to review when planning a move to post-quantum cryptography (PQC), even if it isn't considered weak today
+
+These detections are on by default for repositories with {% data variables.product.prodname_ai_scan_for_repositories %} enabled. Each alert points to the relevant code or configuration, explains why it was flagged, and recommends what to investigate or change.
+
+{% endif %}
 
 ## How {% data variables.product.prodname_ai_scan %} findings appear in the code scanning backlog
 

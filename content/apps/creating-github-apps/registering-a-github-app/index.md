@@ -1,6 +1,6 @@
 ---
-title: 'Registering a {% data variables.product.prodname_github_app %}'
-intro: 'Learn about building {% data variables.product.prodname_github_apps %}.'
+title: Registering a {% data variables.product.prodname_github_app %}
+intro: Learn about building {% data variables.product.prodname_github_apps %}.
 versions:
   fpt: '*'
   ghes: '*'
@@ -16,6 +16,7 @@ children:
   - /choosing-permissions-for-a-github-app
   - /using-webhooks-with-github-apps
   - /making-a-github-app-public-or-private
+  - /creating-a-workload-federation-policy-for-a-github-app
   - /rate-limits-for-github-apps
   - /creating-a-custom-badge-for-your-github-app
 ---

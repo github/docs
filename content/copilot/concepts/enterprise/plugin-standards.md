@@ -29,6 +29,7 @@ For plugin standards, the `{% data variables.copilot.managed_setting_file %}` fi
 
 * **Known marketplaces**. Plugin marketplaces that are available to users for browsing and installing plugins.
 * **Required or blocked plugins**. Specific plugins that are required to be enabled or disabled.
+* **Plugin defaults**. In {% data variables.copilot.copilot_cli_short %}, `pluginAssignments` can enable plugins by default without requiring them. Users can override these defaults.
 
 When a user authenticates to {% data variables.product.prodname_copilot_short %} in a supported client, the client queries the `{% data variables.copilot.managed_setting_file %}` file. The policies defined in the file are then applied to the user's session.
 
@@ -40,7 +41,7 @@ Enterprise-managed plugin standards help administrators address several common c
 
 * **Consistency across clients**. Ensure that all developers have access to the same plugins and marketplaces.
 * **Centralized governance**. Manage plugin availability from a single configuration file, rather than relying on individual developers to install the correct plugins.
-* **Version-controlled policies**. Because the configuration lives in a Git repository, all changes to plugin standards are tracked, auditable, and reviewable through pull requests.
+* **Version-controlled policies**. When you store the configuration in a Git repository, you can track changes to plugin standards and review them in pull requests.
 * **Reduced onboarding friction**. Developers can access approved plugin marketplaces without registering each one themselves.
 
 ## Next step

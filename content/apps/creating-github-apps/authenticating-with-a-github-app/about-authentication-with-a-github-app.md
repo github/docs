@@ -19,7 +19,13 @@ category:
 
 ## Authentication as a {% data variables.product.prodname_github_app %}
 
-To authenticate as itself, your app will use a JSON Web Token (JWT). Your app should authenticate as itself when it needs to generate an installation access token. An installation access token is required to authenticate as an app installation. Your app should also authenticate as itself when it needs to make API requests to manage resources related to the app. For example, when it needs to list the accounts where it is installed. For more information, see [AUTOTITLE](/apps/creating-github-apps/authenticating-with-a-github-app/authenticating-as-a-github-app) and [AUTOTITLE](/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-json-web-token-jwt-for-a-github-app).
+To authenticate as itself, your app will use a JSON Web Token (JWT). Your app must authenticate as itself to generate an installation access token, which is required to authenticate as an app _installation_ and make API requests allowed by the app's permissions. Your app can also authenticate as itself when it needs to make API requests to manage resources related to the app, such as listing the accounts where it is installed.
+
+{% ifversion github-app-workload-federation %}
+Usually, you generate the JWT by signing it with the app's private key. Alternatively, with workload federation, an issuer that the app trusts can use its OIDC token as the JWT without a private key. {% data reusables.apps.workload-federation-requirements %}
+{% endif %}
+
+For instructions, see [AUTOTITLE](/apps/creating-github-apps/authenticating-with-a-github-app/authenticating-as-a-github-app).
 
 ## Authentication as an app installation
 

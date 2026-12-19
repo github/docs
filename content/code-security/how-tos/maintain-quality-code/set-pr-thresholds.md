@@ -65,6 +65,12 @@ The following steps create or update a ruleset at the repository level. To enfor
 
 If you selected "Evaluate", review the ruleset insights to see which pull requests would have been blocked. When the results match the quality bar you want, change the enforcement status to "Active."
 
+### Direct pushes and Git CLI merges
+
+{% data reusables.code-quality.ruleset-blocks-direct-pushes %}
+
+Blocked direct pushes and Git CLI merges return the error `Code quality checks require merging via API or UI.`
+
 ## Setting a code coverage threshold
 
 You can also block pull requests that fall below a code coverage threshold. This uses a separate **Restrict code coverage** rule, not the **Require code quality results** rule used above, and your repository must upload code coverage data first. For the full procedure, see [AUTOTITLE](/code-security/how-tos/maintain-quality-code/restrict-code-coverage).

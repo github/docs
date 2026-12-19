@@ -119,12 +119,13 @@ Plugins can be available, installed, or enabled. Adding a marketplace makes its 
 
 | Configuration source | Effect | Can a member turn the plugin off? |
 | --- | --- | --- |
-| Enterprise managed settings | Require or block a plugin across supported surfaces. | No. Managed policy always wins. |
+| Enterprise managed settings: `enabledPlugins` | Require or block a plugin across supported surfaces. | No. These entries are managed policy. |
+| Enterprise managed settings: `pluginAssignments` | In {% data variables.copilot.copilot_cli_short %}, enable a plugin by default. | Yes, unless `enabledPlugins` also requires or blocks the plugin. |
 | Enterprise team managed settings | Add required plugins through `enabledPlugins` in enterprise team files, layered on the enterprise baseline. | No. These entries are managed policy. |
 | Repository defaults | Enable a plugin for everyone who works in a repository. | Yes, where the surface supports a local override. |
 | Organization team defaults | Enable a plugin by default for direct members in supported clients. | Yes, in their client. |
 
-Organization team and repository defaults do not make a plugin mandatory. Neither can enable a plugin that managed policy blocks or use a marketplace that policy disallows. Managed settings cannot enable an optional plugin by default. They only require or block plugins.
+Organization team and repository defaults do not make a plugin mandatory. Neither can enable a plugin that managed policy blocks or use a marketplace that policy disallows. Managed settings can require or block plugins. In {% data variables.copilot.copilot_cli_short %}, managed settings can also enable an optional plugin by default with `pluginAssignments`. Members can turn off these defaults.
 
 Enterprise team files add managed `enabledPlugins` entries to the enterprise baseline. Members cannot turn off required plugins. See [AUTOTITLE](/copilot/how-tos/administer-copilot/manage-for-enterprise/use-managed-settings/override-settings-for-teams).
 

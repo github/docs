@@ -121,17 +121,17 @@
   excels_at: Fast tool use with improved instruction following
   further_reading: '[Gemini 4 Hydrogen model card](https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-4-Hydrogen-Model-Card.pdf)'
 
+- name: Gemini Helium
+  task_area: Fast, efficient agentic coding and multistep workflows
+  excels_at: Fast tool use with improved instruction following
+  further_reading: 'Coming soon'
+
 - name: Gemini 4 Neon
   task_area: Agentic coding, multistep tool use, and knowledge work
   excels_at: Near Gemini 4 Carbon quality at a lower token cost per task
   further_reading: 'Coming soon'
 
 # Microsoft
-- name: MAI-Code-1.1-Flash
-  task_area: General-purpose coding and writing, image understanding
-  excels_at: Fast code completions and explanations, instruction following, tool use
-  further_reading: '[MAI-Code-1.1-Flash model card](https://microsoft.ai/pdf/MAI-Code-1.1-Flash-Model-Card.PDF)'
-
 - name: MAI Code 2
   task_area: Deep reasoning and complex coding
   excels_at: Complex, multi-step coding tasks that require high reasoning
@@ -160,11 +160,6 @@
   further_reading: '[Qwen2.5 model card](https://arxiv.org/pdf/2409.12186)'
 
 # Open-weight models
-- name: Kimi K3
-  task_area: Agentic coding and long-context work
-  excels_at: Multi-step agent tasks across large codebases
-  further_reading: '[Kimi K3 model card](https://huggingface.co/moonshotai/Kimi-K3)'
-
 - name: Kimi K3.1 Pro
   task_area: Agentic coding and long-context work
   excels_at: Multi-step agent tasks across large codebases

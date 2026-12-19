@@ -17367,6 +17367,10 @@
           "description": "<p>Forbidden</p>"
         },
         {
+          "httpStatusCode": "409",
+          "description": "<p>Conflict</p>"
+        },
+        {
           "httpStatusCode": "451",
           "description": "<p>Validation failed, or the endpoint has been spammed.</p>"
         }
@@ -18181,6 +18185,10 @@
         {
           "httpStatusCode": "404",
           "description": "<p>Resource not found</p>"
+        },
+        {
+          "httpStatusCode": "409",
+          "description": "<p>Conflict</p>"
         }
       ],
       "previews": [],

@@ -62,3 +62,14 @@ You must be a repository administrator to configure these settings.
 {% data reusables.repositories.sidebar-settings %}
 1. {% data reusables.user-settings.code-planning-automation %} click **{% data variables.product.prodname_copilot_short %}** then **{% data variables.copilot.copilot_cloud_agent_short %}**.
 1. On the "{% data variables.copilot.copilot_in_the_cloud_short %}" page, in the "Policies" section, disable the **Require approval for workflow runs** setting.
+
+## Choosing a sandbox size
+
+By default, sessions that run in a cloud sandbox use the Small size, with 2 vCPUs and 8 GB of memory. If your builds or tests need more resources, you can choose a larger size for the repository. For all sizes, see [AUTOTITLE](/copilot/concepts/security-governance-and-network-settings/about-cloud-sandboxes#sandbox-sizes).
+
+You must be a repository administrator to configure this setting.
+
+{% data reusables.repositories.navigate-to-repo %}
+{% data reusables.repositories.sidebar-settings %}
+1. {% data reusables.user-settings.code-planning-automation %} click **{% data variables.product.prodname_copilot_short %}** then **{% data variables.copilot.copilot_cloud_agent_short_cap_c %}**.
+1. On the "{% data variables.copilot.copilot_in_the_cloud_short %}" page, in the "Sandbox resources" section, click the **Sandbox size** dropdown menu, then click the size you want. {% data variables.product.github %} saves your choice automatically.
