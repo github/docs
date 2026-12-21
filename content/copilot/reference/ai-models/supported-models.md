@@ -39,12 +39,14 @@ This table lists the AI models available in {% data variables.product.prodname_c
 | Model name                                             | Provider  | Release status             |
 |--------------------------------------------------------|-----------|----------------------------|
 | {% for model in tables.copilot.model-release-status %} |
-| {{ model.name }}{% if model.name == 'GPT-5.4 nano' %}[^gpt54nano]{% endif %}{% if model.name == 'MAI Code 2' or model.name == 'MAI Code 2 Flash' %}[^mai-models]{% endif %}{% if model.name == 'Claude Fable 5.1' or model.name == 'Claude Fable 5.2' %}[^claude-fable-5]{% endif %}| {{ model.provider }} | {{ model.release_status }} |
+| {{ model.name }}{% if model.name == 'GPT-5.4 nano' %}[^gpt54nano]{% endif %}{% if model.name == 'MAI Code 2' or model.name == 'MAI Code 2 Flash' %}[^mai-models]{% endif %}{% if model.name == 'Claude Fable 5.1' or model.name == 'Claude Fable 5.2' %}[^claude-fable-5]{% endif %}{% if model.name == 'Claude Opus 5.6' %}[^claude-opus-56]{% endif %}| {{ model.provider }} | {{ model.release_status }} |
 | {% endfor %}                                           |
 
 {% endrowheaders %}
 
-[^claude-fable-5]: When {% data variables.copilot.claude_fable_51 %} or {% data variables.copilot.claude_fable_52 %} is used, Anthropic retains data, including prompts and outputs, by default to operate safety classifiers that detect harmful use. Customers can request to use {% data variables.copilot.claude_fable_51 %} or {% data variables.copilot.claude_fable_52 %} with zero data retention (ZDR) through the end of 2026 under a time-bound exemption while Anthropic rolls out Enterprise Frontier Safeguards (EFS). After that point, continued use of these models would require EFS, which will enable eligible customers to keep their data under their own control while also enabling automated safety monitoring. For an enterprise that has been approved and configured for this type of access, {% data variables.copilot.claude_fable_51 %} and {% data variables.copilot.claude_fable_52 %} requests will use the ZDR endpoint through the end of 2026 when the models are enabled. To learn whether your enterprise is eligible and request access, contact your {% data variables.product.github %} account team. Approval for access does not automatically enable {% data variables.copilot.claude_fable_51 %} or {% data variables.copilot.claude_fable_52 %}. An enterprise or organization administrator must still enable each model before users can access it. Other Claude models, except for {% data variables.copilot.claude_fable_51 %} and {% data variables.copilot.claude_fable_52 %}, continue to operate under ZDR. Customers who enable a Fable model with ZDR agree to use this model only for internal operations, including to develop and evaluate products for their own customers. They may not make the model endpoints or outputs available externally. To enable these models, see [AUTOTITLE](/copilot/how-tos/copilot-on-github/set-up-copilot/configure-access-to-ai-models).
+[^claude-fable-5]: When {% data variables.copilot.claude_fable_51 %} or {% data variables.copilot.claude_fable_52 %} is used, Anthropic retains data, including prompts and outputs, by default to operate safety classifiers that detect harmful use. Customers can request to use {% data variables.copilot.claude_fable_51 %} or {% data variables.copilot.claude_fable_52 %} with zero data retention (ZDR) through the end of 2026 under a time-bound exemption while Anthropic rolls out Enterprise Frontier Safeguards (EFS). After that point, continued use of these models would require EFS, which will enable eligible customers to keep their data under their own control while also enabling automated safety monitoring. For an enterprise that has been approved and configured for this type of access, {% data variables.copilot.claude_fable_51 %} and {% data variables.copilot.claude_fable_52 %} requests will use the ZDR endpoint through the end of 2026 when the models are enabled. To learn whether your enterprise is eligible and request access, contact your {% data variables.product.github %} account team. Approval for access does not automatically enable {% data variables.copilot.claude_fable_51 %} or {% data variables.copilot.claude_fable_52 %}. An enterprise or organization administrator must still enable each model before users can access it. Other Claude models, except for {% data variables.copilot.claude_fable_51 %}, {% data variables.copilot.claude_fable_52 %}, and {% data variables.copilot.claude_opus_56 %}, continue to operate under ZDR. Customers who enable a Fable model with ZDR agree to use this model only for internal operations, including to develop and evaluate products for their own customers. They may not make the model endpoints or outputs available externally. To enable these models, see [AUTOTITLE](/copilot/how-tos/copilot-on-github/set-up-copilot/configure-access-to-ai-models).
+
+[^claude-opus-56]: When {% data variables.copilot.claude_opus_56 %} is used, Anthropic retains data, including prompts and outputs, by default to operate safety classifiers that detect harmful use. Certain eligible {% data variables.copilot.copilot_business_short %} and {% data variables.copilot.copilot_enterprise_short %} customers may be approved for zero data retention (ZDR) access. To learn whether your organization qualifies, contact your {% data variables.product.github %} account team. {% data variables.contact.github_support %} cannot determine eligibility or enable access. Customers who use {% data variables.copilot.claude_opus_56 %} with ZDR agree to use it only for internal operations, including to develop and evaluate products for their own customers. They may not make the model endpoints or outputs available externally. To enable this model, see [AUTOTITLE](/copilot/how-tos/copilot-on-github/set-up-copilot/configure-access-to-ai-models).
 
 ## Supported AI models for {% data variables.copilot.copilot_auto_model_selection_short_cap_a %} and {% data variables.copilot.copilot_fusion_short %}
 
@@ -55,10 +57,12 @@ This table lists the supported AI models for {% data variables.copilot.copilot_a
 | Model | Provider |
 | --- | --- |
 | {% for model in tables.copilot.auto-model-selection %} |
-| {{ model.name }} | {{ model.provider }} |
+| {{ model.name }}{% if model.name == 'Claude Opus 5.6' %}[^claude-opus-56-fusion]{% endif %} | {{ model.provider }} |
 | {% endfor %} |
 
 {% endrowheaders %}
+
+[^claude-opus-56-fusion]: In {% data variables.copilot.copilot_fusion_short %}, {% data variables.copilot.claude_opus_56 %} is only available for {% data variables.copilot.copilot_business_short %} and {% data variables.copilot.copilot_enterprise_short %}, subject to your model policies.
 
 ## Models with extended capabilities
 
@@ -81,8 +85,10 @@ Choosing a larger context window or higher reasoning will impact {% data variabl
 | {% data variables.copilot.claude_sonnet_46 %} | {% octicon "check" aria-label="Supported" %} | {% octicon "check" aria-label="Supported" %} |
 | {% data variables.copilot.claude_opus_48 %} | {% octicon "check" aria-label="Supported" %} | {% octicon "check" aria-label="Supported" %} |
 | {% data variables.copilot.claude_opus_55 %} | {% octicon "check" aria-label="Supported" %} | {% octicon "check" aria-label="Supported" %} |
+| {% data variables.copilot.claude_opus_56 %} | {% octicon "check" aria-label="Supported" %} | {% octicon "check" aria-label="Supported" %} |
 | {% data variables.copilot.claude_sonnet_5 %} | {% octicon "check" aria-label="Supported" %} | {% octicon "check" aria-label="Supported" %} |
 | {% data variables.copilot.claude_sonnet_55 %} | {% octicon "check" aria-label="Supported" %} | {% octicon "check" aria-label="Supported" %} |
+| {% data variables.copilot.claude_sonnet_56 %} | {% octicon "check" aria-label="Supported" %} | {% octicon "check" aria-label="Supported" %} |
 | {% data variables.copilot.claude_haiku_55 %} | {% octicon "check" aria-label="Supported" %} | {% octicon "check" aria-label="Supported" %} |
 | {% data variables.copilot.claude_fable_51 %} | {% octicon "check" aria-label="Supported" %} | {% octicon "check" aria-label="Supported" %} |
 | {% data variables.copilot.claude_fable_52 %} | {% octicon "check" aria-label="Supported" %} | {% octicon "check" aria-label="Supported" %} |
@@ -144,8 +150,10 @@ Some {% data variables.product.prodname_copilot_short %} models require minimum 
 | {% data variables.copilot.gpt_62_sol %}          | TBD | TBD | TBD | TBD | TBD |
 | {% data variables.copilot.gpt_63_astra %}        | `v1.148` | `17.14.19` | TBD | TBD | TBD |
 | {% data variables.copilot.claude_opus_55 %}      | TBD | `17.14.6` | TBD | TBD | TBD |
+| {% data variables.copilot.claude_opus_56 %}      | TBD | TBD | TBD | TBD | TBD |
 | {% data variables.copilot.claude_sonnet_5 %}  | `v1.124` | `17.14.6` | TBD | TBD | TBD |
 | {% data variables.copilot.claude_sonnet_55 %} | TBD | `17.14.6` | TBD | TBD | TBD |
+| {% data variables.copilot.claude_sonnet_56 %} | TBD | TBD | TBD | TBD | TBD |
 | {% data variables.copilot.claude_haiku_55 %}  | TBD | TBD | TBD | TBD | TBD |
 | {% data variables.copilot.claude_fable_51 %}    | TBD | TBD                    | TBD | TBD | TBD |
 | {% data variables.copilot.claude_fable_52 %}    | TBD | TBD                    | TBD | TBD | TBD |

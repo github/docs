@@ -331,6 +331,15 @@
   output: $20.00
   cache_write: $5.00
 
+- model: Claude Opus 5.6
+  provider: anthropic
+  release_status: GA
+  category: Powerful
+  input: $4.00
+  cached_input: $0.20
+  output: $20.00
+  cache_write: $5.00
+
 - model: Claude Sonnet 5
   provider: anthropic
   release_status: GA
@@ -341,6 +350,15 @@
   cache_write: $2.50
 
 - model: Claude Sonnet 5.5
+  provider: anthropic
+  release_status: GA
+  category: Versatile
+  input: $2.00
+  cached_input: $0.10
+  output: $10.00
+  cache_write: $2.50
+
+- model: Claude Sonnet 5.6
   provider: anthropic
   release_status: GA
   category: Versatile
