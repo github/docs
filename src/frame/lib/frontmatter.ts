@@ -73,6 +73,7 @@ export const docsTeamMetricsEnum = [
   'enterprise-onboarding',
   'gitlab-migration',
   'secret-protection',
+  'repository-governance',
 ]
 
 export const schema: Schema = {
