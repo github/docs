@@ -66,7 +66,7 @@ $ git config --global core.autocrlf input
 
 ## Per-repository settings
 
-Optionally, you can configure a `.gitattributes` file to manage how Git reads line endings in a specific repository. When you commit this file to a repository, it overrides the `core.autocrlf` setting for all repository contributors. This ensures consistent behavior for all users, regardless of their Git settings and environment.
+Optionally, you can use a `.gitattributes` file to define line-ending behavior for specific files in your repository. Attributes take precedence over relevant Git configuration settings for matching paths. Files without applicable attributes may still be affected by each contributor's Git configuration.
 
 The `.gitattributes` file must be created in the root of the repository and committed like any other file.
 
@@ -104,7 +104,7 @@ You'll notice that files are matched—`*.c`, `*.sln`, `*.png`—, separated by 
 
 * `text eol=lf` Git will always convert line endings to `LF` on checkout. You should use this for files that must keep LF endings, even on Windows.
 
-* `binary` Git will understand that the files specified are not text, and it should not try to change them. The `binary` setting is also an alias for `-text -diff`.
+* `binary` is a built-in attribute macro equivalent to `-text -diff -merge`. It disables text conversion and uses binary handling for diffs and merges.
 
 ## Refreshing a repository after changing line endings
 
