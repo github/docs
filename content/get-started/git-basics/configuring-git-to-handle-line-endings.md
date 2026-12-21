@@ -66,7 +66,7 @@ $ git config --global core.autocrlf input
 
 ## Per-repository settings
 
-Optionally, you can use a `.gitattributes` file to define line-ending behavior for specific files in your repository. Attributes take precedence over relevant Git configuration settings for matching paths. Files without applicable attributes may still be affected by each contributor's Git configuration.
+Optionally, you can use a `.gitattributes` file to define line-ending behavior for specific files in your repository. For matching paths, attributes take precedence over the corresponding Git configuration settings when they are specified. Git configuration can still affect behavior that is not specified by an attribute, such as checkout line endings when `eol` is unspecified.
 
 The `.gitattributes` file must be created in the root of the repository and committed like any other file.
 
