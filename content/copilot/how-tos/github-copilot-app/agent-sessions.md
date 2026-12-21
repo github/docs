@@ -150,6 +150,26 @@ Because the {% data variables.copilot.github_copilot_app %} is built on {% data 
 
 For example, you can use `/chronicle standup` to summarize recent work. For more information, see [AUTOTITLE](/copilot/how-tos/copilot-cli/use-copilot-cli/chronicle).
 
+## Creating interactive charts
+
+When a reply includes data that's easier to understand visually, such as a trend, a comparison, or a ranking, {% data variables.product.prodname_copilot_short %} can draw an interactive chart directly in the conversation. Charts work in both sessions and chats. {% data variables.product.prodname_copilot_short %} only charts data it has, such as files in your repository or results from commands it runs.
+
+To get a chart, ask for one and say what to measure, how to group it, and over what time range. For example:
+
+```copilot copy
+Chart the number of pull requests merged in this repository each week over the last three months.
+```
+
+You can [open this prompt in the {% data variables.copilot.github_copilot_app %}](https://github.com/copilot/app/launch?open=ghapp%3A%2F%2Fsession%2Fnew%3Fprompt%3DChart%2520the%2520number%2520of%2520pull%2520requests%2520merged%2520in%2520this%2520repository%2520each%2520week%2520over%2520the%2520last%2520three%2520months.). Click **Allow**, then below the prompt box, click **Chat**, select a repository, and send the prompt.
+
+After the chart appears, you can:
+
+* **Change the chart type.** Click the chart type menu above the chart and choose another type, such as bar, line, area, pie, or table. Less common types are under **More types**. The menu only offers types that suit the data, and it marks the type {% data variables.product.prodname_copilot_short %} chose as **Original**.
+* **Copy or download the chart.** Use the copy and download buttons to copy the chart as a PNG or save it as a PNG file. You can also right-click the chart and choose **Copy chart** or **Download chart**.
+* **Open the chart in the side panel.** Click the open in side panel button to see a larger view.
+
+The app saves each chart to the session's files, so you can find it later in **Library**.
+
 ## Using voice dictation
 
 You can use voice dictation to speak prompts in a session instead of typing them.
