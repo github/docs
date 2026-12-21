@@ -40,6 +40,13 @@
   business: true
   enterprise: true
 
+- name: Claude Opus 5.6
+  pro: false
+  pro_plus: true
+  max: true
+  business: true
+  enterprise: true
+
 - name: Claude Fable 5.1
   pro: false
   pro_plus: true
@@ -69,6 +76,13 @@
   enterprise: true
 
 - name: Claude Sonnet 5.5
+  pro: true
+  pro_plus: true
+  max: true
+  business: true
+  enterprise: true
+
+- name: Claude Sonnet 5.6
   pro: true
   pro_plus: true
   max: true

@@ -1,5 +1,7 @@
 * {% data variables.copilot.claude_opus_55 %}
+* {% data variables.copilot.claude_opus_56 %}
 * {% data variables.copilot.claude_sonnet_55 %}
+* {% data variables.copilot.claude_sonnet_56 %}
 * {% data variables.copilot.claude_haiku_55 %}
 * {% data variables.copilot.gemini_4_carbon %}
 * {% data variables.copilot.gemini_4_hydrogen %}
