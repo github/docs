@@ -34,8 +34,8 @@ You can avoid hitting the limit by breaking your push into smaller parts, each o
 
     This command reveals every 1000th commit. You can increase or decrease the number to adjust the step size.
 
-> [!WARNING]
-> The `+` prefix in the following push command forces the remote branch to be updated. Verify the destination branch before proceeding, as this can overwrite its history.
+   > [!WARNING]
+   > The `+` prefix in the following push command forces the remote branch to be updated. Verify the destination branch before proceeding, as this can overwrite its history.
 
 1. Push each of these commits one at a time to your {% data variables.product.prodname_dotcom %} hosted repository.
 
