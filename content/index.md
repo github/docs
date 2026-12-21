@@ -150,7 +150,6 @@ childGroups:
     octicon: OrganizationIcon
     children:
       - organizations
-      - code-security/how-tos/secure-at-scale
       - admin/enterprise-onboarding
       - admin
   - name: Developers
@@ -195,6 +194,6 @@ externalProducts:
   gh-wa:
     id: gh-wa
     name: GitHub Well-Architected
-    href: https://wellarchitected.github.com/
+    href: https://learn.github.com/well-architected/
     external: true
 ---
