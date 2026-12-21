@@ -288,9 +288,9 @@
     "generalAvailabilityDate": "2026-12-15"
   },
   "3.24": {
-    "releaseDate": "2027-02-23",
+    "releaseDate": "2027-02-25",
     "deprecationDate": "2028-03-16",
-    "releaseCandidateDate": "2027-02-23",
+    "releaseCandidateDate": "2027-02-25",
     "generalAvailabilityDate": "2027-03-16"
   },
   "3.25": {

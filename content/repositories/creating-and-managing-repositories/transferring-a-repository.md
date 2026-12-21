@@ -46,7 +46,12 @@ Prerequisites for repository transfers:
 
 {% ifversion fpt or ghec %}If you transfer a private repository to a {% data variables.product.prodname_free_user %} user or organization account, the repository will lose access to features like protected branches and {% data variables.product.prodname_pages %}. {% data reusables.gated-features.more-info %}
 
-If the transferred repository contains an action listed on {% data variables.product.prodname_marketplace %}, or had more than 100 clones or more than 100 uses of {% data variables.product.prodname_actions %} in the week prior to the transfer, {% data variables.product.prodname_dotcom %} permanently retires the owner name and repository name combination (`OWNER/REPOSITORY-NAME`) when you transfer the repository. If you try to create a repository using a retired owner name and repository name combination, you will see the error: "The repository `REPOSITORY_NAME` has been retired and cannot be reused."{% endif %}
+When you transfer a repository, {% data variables.product.prodname_dotcom %} may permanently retire the owner name and repository name combination (`OWNER/REPOSITORY-NAME`):
+
+* A public repository is retired if it contains, or has ever contained, an action listed on {% data variables.product.prodname_marketplace %}, or if it had 100 or more clones or 100 or more uses of {% data variables.product.prodname_actions %} in the week prior to the transfer. A use is counted each time {% data variables.product.prodname_actions %} resolves a reference to the repository as an action.
+* A private or internal repository is retired only if it contains, or has ever contained, an action listed on {% data variables.product.prodname_marketplace %}.
+
+If you try to create a repository using a retired owner name and repository name combination, you will see the error: "The repository `REPOSITORY_NAME` has been retired and cannot be reused."{% endif %}
 
 ### What's transferred with a repository?
 
