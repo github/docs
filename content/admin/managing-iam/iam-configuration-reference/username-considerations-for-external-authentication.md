@@ -167,6 +167,14 @@ When you change the attribute mapping, usernames of existing {% data variables.e
 > [!NOTE]
 > {% data variables.contact.github_support %} cannot provide assistance with customizing attribute mappings or configuring custom expressions. You can contact your IdP with any questions.
 
+### Resolving a reserved username on {% data variables.enterprise.data_residency_site %}
+
+On {% data variables.enterprise.data_residency_site %}, {% data variables.product.github %} checks whether the normalized username is reserved without including your enterprise's hidden shortcode. If the username is reserved, the SCIM request to provision the user fails with a `400` response and the error `Unable to create the user because username 'USERNAME' is unavailable`.
+
+To resolve the error for a reserved username, change the `userName` value your IdP sends for that user so it normalizes to a different username, then retry provisioning.
+
+For examples of reserved names, see [AUTOTITLE](/account-and-profile/reference/reserved-usernames-and-organization-names).
+
 ### Resolving username problems with Entra ID
 
 To resolve username problems in Entra ID, either modify the User Principal Name value for the conflicting user or modify the attribute mapping for the `userName` attribute. If you modify the attribute mapping, you can choose an existing attribute or use an expression to ensure that all provisioned users have a unique normalized alias.
