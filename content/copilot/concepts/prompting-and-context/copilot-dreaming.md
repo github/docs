@@ -48,9 +48,9 @@ Each capability requires these settings:
 
 | Capability | {% data variables.copilot.copilot_memory_short %} setting | {% data variables.copilot.copilot_dreaming_short %} setting | Session syncing | Other required settings |
 | --- | --- | --- | --- | --- |
-| Repository customization | Repository-level {% data variables.copilot.copilot_memory_short %} is enabled | Enabled through organization policy or the personally owned repository's settings | Required | GPT-6.1 Sol allowed by policy |
+| Repository customization | Repository-level {% data variables.copilot.copilot_memory_short %} is enabled | Enabled in the organization policy, with **Repository access** that includes the repository, or in the personally owned repository's settings | Required | GPT-6.1 Sol allowed by policy |
 | Personal memory curation | Personal {% data variables.copilot.copilot_memory_short %} is enabled | Personal {% data variables.copilot.copilot_dreaming_short %} permitted by managed policies, where applicable, and enabled for the user | Required | GPT-6.1 Sol allowed by policy |
-| Code review customization | Repository-level {% data variables.copilot.copilot_memory_short %} is enabled | Enabled through organization policy or the personally owned repository's settings | Not required | {% data variables.copilot.copilot_code-review_short %} and its preview features enabled. GPT-6.1 Sol allowed by policy |
+| Code review customization | Repository-level {% data variables.copilot.copilot_memory_short %} is enabled | Enabled in the organization policy, with **Repository access** that includes the repository, or in the personally owned repository's settings | Not required | {% data variables.copilot.copilot_code-review_short %} and its preview features enabled. GPT-6.1 Sol allowed by policy |
 
 Code review customization does not currently support self-hosted runners.
 
@@ -72,7 +72,7 @@ If you previously disabled syncing of your own {% data variables.copilot.copilot
 
 {% data variables.copilot.copilot_dreaming %} model usage is billed in {% data variables.product.prodname_ai_credits_short %} as part of your existing {% data variables.product.prodname_copilot_short %} usage, not as a separate item for {% data variables.copilot.copilot_dreaming %}. Cost depends on processing and the number of enabled users and repositories, including inactive repositories. For more information about billing for {% data variables.product.prodname_copilot %}, see [AUTOTITLE](/copilot/concepts/billing-and-usage/organizations-and-enterprises/billing) and [AUTOTITLE](/copilot/concepts/billing-and-usage/individuals/billing).
 
-Every {% data variables.copilot.copilot_dreaming %} run uses {% data variables.product.prodname_ai_credits_short %}. This includes runs that make no changes or process inactive repositories. You should review repository coverage and billing controls before enabling {% data variables.copilot.copilot_dreaming %}.
+Every {% data variables.copilot.copilot_dreaming %} run uses {% data variables.product.prodname_ai_credits_short %}. This includes runs that make no changes or process inactive repositories. Review billing controls and repository coverage before enabling {% data variables.copilot.copilot_dreaming %}. Without a saved **Repository access** choice, coverage starts with all eligible repositories. When enterprise policy allows, use **Selected repositories** to limit coverage without changing where repository memories are enabled. See [AUTOTITLE](/copilot/how-tos/use-copilot-agents/copilot-memory/manage-as-administrator#enabling-copilot-dreaming-for-an-organization).
 
 Administrators can monitor {% data variables.product.prodname_ai_credits_short %} usage for their enterprise or organization. Total usage includes other features, and app attribution requires a detailed usage report rather than the **AI usage** view. See [AUTOTITLE](/billing/how-tos/products/view-productlicense-use#analyzing-ai-credits-usage).
 
@@ -87,6 +87,8 @@ Before increasing the number of organizations in an enterprise for which {% data
 Instructions and skills proposed in pull requests are visible to people with access to the repository. {% data variables.copilot.copilot_dreaming %} does not change who can access or manage personal memories. See [AUTOTITLE](/copilot/concepts/prompting-and-context/copilot-memory#user-level-preferences).
 
 To stop future runs, disable {% data variables.copilot.copilot_dreaming %} in the relevant enterprise, organization, personal, or repository settings. At enterprise level, select **Disabled everywhere**. Turning off personal {% data variables.copilot.copilot_dreaming_short %} does not stop runs for organization-owned repositories. A run already in progress may continue.
+
+To stop future runs for specific organization-owned repositories without disabling their repository memories, exclude them from **Repository access**. To stop all repository runs without turning off personal {% data variables.copilot.copilot_dreaming_short %}, choose **No repositories**. Existing dreams for excluded repositories retire after a grace period.
 
 Turning off {% data variables.copilot.copilot_dreaming %} does not undo its changes, delete information it has created, close its pull requests, or restore deleted memories. You can manage existing changes separately:
 
