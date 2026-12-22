@@ -148,7 +148,6 @@ childGroups:
     octicon: OrganizationIcon
     children:
       - organizations
-      - code-security/how-tos/secure-at-scale
       - admin/enterprise-onboarding
       - admin
   - name: Developers
