@@ -136,13 +136,15 @@ issues = octokit.issues("github/docs", per_page: 2)
 
 ### Making paginated requests
 
-By default, `octokit.issues` returns one page of results. To collect results in a single array, enable `auto_paginate`. Octokit.rb follows the links to subsequent pages until it reaches the last page or runs out of requests in the current rate limit window.
+By default, `octokit.issues` returns one page of results. To collect results from multiple pages in a single array, enable `auto_paginate`.
 
 ```ruby copy
 octokit.auto_paginate = true
 issues = octokit.issues("github/docs", per_page: 100)
 octokit.auto_paginate = false
 ```
+
+Octokit.rb follows each `next` link while you have requests remaining. If a successful response reports that you have no requests left, Octokit.rb returns the results collected so far, even if more pages are available. If the API rejects a request for the next page because you exceeded a rate limit, Octokit.rb raises an error. See [Handling rate limit errors](#handling-rate-limit-errors).
 
 To stop early, use `get` to fetch the first page, then follow the `next` link on each response. This example stops when it finds an issue with "test" in the title or runs out of pages.
 
