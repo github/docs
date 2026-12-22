@@ -258,7 +258,7 @@
     "@axe-core/playwright": "^4.11.1",
     "@eslint/js": "^9.39.3",
     "@github/markdownlint-github": "^0.6.3",
-    "@graphql-inspector/core": "^8.0.0",
+    "@graphql-inspector/core": "^9.1.0",
     "@graphql-tools/load": "^9.0.4",
     "@octokit/graphql": "9.0.1",
     "@octokit/plugin-retry": "8.0.1",
