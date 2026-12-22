@@ -95,6 +95,11 @@
   excels_at: Efficient multistep tasks, error recovery, and collaboration
   further_reading: '[Claude Opus 5.5 model card](https://www-cdn.anthropic.com/fc1b44717c85dc068bc6ba5024219938094694bd/Claude%20Opus%205.5%20System%20Card.pdf)'
 
+- name: Claude Opus 5.6
+  task_area: Agentic coding, long-running tasks, and complex knowledge work
+  excels_at: Terminal and multistep coding tasks in fewer steps than Claude Opus 5.5
+  further_reading: 'Coming soon'
+
 - name: Claude Sonnet 4.6
   task_area: General-purpose coding and agent tasks
   excels_at: Complex problem-solving challenges, sophisticated reasoning
@@ -109,6 +114,11 @@
   task_area: General-purpose coding and agent tasks
   excels_at: Efficient task completion with fewer steps, tokens, and tool calls
   further_reading: '[Claude Sonnet 5.5 model card](https://www-cdn.anthropic.com/870c8f525702625d2c62fc6dd04c857e3250bec1/Claude%20Sonnet%205.5%20System%20Card.pdf)'
+
+- name: Claude Sonnet 5.6
+  task_area: Everyday coding, agentic work, and knowledge work
+  excels_at: Terminal and multistep coding tasks in fewer steps than Claude Sonnet 5.5
+  further_reading: 'Coming soon'
 
 # Google
 - name: Gemini 4 Carbon

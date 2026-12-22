@@ -53,10 +53,16 @@
 - name: Claude Opus 5.5
   provider: Anthropic
 
+- name: Claude Opus 5.6
+  provider: Anthropic
+
 - name: Claude Sonnet 5
   provider: Anthropic
 
 - name: Claude Sonnet 5.5
+  provider: Anthropic
+
+- name: Claude Sonnet 5.6
   provider: Anthropic
 
 # Microsoft
