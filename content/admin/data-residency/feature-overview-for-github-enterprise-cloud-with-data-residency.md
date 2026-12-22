@@ -78,6 +78,8 @@ The following examples are not exhaustive.
 
 {% data variables.enterprise.data_residency_site %} reserves certain usernames and organization names for internal use. If you try to create a user or organization with one of these names, you'll get an error stating the name is unavailable.
 
+For examples and what to do if a name is unavailable, see [AUTOTITLE](/account-and-profile/reference/reserved-usernames-and-organization-names).
+
 ### {% data variables.product.prodname_actions %} workflows from {% data variables.product.prodname_marketplace %}
 
 {% data variables.product.prodname_actions %} workflows from the {% data variables.product.prodname_marketplace %} may not work as users expect.
