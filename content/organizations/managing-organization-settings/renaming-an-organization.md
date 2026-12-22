@@ -45,6 +45,8 @@ After changing your organization's name:
 1. Read the warning messages, then, if you want to go ahead, click **I understand, let's rename my organization**.
 1. Type a new name for your organization, then click **Change organization's name**.
 
+   If the organization name you want is unavailable, see [AUTOTITLE](/account-and-profile/reference/reserved-usernames-and-organization-names).
+
 ## Further reading
 
 * [AUTOTITLE](/pull-requests/how-tos/commit-changes/troubleshooting-commits#commits-are-linked-to-the-wrong-user)
