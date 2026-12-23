@@ -20,7 +20,7 @@ children:
   - /add-users
   - /inviting-people-to-manage-your-enterprise
   - /managing-invitations-to-organizations-within-your-enterprise
-  - /content/account-and-profile/reference/reserved-usernames-and-organization-names
+  - /about-reserved-usernames-for-github-enterprise-server
   - /promoting-or-demoting-a-site-administrator
   - /managing-support-entitlements-for-your-enterprise
   - /viewing-people-in-your-enterprise

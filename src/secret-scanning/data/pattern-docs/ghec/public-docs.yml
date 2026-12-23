@@ -3168,7 +3168,7 @@
   supportedSecret: LogicMonitor SCIM Token
   secretType: logicmonitor_scim_token
   isPublic: true
-  isPrivateWithGhas: true
+  isPrivateWithGhas: false
   hasPushProtection: false
   hasValidityCheck: false
   hasExtendedMetadata: false
