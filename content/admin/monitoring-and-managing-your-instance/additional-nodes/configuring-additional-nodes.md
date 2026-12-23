@@ -60,6 +60,8 @@ ghe-cluster-balance rebalance --yes
 
 The `ghe-config-apply` command is a requirement to add stateless nodes.
 
+To add multiple nodes, add them one at a time. After `ghe-add-node` completes on each node, run the commands above on the primary before starting `ghe-add-node` on the next node.
+
 We recommend a maintenance window to add stateless nodes.
 
 ## Removing an additional node
@@ -95,6 +97,10 @@ Before removing an additional node, install the same latest patch for your featu
     ```
 
     If no non-primary node remains, do not run the cluster-only commands. Confirm that the removal output contains `Cluster artifacts removed; now standalone.`, then confirm that the primary serves user traffic and processes web and job workloads.
+
+1. Shut down the removed node unless you're adding it to the promoted replica as part of a failover. See [Failover and disaster recovery behavior](#failover-and-disaster-recovery-behavior).
+
+    If you no longer need the removed node, you can delete its VM.
 
 If an additional node is offline, unreachable, or on a different version, or if `ghe-remove-node` or a verification check fails, contact {% data variables.contact.github_support %}. Do not edit `cluster.conf` manually.
 
