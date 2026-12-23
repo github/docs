@@ -42,10 +42,10 @@ To ensure optimal performance and manageability, we recommend staying within the
 
 To avoid throttling and performance issues, we recommend staying within the following operational limits.
 
-* **Push size**: This limit is enforced at 2GB.
+* **Push size**: This limit is enforced at 2 GB.
 * **Single object size**:
 
-  The recommended maximum limit is 1MB. {% ifversion ghes %}By default, this is enforced at 100 MB, but enterprise owners can change or remove this limit. See [AUTOTITLE](/admin/enforcing-policies/enforcing-policies-for-your-enterprise/enforcing-repository-management-policies-in-your-enterprise#enforcing-a-policy-for-git-push-limits).{% else %}This is enforced at 100 MB.{% endif %} To track large files in a Git repository, we recommend using {% data variables.large_files.product_name_short %}. See [AUTOTITLE](/repositories/working-with-files/managing-large-files/about-git-large-file-storage).
+  The recommended maximum limit is 1 MB. {% ifversion ghes %}By default, this is enforced at 100 MB, but enterprise owners can change or remove this limit. See [AUTOTITLE](/admin/enforcing-policies/enforcing-policies-for-your-enterprise/enforcing-repository-management-policies-in-your-enterprise#enforcing-a-policy-for-git-push-limits).{% else %}This is enforced at 100 MB.{% endif %} To track large files in a Git repository, we recommend using {% data variables.large_files.product_name_short %}. See [AUTOTITLE](/repositories/working-with-files/managing-large-files/about-git-large-file-storage).
 
 * **Git read operations (e.g. fetches, clones)**:
 

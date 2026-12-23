@@ -5,5 +5,6 @@ versions:
   ghes: '*'
 children:
   - /git-operations-delayed-by-git-rate-limiting
+  - /memory-too-low-for-the-number-of-cpus
 shortTitle: Performance and capacity
 ---

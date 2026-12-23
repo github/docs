@@ -29,7 +29,7 @@ Some features of GitHub Enterprise include:
 * Advanced auditing
 * GitHub Connect
 * 50,000 CI/CD minutes/month
-* 50GB of Packages storage
+* 50 GB of Packages storage
 
 ## How to apply for a GitHub Enterprise Cloud plan for nonprofits
 

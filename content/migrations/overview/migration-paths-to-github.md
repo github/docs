@@ -201,7 +201,7 @@ Follow a link below to review the scope and tooling for your migration to {% dat
 * **Tooling:** {% data variables.product.prodname_importer_proper_name %}
 * **More information:** [AUTOTITLE](/migrations/using-github-enterprise-importer/migrating-between-github-products/migrating-repositories-between-two-data-resident-enterprises)
 * **Caveats:**
-  * Repository archives must be less than 5GB.
+  * Repository archives must be less than 5 GB.
 
 ### Azure DevOps Services (Azure DevOps Cloud) to {% data variables.enterprise.data_residency_site %}
 

@@ -95,7 +95,7 @@ First, you must set up blob storage with a supported provider. Then, if you're u
 > [!NOTE]
 > You only need to configure blob storage if you use {% data variables.product.prodname_ghe_server %} versions 3.8 or higher. If you use {% data variables.product.prodname_ghe_server %} versions 3.7 or lower, skip to [Step 4: Set up a migration source in {% data variables.product.prodname_ghe_cloud %}](#step-4-set-up-a-migration-source-in-github-enterprise-cloud).
 >
-> Blob storage is required to migrate repositories with large Git source or metadata. If you use {% data variables.product.prodname_ghe_server %} versions 3.7 or lower, you will not be able to perform migrations where your Git source or metadata exports exceed 2GB. To perform these migrations, update to {% data variables.product.prodname_ghe_server %} versions 3.8 or higher.
+> Blob storage is required to migrate repositories with large Git source or metadata. If you use {% data variables.product.prodname_ghe_server %} versions 3.7 or lower, you will not be able to perform migrations where your Git source or metadata exports exceed 2 GB. To perform these migrations, update to {% data variables.product.prodname_ghe_server %} versions 3.8 or higher.
 
 #### Setting up an AWS S3 storage bucket
 
@@ -261,7 +261,7 @@ You may need to allowlist {% data variables.product.company_short %}'s IP ranges
 If you're using {% data variables.product.prodname_ghos %}, you will upload your archive to {% data variables.product.prodname_ghos %} using the following process:
 
 1. Create a multipart upload by submitting a POST request
-1. Upload archive in multiple parts up to 100MB in size as PATCH requests
+1. Upload archive in multiple parts up to 100 MB in size as PATCH requests
 1. Submit a PUT request to complete the upload
 
 #### 1. Create the multipart upload
@@ -457,7 +457,7 @@ If you set up blob storage with a **cloud provider** (as opposed to local storag
 > [!NOTE]
 > You only need to configure your blob storage credentials in the {% data variables.product.prodname_cli %} if you use {% data variables.product.prodname_ghe_server %} 3.7 or lower. If you use 3.8 or higher, configure blob storage in the {% data variables.enterprise.management_console %} instead.
 >
-> If you configure your blob storage credentials in the {% data variables.product.prodname_cli %}, you will not be able to perform migrations where your Git source or metadata exports exceed 2GB. To perform these migrations, upgrade to {% data variables.product.prodname_ghe_server %} 3.8 or higher.
+> If you configure your blob storage credentials in the {% data variables.product.prodname_cli %}, you will not be able to perform migrations where your Git source or metadata exports exceed 2 GB. To perform these migrations, upgrade to {% data variables.product.prodname_ghe_server %} 3.8 or higher.
 
 #### Configuring AWS S3 credentials in the {% data variables.product.prodname_cli %}
 
