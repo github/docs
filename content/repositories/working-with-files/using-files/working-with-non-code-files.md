@@ -135,7 +135,7 @@ Occasionally, you may discover that your CSV or TSV file isn't rendering. In tho
 Common errors include:
 
 * Mismatched column counts. You must have the same number of separators in each row, even if the cell is blank
-* Exceeding the file size. Our rendering only works for files up to 512KB. Anything bigger than that slows down the browser.
+* Exceeding the file size. Our rendering only works for files up to 512 KB. Anything bigger than that slows down the browser.
 * Using unsupported delimiters, such as semicolons instead of commas.
 
 ## Rendering PDF documents

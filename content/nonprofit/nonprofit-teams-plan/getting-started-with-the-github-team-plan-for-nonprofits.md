@@ -24,7 +24,7 @@ Some features of GitHub Team include:
 * Pages and Wikis
 * Environment deployment branches and secrets
 * 3,000 CI/CD minutes/month
-* 2GB of Packages storage
+* 2 GB of Packages storage
 * Web-based support
 
 ## How to claim a free GitHub Team plan
