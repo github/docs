@@ -78,15 +78,14 @@ Allowing {% data variables.copilot.copilot_dreaming %} through an enterprise or 
 {% data reusables.enterprise-accounts.access-enterprise %}
 {% data reusables.enterprise-accounts.ai-controls-tab %}
 {% data reusables.enterprise-accounts.copilot-features-and-clients %}
-1. Find the "{% data variables.copilot.copilot_memory_short %}" section.
-1. Make sure the policy for {% data variables.copilot.copilot_memory %} is set to either **Let organizations decide** or **Enabled everywhere**. Enabling {% data variables.copilot.copilot_memory %} does not, by itself, enable {% data variables.copilot.copilot_dreaming %}.
-1. Set the policy for {% data variables.copilot.copilot_dreaming %}:
+1. Find the "{% data variables.copilot.copilot_dreaming_short %}" section after "{% data variables.copilot.copilot_memory_short %}".
+1. Select a policy for {% data variables.copilot.copilot_dreaming %}:
 
    | Policy | Effect |
    | --- | --- |
-   | **Let organizations decide** | Initially {% data variables.copilot.copilot_dreaming %} is disabled for all organizations, but organization owners can enable, and then disable, {% data variables.copilot.copilot_dreaming_short %}. |
-   | **Enabled everywhere** | Within the {% data variables.copilot.copilot_memory %} scope, organizations inherit an enabled policy and cannot disable it at the organization level. |
-   | **Disabled everywhere** | Organizations cannot enable {% data variables.copilot.copilot_dreaming %}. |
+   | **Let organizations decide** | Organization owners can enable or disable {% data variables.copilot.copilot_dreaming_short %} and choose which repositories it can run on. It is off by default for organizations with no prior policy. |
+   | **Enabled everywhere** | Organization policies show **Enabled** and repository access shows **All repositories**. Both settings are locked and the repository picker is hidden. Runs still require repository memories to be enabled for each repository. |
+   | **Disabled everywhere** | The policy and repository access controls are disabled at the organization level. Saved repository selections are kept. |
 
    For a pilot, select **Let organizations decide**, then configure only the intended organizations.
 
@@ -94,16 +93,27 @@ Allowing {% data variables.copilot.copilot_dreaming %} through an enterprise or 
 
 ### Enabling {% data variables.copilot.copilot_dreaming %} for an organization
 
-If your organization belongs to an enterprise, the enterprise must select **Let organizations decide** before an organization owner can change its {% data variables.copilot.copilot_dreaming %} policy. A locked setting indicates that the enterprise controls the policy.
+If your organization belongs to an enterprise, the enterprise must select **Let organizations decide** before an organization owner can change the {% data variables.copilot.copilot_dreaming %} policy or its repository access. If both **User memories** and **Repository memories** are disabled for the organization, you can't enable {% data variables.copilot.copilot_dreaming_short %}.
+
+Repository access is separate from **Repository memories**. {% data variables.copilot.copilot_dreaming_short %} can run only on repositories where repository memories are enabled. You don't need to narrow **Repository memories** to pilot {% data variables.copilot.copilot_dreaming_short %}.
 
 {% data reusables.profile.access_org %}
 {% data reusables.profile.org_settings %}
 1. {% data reusables.user-settings.code-planning-automation %} click **{% octicon "copilot" aria-hidden="true" aria-label="copilot" %} {% data variables.product.prodname_copilot_short %}**, then click **Policies**.
-1. Find the "{% data variables.copilot.copilot_memory_short %}" section.
-1. Review the **Repository memories** setting before enabling {% data variables.copilot.copilot_dreaming %}. When you enable {% data variables.copilot.copilot_dreaming %}, it will be enabled for all of the repositories covered by that setting.
+1. Find the "{% data variables.copilot.copilot_dreaming_short %}" section after "{% data variables.copilot.copilot_memory_short %}".
 1. In the **{% data variables.copilot.copilot_dreaming_short %}** dropdown, select **Enabled**.
 
-   The **Enabled** option only applies to repositories in the {% data variables.copilot.copilot_memory %} repository selection. Removing a repository from this selection disables both {% data variables.copilot.copilot_memory %} and {% data variables.copilot.copilot_dreaming %} for that repository.
+   If you haven't saved a repository access setting, enabling {% data variables.copilot.copilot_dreaming_short %} starts coverage for all eligible repositories. To limit a pilot, choose **Selected repositories** immediately after enabling the policy.
+
+1. In the **Repository access** dropdown, select an option:
+
+   * **All repositories**: Allow runs on all eligible repositories. This is the default when you haven't saved a choice. It doesn't copy your **Repository memories** selection.
+   * **Selected repositories**: Allow runs only on the eligible repositories you select. Use the repository picker to choose repositories and save your selection. New repositories aren't added automatically.
+   * **No repositories**: Prevent repository runs, including for new repositories. Personal {% data variables.copilot.copilot_dreaming_short %} remains available to eligible users who enable it.
+
+If the picker tells you to turn on **Repository memories** for a repository, enable repository memories for it first. If a previously selected repository loses eligibility, it can remain selected but won't get new runs while it's ineligible.
+
+When you disable {% data variables.copilot.copilot_dreaming_short %}, the repository access controls remain visible but disabled. Your saved selection applies again if you re-enable the policy.
 
 ## Viewing {% data variables.copilot.copilot_dreaming %} results in the {% data variables.copilot.github_copilot_app_short %}
 

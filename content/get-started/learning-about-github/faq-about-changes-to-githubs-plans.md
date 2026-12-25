@@ -19,7 +19,7 @@ GitHub announced the following plans and pricing changes:
 * All organizations previously using Team for Open Source now have GitHub Free
 * GitHub Free for individual developers now includes unlimited collaborators
 * Organizations and individuals using GitHub Free will receive GitHub Community Support
-* GitHub Pro will now include 2GB of Packages storage and 10GB of data transfer
+* GitHub Pro will now include 2 GB of Packages storage and 10 GB of data transfer
 * GitHub Pro now has a reduced monthly price of $4
 * GitHub Team now has a reduced monthly price of $4 per user
 * GitHub Team no longer has a required five-seat minimum

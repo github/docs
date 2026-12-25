@@ -5,5 +5,6 @@ versions:
   ghes: '*'
 children:
   - /git-replication-out-of-sync-because-of-a-retired-node
+  - /alambic-replication-behind-because-of-an-incorrect-replica-count
 shortTitle: High availability
 ---
