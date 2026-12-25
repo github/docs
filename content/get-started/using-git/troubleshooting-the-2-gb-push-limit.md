@@ -46,8 +46,9 @@ You can avoid hitting the limit by breaking your push into smaller parts, each o
    If you see the message `remote: fatal: pack exceeds maximum allowed size`, reduce the step size in step 2 and try again.
 
 1. Go through the same process for every commit you identified in the history from step 2.
-> [!WARNING]
-> A mirror push force-updates remote refs and deletes remote refs that do not exist locally. Verify the destination repository and use this command only when you intend to mirror it.
+
+   > [!WARNING]
+   > A mirror push force-updates remote refs and deletes remote refs that do not exist locally. Verify the destination repository and use this command only when you intend to mirror it.
 
 1. If this is the first time this repository is being pushed to {% data variables.product.prodname_dotcom %}, perform a final mirror push to ensure any remaining refs are pushed up.
 
