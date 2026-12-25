@@ -34,6 +34,9 @@ You can avoid hitting the limit by breaking your push into smaller parts, each o
 
     This command reveals every 1000th commit. You can increase or decrease the number to adjust the step size.
 
+   > [!WARNING]
+   > The `+` prefix in the following push command forces the remote branch to be updated. Verify the destination branch before proceeding, as this can overwrite its history.
+
 1. Push each of these commits one at a time to your {% data variables.product.prodname_dotcom %} hosted repository.
 
    ```shell
@@ -43,6 +46,10 @@ You can avoid hitting the limit by breaking your push into smaller parts, each o
    If you see the message `remote: fatal: pack exceeds maximum allowed size`, reduce the step size in step 2 and try again.
 
 1. Go through the same process for every commit you identified in the history from step 2.
+
+   > [!WARNING]
+   > A mirror push force-updates remote refs and deletes remote refs that do not exist locally. Verify the destination repository and use this command only when you intend to mirror it.
+
 1. If this is the first time this repository is being pushed to {% data variables.product.prodname_dotcom %}, perform a final mirror push to ensure any remaining refs are pushed up.
 
    ```shell
