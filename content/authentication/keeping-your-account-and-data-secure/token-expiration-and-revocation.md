@@ -66,6 +66,10 @@ If you find any of these tokens leaked on {% data variables.product.github %} or
 
 When a valid token is submitted to {% data variables.product.github %}'s credential revocation API, the token will be automatically revoked. This API allows a third party to revoke a token they do not own and helps protect the data associated with this token from unauthorized access, limiting the impact of exposed tokens.
 
+For {% data variables.product.prodname_oauth_app %} tokens with the `gho_` prefix, revocation affects more than the submitted token. Submitting one token to the credential revocation API revokes the entire authorization of the {% data variables.product.prodname_oauth_app %} for that user, which revokes all other tokens issued for that authorization.
+
+{% data reusables.apps.deletes_ssh_keys %}
+
 To encourage reports and ensure that exposed tokens can be quickly and easily revoked, we do not require authentication for the revocation requests submitted through the API. As a result, {% data variables.product.github %} is unable to provide further information about the source of the reported token.
 
 {% endif %}
