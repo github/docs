@@ -18,16 +18,18 @@ If a REST API endpoint requires you to authenticate as an app, the documentation
 
 ## Using a JSON Web Token (JWT) to authenticate as a {% data variables.product.prodname_github_app %}
 
-1. Generate a JSON Web Token (JWT) for your app. For more information, see [AUTOTITLE](/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-json-web-token-jwt-for-a-github-app).
-1. Include the JWT in the `Authorization` header of your request. In the following example, replace `YOUR_JWT` with your JWT.
+1. Obtain a JSON Web Token (JWT) for your app. For more information, see [AUTOTITLE](/apps/creating-github-apps/authenticating-with-a-github-app/obtaining-a-json-web-token-jwt-for-a-github-app).
+1. Include the JWT in the `Authorization` header of your request. In the following example, replace `YOUR_JWT` with your JWT{% ifversion github-app-workload-federation %}, and `YOUR_CLIENT_ID` with your app's client ID{% endif %}.
 
    ```shell
    curl --request GET \
-   --url "{% data variables.product.rest_url %}/app/installations" \
+   --url "{% data variables.product.rest_url %}/app{% ifversion github-app-workload-federation %}?client_id=YOUR_CLIENT_ID{% else %}/installations{% endif %}" \
    --header "Accept: application/vnd.github+json" \
    --header "Authorization: Bearer YOUR_JWT" \
    --header "X-GitHub-Api-Version: {{ allVersions[currentVersion].latestApiVersion }}"
    ```
+
+   {% ifversion github-app-workload-federation %}{% data reusables.apps.workload-federation-client-id %}{% endif %}
 
 ## Using the Octokit.js SDK to authenticate as a {% data variables.product.prodname_github_app %}
 

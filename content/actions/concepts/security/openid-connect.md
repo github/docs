@@ -16,11 +16,18 @@ category:
 
 ## Overview of OpenID Connect (OIDC)
 
-{% data variables.product.prodname_actions %} workflows are often designed to access a cloud provider (such as AWS, Azure, GCP, HashiCorp Vault, and others) in order to deploy software or use the cloud's services. Before the workflow can access these resources, it will supply credentials, such as a password or token, to the cloud provider. These credentials are usually stored as a secret in {% data variables.product.prodname_dotcom %}, and the workflow presents this secret to the cloud provider every time it runs.
+{% data variables.product.prodname_actions %} workflows often need to access data outside their repository. For example, they might need to deploy software on an external cloud provider like AWS, Azure, GCP, or HashiCorp Vault{% ifversion github-app-workload-federation %}, or access other resources in the organization using a {% data variables.product.prodname_github_app %}{% endif %}. These resources are outside the scope of the workflow's `GITHUB_TOKEN`, so the workflow needs to supply credentials, such as a password{% ifversion github-app-workload-federation %} or a private key for a {% data variables.product.prodname_github_app %}{% endif %}. 
 
-However, using hardcoded secrets requires you to create credentials in the cloud provider and then duplicate them in {% data variables.product.prodname_dotcom %} as a secret.
+These credentials are often stored as a secret in {% data variables.product.github %}. However, using hardcoded secrets gives you another credential to manage, can make the credential more widely accessible than you would like, and may require duplicating credentials across a cloud provider and {% data variables.product.github %}.
 
-After you have established a trust connection with a cloud provider that supports OIDC, you can configure your workflow to request a short-lived access token directly from the cloud provider.
+As a more secure approach, after you have established a trust connection with {% ifversion github-app-workload-federation %}a {% data variables.product.prodname_github_app %} or {% endif %}a cloud provider that supports OIDC, you can configure your workflows to request a short-lived access token by using the workflow's OIDC token as a credential.
+
+{% ifversion github-app-workload-federation %}
+
+> [!NOTE]
+> {% data reusables.apps.workload-federation-preview %}
+
+{% endif %}
 
 ## Benefits of using OIDC
 

@@ -48,7 +48,7 @@ Plan which repositories you will migrate with {% data variables.product.prodname
 
 Public repositories are not available on {% data variables.enterprise.data_residency_site %}, and these will be rejected by {% data variables.product.prodname_elm_short %}. You can change the visibility of these repositories on {% data variables.product.prodname_ghe_server %} before you start.
 
-You should check that the repositories you choose don't contain release assets that are over 2GB, as this is the limit for {% data variables.product.prodname_elm_short %}.
+You should check that the repositories you choose don't contain release assets that are over 2 GB, as this is the limit for {% data variables.product.prodname_elm_short %}.
 
 Organization-level data, such as organization settings, teams, and projects, is **not** included in the migration and must be reconfigured manually on {% data variables.enterprise.data_residency_site %}.
 

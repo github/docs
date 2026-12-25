@@ -13,6 +13,7 @@ children:
   - /email-addresses-reference
   - /personal-account-reference
   - /username-reference
+  - /reserved-usernames-and-organization-names
 contentType: reference
 ---
 

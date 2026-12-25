@@ -93,13 +93,13 @@ Use **Manage sessions** to view, search, and filter sessions and chats, includin
 
 Cloud and local sandboxes protect sessions in different ways:
 
-* **Cloud sandbox**: Runs the entire session in an isolated environment hosted by {% data variables.product.github %}. Use a cloud sandbox when you want to keep the session off your machine or run several resource-intensive tasks in parallel. Select **Cloud** from the **Environment** dropdown menu when starting a session. You can then follow and steer the session from any {% data variables.product.prodname_copilot_short %} client.
-* **Local sandbox**: Runs the session on your machine, but restricts the filesystem, network, and credential access available to agent-run tools. Use local sandboxing when the agent needs your local tools or development services, but you want to limit its access to the rest of your machine. Configure the default for new local repository and working tree sessions in the project settings, or use `/sandbox on` or `/sandbox off` to change an active local session.
+* **Cloud sandbox**: Runs the entire session in an isolated environment hosted by {% data variables.product.github %}. Use a cloud sandbox when you want to keep the session off your machine or run several resource-intensive tasks in parallel. Select **Cloud** from the **Environment** dropdown menu when starting a session. You can then follow and steer the session from any {% data variables.product.prodname_copilot_short %} client. In a cloud session, {% data variables.product.prodname_copilot_short %} can use computer use to interact with desktop applications and a web browser in the sandbox. See [AUTOTITLE](/copilot/how-tos/github-copilot-app/computer-use#using-computer-use-in-cloud-sessions).
+* **Local sandbox**: Runs the session on your machine, but restricts the filesystem, network, and credential access available to agent-run tools. Use local sandboxing when the agent needs your local tools or development services, but you want to limit its access to the rest of your machine. Configure the default for new sessions in the settings for each repository or folder, or use `/sandbox on` or `/sandbox off` to change an active local session.
 
 > [!NOTE]
 > {% data reusables.copilot.cloud-and-local-sandboxes-separate %}
 
-Local sandboxing does not apply to cloud sandbox sessions or sessions that run on a remote host. For more information about how both types of sandbox work, see [AUTOTITLE](/copilot/concepts/security-governance-and-network-settings/about-cloud-and-local-sandboxes) and [AUTOTITLE](/copilot/concepts/security-governance-and-network-settings/about-cloud-sandboxes). To enable local sandboxing, see [AUTOTITLE](/copilot/how-tos/cloud-and-local-sandboxes/using-local-sandboxing).
+Local sandboxing does not apply to cloud sandbox sessions or sessions that run on a remote host, such as an SSH host or a WSL distribution. For more information about how both types of sandbox work, see [AUTOTITLE](/copilot/concepts/security-governance-and-network-settings/about-cloud-and-local-sandboxes) and [AUTOTITLE](/copilot/concepts/security-governance-and-network-settings/about-cloud-sandboxes). To enable local sandboxing, see [AUTOTITLE](/copilot/how-tos/cloud-and-local-sandboxes/using-local-sandboxing).
 
 ## Running sessions in WSL
 
@@ -120,6 +120,8 @@ If **Environments** is not visible, select **Experimental** in app settings and 
 > The `/security-review` slash command is currently in {% data variables.release-phases.public_preview %} and subject to change.
 
 You can run the `/security-review` slash command in an active agent session to review your current workstream changes for high-confidence vulnerabilities. The command returns prioritized findings with severity and confidence scores, plus suggested fixes you can apply and verify in the same session.
+
+To include {% data variables.product.github %} {% data variables.product.prodname_secret_scanning %} detectors in a review, open app settings, select **Experimental**, then turn on **AI secret detection**. This setting is off by default until {% data variables.copilot.secret_scanning_on_demand_default_date %}, when secret scanning will be on by default for eligible on-demand security reviews. For information about what secret scanning detects, its scope, and the billing notice, see [AUTOTITLE](/copilot/how-tos/use-copilot-agents/use-secret-scanning-in-security-review).
 
 1. Open an active session that has in-progress code changes.
 1. In the prompt box, type `/security-review` and press <kbd>Enter</kbd>.
@@ -147,6 +149,26 @@ For more information on the rubber duck agent, see [AUTOTITLE](/copilot/concepts
 Because the {% data variables.copilot.github_copilot_app %} is built on {% data variables.copilot.copilot_cli %}, you can use {% data variables.copilot.copilot_cli_short %} session history features such as `/chronicle` to get insights from work you did in the app and in other {% data variables.copilot.copilot_cli_short %} sessions.
 
 For example, you can use `/chronicle standup` to summarize recent work. For more information, see [AUTOTITLE](/copilot/how-tos/copilot-cli/use-copilot-cli/chronicle).
+
+## Creating interactive charts
+
+When a reply includes data that's easier to understand visually, such as a trend, a comparison, or a ranking, {% data variables.product.prodname_copilot_short %} can draw an interactive chart directly in the conversation. Charts work in both sessions and chats. {% data variables.product.prodname_copilot_short %} only charts data it has, such as files in your repository or results from commands it runs.
+
+To get a chart, ask for one and say what to measure, how to group it, and over what time range. For example:
+
+```copilot copy
+Chart the number of pull requests merged in this repository each week over the last three months.
+```
+
+You can [open this prompt in the {% data variables.copilot.github_copilot_app %}](https://github.com/copilot/app/launch?open=ghapp%3A%2F%2Fsession%2Fnew%3Fprompt%3DChart%2520the%2520number%2520of%2520pull%2520requests%2520merged%2520in%2520this%2520repository%2520each%2520week%2520over%2520the%2520last%2520three%2520months.). Click **Allow**, then below the prompt box, click **Chat**, select a repository, and send the prompt.
+
+After the chart appears, you can:
+
+* **Change the chart type.** Click the chart type menu above the chart and choose another type, such as bar, line, area, pie, or table. Less common types are under **More types**. The menu only offers types that suit the data, and it marks the type {% data variables.product.prodname_copilot_short %} chose as **Original**.
+* **Copy or download the chart.** Use the copy and download buttons to copy the chart as a PNG or save it as a PNG file. You can also right-click the chart and choose **Copy chart** or **Download chart**.
+* **Open the chart in the side panel.** Click the open in side panel button to see a larger view.
+
+The app saves each chart to the session's files, so you can find it later in **Library**.
 
 ## Using voice dictation
 

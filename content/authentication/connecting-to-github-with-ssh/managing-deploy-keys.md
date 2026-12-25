@@ -190,6 +190,8 @@ If your server needs to access multiple repositories, you can create a new accou
 >
 > This means that you cannot automate the creation of accounts. But if you want to create a single machine user for automating tasks such as deploy scripts in your project or organization, that is totally cool.
 
+If your machine user account is suspended, see [AUTOTITLE](/free-pro-team@latest/site-policy/acceptable-use-policies/github-appeal-and-reinstatement). If you can't sign in to the account, you can request help from {% data variables.contact.github_support %} without signing in using the [Unable to sign in](https://support.github.com/contact/cannot_sign_in) form.
+
 {% endif %}
 
 ### Pros of machine users

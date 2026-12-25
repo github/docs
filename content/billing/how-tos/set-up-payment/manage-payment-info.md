@@ -93,6 +93,8 @@ Follow Support's instructions to obtain any corrected copy. If a regenerated rec
 
 Organizations and enterprises can add contacts to receive emails with billing notifications for payments, budget threshold alerts, and included usage alerts. One contact is the primary billing contact.
 
+For enterprise accounts, invoice emails are sent to enterprise owners, billing managers, and all billing contacts, including both primary and additional contacts. Designating a primary billing contact does not make that contact the sole recipient of invoice emails.
+
 Organization owners and billing managers can manage their organization's billing contacts. Enterprise owners and billing managers can manage their enterprise's billing contacts. Billing for enterprise-owned organizations is managed at the enterprise level.
 
 Verify your billing contacts to confirm that you control their email addresses. You can use a shared mailbox, such as your finance team's email address. The person completing verification must have access to the mailbox. They must also be signed in to {% data variables.product.prodname_dotcom %} as a member or billing manager of the organization or enterprise.

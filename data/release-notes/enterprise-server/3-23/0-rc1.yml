@@ -1,6 +1,6 @@
 date: '2026-11-19'
 release_candidate: true
-deprecated: false
+deprecated: true
 intro: |
   > [!NOTE] Release candidate (RC) builds are intended solely for use in a test environment. Do not install an RC in a production environment.
   >
@@ -48,7 +48,7 @@ sections:
           Developers can detect unstructured secrets entirely within their network using AI secret detection on {% data variables.product.prodname_ghe_server %}, including in air-gapped environments. A self-contained, fine-tuned model runs on the appliance's CPU without a GPU, hosted LLM, or outbound connection. This feature is in public preview and subject to change.
         # https://github.com/github/releases/issues/10999
         - |
-          The version of {% data variables.product.prodname_codeql_cli %} included with this release has been upgraded to 2.27.0. Significant changes since the previous {% data variables.product.prodname_ghe_server %} release include support for Go 1.27, Kotlin 2.4.10, Swift 6.3.3 and native Linux ARM64 support for {% data variables.product.prodname_codeql_cli %}. For details of {% data variables.product.prodname_codeql %} changes since the previous {% data variables.product.prodname_ghe_server %} release, see the details in these changelogs:      
+          The version of {% data variables.product.prodname_codeql_cli %} included with this release has been upgraded to 2.27.0. Significant changes since the previous {% data variables.product.prodname_ghe_server %} release include support for Go 1.27, Kotlin 2.4.10, Swift 6.3.3 and native Linux ARM64 support for {% data variables.product.prodname_codeql_cli %}. For details of {% data variables.product.prodname_codeql %} changes since the previous {% data variables.product.prodname_ghe_server %} release, see the details in these changelogs:
           * [CodeQL 2.26.0](https://codeql.github.com/docs/codeql-overview/codeql-changelog/codeql-cli-2.26.0/)
           * [CodeQL 2.26.1](https://codeql.github.com/docs/codeql-overview/codeql-changelog/codeql-cli-2.26.1/)
           * [CodeQL 2.26.2](https://codeql.github.com/docs/codeql-overview/codeql-changelog/codeql-cli-2.26.2/)
@@ -270,9 +270,9 @@ sections:
       When publishing npm packages in a workflow after restoring from a backup to {% data variables.product.prodname_ghe_server %}, you may encounter a `401 Unauthorized` error from the {% data variables.product.prodname_registry %} service. This can happen if the restore is from an N-1 or N-2 version and the workflow targets the npm endpoint on the backup instance. To avoid this issue, ensure the access token is valid and includes the correct scopes for publishing to {% data variables.product.prodname_registry %}.
     # https://github.com/github/ghes/issues/15466 - redirected to https://github.com/github/ghes-actions/issues/760
     - |
-      On instances with multiple Git storage nodes in a voting configuration, including cluster and geo-replication high availability topologies, upgrading may fail to correctly install Actions that ship with the new version. In some cases, previous versions of these Actions remain on the instance. To resolve this issue, run the following commands on the primary node: `ghe-config --unset 'app.actions.actions-repos-sha1sum'`, `ghe-config-apply`, and `/usr/local/share/enterprise/ghe-run-init-actions-graph`.  
+      On instances with multiple Git storage nodes in a voting configuration, including cluster and geo-replication high availability topologies, upgrading may fail to correctly install Actions that ship with the new version. In some cases, previous versions of these Actions remain on the instance. To resolve this issue, run the following commands on the primary node: `ghe-config --unset 'app.actions.actions-repos-sha1sum'`, `ghe-config-apply`, and `/usr/local/share/enterprise/ghe-run-init-actions-graph`.
     # https://github.com/github/ghes/issues/19918
-    - | 
+    - |
       When an administrator restores a backup with `ghe-restore` to a configured standalone instance with Replication Controller enabled, `ghe-restore` may skip storage data, such as avatars and attachments, and still complete successfully. The restore output includes `Warning: no routes found, skipping storage restore ...`. If you see this warning or storage data is missing after a restore, contact {% data variables.product.github %} Support.
     # https://github.com/github/github-ui/issues/39879
     - |
@@ -280,12 +280,12 @@ sections:
     # https://github.com/github/lifecycle/issues/8564
     - |
       The dormant users report may incorrectly classify users as dormant despite recent activity, such as commenting on issues or pull requests. Last activity timestamps in user reports and the dormant users page may also be outdated. Administrators should verify a user's recent activity before suspending an account based on the dormant users report.
-    
+
   closing_down:
     # https://github.com/github/ghes/issues/18667
     - |
       Closing down: With the release of the `2026-03-10` {% data variables.product.github %} REST API, the `2022-11-28` version has entered its closing down period and will be retired in the next enterprise server release after `2028-03-10`. We recommend planning your migration ahead of this date to avoid any disruption. For more information, see [AUTOTITLE](/rest/about-the-rest-api/api-versions).
-      
+
   retired:
     # https://github.com/github/releases/issues/7068
     - |
@@ -295,7 +295,7 @@ sections:
       Retired: Collectd metrics have been retired in {% data variables.product.prodname_ghe_server %} 3.23. There is no Collectd metrics stack in 3.23.
     # https://github.com/github/releases/issues/9775
     - |
-      Retired: {% data variables.product.prodname_nes %}, introduced for cluster topologies and gated by the `app.nes.enabled` feature flag, is has been removed in {% data variables.product.prodname_ghe_server %} 3.23. There is no replacement. If you previously enabled the `app.nes.enabled` flag, we recommend you stop using it before upgrading to 3.23.      
+      Retired: {% data variables.product.prodname_nes %}, introduced for cluster topologies and gated by the `app.nes.enabled` feature flag, is has been removed in {% data variables.product.prodname_ghe_server %} 3.23. There is no replacement. If you previously enabled the `app.nes.enabled` flag, we recommend you stop using it before upgrading to 3.23.
     # https://github.com/github/releases/issues/9250
     - |
       Retired: {% data variables.product.prodname_dependabot %} no longer supports Python version 3.9, which reached end of life on October 31, 2025. If you continue to use Python 3.9, there’s a risk that Dependabot will not create pull requests to update dependencies. If this affects you, please update to a supported release of Python. [Changelog](https://blog.github.com/changelog/2026-06-23-deprecation-of-python-3-9-for-dependabot)

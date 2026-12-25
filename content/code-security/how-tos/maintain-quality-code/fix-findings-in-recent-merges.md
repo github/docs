@@ -46,6 +46,8 @@ You can delegate remediation work to {% data variables.product.prodname_copilot_
 You need a {% data variables.product.prodname_copilot_short %} license to assign work to {% data variables.copilot.copilot_cloud_agent %}.
 <br><a href="https://github.com/features/copilot/plans?ref_product=copilot&ref_type=purchase&ref_style=button&utm_campaign=code-quality-ga-july-2026&utm_medium=docs&utm_source=docs-fix-findings-merge-copilot-signup" target="_blank" class="btn btn-primary mt-3 mr-3 no-underline"><span>Sign up for {% data variables.product.prodname_copilot_short %}</span> {% octicon "link-external" height:16 aria-label="link-external" %}</a>
 
+Your organization or enterprise must also have active billing set up for {% data variables.product.prodname_code_quality_short %}. If billing blocks AI usage, **Assign to {% data variables.product.prodname_copilot_short %}** is unavailable. You can still view findings and open a pull request yourself. See [AUTOTITLE](/billing/concepts/product-billing/github-code-quality).
+
 1. Select the file or files you want to include for the fix, then click **Assign to {% data variables.product.prodname_copilot_short %}**.
 1. There is a delay while {% data variables.product.prodname_copilot_short %} sets up the work. When the pull request is open and work is in progress, a banner is displayed with a link to the pull request.
 1. Track {% data variables.product.prodname_copilot_short %}'s work:

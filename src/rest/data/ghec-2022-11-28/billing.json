@@ -380,6 +380,22 @@
                         "type": "number",
                         "description": "The amount consumed for a user-scoped budget, or for a multi-user budget when filtering by user."
                       },
+                      "budget_thresholds": {
+                        "type": "object",
+                        "description": "The number of users who reached each consumption threshold, keyed by threshold percentage.",
+                        "additionalProperties": {
+                          "type": "object",
+                          "properties": {
+                            "userCount": {
+                              "type": "integer",
+                              "description": "The number of users who reached this consumption threshold."
+                            }
+                          },
+                          "required": [
+                            "userCount"
+                          ]
+                        }
+                      },
                       "budget_product_sku": {
                         "type": "string",
                         "description": "A single product or sku to apply the budget to."
@@ -582,6 +598,22 @@
                       "consumed_amount": {
                         "type": "number",
                         "description": "The amount consumed for a user-scoped budget, or for a multi-user budget when filtering by user."
+                      },
+                      "budget_thresholds": {
+                        "type": "object",
+                        "description": "The number of users who reached each consumption threshold, keyed by threshold percentage.",
+                        "additionalProperties": {
+                          "type": "object",
+                          "properties": {
+                            "userCount": {
+                              "type": "integer",
+                              "description": "The number of users who reached this consumption threshold."
+                            }
+                          },
+                          "required": [
+                            "userCount"
+                          ]
+                        }
                       },
                       "budget_product_sku": {
                         "type": "string",
@@ -1109,6 +1141,20 @@
                 "consumed_amount": {
                   "type": "number",
                   "description": "The current usage amount counted toward the budget. How usage is calculated may vary by budget type."
+                },
+                "budget_thresholds": {
+                  "type": "object",
+                  "description": "The logins of users who reached each consumption threshold, keyed by threshold percentage.",
+                  "additionalProperties": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "has_next_page": {
+                  "type": "boolean",
+                  "description": "Whether additional user states are available for the budget thresholds."
                 }
               },
               "required": [

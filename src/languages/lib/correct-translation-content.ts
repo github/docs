@@ -2212,6 +2212,55 @@ export function correctTranslatedContentStrings(
     }
   }
 
+  // Skip raw, comment, and liquid regions, whose literal tags would skew the counts.
+  const literalRegion = /\{%-?\s*(?:raw\b|comment\b|liquid\b|#)/
+  if (englishContent && !literalRegion.test(englishContent) && !literalRegion.test(content)) {
+    const paragraphSplit = /(\n[ \t]*\n)/
+    // A negative depth means an endif came before its opener, so the tags are out of order.
+    const depthAfter = (text: string) => {
+      let depth = 0
+      for (const [tag] of text.matchAll(/\{%-?\s*(?:ifversion|endif)\b/g)) {
+        depth += tag.includes('endif') ? -1 : 1
+        if (depth < 0) return -1
+      }
+      return depth
+    }
+    const countTags = (text: string, tag: RegExp) => (text.match(tag) || []).length
+    const openerTag = /\{%-?\s*ifversion\b/g
+    const closerTag = /\{%-?\s*endif\b/g
+    const englishParagraphs = englishContent.split(paragraphSplit)
+    const paragraphs = content.split(paragraphSplit)
+    const excess = paragraphs.map((p, i) => (i % 2 === 0 ? depthAfter(p) : 0))
+    // Appending at the paragraph end is only safe when the English closer sits there too.
+    // Otherwise the closer could land after list items, an else branch, or a sibling block that all readers need.
+    const safeToClose = (p: string, i: number) => {
+      const english = englishParagraphs[i].trimEnd()
+      return (
+        /\{%-?\s*endif\s*-?%\}$/.test(english) &&
+        !/\{%-?\s*(?:ifversion|elsif|else)\b[^%]*-?%\}$/.test(p.trimEnd()) &&
+        countTags(english, openerTag) === 1 &&
+        countTags(p, openerTag) === 1 &&
+        countTags(p, closerTag) === 0
+      )
+    }
+    // Matching paragraph counts let each translated paragraph map to its English source.
+    if (
+      englishParagraphs.length === paragraphs.length &&
+      englishParagraphs.every((p) => depthAfter(p) === 0) &&
+      excess.some((n) => n > 0) &&
+      excess.every((n) => n >= 0) &&
+      paragraphs.every((p, i) => excess[i] === 0 || safeToClose(p, i))
+    ) {
+      content = paragraphs
+        .map((p, i) => {
+          if (excess[i] <= 0) return p
+          const trimmed = p.trimEnd()
+          return `${trimmed}${'{% endif %}'.repeat(excess[i])}${p.slice(trimmed.length)}`
+        })
+        .join('')
+    }
+  }
+
   // Earlier normalizations can recreate {{% KEYWORD after the keyword fixes run, so catch it here.
   content = content.replace(
     /\{\{(%\s*(?:data |ifversion |elsif |endif\b|else\b|octicon |note\b|endnote\b|tip\b|endtip\b|raw\b|endraw\b|comment\b|endcomment\b|for |endfor\b|assign |vscode\b|endvscode\b|visualstudio\b|endvisualstudio\b|rowheaders\b|endrowheaders\b))/g,

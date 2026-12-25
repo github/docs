@@ -37,14 +37,14 @@ When you attach a file, it is uploaded immediately to {% data variables.product.
 
 The maximum file size is:
 
-* 10MB for images and gifs{% ifversion fpt or ghec %}
-* 10MB for videos uploaded to a repository owned by a user or organization on a free {% data variables.product.prodname_dotcom %} plan
-* 100MB for videos uploaded to a repository owned by a user or organization on a paid {% data variables.product.prodname_dotcom %} plan{% elsif ghes %}
-* 100MB for videos{% endif %}
-* 25MB for all other files
+* 10 MB for images and gifs{% ifversion fpt or ghec %}
+* 10 MB for videos uploaded to a repository owned by a user or organization on a free {% data variables.product.prodname_dotcom %} plan
+* 100 MB for videos uploaded to a repository owned by a user or organization on a paid {% data variables.product.prodname_dotcom %} plan{% elsif ghes %}
+* 100 MB for videos{% endif %}
+* 25 MB for all other files
 
 > [!NOTE]
-> To upload videos greater than 10MB to a repository owned by a user or organization on a paid {% data variables.product.prodname_dotcom %} plan, you must either be an organization member or outside collaborator, or be on a paid plan.
+> To upload videos greater than 10 MB to a repository owned by a user or organization on a paid {% data variables.product.prodname_dotcom %} plan, you must either be an organization member or outside collaborator, or be on a paid plan.
 
 ## Supported file types
 

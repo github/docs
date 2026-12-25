@@ -12,7 +12,13 @@ category:
 
 ## About private keys for {% data variables.product.prodname_github_apps %}
 
-After you create a {% data variables.product.prodname_github_app %}, you'll need to generate a private key in order to make requests to the {% data variables.product.github %} API as the application itself. For example, you need a private key to sign a JSON Web Token (JWT) in order to request an installation access token. For more information, see [AUTOTITLE](/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-json-web-token-jwt-for-a-github-app)
+{% ifversion github-app-workload-federation %}
+To make requests to the {% data variables.product.github %} API as the application itself, your app needs a JSON Web Token (JWT). In most cases, you sign the JWT with one of the app's private keys. For example, you can use a private key to sign a JWT in order to request an installation access token. For more information, see [AUTOTITLE](/apps/creating-github-apps/authenticating-with-a-github-app/obtaining-a-json-web-token-jwt-for-a-github-app).
+
+A source that the app trusts may not need a private key at all. Instead, it can authenticate as the app with an OIDC token, which avoids storing the key as a secret. {% data reusables.apps.workload-federation-requirements %} See [AUTOTITLE](/actions/how-tos/secure-your-work/security-harden-deployments/workload-federation-in-github-apps).
+{% else %}
+After you create a {% data variables.product.prodname_github_app %}, you'll need to generate a private key in order to make requests to the {% data variables.product.github %} API as the application itself. For example, you need a private key to sign a JSON Web Token (JWT) in order to request an installation access token. For more information, see [AUTOTITLE](/apps/creating-github-apps/authenticating-with-a-github-app/obtaining-a-json-web-token-jwt-for-a-github-app)
+{% endif %}
 
 You can create up to 25 private keys for an app. You should use multiple keys in order to rotate keys without downtime in the event of a key compromise. If your application has 25 or more keys, you must delete some before you can create more.
 

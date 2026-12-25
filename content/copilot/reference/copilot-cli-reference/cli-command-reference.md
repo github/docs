@@ -664,6 +664,8 @@ In the schedule manager opened by a bare `/every` or `/after`, use <kbd>↑</kbd
 
 The footer shows an "N scheduled" indicator by default whenever the session has active schedules, even if `/every` and `/after` are not enabled for you.
 
+The CLI stops a recurring schedule after eight consecutive access denials (HTTP 403) or eight consecutive invalid-request failures (HTTP 400). A successful run or a different outcome resets the count. When the CLI stops the schedule, it shows a warning in the timeline explaining why.
+
 `/plugin` flags an installed plugin or marketplace when a newer version is available upstream, and offers an **Update** action from the dashboard.
 
 `/mcp list`/`ls` and `/plugin list`/`ls` (including bare `/plugin`) are read-only and can run while the agent is busy processing a turn. All other `/mcp` and `/plugin` subcommands are blocked until the turn finishes.
@@ -858,6 +860,7 @@ Use `--model=MODEL` or the `COPILOT_MODEL` environment variable to select the AI
 | `gpt-6.1-sol` | Recommended, opt-in (not the automatic default) |
 | `gpt-6.1-terra` | Recommended, opt-in (not the automatic default) |
 | `gpt-6.2-astra` | Recommended, opt-in (not the automatic default) |
+| `gpt-6.3-astra` | Recommended, opt-in (not the automatic default) |
 | `gpt-6-astra` | Recommended, opt-in (not the automatic default) |
 | `gpt-6-luna` | Recommended, opt-in (not the automatic default) |
 | `claude-opus-5.5` | Recommended, high-capability complex tasks |
@@ -1182,6 +1185,10 @@ The `--registry` option and other npm configuration options (`--userconfig`, `--
 Remote MCP servers that use OAuth may show a `needs-auth` status when a token expires or when a different account is required. Use `/mcp auth <server-name>` to trigger a fresh OAuth flow. This opens a browser authentication prompt, allowing you to sign in or switch accounts. After completing the flow, the server reconnects automatically.
 
 On Windows, remote MCP servers protected by Microsoft Entra ID authenticate through the OS authentication broker (Web Account Manager) instead, usually with no prompt. On Linux and macOS, where no OS broker exists, the CLI instead silently mints a per-resource token from the Entra account established via `/login` → Microsoft Entra. If that account can't silently satisfy the request—for example, no signed-in Entra identity, an ambiguous account, or a resource pre-authorized for a different client—sign-in falls back to the browser flow described above. Passing `--device-code` bypasses the broker and forces the OAuth device code flow rather than the browser flow, and Windows machines without the broker library also fall back to the browser flow.
+
+### Single sign-on for connectors
+
+If your {% data variables.product.github %} token lacks single sign-on (SSO) authorization for the organization or enterprise that provides your {% data variables.product.prodname_copilot_short %} subscription, no connectors load in {% data variables.copilot.copilot_cli_short %}. The CLI explains how to authorize your token. After you update your credentials, your connectors reconnect automatically.
 
 ### Account-derived WorkIQ
 

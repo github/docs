@@ -50,6 +50,37 @@ Users can contribute to multiple repositories or organizations. Usage is measure
 
 To see which committers and repositories contribute to your license usage, download the {% data variables.product.prodname_code_quality_short %} CSV report from the **Licensing** page. See [AUTOTITLE](/billing/how-tos/products/download-license-use).
 
+## Billing prerequisites
+
+{% data variables.product.prodname_code_quality_short %} is available only for repositories owned by organizations. Personal repositories (public or private) cannot enable {% data variables.product.prodname_code_quality_short %}. Plan and billing requirements depend on repository visibility and whether you use AI features.
+
+### Billing requirements by repository visibility
+
+For {% data variables.product.prodname_team %} and {% data variables.product.prodname_ghe_cloud %}, if your organization or enterprise isn't on an active {% data variables.product.prodname_code_quality_short %} trial, billing must be set up and active before you can enable {% data variables.product.prodname_code_quality_short %} on private or internal repositories. Public repositories owned by organizations can enable {% data variables.product.prodname_code_quality_short %} without a paid plan or an active billing path.
+
+If billing lapses or is removed after {% data variables.product.prodname_code_quality_short %} is already enabled, this check leaves existing settings unchanged on already-enabled repositories. New enablement on private or internal repositories is blocked until billing is restored.
+
+To check or update your billing settings, see [AUTOTITLE](/billing/how-tos/set-up-payment/manage-payment-info). To enable {% data variables.product.prodname_code_quality_short %} after resolving a billing issue, see [AUTOTITLE](/code-security/how-tos/maintain-quality-code/enable-code-quality).
+
+{% ifversion fpt %}
+
+### Behavior on {% data variables.product.prodname_free_team %}
+
+Organizations on {% data variables.product.prodname_free_team %} can enable {% data variables.product.prodname_code_quality_short %} on public repositories. Enabling {% data variables.product.prodname_code_quality_short %} on private or internal repositories requires a paid organization plan.
+
+{% data variables.product.prodname_code_quality_short %} skips {% data variables.product.prodname_codeql %} scans on private or internal repositories, such as when a repository's visibility changes to private or an organization downgrades to {% data variables.product.prodname_free_team %}. Existing settings are kept so scans can resume with the same settings if you upgrade your organization to a paid plan or make the repository public. See [AUTOTITLE](/billing/how-tos/manage-plan-and-licenses/upgrade-plan).
+
+{% endif %}
+
+### Billing checks for AI features
+
+Because AI features consume {% data variables.product.prodname_ai_credits_short %}, {% data variables.product.github %} checks billing eligibility for all repositories, including public repositories, before you turn on **{% data variables.code-quality.recent_suggestions %}** scans or assign findings to {% data variables.product.prodname_copilot_short %}.
+
+When billing is unavailable or does not allow additional usage:
+
+* Turning on **{% data variables.code-quality.recent_suggestions %}** scans in repository settings or through the REST API is blocked. You can still turn off **{% data variables.code-quality.recent_suggestions %}** scans on a repository where they are already enabled.
+* Assigning findings to {% data variables.product.prodname_copilot_short %} is disabled on both the **{% data variables.code-quality.all_findings %}** and **{% data variables.code-quality.recent_suggestions %}** pages, with a banner and message explaining that AI usage is unavailable. You can still view and dismiss findings.
+
 ## Further reading
 
 * [AUTOTITLE](/code-security/tutorials/improve-code-quality/catch-issues-before-merge)

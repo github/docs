@@ -70,7 +70,7 @@ In an interactive session, enter:
 /plugin install PLUGIN-NAME@MARKETPLACE-NAME
 ```
 
-You can also install a plugin from a {% data variables.product.github %} repository, a Git URL, a repository subdirectory, or a local path. For accepted formats, see [Plugin specification for the `install` command](/copilot/reference/copilot-cli-reference/cli-plugin-reference#plugin-specification-for-install-command).
+Direct installs from a {% data variables.product.github %} repository, a Git URL, a repository subdirectory, or a local path are deprecated. If a marketplace allowlist applies, you must install from an allowed marketplace. For accepted formats, see [Plugin specification for the `install` command](/copilot/reference/copilot-cli-reference/cli-plugin-reference#plugin-specification-for-install-command). <!-- markdownlint-disable-line GHD046 -->
 
 ## Manage installed plugins
 
@@ -134,7 +134,7 @@ In an interactive session, enter:
 /plugin marketplace remove MARKETPLACE-NAME
 ```
 
-When adding a marketplace, you identify it by its source. When removing it, use the marketplace name shown in the marketplace list. The command fails if plugins from the marketplace are still installed. Add `--force` to also uninstall those plugins.
+When adding a marketplace, you identify it by its source. When removing it, use the marketplace name shown in the marketplace list. The command fails if plugins from the marketplace are still installed or if any plugins that load directly from a local marketplace directory are still enabled. Add `--force` to uninstall installed plugins and clear the enabled entries for those local plugins.
 
 A marketplace supplied only by your organization team cannot currently be removed locally, even with `--force`. You can still disable or uninstall its individual plugins unless managed policy requires them.
 

@@ -58,7 +58,7 @@ coverage/
 docs-internal-data/
 
 # External link checker cache database
-external-link-checker-db.json
+external-link-cache.jsonl
 
 # Historical redirects cache (legacy)
 lib/redirects/.redirects-cache*.json

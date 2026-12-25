@@ -44,4 +44,6 @@ A dedicated policy exists to enable or disable each supported feature or surface
 
 "{% data variables.copilot.copilot_in_the_cloud_short %}" refers to cloud sessions running on cloud sandboxes or {% data variables.product.prodname_actions %}. Users can start cloud sessions from local clients. The columns for local clients in the table refer to local sessions in those clients.
 
+The **{% data variables.copilot.copilot_in_the_cloud_short %}** policy has a child policy, **{% data variables.product.prodname_copilot_short %} in {% data variables.product.prodname_mobile %}**, that controls {% data variables.product.prodname_copilot_short %} features in the {% data variables.product.prodname_mobile %} app. People can use {% data variables.product.prodname_copilot_short %} in {% data variables.product.prodname_mobile %} only when both policies allow it. See [AUTOTITLE](/copilot/how-tos/administer-copilot/manage-for-enterprise/manage-agents/manage-copilot-in-the-cloud).
+
 {% data reusables.copilot.agent-env-support-caveat %}

@@ -11,7 +11,7 @@
 import { program } from 'commander'
 import chalk from 'chalk'
 import fs from 'fs'
-import { JSONFilePreset } from 'lowdb/node'
+import { open, type Db } from 'lowdb'
 
 import { extractLinksFromMarkdown } from '@/links/lib/extract-links'
 import {
@@ -25,7 +25,7 @@ import github from '@/workflows/github'
 import excludedLinks from '@/links/lib/excluded-links'
 import * as coreLib from '@actions/core'
 
-const CACHE_FILE = process.env.EXTERNAL_LINK_CACHE_FILE || 'external-link-cache.json'
+const CACHE_FILE = process.env.EXTERNAL_LINK_CACHE_FILE || 'external-link-cache.jsonl'
 const CACHE_MAX_AGE_DAYS = parseInt(process.env.CACHE_MAX_AGE_DAYS || '7', 10)
 const CACHE_MAX_AGE_MS = CACHE_MAX_AGE_DAYS * 24 * 60 * 60 * 1000
 
@@ -92,9 +92,9 @@ function sleep(ms: number): Promise<void> {
 
 async function checkUrl(
   url: string,
-  cache: CacheData,
+  db: Db<CacheData>,
 ): Promise<{ ok: boolean; statusCode?: number; error?: string; cached: boolean }> {
-  const cached = cache.urls[url]
+  const cached = db.data.urls[url]
   if (cached) {
     const age = Date.now() - cached.timestamp
     if (age < CACHE_MAX_AGE_MS) {
@@ -123,12 +123,14 @@ async function checkUrl(
     cached: false,
   }
 
-  cache.urls[url] = {
-    timestamp: Date.now(),
-    ok: result.ok,
-    statusCode: result.statusCode,
-    error: result.error,
-  }
+  db.update((draft) => {
+    draft.urls[url] = {
+      timestamp: Date.now(),
+      ok: result.ok,
+      statusCode: result.statusCode,
+      error: result.error,
+    }
+  })
 
   return result
 }
@@ -173,7 +175,7 @@ async function checkGithubRepoUrl(
   url: string,
   owner: string,
   repo: string,
-  cache: CacheData,
+  db: Db<CacheData>,
 ): Promise<{
   ok: boolean
   statusCode?: number
@@ -181,7 +183,7 @@ async function checkGithubRepoUrl(
   cached: boolean
   fallbackAllowed?: boolean
 }> {
-  const cached = cache.urls[url]
+  const cached = db.data.urls[url]
   if (cached) {
     const age = Date.now() - cached.timestamp
     if (age < CACHE_MAX_AGE_MS) {
@@ -254,12 +256,14 @@ async function checkGithubRepoUrl(
 
     // Cache only successful API repo checks; direct HTTP classifies non-repo URLs like github.com/settings/tokens.
     if (result.ok) {
-      cache.urls[url] = {
-        timestamp: Date.now(),
-        ok: result.ok,
-        statusCode: result.statusCode,
-        error: result.error,
-      }
+      db.update((draft) => {
+        draft.urls[url] = {
+          timestamp: Date.now(),
+          ok: result.ok,
+          statusCode: result.statusCode,
+          error: result.error,
+        }
+      })
     }
 
     return result
@@ -343,8 +347,7 @@ async function main() {
   console.log('')
 
   const defaultData: CacheData = { urls: {} }
-  const db = await JSONFilePreset<CacheData>(CACHE_FILE, defaultData)
-  await db.read()
+  const db = open<CacheData>(CACHE_FILE, defaultData)
 
   const now = Date.now()
   let freshCount = 0
@@ -447,13 +450,13 @@ async function main() {
       }
 
       if (repoInfo && process.env.GITHUB_TOKEN) {
-        result = await checkGithubRepoUrl(url, repoInfo.owner, repoInfo.repo, db.data)
+        result = await checkGithubRepoUrl(url, repoInfo.owner, repoInfo.repo, db)
         // Fall back to direct HTTP for API, network, or private-repo failures.
         if (!result.ok && result.fallbackAllowed) {
-          result = await checkUrl(url, db.data)
+          result = await checkUrl(url, db)
         }
       } else {
-        result = await checkUrl(url, db.data)
+        result = await checkUrl(url, db)
       }
 
       checkedCount++
@@ -508,7 +511,7 @@ async function main() {
 
   await Promise.all(workers.map(runWorker))
 
-  await db.write()
+  db.close()
 
   const duration = ((Date.now() - startTime) / 1000).toFixed(1)
   console.log('')

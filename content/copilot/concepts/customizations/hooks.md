@@ -43,11 +43,11 @@ For {% data variables.copilot.copilot_cli_short %} and {% data variables.copilot
 
 These are examples of {% data variables.copilot.copilot_cli_short %} hook events. {% data variables.copilot.copilot_cloud_agent %} supports a subset:
 
-* **sessionStart**: Executed when a new agent session begins or when resuming an existing session. Can be used to initialize environments, log session starts for auditing, validate project state, and set up temporary resources.
+* **sessionStart**: Executed when you submit the first prompt in a new or resumed session. Can be used to initialize environments, log session starts for auditing, validate project state, and set up temporary resources.
 * **sessionEnd**: Executed when the agent session completes or is terminated. Can be used to cleanup temporary resources, generate and archive session reports and logs, or send notifications about session completion.
 * **userPromptSubmitted**: Executed when the user submits a prompt to the agent. Can be used to log user requests for auditing and usage analysis.
 * **preToolUse**: Executed before the agent uses any tool (such as `bash`, `edit`, `view`). This is the most powerful hook as it can **approve or deny tool executions**. Use this hook to block dangerous commands, enforce security policies and coding standards, require approval for sensitive operations, or log tool usage for compliance.
-* **postToolUse**: Executed after a tool completes execution (whether successful or failed). Can be used to log execution results, track usage statistics, generate audit trails, monitor performance metrics, and send failure alerts.
+* **postToolUse**: Executed after a tool runs successfully. Can be used to log execution results, track usage statistics, and generate audit trails. To handle failed tool calls, use **postToolUseFailure**.
 * **agentStop**: Executed when the main agent has finished responding to your prompt.
 * **subagentStop**: Executed when a subagent completes, before returning results to the parent agent.
 * **errorOccurred**: Executed when an error occurs during agent execution. Can be used to log errors for debugging, send notifications, track error patterns, and generate reports.
@@ -56,7 +56,7 @@ The hooks reference lists the full set of events and their availability in {% da
 
 ## Hook configuration format
 
-You configure hooks using a special JSON format. The JSON must contain a `version` field with a value of `1` and a `hooks` object containing arrays of hook definitions.
+To configure the command hooks in these examples, set `version` to `1` and list your hook definitions by event in the `hooks` object.
 
 ```json copy
 {
@@ -76,13 +76,13 @@ You configure hooks using a special JSON format. The JSON must contain a `versio
 }
 ```
 
-The hook object can contain the following keys:
+The shell-command hooks shown here use the following keys:
 
 | Property | Required | Description |
 | --- | --- | --- |
-| `type` | Yes | Must be `"command"` |
-| `bash` | Yes (on Unix systems) | Path to the bash script to execute |
-| `powershell` | Yes (on Windows) | Path to the PowerShell script to execute |
+| `type` | No | Hook type. Defaults to `"command"` when omitted. |
+| `bash` | For Bash commands | Bash command or script path to execute |
+| `powershell` | For PowerShell commands | PowerShell command or script path to execute |
 | `cwd` | No | Working directory for the script (relative to repository root) |
 | `env` | No |  Additional environment variables that are merged with the existing environment |
 | `timeoutSec` | No | Maximum execution time in seconds (default: 30) |

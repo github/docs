@@ -8,17 +8,24 @@ Moda deploys the Kubernetes files in `config/kubernetes/<environment>/`. Kustomi
 |---|---|
 | Anything for every environment, such as probes or shutdown timing | `config/kustomize/base/deployments/webapp.yaml` |
 | Staging CPU or memory | `config/kustomize/base/deployments/webapp.yaml`. Staging uses the base as is through `overlays/default/`. |
-| Production CPU, memory, replicas, or rollout | `config/kustomize/overlays/production/deployments/webapp.yaml` |
+| Production CPU, memory, replicas, or rollout | `config/kustomize/overlays/production/deployments/webapp.yaml`. Central US (`gc-cus-02`) inherits these. |
+| Central US (`gc-cus-02`) replicas | `config/kustomize/overlays/gc-cus-02/kustomization.yaml`. Central US uses four replicas per cluster and inherits other configuration from production. |
 | Production domain or load balancer | `config/kustomize/overlays/production/services/webapp.yaml` |
 | Fastly IP allowlist | Nothing. `.github/workflows/moda-allowed-ips.yml` updates it weekly. |
 | Review lab service, ingress, or Datadog tag | `config/kustomize/overlays/docs-internal-review-lab/` |
-| Environment variables | `config/moda/configuration/default/env.yaml` for staging and review labs, `config/moda/configuration/production/env.yaml` for production |
+| Environment variables | `config/moda/configuration/default/env.yaml` for staging and review labs, `config/moda/configuration/production/env.yaml` for production. `gc-cus-02` inherits production. |
 | Secrets | `config/moda/secrets/{production,staging}/secrets.yml`. Review labs use `staging`. |
 | Add or remove an environment | `config/moda/deployment.yaml`. Add an overlay only if the environment needs different Kubernetes config. |
 
 Don't edit `config/kubernetes/` by hand. Kustomize generates it. The `config/moda/` files don't go through Kustomize.
 
-Moda looks for `config/kubernetes/<environment>/` first, then falls back to `config/kubernetes/default/`. So `production` uses `production`, and the `staging-*` environments use `default`. The review lab sets `resource_path: config/kubernetes/docs-internal-review-lab`.
+Moda looks for `config/kubernetes/<environment>/` first, then falls back to `config/kubernetes/default/`. So `production` uses `production`, `gc-cus-02` uses `gc-cus-02`, and the `staging-*` environments use `default`. The review lab sets `resource_path: config/kubernetes/docs-internal-review-lab`.
+
+## Production regions
+
+Production runs in two regions. The `production_rollout` pipeline deploys each build to `production` (IAD) and `gc-cus-02` (Azure Central US) concurrently. The `gc-cus-02` overlay builds from the production overlay, so production changes reach both regions. After you edit the production overlay, run `gh kustomize build` and commit both generated directories.
+
+An emergency `.deploy` to one environment doesn't update the other. Deploy the same commit to both. The Purge Fastly workflow waits until the latest deployment of that commit succeeds in both regions, so after a one-region-only deploy, run it manually.
 
 ## Set up
 
@@ -68,7 +75,7 @@ Kustomize drops comments from generated files. Put explanations in `config/kusto
 
 The `moda-linter` check runs `gh kustomize validate` on every push. It fails when `config/kubernetes/` doesn't match what `config/kustomize/` generates.
 
-`.github/workflows/moda-allowed-ips.yml` is the one automated exception. It edits the allowlist in the production overlay and in the generated file at the same time, so they stay in sync.
+`.github/workflows/moda-allowed-ips.yml` is the one automated exception. It edits the allowlist in the production overlay and in both generated production-region files at the same time, so they stay in sync.
 
 ## Learn more
 

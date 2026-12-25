@@ -72,6 +72,9 @@ copilot_code_review_lite_average_cost: '$0.25 USD'
 copilot_code_review_balanced_average_cost: '$1.50 USD'
 copilot_code_review_max_average_cost: '$10 USD'
 
+## Secret scanning in on-demand security reviews
+secret_scanning_on_demand_default_date: 'January 29, 2027'
+
 ## Copilot in the cloud (replacement for Copilot Chat and Copilot cloud agent)
 copilot_in_the_cloud: 'GitHub Copilot in the cloud'
 copilot_in_the_cloud_short: 'Copilot in the cloud'
@@ -232,7 +235,7 @@ claude_opus_46_fast: 'Claude Opus 4.6 (fast mode) (preview)'
 claude_opus_48: 'Claude Opus 4.8'
 claude_opus_48_fast: 'Claude Opus 4.8 (fast mode) (preview)'
 claude_opus_55: 'Claude Opus 5.5'
-claude_fable_5: 'Claude Fable 5'
+claude_opus_56: 'Claude Opus 5.6'
 claude_fable_51: 'Claude Fable 5.1'
 claude_fable_52: 'Claude Fable 5.2'
 claude_sonnet: 'Claude Sonnet'
@@ -243,6 +246,7 @@ claude_sonnet_45: 'Claude Sonnet 4.5'
 claude_sonnet_46: 'Claude Sonnet 4.6'
 claude_sonnet_5: 'Claude Sonnet 5'
 claude_sonnet_55: 'Claude Sonnet 5.5'
+claude_sonnet_56: 'Claude Sonnet 5.6'
 # Gemini:
 gemini: 'Gemini'
 gemini_flash: 'Gemini 2.0 Flash'
@@ -250,9 +254,8 @@ gemini_3_flash: 'Gemini 3 Flash'
 gemini_25_pro: 'Gemini 2.5 Pro'
 gemini_3_pro: 'Gemini 3 Pro'
 gemini_31_pro: 'Gemini 3.1 Pro'
-gemini_38_flash: 'Gemini 3.8 Flash'
-gemini_4_argon: 'Gemini 4 Argon'
 gemini_4_carbon: 'Gemini 4 Carbon'
+gemini_helium: 'Gemini Helium'
 gemini_4_hydrogen: 'Gemini 4 Hydrogen'
 gemini_4_neon: 'Gemini 4 Neon'
 # OpenAI GPT series:
@@ -286,7 +289,6 @@ o4_mini: 'o4-mini'
 ## xAI:
 grok_code: 'Grok Code Fast 1'
 grok_45: 'Grok 4.5'
-grok_46: 'Grok 4.6'
 grok_47: 'Grok 4.7'
 # Qwen:
 qwen_25: 'Qwen2.5'
@@ -298,7 +300,7 @@ mai_code_2_flash: 'MAI Code 2 Flash'
 # Microsoft fine-tuned:
 raptor_mini: 'Raptor mini'
 # Open-weight models:
-kimi_k3: 'Kimi K3'
+kimi_k31_pro: 'Kimi K3.1 Pro'
 # RecursiveSI:
 flint_nvfp4_gguf: 'Flint NVFP4'
 

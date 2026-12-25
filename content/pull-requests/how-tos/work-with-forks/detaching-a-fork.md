@@ -34,7 +34,7 @@ To turn your fork into a standalone repository, you can leave the fork network. 
 
 You can only detach forks with the leave network option when:
 * The fork is public
-* The fork is less than 1GB
+* The fork is less than 1 GB
 * The fork does not have any child forks attached
 
 {% ifversion fpt or ghec %}

@@ -201,6 +201,36 @@
   base64Supported: true
   isduplicate: true
 - provider: Anthropic
+  supportedSecret: Anthropic OAuth Access Token
+  secretType: anthropic_oauth_access_token
+  isPublic: true
+  isPrivateWithGhas: true
+  hasPushProtection: true
+  hasValidityCheck: false
+  hasExtendedMetadata: false
+  base64Supported: false
+  isduplicate: false
+- provider: Anthropic
+  supportedSecret: Anthropic OAuth Client Secret
+  secretType: anthropic_oauth_client_secret
+  isPublic: true
+  isPrivateWithGhas: true
+  hasPushProtection: true
+  hasValidityCheck: false
+  hasExtendedMetadata: false
+  base64Supported: false
+  isduplicate: false
+- provider: Anthropic
+  supportedSecret: Anthropic OAuth Refresh Token
+  secretType: anthropic_oauth_refresh_token
+  isPublic: true
+  isPrivateWithGhas: true
+  hasPushProtection: true
+  hasValidityCheck: false
+  hasExtendedMetadata: false
+  base64Supported: false
+  isduplicate: false
+- provider: Anthropic
   supportedSecret: Anthropic Service Account API Key
   secretType: anthropic_service_api_key
   isPublic: true
@@ -1134,7 +1164,7 @@
   supportedSecret: Baseten API Key
   secretType: baseten_api_key
   isPublic: true
-  isPrivateWithGhas: false
+  isPrivateWithGhas: true
   hasPushProtection: false
   hasValidityCheck: false
   hasExtendedMetadata: false
@@ -1305,7 +1335,7 @@
   secretType: buildkite_user_access_token
   isPublic: true
   isPrivateWithGhas: true
-  hasPushProtection: false
+  hasPushProtection: true
   hasValidityCheck: false
   hasExtendedMetadata: false
   base64Supported: false
@@ -1455,7 +1485,7 @@
   secretType: cloudflare_access_service_token
   isPublic: true
   isPrivateWithGhas: true
-  hasPushProtection: false
+  hasPushProtection: true
   hasValidityCheck: false
   hasExtendedMetadata: false
   base64Supported: false
@@ -1520,6 +1550,16 @@
   hasExtendedMetadata: '{% ifversion ghes %}false{% else %}true{% endif %}'
   base64Supported: false
   isduplicate: false
+- provider: Confluent
+  supportedSecret: Confluent Cloud API Secret
+  secretType: confluent_cloud_api_secret
+  isPublic: false
+  isPrivateWithGhas: true
+  hasPushProtection: true
+  hasValidityCheck: false
+  hasExtendedMetadata: false
+  base64Supported: false
+  isduplicate: false
 - provider: Contentful
   supportedSecret: Contentful Personal Access Token
   secretType: contentful_personal_access_token
@@ -1580,6 +1620,26 @@
   hasExtendedMetadata: false
   base64Supported: false
   isduplicate: true
+- provider: CrowdStrike
+  supportedSecret: CrowdStrike CID
+  secretType: crowdstrike_cid
+  isPublic: false
+  isPrivateWithGhas: true
+  hasPushProtection: false
+  hasValidityCheck: false
+  hasExtendedMetadata: false
+  base64Supported: false
+  isduplicate: false
+- provider: CrowdStrike
+  supportedSecret: CrowdStrike Falcon Token
+  secretType: crowdstrike_falcon
+  isPublic: false
+  isPrivateWithGhas: true
+  hasPushProtection: false
+  hasValidityCheck: false
+  hasExtendedMetadata: false
+  base64Supported: false
+  isduplicate: false
 - provider: Databento
   supportedSecret: Databento API Key
   secretType: databento_api_key
@@ -1905,7 +1965,7 @@
   secretType: docker_swarm_unlock_key
   isPublic: false
   isPrivateWithGhas: true
-  hasPushProtection: false
+  hasPushProtection: true
   hasValidityCheck: false
   hasExtendedMetadata: false
   base64Supported: false
@@ -2100,6 +2160,16 @@
   hasExtendedMetadata: '{% ifversion ghes %}false{% else %}true{% endif %}'
   base64Supported: false
   isduplicate: false
+- provider: fal (Features & Labels Inc.)
+  supportedSecret: fal API Key
+  secretType: fal_api_key
+  isPublic: true
+  isPrivateWithGhas: false
+  hasPushProtection: false
+  hasValidityCheck: false
+  hasExtendedMetadata: false
+  base64Supported: false
+  isduplicate: false
 - provider: Fastly
   supportedSecret: Fastly API Token
   secretType: fastly_api_token
@@ -2155,7 +2225,7 @@
   secretType: firebase_cloud_messaging_server_key
   isPublic: false
   isPrivateWithGhas: true
-  hasPushProtection: false
+  hasPushProtection: true
   hasValidityCheck: false
   hasExtendedMetadata: false
   base64Supported: false
@@ -2165,7 +2235,7 @@
   secretType: flickr_api_key
   isPublic: false
   isPrivateWithGhas: true
-  hasPushProtection: false
+  hasPushProtection: true
   hasValidityCheck: false
   hasExtendedMetadata: false
   base64Supported: false
@@ -2365,7 +2435,7 @@
   secretType: gitlab_pipeline_trigger_token
   isPublic: false
   isPrivateWithGhas: true
-  hasPushProtection: false
+  hasPushProtection: true
   hasValidityCheck: false
   hasExtendedMetadata: false
   base64Supported: false
@@ -2418,6 +2488,16 @@
   hasPushProtection: false
   hasValidityCheck: true
   hasExtendedMetadata: '{% ifversion ghes %}false{% else %}true{% endif %}'
+  base64Supported: false
+  isduplicate: false
+- provider: GoDaddy
+  supportedSecret: GoDaddy Personal Access Token
+  secretType: godaddy_personal_access_token
+  isPublic: false
+  isPrivateWithGhas: true
+  hasPushProtection: false
+  hasValidityCheck: false
+  hasExtendedMetadata: false
   base64Supported: false
   isduplicate: false
 - provider: Google
@@ -3045,6 +3125,16 @@
   base64Supported: false
   isduplicate: false
 - provider: Linear
+  supportedSecret: Linear Access Key
+  secretType: linear_access_key
+  isPublic: true
+  isPrivateWithGhas: false
+  hasPushProtection: false
+  hasValidityCheck: false
+  hasExtendedMetadata: false
+  base64Supported: false
+  isduplicate: false
+- provider: Linear
   supportedSecret: Linear API Key
   secretType: linear_api_key
   isPublic: true
@@ -3128,7 +3218,7 @@
   supportedSecret: LogicMonitor SCIM Token
   secretType: logicmonitor_scim_token
   isPublic: true
-  isPrivateWithGhas: false
+  isPrivateWithGhas: true
   hasPushProtection: false
   hasValidityCheck: false
   hasExtendedMetadata: false
@@ -4559,7 +4649,7 @@
   secretType: siemens_code_token
   isPublic: true
   isPrivateWithGhas: true
-  hasPushProtection: false
+  hasPushProtection: true
   hasValidityCheck: false
   hasExtendedMetadata: false
   base64Supported: false
@@ -4750,6 +4840,16 @@
   isPublic: true
   isPrivateWithGhas: true
   hasPushProtection: true
+  hasValidityCheck: false
+  hasExtendedMetadata: false
+  base64Supported: false
+  isduplicate: false
+- provider: STONE PAGAMENTOS S.A.
+  supportedSecret: Transactional PRD API Key
+  secretType: transactional_prd_api_key
+  isPublic: false
+  isPrivateWithGhas: true
+  hasPushProtection: false
   hasValidityCheck: false
   hasExtendedMetadata: false
   base64Supported: false

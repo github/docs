@@ -31769,7 +31769,7 @@
           "description": "<p>When forking from an existing repository, fork with only the default branch.</p>"
         }
       ],
-      "descriptionHTML": "<p>Create a fork for the authenticated user.</p>\n<div class=\"ghd-alert ghd-alert-accent\" data-container=\"alert\"><p class=\"ghd-alert-title\"><svg version=\"1.1\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" class=\"octicon mr-2\" aria-hidden><path d=\"M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z\"></path></svg>Note</p>\n<p>\nForking a Repository happens asynchronously. You may have to wait a short period of time before you can access the git objects. If this takes longer than 5 minutes, be sure to contact <a href=\"https://support.github.com/contact?tags=dotcom-rest-api\">GitHub Support</a>.</p>\n</div>\n<div class=\"ghd-alert ghd-alert-accent\" data-container=\"alert\"><p class=\"ghd-alert-title\"><svg version=\"1.1\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" class=\"octicon mr-2\" aria-hidden><path d=\"M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z\"></path></svg>Note</p>\n<p>\nAlthough this endpoint works with GitHub Apps, the GitHub App must be installed on the destination account with access to all repositories and on the source account with access to the source repository.</p>\n</div>",
+      "descriptionHTML": "<p>Create a fork for the authenticated user.</p>\n<div class=\"ghd-alert ghd-alert-accent\" data-container=\"alert\"><p class=\"ghd-alert-title\"><svg version=\"1.1\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" class=\"octicon mr-2\" aria-hidden><path d=\"M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z\"></path></svg>Note</p>\n<p>\nForking a Repository happens asynchronously. You may have to wait a short period of time before you can access the git objects. If this takes longer than 5 minutes, be sure to contact <a href=\"https://support.github.com/contact?tags=dotcom-rest-api\">GitHub Support</a>.</p>\n</div>\n<div class=\"ghd-alert ghd-alert-accent\" data-container=\"alert\"><p class=\"ghd-alert-title\"><svg version=\"1.1\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" class=\"octicon mr-2\" aria-hidden><path d=\"M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z\"></path></svg>Note</p>\n<p>\nAlthough this endpoint works with GitHub Apps, a GitHub App can only fork a repository into another account if the source repository is public. The GitHub App must be installed on the destination account with access to all repositories. With an organization installation access token, the fork is created in the organization where the GitHub App is installed, and the <code>organization</code> parameter is ignored. Enterprise installations with access to all organizations must specify an <code>organization</code> to choose a covered destination.</p>\n</div>",
       "codeExamples": [
         {
           "request": {
@@ -37666,7 +37666,7 @@
                     "allOf": [
                       {
                         "title": "code_quality",
-                        "description": "Choose which severity levels of code quality results should block pull request merges. When configured, a code quality analysis must be done on the pull request before the changes can be merged.",
+                        "description": "Choose which severity levels of code quality findings block pull request merges. When Code Quality is enabled, merges wait for analysis to finish, and findings at or above the selected severity must be fixed or dismissed. If Code Quality isn't enabled on the repository, this rule has no effect.",
                         "type": "object",
                         "required": [
                           "type"
@@ -37683,7 +37683,7 @@
                             "properties": {
                               "severity": {
                                 "type": "string",
-                                "description": "The lowest severity level at which code quality reviews need to be resolved before commits can be merged.",
+                                "description": "The lowest severity of code quality findings that must be fixed or dismissed before merging. \"All\" also includes findings without a severity.",
                                 "enum": [
                                   "errors",
                                   "warnings",
@@ -37726,7 +37726,7 @@
                     "allOf": [
                       {
                         "title": "code_coverage",
-                        "description": "Enforce minimum line coverage thresholds on pull requests. This rule evaluates uploaded coverage data but does not wait for coverage uploads. To ensure coverage is evaluated before merging, make each status check associated with a coverage upload a required status check.",
+                        "description": "Block pull request merges when line coverage is below a minimum or drops more than an allowed amount compared to the default branch. This rule doesn't wait for coverage uploads: if no coverage data exists for the latest commit, the merge isn't blocked. To make sure coverage is evaluated, make the status checks that upload coverage required. Changes must be merged through a pull request.",
                         "type": "object",
                         "required": [
                           "type"
@@ -39473,7 +39473,7 @@
                         },
                         {
                           "title": "code_quality",
-                          "description": "Choose which severity levels of code quality results should block pull request merges. When configured, a code quality analysis must be done on the pull request before the changes can be merged.",
+                          "description": "Choose which severity levels of code quality findings block pull request merges. When Code Quality is enabled, merges wait for analysis to finish, and findings at or above the selected severity must be fixed or dismissed. If Code Quality isn't enabled on the repository, this rule has no effect.",
                           "type": "object",
                           "required": [
                             "type"
@@ -39490,7 +39490,7 @@
                               "properties": {
                                 "severity": {
                                   "type": "string",
-                                  "description": "The lowest severity level at which code quality reviews need to be resolved before commits can be merged.",
+                                  "description": "The lowest severity of code quality findings that must be fixed or dismissed before merging. \"All\" also includes findings without a severity.",
                                   "enum": [
                                     "errors",
                                     "warnings",
@@ -39507,7 +39507,7 @@
                         },
                         {
                           "title": "code_coverage",
-                          "description": "Enforce minimum line coverage thresholds on pull requests. This rule evaluates uploaded coverage data but does not wait for coverage uploads. To ensure coverage is evaluated before merging, make each status check associated with a coverage upload a required status check.",
+                          "description": "Block pull request merges when line coverage is below a minimum or drops more than an allowed amount compared to the default branch. This rule doesn't wait for coverage uploads: if no coverage data exists for the latest commit, the merge isn't blocked. To make sure coverage is evaluated, make the status checks that upload coverage required. Changes must be merged through a pull request.",
                           "type": "object",
                           "required": [
                             "type"
@@ -40676,7 +40676,7 @@
             {
               "type": "object",
               "name": "code_quality",
-              "description": "<p>Choose which severity levels of code quality results should block pull request merges. When configured, a code quality analysis must be done on the pull request before the changes can be merged.</p>",
+              "description": "<p>Choose which severity levels of code quality findings block pull request merges. When Code Quality is enabled, merges wait for analysis to finish, and findings at or above the selected severity must be fixed or dismissed. If Code Quality isn't enabled on the repository, this rule has no effect.</p>",
               "childParamsGroups": [
                 {
                   "type": "string",
@@ -40695,7 +40695,7 @@
                     {
                       "type": "string",
                       "name": "severity",
-                      "description": "<p>The lowest severity level at which code quality reviews need to be resolved before commits can be merged.</p>",
+                      "description": "<p>The lowest severity of code quality findings that must be fixed or dismissed before merging. \"All\" also includes findings without a severity.</p>",
                       "isRequired": true,
                       "enum": [
                         "errors",
@@ -40711,7 +40711,7 @@
             {
               "type": "object",
               "name": "code_coverage",
-              "description": "<p>Enforce minimum line coverage thresholds on pull requests. This rule evaluates uploaded coverage data but does not wait for coverage uploads. To ensure coverage is evaluated before merging, make each status check associated with a coverage upload a required status check.</p>",
+              "description": "<p>Block pull request merges when line coverage is below a minimum or drops more than an allowed amount compared to the default branch. This rule doesn't wait for coverage uploads: if no coverage data exists for the latest commit, the merge isn't blocked. To make sure coverage is evaluated, make the status checks that upload coverage required. Changes must be merged through a pull request.</p>",
               "childParamsGroups": [
                 {
                   "type": "string",
@@ -42222,7 +42222,7 @@
                       },
                       {
                         "title": "code_quality",
-                        "description": "Choose which severity levels of code quality results should block pull request merges. When configured, a code quality analysis must be done on the pull request before the changes can be merged.",
+                        "description": "Choose which severity levels of code quality findings block pull request merges. When Code Quality is enabled, merges wait for analysis to finish, and findings at or above the selected severity must be fixed or dismissed. If Code Quality isn't enabled on the repository, this rule has no effect.",
                         "type": "object",
                         "required": [
                           "type"
@@ -42239,7 +42239,7 @@
                             "properties": {
                               "severity": {
                                 "type": "string",
-                                "description": "The lowest severity level at which code quality reviews need to be resolved before commits can be merged.",
+                                "description": "The lowest severity of code quality findings that must be fixed or dismissed before merging. \"All\" also includes findings without a severity.",
                                 "enum": [
                                   "errors",
                                   "warnings",
@@ -42256,7 +42256,7 @@
                       },
                       {
                         "title": "code_coverage",
-                        "description": "Enforce minimum line coverage thresholds on pull requests. This rule evaluates uploaded coverage data but does not wait for coverage uploads. To ensure coverage is evaluated before merging, make each status check associated with a coverage upload a required status check.",
+                        "description": "Block pull request merges when line coverage is below a minimum or drops more than an allowed amount compared to the default branch. This rule doesn't wait for coverage uploads: if no coverage data exists for the latest commit, the merge isn't blocked. To make sure coverage is evaluated, make the status checks that upload coverage required. Changes must be merged through a pull request.",
                         "type": "object",
                         "required": [
                           "type"
@@ -43833,7 +43833,7 @@
                       },
                       {
                         "title": "code_quality",
-                        "description": "Choose which severity levels of code quality results should block pull request merges. When configured, a code quality analysis must be done on the pull request before the changes can be merged.",
+                        "description": "Choose which severity levels of code quality findings block pull request merges. When Code Quality is enabled, merges wait for analysis to finish, and findings at or above the selected severity must be fixed or dismissed. If Code Quality isn't enabled on the repository, this rule has no effect.",
                         "type": "object",
                         "required": [
                           "type"
@@ -43850,7 +43850,7 @@
                             "properties": {
                               "severity": {
                                 "type": "string",
-                                "description": "The lowest severity level at which code quality reviews need to be resolved before commits can be merged.",
+                                "description": "The lowest severity of code quality findings that must be fixed or dismissed before merging. \"All\" also includes findings without a severity.",
                                 "enum": [
                                   "errors",
                                   "warnings",
@@ -43867,7 +43867,7 @@
                       },
                       {
                         "title": "code_coverage",
-                        "description": "Enforce minimum line coverage thresholds on pull requests. This rule evaluates uploaded coverage data but does not wait for coverage uploads. To ensure coverage is evaluated before merging, make each status check associated with a coverage upload a required status check.",
+                        "description": "Block pull request merges when line coverage is below a minimum or drops more than an allowed amount compared to the default branch. This rule doesn't wait for coverage uploads: if no coverage data exists for the latest commit, the merge isn't blocked. To make sure coverage is evaluated, make the status checks that upload coverage required. Changes must be merged through a pull request.",
                         "type": "object",
                         "required": [
                           "type"
@@ -45041,7 +45041,7 @@
             {
               "type": "object",
               "name": "code_quality",
-              "description": "<p>Choose which severity levels of code quality results should block pull request merges. When configured, a code quality analysis must be done on the pull request before the changes can be merged.</p>",
+              "description": "<p>Choose which severity levels of code quality findings block pull request merges. When Code Quality is enabled, merges wait for analysis to finish, and findings at or above the selected severity must be fixed or dismissed. If Code Quality isn't enabled on the repository, this rule has no effect.</p>",
               "childParamsGroups": [
                 {
                   "type": "string",
@@ -45060,7 +45060,7 @@
                     {
                       "type": "string",
                       "name": "severity",
-                      "description": "<p>The lowest severity level at which code quality reviews need to be resolved before commits can be merged.</p>",
+                      "description": "<p>The lowest severity of code quality findings that must be fixed or dismissed before merging. \"All\" also includes findings without a severity.</p>",
                       "isRequired": true,
                       "enum": [
                         "errors",
@@ -45076,7 +45076,7 @@
             {
               "type": "object",
               "name": "code_coverage",
-              "description": "<p>Enforce minimum line coverage thresholds on pull requests. This rule evaluates uploaded coverage data but does not wait for coverage uploads. To ensure coverage is evaluated before merging, make each status check associated with a coverage upload a required status check.</p>",
+              "description": "<p>Block pull request merges when line coverage is below a minimum or drops more than an allowed amount compared to the default branch. This rule doesn't wait for coverage uploads: if no coverage data exists for the latest commit, the merge isn't blocked. To make sure coverage is evaluated, make the status checks that upload coverage required. Changes must be merged through a pull request.</p>",
               "childParamsGroups": [
                 {
                   "type": "string",
@@ -46588,7 +46588,7 @@
                       },
                       {
                         "title": "code_quality",
-                        "description": "Choose which severity levels of code quality results should block pull request merges. When configured, a code quality analysis must be done on the pull request before the changes can be merged.",
+                        "description": "Choose which severity levels of code quality findings block pull request merges. When Code Quality is enabled, merges wait for analysis to finish, and findings at or above the selected severity must be fixed or dismissed. If Code Quality isn't enabled on the repository, this rule has no effect.",
                         "type": "object",
                         "required": [
                           "type"
@@ -46605,7 +46605,7 @@
                             "properties": {
                               "severity": {
                                 "type": "string",
-                                "description": "The lowest severity level at which code quality reviews need to be resolved before commits can be merged.",
+                                "description": "The lowest severity of code quality findings that must be fixed or dismissed before merging. \"All\" also includes findings without a severity.",
                                 "enum": [
                                   "errors",
                                   "warnings",
@@ -46622,7 +46622,7 @@
                       },
                       {
                         "title": "code_coverage",
-                        "description": "Enforce minimum line coverage thresholds on pull requests. This rule evaluates uploaded coverage data but does not wait for coverage uploads. To ensure coverage is evaluated before merging, make each status check associated with a coverage upload a required status check.",
+                        "description": "Block pull request merges when line coverage is below a minimum or drops more than an allowed amount compared to the default branch. This rule doesn't wait for coverage uploads: if no coverage data exists for the latest commit, the merge isn't blocked. To make sure coverage is evaluated, make the status checks that upload coverage required. Changes must be merged through a pull request.",
                         "type": "object",
                         "required": [
                           "type"

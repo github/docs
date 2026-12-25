@@ -50,7 +50,7 @@
   xcode: true
   jetbrains: true
 
-- name: Claude Fable 5
+- name: Claude Opus 5.6
   dotcom: true
   cli: true
   vscode: true
@@ -104,17 +104,8 @@
   xcode: true
   jetbrains: true
 
-- name: Gemini 3.8 Flash
-  dotcom: false
-  cli: true
-  vscode: true
-  vs: true
-  eclipse: true
-  xcode: true
-  jetbrains: true
-
-- name: Gemini 4 Argon
-  dotcom: false
+- name: Claude Sonnet 5.6
+  dotcom: true
   cli: true
   vscode: true
   vs: true
@@ -140,7 +131,7 @@
   xcode: true
   jetbrains: true
 
-- name: Gemini 4 Neon
+- name: Gemini Helium
   dotcom: true
   cli: true
   vscode: true
@@ -149,7 +140,7 @@
   xcode: true
   jetbrains: true
 
-- name: MAI-Code-1.1-Flash
+- name: Gemini 4 Neon
   dotcom: true
   cli: true
   vscode: true
@@ -284,15 +275,6 @@
   xcode: true
   jetbrains: true
 
-- name: Grok 4.6
-  dotcom: false
-  cli: true
-  vscode: true
-  vs: true
-  eclipse: true
-  xcode: true
-  jetbrains: true
-
 - name: Grok 4.7
   dotcom: false
   cli: true
@@ -302,7 +284,7 @@
   xcode: true
   jetbrains: true
 
-- name: Kimi K3
+- name: Kimi K3.1 Pro
   dotcom: true
   cli: true
   vscode: true

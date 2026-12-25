@@ -69,7 +69,10 @@ Use {% data variables.product.prodname_actions %} for:
 {% data variables.product.prodname_actions %} and {% data variables.product.prodname_github_apps %} are deeply connected:
 
 * Workflow permissions map directly to {% data variables.product.prodname_github_app %} permissions.
-* Workflows can authenticate as a specific {% data variables.product.prodname_github_app %} using `actions/create-github-app-token`.
+* Workflows can authenticate as a specific {% data variables.product.prodname_github_app %} using `actions/create-github-app-token`.{% ifversion github-app-workload-federation %}
+
+  With workload federation, trusted workflows can authenticate as the app using an OIDC token instead of signing a JWT with a stored private key, and app managers control exactly which workflows are trusted. {% data reusables.apps.workload-federation-requirements %} See [AUTOTITLE](/actions/how-tos/secure-your-work/security-harden-deployments/workload-federation-in-github-apps).{% endif %}
+
 * {% data variables.product.prodname_github_apps %} can trigger workflows through events such as `repository_dispatch`.
 
 ## External automations and services

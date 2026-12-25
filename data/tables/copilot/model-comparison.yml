@@ -65,11 +65,6 @@
   further_reading: 'Coming soon'
 
 # Anthropic
-- name: Claude Fable 5
-  task_area: Long-horizon, autonomous coding and knowledge-work
-  excels_at: First-attempt correctness through upfront reasoning, aggressive parallel tool batching, and proactive verification of pre-existing test state before debugging
-  further_reading: '[Claude Fable 5 model card](https://anthropic.com/claude-fable-5-mythos-5-system-card)'
-
 - name: Claude Fable 5.1
   task_area: Long-horizon, autonomous coding and knowledge-work
   excels_at: Substantial, long-running coding tasks, including deep codebase research, feature development, and complex agentic workflows
@@ -100,6 +95,11 @@
   excels_at: Efficient multistep tasks, error recovery, and collaboration
   further_reading: '[Claude Opus 5.5 model card](https://www-cdn.anthropic.com/fc1b44717c85dc068bc6ba5024219938094694bd/Claude%20Opus%205.5%20System%20Card.pdf)'
 
+- name: Claude Opus 5.6
+  task_area: Agentic coding, long-running tasks, and complex knowledge work
+  excels_at: Terminal and multistep coding tasks in fewer steps than Claude Opus 5.5
+  further_reading: 'Coming soon'
+
 - name: Claude Sonnet 4.6
   task_area: General-purpose coding and agent tasks
   excels_at: Complex problem-solving challenges, sophisticated reasoning
@@ -115,17 +115,12 @@
   excels_at: Efficient task completion with fewer steps, tokens, and tool calls
   further_reading: '[Claude Sonnet 5.5 model card](https://www-cdn.anthropic.com/870c8f525702625d2c62fc6dd04c857e3250bec1/Claude%20Sonnet%205.5%20System%20Card.pdf)'
 
+- name: Claude Sonnet 5.6
+  task_area: Everyday coding, agentic work, and knowledge work
+  excels_at: Terminal and multistep coding tasks in fewer steps than Claude Sonnet 5.5
+  further_reading: 'Coming soon'
+
 # Google
-- name: Gemini 3.8 Flash
-  task_area: Fast help with simple or repetitive tasks
-  excels_at: Fast, reliable answers to lightweight coding questions
-  further_reading: '[Gemini 3.8 Flash model card](https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-8-Flash-Model-Card.pdf)'
-
-- name: Gemini 4 Argon
-  task_area: Complex coding, agentic, and reasoning tasks
-  excels_at: Thorough work that tests edge cases before finishing
-  further_reading: '[Gemini 4 Argon model card](https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-4-Argon-Model-Card.pdf)'
-
 - name: Gemini 4 Carbon
   task_area: Complex coding, agentic, and reasoning tasks
   excels_at: Secure code generation and security-focused work
@@ -136,17 +131,17 @@
   excels_at: Fast tool use with improved instruction following
   further_reading: '[Gemini 4 Hydrogen model card](https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-4-Hydrogen-Model-Card.pdf)'
 
+- name: Gemini Helium
+  task_area: Fast, efficient agentic coding and multistep workflows
+  excels_at: Fast tool use with improved instruction following
+  further_reading: 'Coming soon'
+
 - name: Gemini 4 Neon
   task_area: Agentic coding, multistep tool use, and knowledge work
   excels_at: Near Gemini 4 Carbon quality at a lower token cost per task
   further_reading: 'Coming soon'
 
 # Microsoft
-- name: MAI-Code-1.1-Flash
-  task_area: General-purpose coding and writing, image understanding
-  excels_at: Fast code completions and explanations, instruction following, tool use
-  further_reading: '[MAI-Code-1.1-Flash model card](https://microsoft.ai/pdf/MAI-Code-1.1-Flash-Model-Card.PDF)'
-
 - name: MAI Code 2
   task_area: Deep reasoning and complex coding
   excels_at: Complex, multi-step coding tasks that require high reasoning
@@ -163,11 +158,6 @@
   excels_at: Complex problem-solving challenges, sophisticated reasoning
   further_reading: '[Grok 4.5 model card](https://media.x.ai/v1/website/card-7f81d41b.pdf)'
 
-- name: Grok 4.6
-  task_area: General-purpose coding and agent tasks
-  excels_at: Complex problem-solving challenges, sophisticated reasoning
-  further_reading: '[Grok 4.6 model card](https://media.x.ai/v1/website/card-4p6-4cd2dc57.pdf)'
-
 - name: Grok 4.7
   task_area: Agentic coding and complex, multistep workflows
   excels_at: Complex problem-solving challenges, sophisticated reasoning
@@ -180,7 +170,7 @@
   further_reading: '[Qwen2.5 model card](https://arxiv.org/pdf/2409.12186)'
 
 # Open-weight models
-- name: Kimi K3
+- name: Kimi K3.1 Pro
   task_area: Agentic coding and long-context work
   excels_at: Multi-step agent tasks across large codebases
-  further_reading: '[Kimi K3 model card](https://huggingface.co/moonshotai/Kimi-K3)'
+  further_reading: '[Kimi K3.1 Pro](https://huggingface.co/moonshotai/Kimi-K3.1-Pro)'

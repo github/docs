@@ -33,6 +33,8 @@ import { SearchGroups } from './SearchGroups'
 import styles from './SearchOverlay.module.scss'
 import { RenderedHTML } from '@/frame/components/ui/RenderedHTML/RenderedHTML'
 
+const RESULT_COUNT_ANNOUNCEMENT_DELAY_MS = 1000
+
 type Props = {
   searchOverlayOpen: boolean
   parentRef: RefObject<HTMLElement | null>
@@ -95,6 +97,7 @@ export function SearchOverlay({
   const [aiCouldNotAnswer, setAICouldNotAnswer] = useState<boolean>(false)
   const [showSpinner, setShowSpinner] = useState(false)
   const [announcement, setAnnouncement] = useState<string>('')
+  const [resultCountAnnouncement, setResultCountAnnouncement] = useState<string>('')
 
   // Group overlay selection and keyboard events that pass this session ID.
   const searchEventGroupId = useRef<string>('')
@@ -212,6 +215,31 @@ export function SearchOverlay({
   useEffect(() => {
     setAnnouncement(model.noResults ? t('search.overlay.no_results_found_announcement') : '')
   }, [model.noResults, t])
+
+  // Count general results only: AI suggestions are rephrased questions, not docs pages.
+  const resultCount = totalGeneralSearchResults || generalSearchResults.length
+  const countSettled =
+    !isAskAIState && !searchLoading && urlSearchInputQuery.trim() !== '' && resultCount > 0
+  // A string, not `t`, in the effect deps: `t` changes identity on every render.
+  const resultCountMessage =
+    resultCount === 1
+      ? t('search.overlay.one_result_found_announcement')
+      : t('search.overlay.results_found_announcement').replace(
+          '{{n}}',
+          resultCount.toLocaleString(router.locale),
+        )
+  // Wait for typing to pause, so screen readers hear one count rather than one per keystroke.
+  useEffect(() => {
+    setResultCountAnnouncement('')
+    if (!countSettled) {
+      return
+    }
+    const timer = setTimeout(
+      () => setResultCountAnnouncement(resultCountMessage),
+      RESULT_COUNT_ANNOUNCEMENT_DELAY_MS,
+    )
+    return () => clearTimeout(timer)
+  }, [countSettled, resultCountMessage, urlSearchInputQuery])
 
   // Clear a selection whose row new results unmounted, so aria-activedescendant names a real row.
   useEffect(() => {
@@ -575,6 +603,8 @@ export function SearchOverlay({
         <SearchField
           data-testid="overlay-search-input"
           inputRef={inputRef}
+          // The back button takes the glyph's place, so on a phone the query keeps the room.
+          hideIconWhenFullScreen={isAskAIState}
           value={urlSearchInputQuery}
           onChange={handleSearchQueryChange}
           maxLength={MAX_QUERY_LENGTH}
@@ -604,7 +634,7 @@ export function SearchOverlay({
             }
           }}
         />
-        {/* Below `md` there is no scrim to tap, so touch users need this to close. */}
+        {/* The full-screen sheet has no scrim to tap, so touch users need this to close. */}
         <IconButton
           className={styles.closeButton}
           data-testid="search-overlay-close"
@@ -672,6 +702,13 @@ export function SearchOverlay({
       </div>
       <div aria-live="assertive" className={styles.screenReaderOnly}>
         {announcement}
+      </div>
+      <div
+        aria-live="polite"
+        className={styles.screenReaderOnly}
+        data-testid="search-result-count-announcement"
+      >
+        {resultCountAnnouncement}
       </div>
       {/* The spinner is aria-hidden to keep the listbox valid, so loading is announced here. */}
       <div role="status" className={styles.screenReaderOnly}>

@@ -35,15 +35,11 @@ When enforced, disallowed workflow runs will fail with an error. For example:
 Event 'workflow_dispatch' is not allowed to trigger Actions workflows. Workflow file: '.github/workflows/0-welcome.yml'.
 ```
 
-<!-- expires 2026-12-02 -->
-
 {% ifversion default-pull-req-target-policy %}
 
 > [!NOTE] {% data reusables.actions.workflows.pull-request-target-policy %}
 
 {% endif %}
-
-<!-- end expires 2026-12-02 -->
 
 ### Available rules
 

@@ -5,5 +5,6 @@ versions:
   ghes: '*'
 children:
   - /disk-usage-at-or-near-capacity
+  - /slow-performance-from-processes-waiting-on-io
 shortTitle: Storage and disks
 ---

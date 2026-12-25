@@ -15,9 +15,9 @@
 - name: Claude Haiku 4.5
   pro: true
   pro_plus: true
-  max: true
-  business: true
-  enterprise: true
+  max: false
+  business: false
+  enterprise: false
 
 - name: Claude Haiku 5.5
   pro: true
@@ -40,7 +40,7 @@
   business: true
   enterprise: true
 
-- name: Claude Fable 5
+- name: Claude Opus 5.6
   pro: false
   pro_plus: true
   max: true
@@ -82,15 +82,8 @@
   business: true
   enterprise: true
 
-- name: Gemini 3.8 Flash
+- name: Claude Sonnet 5.6
   pro: true
-  pro_plus: true
-  max: true
-  business: true
-  enterprise: true
-
-- name: Gemini 4 Argon
-  pro: false
   pro_plus: true
   max: true
   business: true
@@ -104,6 +97,13 @@
   enterprise: true
 
 - name: Gemini 4 Hydrogen
+  pro: true
+  pro_plus: true
+  max: true
+  business: true
+  enterprise: true
+
+- name: Gemini Helium
   pro: true
   pro_plus: true
   max: true
@@ -208,13 +208,6 @@
   business: true
   enterprise: true
 
-- name: Grok 4.6
-  pro: true
-  pro_plus: true
-  max: true
-  business: true
-  enterprise: true
-
 - name: Grok 4.7
   pro: true
   pro_plus: true
@@ -222,14 +215,7 @@
   business: true
   enterprise: true
 
-- name: Kimi K3
-  pro: true
-  pro_plus: true
-  max: true
-  business: true
-  enterprise: true
-
-- name: MAI-Code-1.1-Flash
+- name: Kimi K3.1 Pro
   pro: true
   pro_plus: true
   max: true

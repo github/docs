@@ -2055,6 +2055,12 @@
       "requestPath": "/orgs/{org}/dismissal-requests/code-scanning"
     },
     {
+      "slug": "send-code-scanning-alerts-to-agentic-autofix",
+      "subcategory": "code-scanning",
+      "verb": "post",
+      "requestPath": "/repos/{owner}/{repo}/code-scanning/agentic-autofixes"
+    },
+    {
       "slug": "get-ai-scan-enablement-for-a-repository",
       "subcategory": "code-scanning",
       "verb": "get",
@@ -2685,6 +2691,24 @@
       "requestPath": "/enterprises/{enterprise}/copilot/policies/coding_agent/organizations"
     },
     {
+      "slug": "set-the-copilot-in-the-cloud-policy-for-an-enterprise",
+      "subcategory": "copilot-coding-agent-management",
+      "verb": "put",
+      "requestPath": "/enterprises/{enterprise}/copilot/policies/copilot_in_the_cloud"
+    },
+    {
+      "slug": "add-organizations-to-the-enterprise-copilot-in-the-cloud-policy",
+      "subcategory": "copilot-coding-agent-management",
+      "verb": "post",
+      "requestPath": "/enterprises/{enterprise}/copilot/policies/copilot_in_the_cloud/organizations"
+    },
+    {
+      "slug": "remove-organizations-from-the-enterprise-copilot-in-the-cloud-policy",
+      "subcategory": "copilot-coding-agent-management",
+      "verb": "delete",
+      "requestPath": "/enterprises/{enterprise}/copilot/policies/copilot_in_the_cloud/organizations"
+    },
+    {
       "slug": "get-copilot-usage-records-for-an-enterprise",
       "subcategory": "copilot-usage-metrics",
       "verb": "get",
@@ -3131,6 +3155,24 @@
       "subcategory": "secrets",
       "verb": "delete",
       "requestPath": "/repos/{owner}/{repo}/dependabot/secrets/{secret_name}"
+    },
+    {
+      "slug": "trigger-a-dependabot-version-update",
+      "subcategory": "updates",
+      "verb": "post",
+      "requestPath": "/repos/{owner}/{repo}/dependabot/updates"
+    },
+    {
+      "slug": "trigger-dependabot-version-updates-for-a-multi-ecosystem-group",
+      "subcategory": "updates",
+      "verb": "post",
+      "requestPath": "/repos/{owner}/{repo}/dependabot/updates/multi-ecosystem-groups/{group_name}"
+    },
+    {
+      "slug": "get-a-dependabot-version-update-job",
+      "subcategory": "updates",
+      "verb": "get",
+      "requestPath": "/repos/{owner}/{repo}/dependabot/updates/{update_job_id}"
     },
     {
       "slug": "list-dismissal-requests-for-dependabot-alerts-for-a-repository",
@@ -3747,6 +3789,12 @@
       "subcategory": "rules",
       "verb": "get",
       "requestPath": "/enterprises/{enterprise}/rulesets/{ruleset_id}/history/{version_id}"
+    },
+    {
+      "slug": "download-an-enterprise-server-license",
+      "subcategory": "licensing",
+      "verb": "get",
+      "requestPath": "/enterprises/{enterprise}/server-licenses/download"
     },
     {
       "slug": "get-model-policies-for-an-enterprise-team",
@@ -5937,6 +5985,36 @@
       "subcategory": "pulls",
       "verb": "patch",
       "requestPath": "/repos/{owner}/{repo}/pulls/{pull_number}"
+    },
+    {
+      "slug": "list-pull-request-artifacts",
+      "subcategory": "artifacts",
+      "verb": "get",
+      "requestPath": "/repos/{owner}/{repo}/pulls/{pull_number}/artifacts"
+    },
+    {
+      "slug": "get-a-pull-request-artifact",
+      "subcategory": "artifacts",
+      "verb": "get",
+      "requestPath": "/repos/{owner}/{repo}/pulls/{pull_number}/artifacts/{identifier}"
+    },
+    {
+      "slug": "create-or-update-a-pull-request-artifact",
+      "subcategory": "artifacts",
+      "verb": "put",
+      "requestPath": "/repos/{owner}/{repo}/pulls/{pull_number}/artifacts/{identifier}"
+    },
+    {
+      "slug": "update-a-pull-request-artifact",
+      "subcategory": "artifacts",
+      "verb": "patch",
+      "requestPath": "/repos/{owner}/{repo}/pulls/{pull_number}/artifacts/{identifier}"
+    },
+    {
+      "slug": "delete-a-pull-request-artifact",
+      "subcategory": "artifacts",
+      "verb": "delete",
+      "requestPath": "/repos/{owner}/{repo}/pulls/{pull_number}/artifacts/{identifier}"
     },
     {
       "slug": "list-review-comments-on-a-pull-request",

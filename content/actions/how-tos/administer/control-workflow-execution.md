@@ -14,15 +14,11 @@ permissions: 'Repository administrators, organization owners, and enterprise own
 
 {% data reusables.actions.actions-policies-about-body %} For more information, see [AUTOTITLE](/actions/concepts/about-actions-policies).
 
-<!-- expires 2026-12-02 -->
-
 {% ifversion default-pull-req-target-policy %}
 
 > [!NOTE] {% data reusables.actions.workflows.pull-request-target-policy %}
 
 {% endif %}
-
-<!-- end expires 2026-12-02 -->
 
 ## Preparing to add protections
 

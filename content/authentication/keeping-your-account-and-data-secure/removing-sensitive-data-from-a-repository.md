@@ -146,13 +146,15 @@ If the data can't be revoked or otherwise rendered non-sensitive, contact {% dat
 
 {% ifversion fpt or ghec %}
 Support will then provide further guidance on the remaining steps required.
+
+For eligible requests, including for private repositories, Support may remove only the internal references to affected pull requests. This can retain the pull requests and their conversations, but the affected old commits and diffs will no longer be viewable through those pull requests. Deleting an entire pull request instead removes its conversation, reviews, and diffs.
+
+Review retained pull request bodies and comments separately for quoted sensitive data, and remove it where necessary. Removing internal references does not remove this text.
 {% endif %}
 {% ifversion ghes %}
 If you have successfully cleaned up all references other than PRs, and no forks have references to the sensitive data, your site administrator will then:
 
 * Dereference or delete any affected pull requests on {% data variables.product.github %}. Deleting an entire pull request removes its conversation, reviews, and diffs.
-
-  {% ifversion fpt or ghec %}{% data variables.contact.github_support %} may offer to remove only a pull request's internal references ("dereferencing"). This can preserve the pull request body and comment history while making affected historical diffs inaccessible. Dereferencing does not remove sensitive data quoted in retained bodies or comments.{% endif %}
 
 * Run a garbage collection on the server to expunge the sensitive data from storage.
 * Remove cached views.

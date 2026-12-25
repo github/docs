@@ -50,11 +50,11 @@ The following amounts of storage and data transfer are included in your {% data 
 
 Plan | Storage | Data transfer (per month)
 ------- | ------- | ---------
-{% data variables.product.prodname_free_user %} | 500MB | 1GB
-{% data variables.product.prodname_pro %} | 2GB | 10GB
-{% data variables.product.prodname_free_team %} for organizations | 500MB | 1GB |
-{% data variables.product.prodname_team %} | 2GB | 10GB
-{% data variables.product.prodname_ghe_cloud %} | 50GB | 100GB
+{% data variables.product.prodname_free_user %} | 500 MB | 1 GB
+{% data variables.product.prodname_pro %} | 2 GB | 10 GB
+{% data variables.product.prodname_free_team %} for organizations | 500 MB | 1 GB |
+{% data variables.product.prodname_team %} | 2 GB | 10 GB
+{% data variables.product.prodname_ghe_cloud %} | 50 GB | 100 GB
 
 {% endrowheaders %}
 

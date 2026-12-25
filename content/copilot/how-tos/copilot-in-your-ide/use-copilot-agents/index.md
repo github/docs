@@ -9,6 +9,7 @@ children:
   - /use-plan-mode
   - /use-subagents
   - /use-custom-agents
+  - /agentic-code-review
   - /browser-use
   - /use-cloud-agent-in-your-ide
 contentType: how-tos

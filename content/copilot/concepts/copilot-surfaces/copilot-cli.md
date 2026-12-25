@@ -50,7 +50,7 @@ To start an interactive session, enter `copilot`. Within an interactive session,
 
 You can also pass the CLI a single prompt directly on the command line. The CLI completes the task and then exits.
 
-To use the CLI programmatically, include the `-p` or `--prompt` command-line option in your command. To allow {% data variables.product.prodname_copilot_short %} to modify and execute files you should also use one of the approval options described later in this article—see [Allowing tools to be used without manual approval](#allowing-tools-to-be-used-without-manual-approval) ). For example:
+To use the CLI programmatically, include the `-p` or `--prompt` command-line option in your command. To allow {% data variables.product.prodname_copilot_short %} to modify and execute files you should also use one of the approval options described later in this article—see [Allowing tools to be used without manual approval](#allowing-tools-to-be-used-without-manual-approval). For example:
 
   ```bash copy
   copilot -p "Show me this week's commits and summarize them" --allow-tool='shell(git log)'
@@ -153,7 +153,7 @@ In local sessions on macOS, Windows, and Linux, you can enable computer use to l
 
   * `Create a PR that updates the README at https://github.com/octo-org/octo-repo, changing the subheading "How to run" to "Example usage"`
 
-  Copilot creates a pull request on {% data variables.product.prodname_dotcom_the_website %}, on your behalf. You are marked as the pull request author.
+  {% data variables.product.prodname_copilot_short %} creates a pull request on {% data variables.product.prodname_dotcom_the_website %}, on your behalf. You are marked as the pull request author.
 
 * Ask {% data variables.product.prodname_copilot_short %} to create an issue for you on {% data variables.product.prodname_dotcom_the_website %}.
 
@@ -163,7 +163,7 @@ In local sessions on macOS, Windows, and Linux, you can enable computer use to l
 
   `Check the changes made in PR https://github.com/octo-org/octo-repo/pull/57575. Report any serious errors you find in these changes.`
 
-   Copilot responds in the CLI with a summary of any problems it finds.
+   {% data variables.product.prodname_copilot_short %} responds in the CLI with a summary of any problems it finds.
 
 * Manage pull requests from {% data variables.copilot.copilot_cli %}.
 
@@ -333,15 +333,6 @@ To reduce how often you're prompted for an approval decision, without granting b
 You can mitigate the risks associated with using the automatic approval options by running {% data variables.copilot.copilot_cli_short %} in a sandboxed environment. {% data variables.product.github %} provides first-party sandboxing for this, with local sandboxing to restrict access on your machine and cloud sandboxing for fully isolated execution. For more information, see [AUTOTITLE](/copilot/concepts/security-governance-and-network-settings/about-cloud-and-local-sandboxes) and [AUTOTITLE](/copilot/concepts/security-governance-and-network-settings/about-cloud-sandboxes).
 
 Alternatively, you can run {% data variables.copilot.copilot_cli_short %} in a virtual machine, container, or dedicated system with tightly controlled permissions and network access.
-
-### Known MCP server policy limitations
-
-{% data variables.copilot.copilot_cli_short %} can't currently support the following organization-level MCP server policies:
-
-* **MCP servers in {% data variables.product.prodname_copilot_short %}**, which controls whether MCP servers can be used at all by {% data variables.product.prodname_copilot_short %}.
-* **MCP Registry URL**, which controls which MCP registry {% data variables.product.prodname_copilot_short %} will allow MCP servers to be used from.
-
-For more information about these policies, see [AUTOTITLE](/copilot/concepts/enterprise/mcp-management#mcp-allowlists).
 
 ## Model usage
 

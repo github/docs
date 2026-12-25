@@ -66,7 +66,7 @@ For {% data variables.product.prodname_code_quality_short %}, a budget is always
 
 When you create a budget, you choose a **Budget type**. Two apply to {% data variables.product.prodname_code_quality_short %}:
 
-* An **{% data variables.product.prodname_ai_credits_short %} budget**, which covers every SKU that consumes {% data variables.product.prodname_ai_credits_short %}, including {% data variables.product.prodname_code_quality_short %}. Use this to cap total AI spend across products.
+* An **{% data variables.billing.ai_credits_budget %}**, which covers every SKU that consumes {% data variables.product.prodname_ai_credits_short %}, including {% data variables.product.prodname_code_quality_short %}. Use this to cap total AI spend across products.
 * A **SKU-level budget**, scoped to {% data variables.product.prodname_code_quality_short %} alone, so you can limit its spend without affecting your other AI products. This gives you granular, product-specific control, for example to contain spend during a rollout without touching your {% data variables.product.prodname_copilot_short %} budget.
 
 To get started, see [AUTOTITLE](/billing/how-tos/set-up-budgets).

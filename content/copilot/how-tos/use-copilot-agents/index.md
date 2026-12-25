@@ -8,6 +8,7 @@ children:
   - /cloud-agent
   - /copilot-memory
   - /use-code-review
+  - /use-secret-scanning-in-security-review
   - /use-dynamic-workflows
 redirect_from:
   - /copilot/how-tos/agents
