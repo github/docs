@@ -1,123 +1,204 @@
+💀 README.md — EDISI HACKER MERAH 💀
+
+```markdown
+<div align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:000000,50:ff0000,100:000000&height=200&section=header&text=PROJECT_NAME&fontSize=70&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=HACK%20BY%20RAIZ&descAlignY=60&descSize=25&descColor=ff0000" width="100%" />
+
+<br/>
+
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=900&size=35&duration=2000&pause=500&color=FF0000&center=true&vCenter=true&width=700&lines=%F0%9F%9A%AB+HACK+BY+RAIZ+%F0%9F%9A%AB;%F0%9F%92%80+SYSTEM+DESTROYED+%F0%9F%92%80;%F0%9F%94%A5+NO+MERCY+NO+EXCEPTION+%F0%9F%94%A5;%E2%9A%A0%EF%B8%8F+ENTER+AT+YOUR+OWN+RISK+%E2%9A%A0%EF%B8%8F" alt="Typing SVG" />
+
+</div>
+
 ---
-title: Configuring Dependabot security updates
-intro: You can use {% data variables.product.prodname_dependabot_security_updates %} or manual pull requests to easily update vulnerable dependencies.
-shortTitle: Configure security updates
-permissions: '{% data reusables.permissions.dependabot-yml-configure %}'
-redirect_from:
-  - /articles/configuring-automated-security-fixes
-  - /github/managing-security-vulnerabilities/configuring-automated-security-fixes
-  - /github/managing-security-vulnerabilities/configuring-automated-security-updates
-  - /github/managing-security-vulnerabilities/configuring-github-dependabot-security-updates
-  - /github/managing-security-vulnerabilities/configuring-dependabot-security-updates
-  - /code-security/supply-chain-security/configuring-dependabot-security-updates
-  - /code-security/supply-chain-security/managing-vulnerabilities-in-your-projects-dependencies/configuring-dependabot-security-updates
-  - /code-security/dependabot/dependabot-security-updates/configuring-dependabot-security-updates
-  - /code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/configuring-dependabot-security-updates
-versions:
-  fpt: '*'
-  ghec: '*'
-  ghes: '*'
-contentType: how-tos
-category:
-  - Secure your dependencies
----
-<!--Marketing-LINK: From home page "Learn more about Dependabot".-->
 
-{% data reusables.dependabot.enterprise-enable-dependabot %}
+<div align="center">
 
-## Managing {% data variables.product.prodname_dependabot_security_updates %} for your repositories
+## 🚫🚮 **HACK BY RAIZ** 🚫🚮
 
-You can enable or disable {% data variables.product.prodname_dependabot_security_updates %} for all qualifying repositories owned by your personal account or organization. For more information, see [AUTOTITLE](/account-and-profile/how-tos/account-settings/managing-security-and-analysis-features) or [AUTOTITLE](/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/managing-security-and-analysis-settings-for-your-organization).
+</div>
 
-You can also enable or disable {% data variables.product.prodname_dependabot_security_updates %} for an individual repository.
+<div align="center">
 
-### Enabling or disabling {% data variables.product.prodname_dependabot_security_updates %} for an individual repository
-
-{% data reusables.repositories.navigate-to-repo %}
-{% data reusables.repositories.sidebar-settings %}
-{% data reusables.repositories.navigate-to-code-security-and-analysis %}
-1. To the right of "{% data variables.product.prodname_dependabot %} security updates," click **Enable** to enable the feature or **Disable** to disable it.
-
-## Grouping {% data variables.product.prodname_dependabot_security_updates %} into a single pull request
-
-In order to use grouped security updates, you must first enable the following features:
-
-* **Dependency graph**. For more information, see [AUTOTITLE](/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/enable-dependency-graph).
-* **{% data variables.product.prodname_dependabot_alerts %}**. For more information, see [AUTOTITLE](/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/configure-dependabot-alerts).
-* **{% data variables.product.prodname_dependabot_security_updates %}**. For more information, see [AUTOTITLE](/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/configure-security-updates#managing-dependabot-security-updates-for-your-repositories).
-
-> [!NOTE]
-> When grouped security updates are first enabled, {% data variables.product.prodname_dependabot %} will immediately try to create grouped pull requests. You may notice {% data variables.product.prodname_dependabot %} closing old pull requests and opening new ones.
-
-{% data reusables.dependabot.dependabot-grouped-security-updates-how-enable %}
-{% data reusables.dependabot.dependabot-grouped-security-updates-order %}
-
-### Enabling or disabling grouped {% data variables.product.prodname_dependabot_security_updates %} for an individual repository
-
-{% data reusables.repositories.navigate-to-repo %}
-{% data reusables.repositories.sidebar-settings %}
-{% data reusables.repositories.navigate-to-code-security-and-analysis %}
-1. Under "{% data variables.product.prodname_dependabot %}," to the right of "Grouped security updates," click **Enable** to enable the feature or **Disable** to disable it.
-
-### Enabling or disabling grouped {% data variables.product.prodname_dependabot_security_updates %} for an organization
-
-You can enable grouped {% data variables.product.prodname_dependabot_security_updates %} into a single pull request. For more information, see [AUTOTITLE](/code-security/how-tos/secure-at-scale/configure-organization-security/establish-complete-coverage/configure-global-settings#grouping-dependabot-security-updates).
-
-## Overriding the default behavior with a configuration file
-
-You can override the default behavior of {% data variables.product.prodname_dependabot_security_updates %} by adding a `dependabot.yml` file to your repository. With a `dependabot.yml` file, you can have more granular control of grouping, and override the default behavior of {% data variables.product.prodname_dependabot_security_updates %} settings.
-
-Use the `groups` option with the `applies-to: security-updates` key to create sets of dependencies (per package manager), so that {% data variables.product.prodname_dependabot %} opens a single pull request to update multiple dependencies at the same time. You can define groups by package name (the `patterns` and `exclude-patterns` keys), dependency type (`dependency-type` key), and SemVer (the `update-types` key).
-
-{% data reusables.dependabot.dependabot-version-updates-groups-match-first %}
-
-If you only require _security_ updates and want to exclude _version_ updates, you can set `open-pull-requests-limit` to `0` in order to prevent version updates for a given `package-ecosystem`.
-
-For more information about the configuration options available for security updates, see [AUTOTITLE](/code-security/how-tos/secure-your-supply-chain/manage-your-dependency-security/customizing-dependabot-security-prs).
-
-```yaml copy
-# Example configuration file that:
-#  - Has a private registry
-#  - Ignores lodash dependency
-#  - Disables version-updates
-#  - Defines a group by package name, for security updates for golang dependencies
-
-version: 2
-registries:
-  example:
-    type: npm-registry
-    url: https://example.com
-    token: {% raw %}${{secrets.NPM_TOKEN}}{% endraw %}
-updates:
-  - package-ecosystem: "npm"
-    directory: "/src/npm-project"
-    schedule:
-      interval: "daily"
-    # For Lodash, ignore all updates
-    ignore:
-      - dependency-name: "lodash"
-    # Disable version updates for npm dependencies
-    open-pull-requests-limit: 0
-    registries:
-      - example
-  - package-ecosystem: "gomod"
-    directories:
-      - "**/*"
-    schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 0
-    groups:
-      golang:
-        applies-to: security-updates
-        patterns:
-          - "golang.org*"
 ```
 
-> [!NOTE]
-> In order for {% data variables.product.prodname_dependabot %} to use this configuration for security updates, the `directory` must be the path to the manifest files (or `directories` must contain paths or glob patterns matching the manifest file locations), and you should not specify a `target-branch`.
+╔══════════════════════════════════════════════════════════╗
+║                                                          ║
+║   ██╗  ██╗ █████╗  ██████╗██╗  ██╗    ██████╗ ██╗   ██╗  ║
+║   ██║  ██║██╔══██╗██╔════╝██║ ██╔╝    ██╔══██╗╚██╗ ██╔╝  ║
+║   ███████║███████║██║     █████╔╝     ██████╔╝ ╚████╔╝   ║
+║   ██╔══██║██╔══██║██║     ██╔═██╗     ██╔══██╗  ╚██╔╝    ║
+║   ██║  ██║██║  ██║╚██████╗██║  ██╗    ██║  ██║   ██║     ║
+║   ╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝╚═╝  ╚═╝    ╚═╝  ╚═╝   ╚═╝     ║
+║                                                          ║
+║              🚫  R A I Z  🚫  🚮  T R A S H  🚮           ║
+║                                                          ║
+╚══════════════════════════════════════════════════════════╝
 
-## Further reading
+```
 
-* [AUTOTITLE](/code-security/concepts/supply-chain-security/dependabot-alerts)
-* [AUTOTITLE](/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/configure-dependabot-alerts)
-* [AUTOTITLE](/code-security/reference/supply-chain-security/dependency-graph-supported-package-ecosystems#supported-package-ecosystems)
+</div>
+
+<div align="center">
+
+<img src="https://img.shields.io/badge/HACK_BY-RAIZ-ff0000?style=for-the-badge&logo=gnubash&logoColor=white&labelColor=000000" />
+<img src="https://img.shields.io/badge/STATUS-ARMED_%26_DANGEROUS-red?style=for-the-badge&logo=skull&logoColor=white" />
+<img src="https://img.shields.io/badge/TRASH-LEVEL_1000-black?style=for-the-badge&logo=trash&logoColor=red" />
+
+</div>
+
+<br/>
+
+<div align="center">
+<img src="https://media.giphy.com/media/l0HlJmVpINk8K1jsc/giphy.gif" width="400" />
+</div>
+
+---
+
+## ☠️ APA INI?
+
+> **PROJECT_NAME** — senjata pemusnah massal berbentuk kode.
+> Dibuat bukan untuk menyelesaikan masalah — tapi **menghapus** masalah itu
+> beserta seluruh eksistensinya.
+>
+> 🚫 **DILARANG** 🚮 **DICOBA** 🚫 **DILARANG** 🚮 **DICOBA**
+
+```bash
+$ ./raiz.sh --destroy --no-mercy
+[ WARNING ] HACK BY RAIZ
+[ WARNING ] Menghancurkan realitas...
+[   OK    ] Realitas berhasil dihancurkan.
+[   OK    ] Sampah dibersihkan 🚮
+[  DONE   ] Terima kasih sudah mencoba.
+```
+
+---
+
+⚡ FITUR PENGHANCUR
+
+Fitur Efek Samping
+🚀 Turbo Mode CPU lo bakal minta pensiun
+💣 Auto-Destroy Menghapus harapan lo
+🧠 AI Overlord Ngambil alih kendali hidup lo
+🗑️ Trash Cleaner Ngubah file lo jadi sampah 🚮
+📉 Memory Leak RAM lo jadi kenangan
+⚠️ Crash Handler Yang di-handle cuma crash-nya doang
+
+---
+
+🛠️ INSTALASI (GOD MODE)
+
+```bash
+# JANGAN DICOBA. SERIUS.
+git clone https://github.com/Raiz/PROJECT_NAME.git
+cd PROJECT_NAME
+
+# Peringatan: langkah berikut bisa menghapus masa depan lo
+npm install --force --i-know-what-im-doing
+npm run destroy
+```
+
+⚠️ DISCLAIMER: Kalau lo jalanin ini terus laptop lo meledak,
+itu bukan bug. Itu fitur. Dan itu HACK BY RAIZ.
+
+---
+
+📸 SCREENSHOT
+
+```
+┌──────────────────────────────────────────────┐
+│  [ERROR] 0xDEADBEEF                          │
+│  System: "Kenapa kau lakukan ini?"           │
+│  User:   "Karena README-nya keren."          │
+│  Raiz:   "🚫🚮 TERLAMBAT. SEMUA SUDAH HANCUR" │
+│  [SYSTEM CRASHED]                            │
+└──────────────────────────────────────────────┘
+```
+
+---
+
+🧨 CARA PAKAI
+
+1. Jangan pakai.
+2. Kalau tetap pakai, jangan salahin Raiz.
+3. Kalau berhasil, jangan bangga.
+4. Kalau gagal, udah gw bilang.
+
+---
+
+🤝 KONTRIBUSI
+
+Mau kontribusi? Jangan.
+Tapi kalau maksa:
+
+```bash
+git checkout -b branch-raiz
+git commit -m "fix: benerin bug yang bikin semuanya hancur"
+git push origin branch-raiz
+# lalu nangis di pojokan 🚮
+```
+
+---
+
+📜 LISENSI
+
+```
+MIT License (Modified by RAIZ)
+
+Permission is hereby granted to anyone...
+untuk menggunakan kode ini dengan risiko:
+- Kehilangan data
+- Kehilangan kewarasan
+- Kehilangan teman (karena lo pamer project ini)
+- Dijadikan sampah 🚮
+
+DILARANG KERAS:
+- Digunakan di production
+- Digunakan di development
+- Digunakan di kehidupan nyata
+- Digunakan, pokoknya.
+```
+
+---
+
+<div align="center">
+
+🚫 JANGAN DIGUNAKAN. SERIUS. GAK BERCANDA. 🚮
+
+```
+╔══════════════════════════════════════════════╗
+║  Kalau lo baca sampai sini,                  ║
+║  lo sudah terlanjur.                         ║
+║  Selamat. Anda resmi jadi korban.            ║
+║                                              ║
+║           🚫  HACK BY RAIZ  🚮               ║
+╚══════════════════════════════════════════════╝
+```
+
+<img src="https://img.shields.io/badge/MADE_WITH-RAGE-black?style=for-the-badge&logo=fire&logoColor=red" />
+<img src="https://img.shields.io/badge/POWERED_BY-DARAH_MUDAH-darkred?style=for-the-badge" />
+<img src="https://img.shields.io/badge/HACK_BY-RAIZ-ff0000?style=for-the-badge&logo=hackthebox&logoColor=white" />
+
+
+
+
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:ff0000,50:000000,100:ff0000&height=120&section=footer&text=NO%20MERCY%20NO%20EXCEPTION&fontSize=30&fontColor=ffffff" width="100%" />
+
+© 2025 — HACK BY RAIZ 🚫🚮
+
+</div>
+```
+
+---
+
+🔥 YANG BARU DI VERSI INI:
+
+Elemen Keterangan
+🌊 Header Wave Merah capsule-render gradient hitam-merah
+⌨️ Typing Animation Text "HACK BY RAIZ" nge-typing otomatis
+🎭 ASCII Art RAIZ Tulisan RAIZ gede di tengah kotak
+💀 GIF Tengah Efek visual hacker di tengah
+🚫🚮 Badge Merah "HACK BY RAIZ" + status bahaya
+🌊 Footer Wave Penutup gradient merah-hitam
