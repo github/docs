@@ -92,6 +92,9 @@ You can manually link up to ten issues to each pull request. The issue can be in
 1. Click the pull request or branch you want to link to the issue.
 1. Click **Apply**.
 
+> [!NOTE]
+> The list only includes pull requests that are open, or that you authored, are assigned to, are mentioned in, or have commented on or reviewed. Branches that already have an associated pull request are not listed. To link any other pull request, paste its full URL into the search field.
+
 ## Further reading
 
 * [AUTOTITLE](/get-started/writing-on-github/working-with-advanced-formatting/autolinked-references-and-urls#issues-and-pull-requests)
