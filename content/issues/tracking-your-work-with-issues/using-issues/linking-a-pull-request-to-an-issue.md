@@ -85,7 +85,7 @@ Anyone with write permissions to a repository can manually link a pull request o
 You can manually link up to ten issues to each pull request. The issue can be in a different repository than the linked pull request or branch. Your last selected repository will be remembered.
 
 > [!NOTE]
-> The list includes all open pull requests. Closed or merged pull requests appear only if you authored them, are assigned to them, were mentioned in them, commented on them, or reviewed them. To link a pull request that doesn't appear in the list, paste its full URL into the search field.
+> The list includes all open pull requests. Closed or merged pull requests appear only if you authored them, were assigned to them, were mentioned in them, commented on them, or reviewed them. To link a pull request that doesn't appear in the list, paste its full URL into the search field.
 >
 > Branches that already have an associated pull request don't appear in the list.
 
