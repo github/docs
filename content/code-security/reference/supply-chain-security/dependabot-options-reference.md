@@ -1087,7 +1087,7 @@ The parameters used to provide authentication details for access to a private re
 | `maven-repository` | `username` and `password`<br>or OIDC with `tenant-id` and `client-id` |
 | `npm-registry` | `username` and `password`<br>or `token`<br>or OIDC with `tenant-id` and `client-id` |
 | `nuget-feed` | `username` and `password`<br>or `token`<br>or OIDC with `tenant-id` and `client-id` |
-| `pub-registry` | `token` |
+| `pub-repository` | `token` |
 | `python-index` | `username` and `password`<br>or `token`<br>or OIDC with `tenant-id` and `client-id` |
 | `rubygems-server` | `username` and `password`<br>or `token`<br>or OIDC with `tenant-id` and `client-id` |
 | `terraform-registry` | `token` |
@@ -1105,7 +1105,7 @@ The parameters used to provide authentication details for access to a private re
 | `maven-repository` | `username` and `password` |
 | `npm-registry` | `username` and `password`<br>or `token` |
 | `nuget-feed` | `username` and `password`<br>or `token` |
-| `pub-registry` | `token` |
+| `pub-repository` | `token` |
 | `python-index` | `username` and `password`<br>or `token` |
 | `rubygems-server` | `username` and `password`<br>or `token` |
 | `terraform-registry` | `token` |
