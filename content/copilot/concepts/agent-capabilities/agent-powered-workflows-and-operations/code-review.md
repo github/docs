@@ -19,11 +19,6 @@ category:
   - Move review earlier and make it smarter
 ---
 
-<!-- expires 2026-12-31 -->
-> [!NOTE]
-> {% data reusables.copilot.code-review.promotional-discount %}
-<!-- end expires 2026-12-31 -->
-
 ## Introduction
 
 {% data variables.copilot.copilot_code-review_short %} reviews code written in any language, and provides feedback. It reviews your code from multiple angles to identify issues and suggest fixes. You can apply suggested changes with a couple of clicks.
@@ -119,11 +114,6 @@ The following table shows the estimated {% data variables.product.prodname_ai_cr
 Repository and organization administrators can set the default review effort level for automatic code reviews. For configuration steps, see [AUTOTITLE](/copilot/how-tos/copilot-on-github/set-up-copilot/configure-code-review#customizing-copilot-code-review-1).
 
 ## Code review usage and billing
-
-<!-- expires 2026-12-31 -->
-> [!NOTE]
-> {% data reusables.copilot.code-review.promotional-discount %}
-<!-- end expires 2026-12-31 -->
 
 Each time {% data variables.product.prodname_copilot_short %} reviews a pull request or reviews code in your IDE, the interaction consumes {% data variables.product.prodname_ai_credits_short %}. The amount depends on the model used and the number of tokens processed.
 

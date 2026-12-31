@@ -12,10 +12,6 @@ category:
   - Build agents at enterprise scale
 ---
 
-<!-- expires 2026-12-31 -->
-{% data reusables.copilot.fusion-promotional-discount %}
-<!-- end expires 2026-12-31 -->
-
 ## Overview
 
 {% data variables.copilot.copilot_fusion_short %} is an intelligent runtime model router and orchestrator. It chooses models and workflow patterns for your task, then returns a single response. For example, it can choose one model to draft a solution and a separate model for review.
@@ -144,10 +140,6 @@ When you use {% data variables.copilot.copilot_fusion_short %}, it chooses from 
 If none of the models {% data variables.copilot.copilot_fusion_short %} uses are available to you, {% data variables.copilot.copilot_fusion_short %} doesn't appear in the model picker.
 
 ## Billing for {% data variables.copilot.copilot_fusion_short %}
-
-<!-- expires 2026-12-31 -->
-{% data reusables.copilot.fusion-promotional-discount %}
-<!-- end expires 2026-12-31 -->
 
 When you use {% data variables.copilot.copilot_fusion_short %}, you're billed for each model it uses, at that model's standard rate. There's no separate charge for {% data variables.copilot.copilot_fusion_short %}. Because {% data variables.copilot.copilot_fusion_high %} and {% data variables.copilot.copilot_fusion_max %} can use more than one model for a task, a task may consume more {% data variables.product.prodname_ai_credits_short %} than it would with {% data variables.copilot.copilot_fusion_standard %}. For per-model rates, see [AUTOTITLE](/copilot/reference/copilot-billing/models-and-pricing).
 
