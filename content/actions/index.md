@@ -16,7 +16,7 @@ layout: discovery-landing
 heroImage: /assets/images/banner-images/hero-3
 contentType: landing
 carousels:
-  recommended:
+  recommended: 
     - /actions/get-started/quickstart
     - /actions/get-started/understand-github-actions
     - /actions/how-tos/manage-runners/github-hosted-runners/use-github-hosted-runners
