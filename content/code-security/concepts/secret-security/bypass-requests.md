@@ -26,7 +26,7 @@ If you are a designated reviewer, you must review bypass requests and either app
 
 ## How bypass requests work
 
-When a contributor without bypass privileges requests to push a commit containing a secret, a bypass requests is sent to the reviewers. The designated group of reviewers:
+When a contributor without bypass privileges requests to push a commit containing a secret, a bypass request is sent to the reviewers. The designated group of reviewers:
 
 * Receives an email notification containing a link to the request
 * Reviews the request in the "Bypass requests" page of the repository, or in the organization's security overview.
