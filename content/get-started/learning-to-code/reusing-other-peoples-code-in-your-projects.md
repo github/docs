@@ -64,7 +64,7 @@ We want to copy the entire `factorial_finder.py` file, so the MIT license indica
 
 ### 3. Using and modifying code snippets
 
-Now, you're ready to paste the code snippet into your project. While you'll sometimes to be able to use code snippets as they are, you will often want to **modify** them for your specific use case. Let's practice that now!
+Now, you're ready to paste the code snippet into your project. While you'll sometimes be able to use code snippets as they are, you will often want to **modify** them for your specific use case. Let's practice that now!
 
 Let's say we want to quickly calculate the factorials of 5, 7, 9, and 10. Instead of copying and pasting the entire program for each number, we can move our calculator into a **function** that takes a number as an argument.
 
