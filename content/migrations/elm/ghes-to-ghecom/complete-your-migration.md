@@ -34,7 +34,7 @@ You can use the {% data variables.product.prodname_elm_cli %} to reclaim mannequ
 1. Generate the list of mannequins in the migration. The following command produces a CSV file that maps mannequins to organization members. Optionally, to include mannequins that have already been reclaimed, add the `--include-reclaimed` flag.
    
    ```shell copy
-   gh target mannequin list ORGANIZATION_NAME
+   gh elm target mannequin list ORGANIZATION_NAME
    ```
 
    This will produce a CSV file of all mannequins in the target organization, in the form `mannequin-user,mannequin-id,target-user`:
@@ -55,7 +55,7 @@ You can use the {% data variables.product.prodname_elm_cli %} to reclaim mannequ
 1. Reclaim mannequins using the `mannequin reclaim` command. Use the ORGANIZATION_NAME and filename from the previous step.
    
    ```shell copy
-   gh target mannequin reclaim ORGANIZATION_NAME --csv MANNEQUINS.csv
+   gh elm target mannequin reclaim ORGANIZATION_NAME --csv MANNEQUINS.csv
    ```
    
 For a full reference of the reclaim command, including options to control invitations and prompting, see [AUTOTITLE](/migrations/elm/ghes-to-ghecom/elm-cli-reference).
