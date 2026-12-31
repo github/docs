@@ -47,7 +47,7 @@ To configure {% data variables.product.prodname_ghe_server %} to use OIDC with G
    * Add the following roles to the service account:
      * Service Account Token Creator
      * Storage Object Admin
-1. After creating the service account, note its email address, as it is need later. The service account email address is in the format `SERVICE-ACCOUNT-NAME@PROJECT-NAME.iam.gserviceaccount.com`.
+1. After creating the service account, note its email address, as it is needed later. The service account email address is in the format `SERVICE-ACCOUNT-NAME@PROJECT-NAME.iam.gserviceaccount.com`.
 
 ### 2. Create an identity pool and identity provider
 
