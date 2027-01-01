@@ -74,6 +74,12 @@ You can clone your fork with the command line, {% data variables.product.prodnam
    > Unpacking objects: 100% (10/10), done.
    ```
 
+1. Change to the directory that Git created for your fork. If you renamed your fork, replace `Spoon-Knife` with the name of your fork.
+
+   ```shell
+   cd Spoon-Knife
+   ```
+
 ## Creating a branch to work on
 
 Before making changes to the project, you should create a new branch and check it out. By keeping changes in their own branch, you follow {% data variables.product.github %} flow and ensure that it will be easier to contribute to the same project again in the future. See [AUTOTITLE](/get-started/using-github/github-flow#following-github-flow).
@@ -96,11 +102,13 @@ git commit -m "a short description of the change"
 
 When you stage and commit files, you essentially tell Git, "Take a snapshot of my changes." You can continue to make more changes and take more commit snapshots.
 
-Right now, your changes only exist locally. When you're ready to push your changes up to {% data variables.product.github %}, push your changes to the remote.
+Push your new branch to your fork on {% data variables.product.github %}. Replace `BRANCH-NAME` with the name of the branch you created earlier.
 
 ```shell
-git push
+git push --set-upstream origin BRANCH-NAME
 ```
+
+The `--set-upstream` option links your local branch to the branch on your fork. The next time you push from this branch, you can run `git push`.
 
 ## Making a pull request
 
