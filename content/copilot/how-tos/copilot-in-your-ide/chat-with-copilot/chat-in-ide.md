@@ -145,7 +145,7 @@ See [inline chat](https://code.visualstudio.com/docs/copilot/copilot-chat#_inlin
 
 To indicate whether a response was helpful, use the thumbs up and thumbs down icons that appear next to the response.
 
-To leave feedback about the {% data variables.copilot.copilot_chat %} extension, open an issue in the [microsoft/vscode-copilot-release](https://github.com/microsoft/vscode-copilot-release/issues) repository.
+To leave feedback about the {% data variables.copilot.copilot_chat %} extension, open an issue in the [microsoft/vscode](https://github.com/microsoft/vscode/issues) repository.
 
 ## Further reading
 
