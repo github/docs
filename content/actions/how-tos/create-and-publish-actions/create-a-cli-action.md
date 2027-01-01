@@ -42,29 +42,33 @@ The following script demonstrates how you can get a user-specified version as in
 {% raw %}
 
 ```javascript copy
-const core = require('@actions/core');
-const tc = require('@actions/tool-cache');
+import * as core from "@actions/core";
+import * as tc from "@actions/tool-cache";
 
 async function setup() {
   // Get version of tool to be installed
-  const version = core.getInput('version');
+  const version = core.getInput("version");
 
   // Download the specific version of the tool, e.g. as a tarball
-  const pathToTarball = await tc.downloadTool(getDownloadURL());
+  const pathToTarball = await tc.downloadTool(getDownloadURL(version));
 
   // Extract the tarball onto the runner
   const pathToCLI = await tc.extractTar(pathToTarball);
 
   // Expose the tool by adding it to the PATH
-  core.addPath(pathToCLI)
+  core.addPath(pathToCLI);
 }
 
-module.exports = setup
+setup().catch((error) => {
+  core.setFailed(error.message);
+});
 ```
 
 {% endraw %}
 
-To use this script, replace `getDownloadURL` with a function that downloads your CLI. You will also need to create an actions metadata file (`action.yml`) that accepts a `version` input and that runs this script. For full details about how to create an action, see [AUTOTITLE](/actions/tutorials/create-actions/create-a-javascript-action).
+Define `getDownloadURL(version)` to return the URL of the CLI tarball for the requested version. The `tc.downloadTool` function downloads the tarball.
+
+Create an action metadata file (`action.yml`) that accepts a `version` input and runs this script. For full details about how to create an action, see [AUTOTITLE](/actions/tutorials/create-actions/create-a-javascript-action).
 
 ## Further reading
 
