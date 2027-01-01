@@ -289,22 +289,25 @@ try {
 
 ### Handling rate limit errors
 
-If you receive a rate limit error, you may want to retry your request after waiting. When you are rate limited, {% data variables.product.company_short %} responds with a `403 Forbidden` error and the `x-ratelimit-remaining` response header value will be `"0"`. The response headers will include a `x-ratelimit-reset` header, which tells you the time at which the current rate limit window resets, in UTC epoch seconds. You can retry your request after the time specified by `x-ratelimit-reset`.
+If you receive a rate limit error, you may want to retry your request after waiting. When you are rate limited, {% data variables.product.company_short %} responds with a `403 Forbidden` error and the `x-ratelimit-remaining` response header value will be `"0"`. The response headers will include a `x-ratelimit-reset` header, which tells you the time at which the current rate limit window resets, in UTC epoch seconds. You can retry your request after the time specified by `x-ratelimit-reset`. The following example waits for the reset time, retries once, and returns the result. If the retry fails, the error is propagated to the caller.
 
 ```javascript copy
 async function requestRetry(route, parameters) {
   try {
-    const response = await octokit.request(route, parameters);
-    return response
+    return await octokit.request(route, parameters);
   } catch (error) {
     if (error.response && error.status === 403 && error.response.headers['x-ratelimit-remaining'] === '0') {
-      const resetTimeEpochSeconds = error.response.headers['x-ratelimit-reset'];
+      const resetTimeEpochSeconds = Number(error.response.headers['x-ratelimit-reset']);
+      if (!Number.isSafeInteger(resetTimeEpochSeconds) || resetTimeEpochSeconds <= 0) {
+        throw error;
+      }
       const currentTimeEpochSeconds = Math.floor(Date.now() / 1000);
-      const secondsToWait = resetTimeEpochSeconds - currentTimeEpochSeconds;
+      const secondsToWait = Math.max(0, resetTimeEpochSeconds - currentTimeEpochSeconds);
       console.log(`You have exceeded your rate limit. Retrying in ${secondsToWait} seconds.`);
-      setTimeout(requestRetry, secondsToWait * 1000, route, parameters);
+      await new Promise(resolve => setTimeout(resolve, secondsToWait * 1000));
+      return await octokit.request(route, parameters);
     } else {
-      console.error(error);
+      throw error;
     }
   }
 }
