@@ -28,6 +28,9 @@ Members of an {% data variables.enterprise.prodname_emu_enterprise %} can only s
 
 {% endif %}
 
+> [!NOTE]
+> You can't change the visibility of an archived repository, because an archived repository is read-only. Unarchive the repository first, change its visibility, then archive it again if it still needs to be archived. For more information, see [AUTOTITLE](/repositories/archiving-a-github-repository/archiving-repositories).
+
 We recommend reviewing the following caveats before you change the visibility of a repository.
 
 {% ifversion ghes %}
