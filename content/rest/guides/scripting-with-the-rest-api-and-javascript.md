@@ -289,14 +289,14 @@ try {
 
 ### Handling rate limit errors
 
-If you receive a rate limit error, you may want to retry your request after waiting. When you are rate limited, {% data variables.product.company_short %} responds with a `403 Forbidden` error and the `x-ratelimit-remaining` response header value will be `"0"`. The response headers will include a `x-ratelimit-reset` header, which tells you the time at which the current rate limit window resets, in UTC epoch seconds. You can retry your request after the time specified by `x-ratelimit-reset`. The following example waits for the reset time, retries once, and returns the result. If the retry fails, the error is propagated to the caller.
+If you receive a rate limit error, you may want to retry your request after waiting. When you exceed the primary rate limit, {% data variables.product.company_short %} responds with a `403 Forbidden` or `429 Too Many Requests` error and an `x-ratelimit-remaining` response header value of `"0"`. The response headers will include a `x-ratelimit-reset` header, which tells you the time at which the current rate limit window resets, in UTC epoch seconds. You can retry your request after the time specified by `x-ratelimit-reset`. The following example waits for the reset time, retries once, and returns the result. If the retry fails, the error is propagated to the caller. For guidance on secondary rate limits, see [AUTOTITLE](/rest/using-the-rest-api/rate-limits-for-the-rest-api#exceeding-the-rate-limit).
 
 ```javascript copy
 async function requestRetry(route, parameters) {
   try {
     return await octokit.request(route, parameters);
   } catch (error) {
-    if (error.response && error.status === 403 && error.response.headers['x-ratelimit-remaining'] === '0') {
+    if ((error.status === 403 || error.status === 429) && error.response?.headers?.['x-ratelimit-remaining'] === '0') {
       const resetTimeEpochSeconds = Number(error.response.headers['x-ratelimit-reset']);
       if (!Number.isSafeInteger(resetTimeEpochSeconds) || resetTimeEpochSeconds <= 0) {
         throw error;
