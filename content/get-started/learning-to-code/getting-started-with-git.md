@@ -134,7 +134,7 @@ Before you start working with the command line, you need to set up a few tools.
 Now that you're set up, let's learn how to find and understand the commands you might need in the future. For example, let's say you saw someone online mention `git blame`, but you don't know what it does. Try asking {% data variables.product.prodname_copilot_short %} to explain it with the following command:
 
 ```shell copy
-gh copilot explain "git blame"
+copilot -p "Explain what git blame does"
 ```
 
 {% data variables.product.prodname_copilot_short %} will tell us that `git blame` provides a detailed history of a file, showing the author and commit that last modified each line in the file. Try it yourself with the following command:
@@ -146,16 +146,16 @@ git blame README.md
 This is a great tool, but as you can imagine, the blame for a file can get really long. Let's say you're only interested in the most recent update to a specific line in a file. You can ask {% data variables.product.prodname_copilot_short %} to build you the right command:
 
 ```shell copy
-gh copilot suggest "Show me the blame for line 1 of README.md"
+copilot -p "Show me the git command to see the blame for line 1 of README.md"
 ```
 
-When {% data variables.product.prodname_copilot_short %} asks what kind of command you're looking for, use your arrow keys to choose **git command**, then press <kbd>Enter</kbd>. {% data variables.product.prodname_copilot_short %} will then suggest the following command:
+{% data variables.product.prodname_copilot_short %} will suggest the following command:
 
 ```shell copy
 git blame -L 1,1 README.md
 ```
 
-Use your arrow keys to choose **Execute command**, then press <kbd>Enter</kbd>. You'll see the author and commit that last modified line 1 of `README.md`.
+Run that command to see the author and commit that last modified line 1 of `README.md`.
 
 ## Review and next steps
 
@@ -166,6 +166,6 @@ In this article, we covered the basics of Git with {% data variables.product.pro
 * **Branch**: A copy of your project where you can work on a set of changes.
 * **Pull request**: A request to merge changes from one branch into another.
 
-We also talked about performing more complicated Git operations on the command line. We tried out `gh copilot explain` and `gh copilot suggest` to understand and find new commands and functionality.
+We also talked about performing more complicated Git operations on the command line. We used {% data variables.copilot.copilot_cli_short %} (`copilot -p`) to understand and find new commands and functionality.
 
 Now, try applying what you've learned to your own work. Add Git to an existing project with {% data variables.product.prodname_desktop %} by pressing <kbd>Ctrl</kbd>+<kbd>O</kbd> (Windows/Linux) or <kbd>Command</kbd>+<kbd>O</kbd> (Mac) and experience the benefits of version control yourself!
