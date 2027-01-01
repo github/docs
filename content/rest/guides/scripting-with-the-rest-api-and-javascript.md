@@ -289,31 +289,36 @@ try {
 
 ### Handling rate limit errors
 
-If you receive a rate limit error, you may want to retry your request after waiting. When you are rate limited, {% data variables.product.company_short %} responds with a `403 Forbidden` error and the `x-ratelimit-remaining` response header value will be `"0"`. The response headers will include a `x-ratelimit-reset` header, which tells you the time at which the current rate limit window resets, in UTC epoch seconds. You can retry your request after the time specified by `x-ratelimit-reset`.
+If you exceed your primary rate limit, {% data variables.product.company_short %} returns a `403` or `429` response with the `x-ratelimit-remaining` header set to `0`. The `x-ratelimit-reset` header gives the reset time in UTC epoch seconds. For more information, see [AUTOTITLE](/rest/using-the-rest-api/rate-limits-for-the-rest-api#exceeding-the-rate-limit).
+
+The following example waits until the rate limit resets, then retries the request once. The caller receives the response or, if the retry fails, the error.
 
 ```javascript copy
 async function requestRetry(route, parameters) {
   try {
-    const response = await octokit.request(route, parameters);
-    return response
+    return await octokit.request(route, parameters);
   } catch (error) {
-    if (error.response && error.status === 403 && error.response.headers['x-ratelimit-remaining'] === '0') {
-      const resetTimeEpochSeconds = error.response.headers['x-ratelimit-reset'];
-      const currentTimeEpochSeconds = Math.floor(Date.now() / 1000);
-      const secondsToWait = resetTimeEpochSeconds - currentTimeEpochSeconds;
-      console.log(`You have exceeded your rate limit. Retrying in ${secondsToWait} seconds.`);
-      setTimeout(requestRetry, secondsToWait * 1000, route, parameters);
-    } else {
-      console.error(error);
+    const headers = error.response?.headers;
+    const resetTime = Number(headers?.["x-ratelimit-reset"]);
+    if (
+      (error.status !== 403 && error.status !== 429) ||
+      headers?.["x-ratelimit-remaining"] !== "0" ||
+      !Number.isFinite(resetTime)
+    ) {
+      throw error;
     }
+
+    const delay = Math.max(0, resetTime * 1000 - Date.now());
+    await new Promise(resolve => setTimeout(resolve, delay));
+    return octokit.request(route, parameters);
   }
 }
 
 const response = await requestRetry("GET /repos/{owner}/{repo}/issues", {
-    owner: "github",
-    repo: "docs",
-    per_page: 2
-  })
+  owner: "github",
+  repo: "docs",
+  per_page: 2,
+});
 ```
 
 ## Using the response
