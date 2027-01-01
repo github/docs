@@ -23,7 +23,7 @@ contentType: how-tos
 1. On {% data variables.product.prodname_dotcom %}, navigate to the main page of the private repository.
 1. Under your repository name, click **{% octicon "gear" aria-hidden="true" aria-label="gear" %} Settings**.
 {% data reusables.repositories.settings-sidebar-actions-general %}
-1. To grant access to other private repositories, in the **Access** section at the bottom of the page, select **Accessible from repositories owned by 'USERNAME' user**.
+1. To grant access to other private repositories, in the **Access** section at the bottom of the page, select **Accessible from repositories owned by the user 'USERNAME'**.
 1. Click **Save** to apply the settings.
 
 ## Next steps
