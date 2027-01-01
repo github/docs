@@ -201,7 +201,7 @@ If you use 3 GB of cache storage for 10 days of March and 12 GB for 21 days of M
 | Usage (GBs)                | Billable   (GB-Hours)                    | Non billable   (GB-Hours)           |
 | -------------------------- | ---------------------------------------- | ----------------------------------- |
 | 3 GB for the first 10 days | 0 GB-Hours                               | 720 GB-Hours                        |
-| 12 GB for the next 21 days | **2\*21 days\*24 hours = 1008 GB-Hours** | 10\*21 days\*24 hours=5040 GB-Hours |
+| 12 GB for the next 21 days | **2 x 21 days x 24 hours = 1008 GB-Hours** | 10 x 21 days x 24 hours = 5040 GB-Hours |
 
 For cached storage, billing charts and reports show only the cost of usage beyond the included 10 GB. At the end of the month, the Actions Cache Storage SKU would show a use of 1008 GB-Hours.
 
