@@ -71,7 +71,7 @@ contentType: how-tos
    1. Select the custom protection rule you want to enable.
    1. Click **Save protection rules**.
 1. Optionally, specify what branches and tags can deploy to this environment. For more information, see [AUTOTITLE](/actions/reference/workflows-and-actions/deployments-and-environments#deployment-branches-and-tags).
-   1. Select the desired option in the **Deployment branches** dropdown.
+   1. Select the desired option in the **Deployment branches and tags** dropdown.
    1. If you chose **Selected branches and tags**, to add a new rule, click **Add deployment branch or tag rule**
    1. In the "Ref type" dropdown menu, depending on what rule you want to apply, click **{% octicon "git-branch" aria-hidden="true" aria-label="git-branch" %} Branch** or **{% octicon "tag" aria-hidden="true" aria-label="tag" %} Tag**.
    1. Enter the name pattern for the branch or tag that you want to allow.
