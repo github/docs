@@ -58,6 +58,7 @@ You can also sign up for usage-based billing for {% data variables.product.prodn
 The developer experience on {% data variables.enterprise.data_residency_site %} differs in some ways from {% data variables.product.prodname_dotcom_the_website %} and {% data variables.product.prodname_ghe_server %}.
 
 * [Identity and access](#identity-and-access)
+* [Network access](#network-access)
 * [Functionality for managed user accounts](#functionality-for-managed-user-accounts)
 * [Repository visibility](#repository-visibility)
 * [API access](#api-access)
