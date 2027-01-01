@@ -20,7 +20,7 @@ category:
 
 ## Incorrect client credentials
 
-If the client\_id and or client\_secret you pass are incorrect you will
+If the client\_id and/or client\_secret you pass are incorrect you will
 receive this error response.
 
 ```json
