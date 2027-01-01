@@ -160,7 +160,7 @@ jobs:
       - name: Setup Node
         uses: {% data reusables.actions.action-setup-node %}
         with:
-          node-version: '16.17.0'
+          node-version: '24'
           cache: npm
 
       - name: Install dependencies
@@ -219,7 +219,7 @@ If you are authenticating with a {% data variables.product.prodname_github_app %
          - name: Setup Node
            uses: {% data reusables.actions.action-setup-node %}
            with:
-             node-version: '16.17.0'
+             node-version: '24'
              cache: npm
 
          - name: Install dependencies
