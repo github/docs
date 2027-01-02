@@ -88,7 +88,7 @@ In your JetBrains IDE, edit your MCP server configuration to include the `secret
 
 ### (Optional) Install the {% data variables.product.prodname_AS %} plugin
 
-The [{% data variables.product.prodname_AS %} plugin](https://github.com/github/copilot-plugins/tree/main/plugins/advanced-security) gives you a `/secret-scanning` slash command for a streamlined scanning experience in {% data variables.copilot.copilot_cli %} and {% data variables.product.prodname_vscode %}. 
+The [{% data variables.product.prodname_AS %} plugin](https://github.com/github/copilot-advanced-security-plugin) gives you a `/secret-scanning` slash command for a streamlined scanning experience in {% data variables.copilot.copilot_cli %} and {% data variables.product.prodname_vscode %}. 
 The plugin uses the MCP tools under the hood, so you'll still need to enable the `secret_protection` toolset.
 
 Instructions for installing the plugin:
