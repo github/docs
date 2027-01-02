@@ -34,8 +34,8 @@ There are two types of versioning syntax for {% data variables.product.prodname_
 
     ```yaml
     versions:
-      fpt: *
-      ghes: *
+      fpt: '*'
+      ghes: '*'
     ```
 
 * Liquid: Used within Markdown files in `content/` and `data/reusables/`, variable strings within YAML files in `data/variables/`, or strings within `data/glossaries/external.yml`. Indicates which text should appear when a reader chooses a version for content that has multiple versions defined by YAML front matter.

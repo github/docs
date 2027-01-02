@@ -129,8 +129,9 @@ access_token=gho_16C7e42F292c6912E7710c838347Ae178B4a
 
 {% data reusables.apps.oauth-auth-vary-response %}
 
+With the request header `Accept: application/json`:
+
 ```json
-Accept: application/json
 {
   "access_token":"gho_16C7e42F292c6912E7710c838347Ae178B4a",
   "scope":"repo,gist",
@@ -138,8 +139,9 @@ Accept: application/json
 }
 ```
 
+With the request header `Accept: application/xml`:
+
 ```xml
-Accept: application/xml
 <OAuth>
   <token_type>bearer</token_type>
   <scope>repo,gist</scope>
@@ -224,8 +226,9 @@ Parameter name | Type | Description
 
 {% data reusables.apps.oauth-auth-vary-response %}
 
+With the request header `Accept: application/json`:
+
 ```json
-Accept: application/json
 {
   "device_code": "3584d83530557fdd1f46af8289938c8ef79f9dc5",
   "user_code": "WDJB-MJHT",
@@ -235,8 +238,9 @@ Accept: application/json
 }
 ```
 
+With the request header `Accept: application/xml`:
+
 ```xml
-Accept: application/xml
 <OAuth>
   <device_code>3584d83530557fdd1f46af8289938c8ef79f9dc5</device_code>
   <user_code>WDJB-MJHT</user_code>
@@ -278,8 +282,9 @@ access_token=gho_16C7e42F292c6912E7710c838347Ae178B4a
 
 {% data reusables.apps.oauth-auth-vary-response %}
 
+With the request header `Accept: application/json`:
+
 ```json
-Accept: application/json
 {
  "access_token": "gho_16C7e42F292c6912E7710c838347Ae178B4a",
   "token_type": "bearer",
@@ -287,8 +292,9 @@ Accept: application/json
 }
 ```
 
+With the request header `Accept: application/xml`:
+
 ```xml
-Accept: application/xml
 <OAuth>
   <access_token>gho_16C7e42F292c6912E7710c838347Ae178B4a</access_token>
   <token_type>bearer</token_type>
